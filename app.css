@@ -198,3 +198,11 @@ html[data-theme=light] .empty{border-color:#cfdcd8}
   body{background:#fff;color:#111}
   .nav,.bell,.panel,.search,.top .mark{display:none!important}
 }
+
+/* opening handoff: the header lands first, then the content settles under it */
+.top{transition:opacity .40s ease,transform .40s cubic-bezier(.22,.61,.36,1)}
+main#app{transition:opacity .52s ease,transform .52s cubic-bezier(.22,.61,.36,1)}
+.nav{transition:opacity .52s ease,transform .52s cubic-bezier(.22,.61,.36,1)}
+html.em-introing .top{opacity:0;transform:translateY(-7px);transition:none}
+html.em-intro-content main#app{opacity:0;transform:translateY(12px);transition:none}
+html.em-intro-content .nav{opacity:0;transform:translate(-50%,12px);transition:none}
