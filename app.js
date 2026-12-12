@@ -248,7 +248,7 @@
     var n = moduleCount(mod), sn = (mod.subjects || []).length;
     var seen = moduleSeen(mod), pct = n ? Math.round(seen / n * 100) : 0;
     var qn = moduleQuestions(mod);
-    var qp = qn ? '<span class="cnt" aria-label="' + qn + ' questions" title="' + qn + ' questions">' + qn + ' Q</span>' : '';
+    var qp = qn ? '<span class="cnt">' + qn + ' questions</span>' : '';
     return '<a class="mod" href="' + url(encodeURIComponent(mod.id) + '/') + '" style="--ac:' + esc(mod.accent || '#5eead4') + ';--w:' + pct + '%">' +
       '<span class="num">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' +
       '<span class="ico">' + icon(mod.icon || 'folder') + '</span>' +
@@ -363,10 +363,7 @@
             '<span class="m">' + esc(n.module || '') + ' · ' + addedAgo(n.at).replace('added ', '') + '</span></a>';
         });
       }
-      html += '<div class="stats">' +
-        '<div class="st"><b>' + t.files + '</b><span>files</span></div>' +
-        '<div class="st"><b>' + t.modules + '</b><span>modules</span></div>' +
-        '<div class="st"><b>' + t.subjects + '</b><span>subjects</span></div></div>' + footer();
+      html += footer();
     }
     app.innerHTML = html;
     wire();
