@@ -1,4 +1,4 @@
-/* Ask ChatGPT floating button: shared by every lecture page. */
+/* Ask ChatGPT floating button: shared by the lecture pages. */
 (function () {
   if (window.__askai) return;
   window.__askai = 1;
@@ -244,7 +244,7 @@
   go.addEventListener('contextmenu', function (e) { if (!box.classList.contains('open')) e.preventDefault(); });
   cp.addEventListener('click', function (e) { e.preventDefault(); writeClip(question(true)); });
 })();
-/* Note tools shared by every lecture page: highlight, pen, per-section notes.
+/* Note tools shared by the lecture pages: highlight, pen, per-section notes.
    Everything is kept on the device (localStorage), one record per page. */
 (function () {
   if (window.__ynotes) return;
@@ -328,7 +328,7 @@
     + '#nav::-webkit-scrollbar{display:none}'
     + '#nav a{flex:0 0 auto!important;white-space:nowrap!important;font-size:14px!important;padding:8px 14px!important}'
     + '#search{order:2;flex:1 1 auto!important;width:auto!important;min-width:0!important;margin-left:auto!important;font-size:15px!important;padding:9px 12px!important}'
-    + '#theme,#print{order:2;flex:0 0 auto!important;padding:9px 12px!important}'
+    + '#print{order:2;flex:0 0 auto!important;padding:9px 12px!important}'
     + '.card,.bx,.box{padding:16px 15px!important;border-radius:14px!important}'
     + 'p,li{line-height:1.68!important}'
     + '.chips{gap:9px!important}.chip{padding:8px 13px!important;font-size:14px!important}'
@@ -637,21 +637,14 @@
   })();
 })();
 
-/* shared site chrome: the M lockup in the header and the notifications bell */
-(function () {
-  if (document.getElementById('cl-loader')) return;
-  var s = document.createElement('script');
-  s.id = 'cl-loader'; s.src = 'chrome.js?v=7'; s.defer = true;
-  document.head.appendChild(s);
-})();
 
-/* ---- shared shell: one header for every lecture page ---- */
+/* ---- shared shell: one header for the lecture pages ---- */
 (function () {
   function addStyle() {
     if (document.getElementById('yn-shell-style')) return;
     var css = [
-      '#topbar{position:sticky;top:0;z-index:120;background:#fff;border-bottom:1px solid #e2e8f0;box-shadow:0 2px 10px rgba(30,41,59,.07)}',
-      'html[data-theme="dark"] #topbar,html[data-t="dark"] #topbar{background:#16213a;border-bottom-color:#263552}',
+      '#topbar{position:sticky;top:0;z-index:120;background:#070c0e;border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 2px 10px rgba(30,41,59,.07)}',
+      'html[data-theme="dark"] #topbar,html[data-t="dark"] #topbar{background:#0a1113;border-bottom-color:rgba(255,255,255,.09)}',
       '#topbar #progress{height:4px;width:0;background:linear-gradient(90deg,#5eead4,#a3e635)}',
       '#topbar .bar-row{display:flex;align-items:center;gap:14px;padding:6px 10px;flex-wrap:nowrap}',
       '#yn-navrow{flex:1 1 auto;min-width:0;display:flex;overflow:hidden}',
@@ -662,10 +655,10 @@
       '#topbar #tabs>*{flex:0 0 auto!important;white-space:nowrap!important;border:1px solid #d5e3e0!important;background:#ffffff!important;color:#0b1a18!important;border-radius:999px!important;padding:7px 13px!important;margin:0!important;font-size:13px!important;font-weight:600!important;box-shadow:none!important;transform:none!important;min-width:0!important;height:auto!important;width:auto!important}',
       'html[data-theme="dark"] #topbar #tabs>*,html[data-t="dark"] #topbar #tabs>*,html[data-th="dark"] #topbar #tabs>*{background:rgba(255,255,255,.035)!important;color:#e8f1ef!important;border:1px solid rgba(255,255,255,.09)!important}',
       '#topbar #tabs>*.on,#topbar #tabs>*.active{background:rgba(94,234,212,.18)!important;color:#e8f1ef!important;border:1px solid rgba(94,234,212,.55)!important}',
-      '#topbar #search{flex:0 0 auto;width:180px;min-width:0;padding:8px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#f4f7fb;color:#1e293b;font-size:14px;font-family:inherit}',
-      'html[data-t="dark"] #topbar #search,html[data-theme="dark"] #topbar #search{background:#0f1a2e;color:#e5ecf6;border-color:#263552}',
+      '#topbar #search{flex:0 0 auto;width:180px;min-width:0;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.09);background:#f4f7fb;color:#1e293b;font-size:14px;font-family:inherit}',
+      'html[data-t="dark"] #topbar #search,html[data-theme="dark"] #topbar #search{background:#0e1618;color:#e8f1ef;border-color:rgba(255,255,255,.09)}',
       '#topbar .btn{flex:0 0 auto;border:0;background:#eef2f7;color:#1e293b;border-radius:12px;padding:8px 11px;font-size:15px;line-height:1;cursor:pointer}',
-      'html[data-t="dark"] #topbar .btn,html[data-theme="dark"] #topbar .btn{background:#1e2b47;color:#e5ecf6}',
+      'html[data-t="dark"] #topbar .btn,html[data-theme="dark"] #topbar .btn{background:rgba(255,255,255,.045);color:#e8f1ef}',
       '#topbar #count{flex:0 0 auto;font-size:12px;color:#64748b;white-space:nowrap}',
       '#nav.yn-fade,#topbar #tabs.yn-fade{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),rgba(0,0,0,0));mask-image:linear-gradient(90deg,#000 calc(100% - 34px),rgba(0,0,0,0))}',
       'html.yn-shell .scorebar{top:calc(var(--yn-barh,54px) + 8px)}',
@@ -747,7 +740,6 @@
     tb.id = 'topbar';
     tb.innerHTML = '<div id="progress"></div><div class="bar-row"><div id="yn-navrow"></div>'
       + '<input id="search" type="search" placeholder="Search…" aria-label="Search">'
-      + '<button class="btn" id="yn-theme" title="Light / Dark">🌓</button>'
       + '<button class="btn" id="yn-print" title="Print">🖨️</button></div>';
     document.body.insertBefore(tb, document.body.firstChild);
     tb.querySelector('#yn-navrow').appendChild(strip);
@@ -773,7 +765,7 @@
 
     var row = tb.querySelector('.bar-row');
     var count = document.getElementById('count');
-    if (count) row.insertBefore(count, tb.querySelector('#yn-theme'));
+    if (count) row.appendChild(count);
 
     if (document.getElementById('recall')) {
       var rb = document.createElement('button');
@@ -800,30 +792,13 @@
       var dupes = 0;
       ['#theme', '#th', '#print', '#recall'].forEach(function (sel) { if (ownHdr.querySelector(sel)) dupes++; });
       if (dupes >= 2) {
-        var bell = ownRow && ownRow.querySelector('.cl-bell');
-        if (bell) row.insertBefore(bell, tb.querySelector('#yn-theme'));
-        /* chrome.js adds the bell after this runs: move it up when it appears */
-        [300, 900, 1800, 3000].forEach(function (t) {
-          setTimeout(function () {
-            var b = document.querySelector('.cl-bell');
-            if (b && !document.querySelector('#topbar .cl-bell')) row.insertBefore(b, tb.querySelector('#yn-theme'));
-          }, t);
-        });
+        
         if (ownRow) ownRow.style.setProperty('display', 'none', 'important');
         if (!ownHdr.querySelector('h1,h2,h3') && !(ownHdr.innerText || '').replace(/\s/g, '')) {
           ownHdr.style.setProperty('display', 'none', 'important');
         }
       }
     }
-
-    tb.querySelector('#yn-theme').addEventListener('click', function () {
-      var b = document.getElementById('theme') || document.getElementById('th');
-      if (b) { b.click(); return; }
-      var h = document.documentElement;
-      var dark = (h.getAttribute('data-theme') || h.getAttribute('data-t')) === 'dark';
-      h.setAttribute('data-theme', dark ? 'light' : 'dark');
-      h.setAttribute('data-t', dark ? 'light' : 'dark');
-    });
     tb.querySelector('#yn-print').addEventListener('click', function () {
       var b = document.getElementById('print');
       if (b) b.click(); else window.print();

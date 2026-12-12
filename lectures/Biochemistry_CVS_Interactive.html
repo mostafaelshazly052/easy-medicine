@@ -219,7 +219,7 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 <meta name="twitter:title" content="All biochemistry with explanation and Questions">
 <meta name="twitter:description" content="Lipids, lipoproteins and atherosclerosis for the CVS module">
 <meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
-<link rel="stylesheet" href="em-lecture.css?v=20261212e3"></head>
+<link rel="stylesheet" href="em-lecture.css?v=20261212e4"></head>
 <body>
 <div id="pg"></div>
 <div class="stick">
@@ -1190,10 +1190,10 @@ function doSearch(){
 }
 
 /* ---------- Theme ---------- */
-function setTheme(t){H.setAttribute("data-theme",t);try{localStorage.setItem("lipid-theme",t)}catch(e){}}
+function setTheme(t){H.setAttribute("data-theme",t);try{localStorage.setItem("em-lipid-theme",t)}catch(e){}}
 
 /* ---------- Init ---------- */
-try{var st=localStorage.getItem("lipid-theme");if(st)H.setAttribute("data-theme",st)}catch(e){}
+try{var st=localStorage.getItem("em-lipid-theme");if(st)H.setAttribute("data-theme",st)}catch(e){}
 try{buildMM()}catch(e){}
 try{buildQuiz();$("#mcq").addEventListener("click",onMcq);$("#sr").addEventListener("click",showResult);$("#rs").addEventListener("click",resetQuiz)}catch(e){}
 try{buildWQ()}catch(e){}
@@ -1214,6 +1214,6 @@ show(0);
 H.className+=(H.className?" ":"")+"js";
 })();
 </script>
-<script src="../askai.js?v=20261212e3" defer></script>
+<script src="../askai.js?v=20261212e4" defer></script>
 </body>
  </html>
