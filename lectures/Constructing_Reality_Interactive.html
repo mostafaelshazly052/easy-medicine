@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Constructing Reality · Easy Medicine</title>
+<!DOCTYPE html><html lang="en" data-t="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Constructing Reality · Easy Medicine</title>
 <style>
 :root{--bg:#f6f4ee;--cd:#fff;--tx:#1d2733;--mu:#5b6877;--bd:#d9d6cc;--c:#2b6cb0}
 html.dark{--bg:#10161d;--cd:#1a232d;--tx:#e8edf2;--mu:#9aa8b6;--bd:#2c3945}
@@ -86,13 +86,14 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Easy Medicine">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Constructing Reality">
 <meta name="twitter:description" content="How the brain builds our perception of the world">
-<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
-<style id="em-fit">/* the fixed author chip lands on the headline at phone width; the hero and footer already credit him */
-@media (max-width:640px){.mk{display:none!important}}</style>
-</head><body><div id="pb"></div>
+
+
+
+<link rel="stylesheet" href="em-lecture.css?v=20261212e19"><meta name="em-synced" content="a5b7e59abfc3a20e"></head><body><div id="pb"></div>
 <div class="hero"><h1>Constructing Reality</h1><div>The Mechanics of Human Perception</div><span class="chip">Perception</span><span class="chip">Gestalt</span><span class="chip">Depth</span><span class="chip">Illusion vs Hallucination</span><br><span class="badge">by Mostafa Elshazly</span><br><button class="btn" id="go">Start learning ▶</button></div>
 <div id="nav"></div><div id="tools"><input id="s" placeholder="🔍 Search..."><button class="btn" id="th">🌓</button><button class="btn" onclick="window.print()">🖨️</button></div>
 <div id="app"></div><button class="fl" id="pv">‹</button><button class="fl" id="nx">›</button><div id="me">Mostafa Elshazly</div><footer>by Mostafa Elshazly · Works offline</footer>
@@ -211,8 +212,9 @@ $("ql").onclick=function(e){var b=e.target;if(b.className!="o")return;var qd=b.p
 $("sr").onclick=function(){var p=Math.round(sc/M.length*100);$("rr").textContent="Score "+sc+"/"+M.length+" ("+p+"%) — "+(p>=80?"Excellent! 🔥":p>=50?"Good, keep revising 💪":"Review the sections again 📚")};
 $("rs").onclick=function(){sc=0;an=0;$("an").textContent=0;$("ss").textContent=0;$("rr").textContent="";[].forEach.call(document.querySelectorAll(".q"),function(x){x.className="q"});[].forEach.call(document.querySelectorAll(".o"),function(x){x.className="o"})};
 $("s").oninput=function(){var v=this.value.toLowerCase();P.forEach(function(p,k){p.className="sec"+(v?" on":k==cur?" on":"")});[].forEach.call(document.querySelectorAll(".card,.q,.box"),function(c){c.className=c.className.replace(" hide","");if(v&&c.textContent.toLowerCase().indexOf(v)<0)c.className+=" hide"})};
-$("th").onclick=function(){var d=document.documentElement.className.indexOf("dark")>-1;document.documentElement.className=(d?"":"dark ")+"js";try{localStorage.setItem("em-theme",d?"l":"d")}catch(e){}};
-try{if(localStorage.getItem("em-theme")=="d")document.documentElement.className="dark js"}catch(e){}
+$("th").onclick=function(){var d=document.documentElement.className.indexOf("dark")>-1;document.documentElement.className=(d?"":"dark ")+"js";try{localStorage.setItem("em-th",d?"l":"d")}catch(e){}};
+try{if(localStorage.getItem("em-th")=="d")document.documentElement.className="dark js"}catch(e){}
 })();
-</script><script src="../questions.js?v=20261212e19"></script><script src="../intro.js?v=20261212e19"></script><script src="../askai.js?v=20261212e19" defer></script>
+</script><script src="../intro.js?v=20261212e19"></script>
+<script src="../askai.js?v=20261212e19" defer></script>
 </body></html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" data-t="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Physiology CVS Q&A · Easy Medicine</title>
+<!DOCTYPE html><html lang="en" data-t="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Physiology CVS Q&A · Easy Medicine</title><meta name="claude:search" content="Interactive multiple-choice question bank for cardiovascular physiology (CVS) with 867 questions across 7 chapter tabs. Tap an answer to see right or wrong instantly, track your score, search, and retry wrong answers in a separate tab. Looks like a colorful quiz app with light and dark modes."><meta name="claude:search" content="Interactive multiple-choice question bank for cardiovascular physiology with 867 MCQs across seven chapters. Pick an answer to see right or wrong instantly, track your score, search questions, and retry the ones you got wrong in a separate tab. Light and dark modes; works like a quiz or flashcard review app.">
 <style>
 :root{--bg:#f6f7fb;--fg:#1b1f2a;--card:#fff;--mut:#5b6475;--bd:#dfe3ec;--ok:#16a34a;--no:#dc2626}
 html[data-t=dark]{--bg:#12151c;--fg:#e8ebf3;--card:#1b2030;--mut:#9aa3b8;--bd:#2c3347}
@@ -101,13 +101,14 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Easy Medicine">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Physiology CVS Q&A">
 <meta name="twitter:description" content="Interactive question bank on cardiovascular physiology, with answers">
-<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
-<style id="em-fit">/* the fixed author chip lands on the headline at phone width; the hero and footer already credit him */
-@media (max-width:640px){.mk{display:none!important}}</style>
-</head><body>
+
+
+
+<link rel="stylesheet" href="em-lecture.css?v=20261212e19"><meta name="em-synced" content="9dc11ddc04a018d3"></head><body>
 <div id="prog"></div><div id="mark">Mostafa Elshazly</div>
 <header class="hero"><h1>Physiology (CVS) – Q&amp;A 2027</h1><div class="chips" id="chips"></div><div class="badge">by Mostafa Elshazly</div><br><button class="go" id="start">Start learning</button></header>
 <div class="bar"><div id="tabs"></div><div class="tools"><input id="srch" type="search" placeholder="Search questions…"><button class="tb" id="th">🌓</button></div></div>
@@ -118,12 +119,12 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 <script id="d" type="application/json"></script><script src="Physiology_CVS_QA_Data_A.js"></script><script src="Physiology_CVS_QA_Data_B.js"></script>
 <script>(function(){
 var S=[],cur=0,ans={},L='ABCDE',total=0,wrong={};
-try{wrong=JSON.parse(localStorage.getItem('em-cvs-wrong')||'{}')}catch(e){wrong={}}
-function saveW(){try{localStorage.setItem('em-cvs-wrong',JSON.stringify(wrong))}catch(e){}}
+try{wrong=JSON.parse(localStorage.getItem('em-cvs_wrong')||'{}')}catch(e){wrong={}}
+function saveW(){try{localStorage.setItem('em-cvs_wrong',JSON.stringify(wrong))}catch(e){}}
 try{S=JSON.parse(document.getElementById('d').textContent)}catch(e){}
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-try{var t=localStorage.getItem('em-cvs-theme');if(t)document.documentElement.setAttribute('data-t',t)}catch(e){}
+try{var t=localStorage.getItem('em-cvs_theme');if(t)document.documentElement.setAttribute('data-t',t)}catch(e){}
 try{$('chips').innerHTML=S.map(function(s){return '<span>Ch '+esc(s.no)+' · '+s.q.length+' MCQs</span>'}).join('')}catch(e){}
 try{var h='',tb='';
 S.forEach(function(s,i){total+=s.q.length;
@@ -149,12 +150,13 @@ q.querySelector('.fb').innerHTML='<b>Correct answer: '+L[Q.a]+'.</b> '+esc(Q.o[Q
 $('tabs').addEventListener('click',function(e){var b=e.target;if(b.getAttribute&&b.getAttribute('data-i')!==null)show(+b.getAttribute('data-i'))});
 $('pv').onclick=function(){show(cur-1)};$('nx').onclick=function(){show(cur+1)};$('start').onclick=function(){show(0);$('main').scrollIntoView&&0;window.scrollTo(0,200)};
 document.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')show(cur+1);if(e.key=='ArrowLeft')show(cur-1)});
-$('th').onclick=function(){var n=document.documentElement.getAttribute('data-t')=='dark'?'light':'dark';document.documentElement.setAttribute('data-t',n);try{localStorage.setItem('em-cvs-theme',n)}catch(e){}};
+$('th').onclick=function(){var n=document.documentElement.getAttribute('data-t')=='dark'?'light':'dark';document.documentElement.setAttribute('data-t',n);try{localStorage.setItem('em-cvs_theme',n)}catch(e){}};
 
 $('sr').onclick=function(){var a=0,c=0;for(var k in ans){a++;if(ans[k].ok)c++}var p=a?Math.round(c/a*100):0;var m=p>=85?'Excellent! 🔥':p>=65?'Good, keep going 💪':'Review the explanations and retry 📚';var r=$('res');r.style.display='block';r.textContent='Score '+c+' / '+a+' answered ('+p+'%) · '+m;r.scrollIntoView&&0};
 $('rs').onclick=function(){ans={};var qs=document.querySelectorAll('#main .q'),os=document.querySelectorAll('#main .opt');for(var i=0;i<qs.length;i++)qs[i].className='q';for(i=0;i<os.length;i++)os[i].className='opt';$('res').style.display='none';rr();upd()};
 $('srch').oninput=function(){var v=this.value.toLowerCase(),qs=document.querySelectorAll('.q');for(var i=0;i<qs.length;i++){qs[i].className=qs[i].className.replace(' hid','');if(v&&qs[i].textContent.toLowerCase().indexOf(v)<0)qs[i].className+=' hid'}
 if(v){var ss=document.querySelectorAll('.sec');for(i=0;i<ss.length;i++)ss[i].className='sec on'}else show(cur)};
 upd();show(0);
-})();</script><script src="../questions.js?v=20261212e19"></script><script src="../intro.js?v=20261212e19"></script><script src="../askai.js?v=20261212e19" defer></script>
+})();</script><script src="../intro.js?v=20261212e19"></script>
+<script src="../askai.js?v=20261212e19" defer></script>
 </body></html>

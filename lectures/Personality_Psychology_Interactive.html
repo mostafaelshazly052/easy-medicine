@@ -191,13 +191,14 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Easy Medicine">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Personality">
 <meta name="twitter:description" content="Theories of personality and their dimensions">
-<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
-<style id="em-fit">/* the fixed author chip lands on the headline at phone width; the hero and footer already credit him */
-@media (max-width:640px){.mk{display:none!important}}</style>
-</head>
+
+
+
+<link rel="stylesheet" href="em-lecture.css?v=20261212e19"><meta name="em-synced" content="5d7c8df533bc6798"></head>
 <body>
 
 <div id="topbar">
@@ -689,11 +690,11 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 
   /* ---------- Theme ---------- */
   var root=document.documentElement;
-  try{var t=localStorage.getItem('em-theme'); if(t)root.setAttribute('data-theme',t);}catch(e){}
+  try{var t=localStorage.getItem('em-pp-theme'); if(t)root.setAttribute('data-theme',t);}catch(e){}
   $('#theme').onclick=function(){
     var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
     root.setAttribute('data-theme',n);
-    try{localStorage.setItem('em-theme',n)}catch(e){}
+    try{localStorage.setItem('em-pp-theme',n)}catch(e){}
   };
 
   /* ---------- Nav (tabs: one section at a time, no hash links) ---------- */
@@ -881,6 +882,7 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
   });
 })();
 </script>
-<script src="../questions.js?v=20261212e19"></script><script src="../intro.js?v=20261212e19"></script><script src="../askai.js?v=20261212e19" defer></script>
+<script src="../intro.js?v=20261212e19"></script>
+<script src="../askai.js?v=20261212e19" defer></script>
 </body>
 </html>

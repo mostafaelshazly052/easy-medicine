@@ -148,13 +148,14 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Easy Medicine">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Stress">
 <meta name="twitter:description" content="Sources of stress and how body and mind respond">
-<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
-<style id="em-fit">/* the fixed author chip lands on the headline at phone width; the hero and footer already credit him */
-@media (max-width:640px){.mk{display:none!important}}</style>
-</head>
+
+
+
+<link rel="stylesheet" href="em-lecture.css?v=20261212e19"><meta name="em-synced" content="234f624f2027542e"></head>
 <body>
 <div id="pbar"></div>
 <header class="top">
@@ -539,8 +540,8 @@ document.getElementById('start').addEventListener('click',function(){show(1);});
 document.addEventListener('keydown',function(e){var t=e.target&&e.target.tagName;if(t==='INPUT')return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
 /* theme */
 var th=document.getElementById('th');
-try{var st=localStorage.getItem('em-stress-theme');if(st)root.setAttribute('data-theme',st);}catch(e){}
-th.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('em-stress-theme',n);}catch(e){}});
+try{var st=localStorage.getItem('em-stress_theme');if(st)root.setAttribute('data-theme',st);}catch(e){}
+th.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('em-stress_theme',n);}catch(e){}});
 /* print */
 document.getElementById('pr').addEventListener('click',function(){window.print();});
 window.addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('details'),function(d){d.open=true;});});
@@ -650,6 +651,7 @@ qi.addEventListener('input',function(){
 show(0,true);
 })();
 </script>
-<script src="../questions.js?v=20261212e19"></script><script src="../intro.js?v=20261212e19"></script><script src="../askai.js?v=20261212e19" defer></script>
+<script src="../intro.js?v=20261212e19"></script>
+<script src="../askai.js?v=20261212e19" defer></script>
 </body>
 </html>
