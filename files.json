@@ -210,6 +210,21 @@
                 "Flashcards",
                 "Mind map"
               ]
+            },
+            {
+              "file": "lectures/Memory_Interactive.html",
+              "title": "Memory",
+              "desc": "How memory forms, what strengthens it, its types and its disorders, with MCQs, written questions and flashcards",
+              "icon": "layers",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "Explanation",
+                "MCQ",
+                "Written",
+                "Flashcards"
+              ]
             }
           ],
           "sub": "Personality, emotion, stress, attention and more"
