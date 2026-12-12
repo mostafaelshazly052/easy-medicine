@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#8a8f92;overflow:hidden}
+iframe{display:block;width:390px;height:2400px;border:0;background:#070c0e}
+</style></head><body>
+<script>try{sessionStorage.setItem('em-intro-path','/skip')}catch(e){}</script>
+<iframe id="f" src="/lectures/Biochemistry_CVS_Interactive.html"></iframe>
+<script>
+var f=document.getElementById('f'),SC=900,ACT='';
+f.addEventListener('load',function(){setTimeout(function(){
+  try{
+    var d=f.contentDocument,w=f.contentWindow;
+    w.scrollTo(0,SC);
+    if(ACT==='expand'){
+      var b=[].filter.call(d.querySelectorAll('button'),function(x){return /Expand/.test(x.textContent)});
+      if(b[0]) b[0].click();
+    }
+  }catch(e){}
+},1200);});
+</script></body></html>

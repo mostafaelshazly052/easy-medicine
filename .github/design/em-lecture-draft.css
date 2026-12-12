@@ -1,0 +1,170 @@
+/* Easy Medicine — the lecture body.
+   Every lecture page carries its own markup and its own inline palette for the
+   light look. This sheet is the shell's layer on top: it maps that palette onto
+   Night Ward and gives the reading surface a calm, professional type scale.
+   Nothing here changes structure or touches the quiz logic; it only restyles. */
+
+/* The page owns its palette (its own :root and its [data-theme=dark] block).
+   This sheet must not redefine the colour variables: doing so repaints the hero
+   and the section furniture in colours the page never intended. It only adjusts
+   the things the page leaves rough. */
+
+/* ---------- type ---------- */
+html body h1,html body h2,html body h3,html body h4 {
+  font-family:"Space Grotesk","Inter",system-ui,sans-serif;
+  letter-spacing:-.015em;
+  color:var(--tx);
+}
+html body h1{font-size:clamp(23px,6vw,32px);line-height:1.2;margin:0 0 10px}
+html body h2{font-size:clamp(19px,4.6vw,24px);line-height:1.25;margin:0 0 10px}
+html body h3{font-size:17px;line-height:1.3;margin:18px 0 8px}
+html body h4{font-size:15px;line-height:1.3;margin:16px 0 6px;color:var(--tx)}
+html body p{margin:0 0 13px;color:var(--tx);opacity:1}
+html body li{margin:5px 0}
+html body ul,html body ol{padding-left:20px;margin:0 0 13px}
+html body strong,html body b{color:#fff;font-weight:650}
+html[data-theme=light] body strong,html[data-theme=light] body b{color:#0d1524}
+html body a{color:#5eead4;text-decoration:none;border-bottom:1px solid rgba(94,234,212,.32)}
+html[data-theme=light] body a{color:#0f766e;border-bottom-color:rgba(15,118,110,.3)}
+html body small{color:var(--mut)}
+html body hr{border:0;border-top:1px solid var(--bd);margin:22px 0}
+
+/* ---------- the reading surface ---------- */
+html body main{max-width:720px;margin:0 auto;padding:0 16px 40px}
+
+/* a section card: quiet surface, accent hairline on top, generous inside */
+html body .card{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-top:1px solid var(--bd);
+  border-radius:16px;
+  padding:18px 16px 14px;
+  margin:16px 0;
+  box-shadow:var(--sh);
+  position:relative;
+  overflow:hidden;
+}
+html body .card::before{
+  content:'';position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,var(--c,#5eead4),transparent 70%);
+  opacity:.9;
+}
+html body .card > h2:first-child,html body .card > h3:first-child,html body .card > h4:first-child{margin-top:0}
+html body .card > *:last-child{margin-bottom:0}
+
+/* section banner */
+html body .sh{
+  background:color-mix(in srgb,var(--c,#5eead4) 13%,var(--card));
+  color:var(--tx);
+  border:1px solid color-mix(in srgb,var(--c,#5eead4) 26%,var(--bd));
+  border-radius:14px;
+  padding:13px 15px;
+  margin:22px 0 12px;
+  font:650 15.5px/1.3 "Space Grotesk",sans-serif;
+  letter-spacing:-.01em;
+}
+
+/* the coloured boxes: one shape, the accent does the talking */
+html body .box{
+  background:color-mix(in srgb,var(--c,#5eead4) 7%,var(--card));
+  border:1px solid color-mix(in srgb,var(--c,#5eead4) 22%,var(--bd));
+  border-left:3px solid var(--c,#5eead4);
+  border-radius:14px;
+  padding:14px 15px;
+  margin:14px 0;
+  box-shadow:none;
+}
+html body .box > *:first-child{margin-top:0}
+html body .box > *:last-child{margin-bottom:0}
+html body .box.imp{border-left-width:4px}
+html body .box.ex{background:rgba(94,234,212,.07)}
+html body .box.joke{background:color-mix(in srgb,var(--c,#5eead4) 5%,var(--card))}
+
+/* flow chips and labels */
+html body .fl{font:650 13px/1.3 "Inter",sans-serif;color:var(--c,#5eead4);margin:12px 0 6px;letter-spacing:.01em}
+html body .flow{gap:7px;margin:10px 0}
+html body .chip{
+  background:var(--card2);border:1px solid var(--bd);color:var(--tx);
+  border-radius:99px;padding:5px 11px;font:500 12.5px/1.35 "Inter",sans-serif;
+}
+
+/* tables: readable at phone width, no lost columns */
+html body .sc{
+  border:1px solid var(--bd);border-radius:14px;background:var(--card);
+  margin:14px 0;padding:2px;-webkit-overflow-scrolling:touch;
+}
+html body table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}
+html body th,html body td{
+  border:0;border-bottom:1px solid var(--bd);
+  padding:10px 12px;text-align:left;vertical-align:top;color:var(--tx);
+}
+html body th{
+  background:var(--card2);color:var(--mut);
+  font:650 11.5px/1.4 "Inter",sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  position:sticky;top:0;
+}
+html body tr:last-child td{border-bottom:0}
+html body tbody tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+
+/* mind map and other framed blocks */
+html body .mmbox{
+  background:var(--card);border:1px solid var(--bd);border-radius:16px;
+  padding:14px;margin:16px 0;box-shadow:var(--sh);
+}
+html body .mmh{color:var(--mut);font:650 11.5px/1.4 "Inter",sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+
+/* grids of small cards breathe a little more */
+html body .grid{gap:14px;margin:14px 0}
+
+/* keep the quiz controls clearly interactive in the dark */
+html body .opt{
+  background:var(--card2);border:1px solid var(--bd);color:var(--tx);
+  border-radius:12px;padding:12px 14px;margin:7px 0;font-size:15px;
+}
+html body .opt.ok{background:var(--okbg);border-color:rgba(163,230,53,.5)}
+html body .opt.no{background:var(--nobg);border-color:rgba(248,113,113,.5)}
+
+/* ---------- the author mark ----------
+   A fixed yellow chip at top:48px right:8px. At phone width it lands on the
+   lecture headline. The hero already carries "by Mostafa Elshazly" and so does
+   the footer, so the chip is redundant where it collides. */
+html body .mk{display:none}
+
+/* ---------- scannable sections ----------
+   A long file is a stack of cards; they need a hierarchy you can see at a
+   glance, not one flat wall of equal panels. */
+html body .card > h2,
+html body .card > h3{
+  padding-bottom:9px;
+  margin-bottom:12px;
+  border-bottom:1px solid var(--bd);
+}
+html body .card > h2{
+  font-size:clamp(18px,4.4vw,22px);
+  line-height:1.28;
+}
+html body .card > h2::after{
+  content:'';display:block;width:38px;height:2px;margin-top:9px;
+  background:var(--c,#5eead4);border-radius:2px;opacity:.85;
+}
+html body .card + .card{margin-top:14px}
+html body .card .card{
+  background:var(--card2);box-shadow:none;margin:14px 0;
+}
+
+/* ---------- the coloured boxes, told apart at a glance ---------- */
+html body .box{
+  background:color-mix(in srgb,var(--c,#5eead4) 11%,var(--card));
+  border-left-width:4px;
+  padding-left:15px;
+}
+html body .box.imp{
+  background:color-mix(in srgb,var(--c,#5eead4) 16%,var(--card));
+  border-color:color-mix(in srgb,var(--c,#5eead4) 34%,var(--bd));
+}
+html body .box b:first-child,html body .box strong:first-child{color:color-mix(in srgb,var(--c,#5eead4) 70%,#fff)}
+html[data-theme=light] body .box b:first-child,html[data-theme=light] body .box strong:first-child{color:var(--c,#364fc7)}
+
+/* the map stays a preview: Expand (askai.js) opens it full screen */
+html body .mmbox{padding:12px}
+html body .mmh svg{display:block;width:100%;height:auto}
