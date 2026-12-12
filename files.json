@@ -225,6 +225,36 @@
                 "Written",
                 "Flashcards"
               ]
+            },
+            {
+              "file": "lectures/Sleep_Interactive.html",
+              "title": "Sleep and Circadian Rhythms",
+              "desc": "Stages and neurobiology of sleep, the SCN and melatonin, dreams, and the disorders of sleep, with MCQs, written questions and flashcards",
+              "icon": "bolt",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "Explanation",
+                "MCQ",
+                "Written",
+                "Flashcards"
+              ]
+            },
+            {
+              "file": "lectures/Intelligence_Interactive.html",
+              "title": "Intelligence",
+              "desc": "Theories of intelligence (Binet, Wechsler, Gardner, Sternberg), measuring IQ, the normal curve and test standards, with MCQs, written questions and flashcards",
+              "icon": "bulb",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "Explanation",
+                "MCQ",
+                "Written",
+                "Flashcards"
+              ]
             }
           ],
           "sub": "Personality, emotion, stress, attention and more"

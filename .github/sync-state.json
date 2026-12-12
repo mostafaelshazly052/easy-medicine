@@ -16,6 +16,7 @@
     "Doctor_Patient_Relationship_Interactive.html": "44f4d228a10c51bf7882d2651836c645c034aba4d9b3100354b020943733d78c",
     "Emotion_Module_Interactive.html": "6842a38aa111a2ee68b349ae8d0db0104d4b9d70089854f664cab8197c3844df",
     "Frustration_Defense_Mechanisms_Interactive.html": "f20db38756219a2b911289b9779d78f37039502caeb76e99f633fba2fe44ce18",
+    "Intelligence_Interactive.html": "5e49c6a77492cfb1e3ca09855ac9f334dafbf8c1b653a5e700697aec13e52009",
     "Memory.css": "243768a6a5efc0fe3995346e00c5bbcf6cfb7eb9777badfa7ac5f08912d52973",
     "Memory.js": "6414226349005224e424f1c4d31c9e9c2a2196953b1b230bbb623ad9f1fa79a8",
     "Memory_Interactive.html": "82e56edddf7fa9cd2e1d98afa4623d629d17f4e1d5ddd0d23a26c9b0aebaed95",
@@ -34,6 +35,10 @@
     "Renal_Pathology_Part.js": "7fa91a91516a9d29c25ced3a903d25e81ebb8e101da1b322c23bec772c33c177",
     "Renal_Physiology_MCQs_Interactive.html": "b7801615d7a002000b0c18a252b0ec5d3647a2204782443504fac0852b50bbf5",
     "Sensory_Deprivation_Interactive.html": "e6b60079fe5bc037c128f61064981fcaf113bad567286ee8343175e5ad268246",
+    "Sleep.js": "28454b3401d4ac0b52f2776ebb90ebcbddf26b520bb707e897f55e45c80e6faa",
+    "Sleep_Interactive.html": "587ee1b953a9a28f4e09fd8819340bda864293315a126f3b377b833f4e0daf7b",
+    "Sleep_Part1.js": "553e23730dd4624cdce78017b3a7534fd3c871db4ce4772b74a2deddbdf88654",
+    "Sleep_Part2.js": "bf00d70ccdb52ddc66ad632358633c52a3921b236f7ab6e0fff773325c455e8a",
     "SocialPsych_Interactive.html": "f7786f6be98c382758e8c9187a0505c2af7a5eb7ab6d46e4b5500203e6abe629",
     "SocialPsych_Rest.js": "ec2e998008ba6557b024b3b30f312ad3185cec1e0201c6b052315134b65aee2e",
     "Thinking_Interactive.html": "f128fe617a3f768d9bcdcfe356290b564f62fb45da6cdcca15191d7bf6d89ede"
