@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thinking · Easy Medicine</title>
+<!DOCTYPE html><html lang='en' data-theme='dark'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Thinking · Easy Medicine</title>
 <style>
 :root{--bg:#f3f6fb;--c:#fff;--t:#172033}.dark svg text{filter:brightness(1.8)}.dark{--bg:#111827;--c:#1d2739;--t:#eef2ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
@@ -38,7 +38,7 @@ body{background:linear-gradient(160deg,#ede9fe,#e0f2fe,#fef3c7) fixed}html.dark 
   .ex{font-size:1rem;line-height:1.65;padding:12px 14px}
 }
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header,button,.fl{display:none!important}.js section{display:block}.recall li{filter:none}.q button{display:block!important}}
-</style><style id="navfix">
+</style><style id='navfix'>
 /* navfix: page arrows go to the two screen edges so they never sit over the text */
 @media (min-width:560px){
   .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
@@ -55,160 +55,640 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
   .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
 }
 </style>
-<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="manifest" href="../manifest.webmanifest">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Easy Medicine">
-<meta property="og:title" content="Thinking">
-<meta property="og:description" content="Types of thinking, problem solving and creativity">
-<meta property="og:url" content="https://mostafaelshazly052.github.io/easy-medicine/lectures/Thinking_Interactive.html">
-<meta property="og:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Easy Medicine">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Thinking">
-<meta name="twitter:description" content="Types of thinking, problem solving and creativity">
-<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
-<link rel="stylesheet" href="em-lecture.css?v=20261212e7"></head><body>
-<header><div class="bar"><input id="find" placeholder="Search"><button id="rc">🙈 Recall mode</button><button id="th">🌓</button><button id="pr">🖨️</button></div><nav id="nav"></nav><div id="pg"></div></header>
-<main id="main"></main><div class="mark">Mostafa Elshazly</div><div class="fl"><button id="pv">‹ Prev</button><button id="nx">Next ›</button></div>
+<link rel='icon' type='image/png' sizes='192x192' href='../icon-192.png'>
+<link rel='apple-touch-icon' href='../apple-touch-icon.png'>
+<link rel='manifest' href='../manifest.webmanifest'>
+<meta property='og:type' content='article'>
+<meta property='og:site_name' content='Easy Medicine'>
+<meta property='og:title' content='Thinking'>
+<meta property='og:description' content='Types of thinking, problem solving and creativity'>
+<meta property='og:url' content='https://mostafaelshazly052.github.io/easy-medicine/lectures/Thinking_Interactive.html'>
+<meta property='og:image' content='https://mostafaelshazly052.github.io/easy-medicine/og.png'>
+<meta property='og:image:width' content='1200'>
+<meta property='og:image:height' content='630'>
+<meta property='og:image:alt' content='Easy Medicine'>
+<meta name='twitter:card' content='summary_large_image'>
+<meta name='twitter:title' content='Thinking'>
+<meta name='twitter:description' content='Types of thinking, problem solving and creativity'>
+<meta name='twitter:image' content='https://mostafaelshazly052.github.io/easy-medicine/og.png'>
+<link rel='stylesheet' href='em-lecture.css?v=20261212e7'></head><body>
+<header><div class='bar'><input id='find' placeholder='Search'><button id='rc'>🙈 Recall mode</button><button id='th'>🌓</button><button id='pr'>🖨️</button></div><nav id='nav'></nav><div id='pg'></div></header>
+<main id='main'></main><div class='mark'>Mostafa Elshazly</div><div class='fl'><button id='pv'>‹ Prev</button><button id='nx'>Next ›</button></div>
 <script>
 (function(){
 // [title,color,english,masry,memoryAr,memoryEn,joke,[[cardTitle,[lines]]],extra]
 var S=[
-["Thinking: Definition & Concepts","#6d28d9","Thinking is silent mental processing. It uses concepts built from life experience and stored in memory.","التفكير إنك تشغّل الصورة والفكرة جوه دماغك من غير ما تنطقها. زي ما تتخيل طريقك للبيت قبل ما تتحرك. والمفاهيم دي بتتجمع من خبرتك وتتخزن في الذاكرة لحد ما تحتاجها.","تعريفين: معالجة داخلية، أو تمثيل ذهني.","Process / Represent","بتكلم نفسك في سرك؟ ده تفكير. بصوت عالي في المواصلات؟ ده موضوع تاني 😂",
-[["Prof. Mohammed Elmahdi · الخريطة الأصلية",["التفكير","الإدراك","الوعي","الانتباه","الوجدان","الذاكرة","السلوك","كلام","حركة"]],
-["Definition",["It is the process of internal mental imagination and processing of thoughts without pronouncing them out.","Or: It is the ability to mentally represent objects and events (mental image), i.e. concept formation."]],
-["Concepts",["Thinking depends on the concepts that accumulate throughout our life experiences where we learn the characteristics and names of objects, and events, which are stored in the memory in order to be used in relevant situations."]]]],
-["Phases of concept formation","#0e7490","A child first lumps things together, then tells them apart, then grasps what they share.","الطفل في الأول أي حاجة بأربع رجلين عنده كلب. بعدين يفرّق بين الكلب والقطة والحصان. بعدين يفهم إنهم كلهم حيوانات أليفة.","الترتيب: عمّم، فرّق، جرّد.","G → D → A","العيل شاف حصان وقال هاو هاو.. ده لسه في مرحلة التعميم 😂",
-[["1- Generalization",["It occurs usually during the first three years of life, e.g. children may perceive all four legged animals as dogs."]],
-["2- Differentiation",["The individual is able to make distinction between different items , e.g. children begin to differentiate between dogs, cats, horses, etc."]],
-["3- Abstraction",["it is the ability to grasp the essentials of a whole, and the common properties between items belonging to the same group, e.g. children later grasp the fact that they are all pets."]]]],
-["Brain networks & neurochemistry","#b45309","The prefrontal cortex runs executive control. Other regions and neurotransmitters support and modulate it.","الـ prefrontal cortex هو المدير: فاكر الهدف ومتحكم في التصرف. وباقي المناطق موظفين معاه، والـ neurotransmitters بتظبط الأداء، بس مفيش واحد منهم مسؤول عن فكرة بعينها.","ظهر يخطط، وبطن يقيّم.","DLPFC = plan\nVMPFC = value","الـ DLPFC بيخطط للمذاكرة، والـ VMPFC شايف إن النوم قيمته أعلى 😂",
-[["Prefrontal cortex",["Executive control: keeping goals in mind and regulating action."]],
-["DLPFC",["Working memory","Planning","Cognitive flexibility","Dorsolateral prefrontal cortex: working memory, planning and cognitive flexibility."]],
-["VMPFC / OFC",["Value and reward","Social-emotional decisions","Ventromedial/orbitofrontal regions: value, reward and social-emotional decisions."]],
-["PFC NETWORKS",["Goal maintenance","Inhibitory control","Avoid treating these functions as isolated modules."]],
-["Other key networks",["Attention • memory • language • salience","Parietal regions contribute attention and spatial integration","temporal regions support semantic knowledge and memory","anterior cingulate helps monitor conflict and errors","hippocampal systems support episodic memory."]],
-["Neurochemistry of cognition",["Neurotransmitters modulate cognitive performance — they do not map one-to-one onto a single thought.","Dopamine: motivation, reward learning and flexibility.","Acetylcholine: attention and memory.","Noradrenaline: arousal and signal detection.","Glutamate/GABA: excitation-inhibition balance and plasticity.","Serotonin influences mood and aspects of cognitive control."]]]],
-["Types of thinking & controlled sequence","#be123c","Imaginative thinking drifts freely. Controlled thinking has a goal and moves through four stages.","السرحان وأحلام اليقظة تفكير من غير سايق ومبيتعبش. إنما حل المشكلة ليه بداية ونهاية: تفهمها، تجمع معلومات، تحل، تقيّم. زي تصليح عربية عطلانة.","أربع مراحل: حضّر، اجمع، حل، قيّم.","P → I → S → E","أحلام اليقظة مجانية: لا تركيز ولا تعب.. عشان كده الكل مشترك فيها 😂",
-[["Why is thinking important ?",[]],["Types of Thinking",["Immaginative (Autistic ) Thinking","Controled Thinking"]],
-["Imaginative (autistic) thinking",["It is uncontrolled.","Sometimes unrealistic.","Not goal directed.","Does not need attention.","Does not cause mental exhaustion.","Examples: Day dreams , Imaginative play in children."]],
-["Controlled thinking",["It is controlled (has a starting point and an end).","Goal directed.","Could be either imaginative(creative) or logic.","Examples: All forms of creation as in story writing, poems, and various forms of arts.","In scientific innovations.","Problem solving."]],
-["Controled thinking occurs in a certain sequence · 1-preparation",["recognizing the problem, and defining the goals."]],
-["2-information gathering",["collection of data related to the problem."]],
-["3-solving state",["a) Use of different strategies for solving problems.","b) Putting the different and alternative solutions.","c) Elimination of the non-essential information and irrelevant solution.","d) Choosing the most appropriate solution."]],
-["4-evaluation state",["a) Assessment of results","b) Criticism","c) Feedback"]]]],
-["Classification, strategies & obstacles","#15803d","Thinking can be subjective, objective, scientific or magical. Problems are solved with four strategies and blocked by four obstacle groups.","لو مفتاحك ضاع: تدور في كل ركن (algorithm)، أو في الأماكن المعتادة (heuristics)، أو تقسم البيت أوض (reduction)، أو تفتكر آخر مرة حصل كده (analogue).","استراتيجيات الحل: كله، تخمين ذكي، قسّم، شبّه.","A H R F","اللي بيقلب البيت كله على الريموت وهو في إيده: algorithm مع inattention 😂",
-[["Another classification of thinking",["Subjective thinking: which is directed by the person' needs, emotions and bias","Objective (realistic) thinking: which depends on objective realistic facts, usually neutral and unbiased.","Scientific thinking: which is objective, realistic, neutral and follows certain controlled rules.","Superstitious (magical) thinking: use unrealistic, magical concepts, and doesn't follow certain reasonable rules."]],
-["1- Algorithm: الخوارزمية -الشجرة",["it is systematic exploration and evaluation of all possible solutions one by one until the correct one is found."]],
-["2- Heuristics إرشادي",["putting common sense solutions that are closest to the best solution, and then act to modify and testing them in a trial and error fashion."]],
-["3- Reduction strategy اختزالي",["dividing the problem into small more manageable sub-problems."]],
-["4- Finding analogue: التناظر",["find a problem analogous to your problem and solve that."]],
-["Obstacles for effective problem solving",["Indefinite and ambiguous goal","Insufficient and irrelevant information","Use of incorrect strategies.","Some defects in the mental set as: Inattention, lack of motivation, lack of persistence, Failure of memory, Emotional factors."]],
-["Thinking together (Brain storming)",[]]]],
-["Psychopathology of thought","#1d4ed8","Assess thought form, content and possession separately.","اسأل تلات أسئلة: الكلام ماشي إزاي (form)؟ بيقول إيه (content)؟ وحاسس إن أفكاره ملكه ولا لأ (possession)؟","التقييم: شكل، محتوى، ملكية.","F C P","سألته الساعة كام، حكالك تاريخ الساعة من أيام الفراعنة وفي الآخر قالها: circumstantiality 😂",
-[["Psychopathology: assess the thought",["Separate form, content and possession/ownership.","FORM: Organization and flow","CONTENT: Beliefs and preoccupations","POSSESSION: Ownership / control"]],
-["Disorders of thought form",["How does the thought flow and connect?","FLIGHT OF IDEAS: Rapid shifts; links remain understandable","LOOSENING: Weak logical connections","TANGENTIALITY: Does not return to the question","CIRCUMSTANTIALITY: Excessive detail; reaches the point"]],
-["More thought-form abnormalities",["Observe speech carefully and in context.","BLOCKING: Abrupt interruption","PERSEVERATION: Inappropriate repetition","NEOLOGISM: Idiosyncratic new word","INCOHERENCE: Speech difficult to follow"]],
-["Abnormalities of thought content",["What does the person believe, fear or repeatedly experience?","DELUSIONS: Fixed beliefs; assess context","OBSESSIONS: Intrusive, unwanted thoughts","OVERVALUE IDEAS: Dominant strongly held beliefs"]],
-["Thought possession and agency",["Experiences of ownership or control may be disturbed.","INSERTION: Thoughts placed into the mind","WITHDRAWAL: Thoughts taken away","BROADCASTING: Thoughts accessible to others"]]]]];
+['Thinking: Definition & Concepts','#6d28d9','Thinking is silent mental processing. It uses concepts built from life experience and stored in memory.','التفكير إنك تشغّل الصورة والفكرة جوه دماغك من غير ما تنطقها. زي ما تتخيل طريقك للبيت قبل ما تتحرك. والمفاهيم دي بتتجمع من خبرتك وتتخزن في الذاكرة لحد ما تحتاجها.','تعريفين: معالجة داخلية، أو تمثيل ذهني.','Process / Represent','بتكلم نفسك في سرك؟ ده تفكير. بصوت عالي في المواصلات؟ ده موضوع تاني 😂',
+[['Prof. Mohammed Elmahdi · الخريطة الأصلية',['التفكير','الإدراك','الوعي','الانتباه','الوجدان','الذاكرة','السلوك','كلام','حركة']],
+['Definition',['It is the process of internal mental imagination and processing of thoughts without pronouncing them out.','Or: It is the ability to mentally represent objects and events (mental image), i.e. concept formation.']],
+['Concepts',['Thinking depends on the concepts that accumulate throughout our life experiences where we learn the characteristics and names of objects, and events, which are stored in the memory in order to be used in relevant situations.']]]],
+['Phases of concept formation','#0e7490','A child first lumps things together, then tells them apart, then grasps what they share.','الطفل في الأول أي حاجة بأربع رجلين عنده كلب. بعدين يفرّق بين الكلب والقطة والحصان. بعدين يفهم إنهم كلهم حيوانات أليفة.','الترتيب: عمّم، فرّق، جرّد.','G → D → A','العيل شاف حصان وقال هاو هاو.. ده لسه في مرحلة التعميم 😂',
+[['1- Generalization',['It occurs usually during the first three years of life, e.g. children may perceive all four legged animals as dogs.']],
+['2- Differentiation',['The individual is able to make distinction between different items , e.g. children begin to differentiate between dogs, cats, horses, etc.']],
+['3- Abstraction',['it is the ability to grasp the essentials of a whole, and the common properties between items belonging to the same group, e.g. children later grasp the fact that they are all pets.']]]],
+['Brain networks & neurochemistry','#b45309','The prefrontal cortex runs executive control. Other regions and neurotransmitters support and modulate it.','الـ prefrontal cortex هو المدير: فاكر الهدف ومتحكم في التصرف. وباقي المناطق موظفين معاه، والـ neurotransmitters بتظبط الأداء، بس مفيش واحد منهم مسؤول عن فكرة بعينها.','ظهر يخطط، وبطن يقيّم.','DLPFC = plan\nVMPFC = value','الـ DLPFC بيخطط للمذاكرة، والـ VMPFC شايف إن النوم قيمته أعلى 😂',
+[['Prefrontal cortex',['Executive control: keeping goals in mind and regulating action.']],
+['DLPFC',['Working memory','Planning','Cognitive flexibility','Dorsolateral prefrontal cortex: working memory, planning and cognitive flexibility.']],
+['VMPFC / OFC',['Value and reward','Social-emotional decisions','Ventromedial/orbitofrontal regions: value, reward and social-emotional decisions.']],
+['PFC NETWORKS',['Goal maintenance','Inhibitory control','Avoid treating these functions as isolated modules.']],
+['Other key networks',['Attention • memory • language • salience','Parietal regions contribute attention and spatial integration','temporal regions support semantic knowledge and memory','anterior cingulate helps monitor conflict and errors','hippocampal systems support episodic memory.']],
+['Neurochemistry of cognition',['Neurotransmitters modulate cognitive performance — they do not map one-to-one onto a single thought.','Dopamine: motivation, reward learning and flexibility.','Acetylcholine: attention and memory.','Noradrenaline: arousal and signal detection.','Glutamate/GABA: excitation-inhibition balance and plasticity.','Serotonin influences mood and aspects of cognitive control.']]]],
+['Types of thinking & controlled sequence','#be123c','Imaginative thinking drifts freely. Controlled thinking has a goal and moves through four stages.','السرحان وأحلام اليقظة تفكير من غير سايق ومبيتعبش. إنما حل المشكلة ليه بداية ونهاية: تفهمها، تجمع معلومات، تحل، تقيّم. زي تصليح عربية عطلانة.','أربع مراحل: حضّر، اجمع، حل، قيّم.','P → I → S → E','أحلام اليقظة مجانية: لا تركيز ولا تعب.. عشان كده الكل مشترك فيها 😂',
+[['Why is thinking important ?',[]],['Types of Thinking',['Immaginative (Autistic ) Thinking','Controled Thinking']],
+['Imaginative (autistic) thinking',['It is uncontrolled.','Sometimes unrealistic.','Not goal directed.','Does not need attention.','Does not cause mental exhaustion.','Examples: Day dreams , Imaginative play in children.']],
+['Controlled thinking',['It is controlled (has a starting point and an end).','Goal directed.','Could be either imaginative(creative) or logic.','Examples: All forms of creation as in story writing, poems, and various forms of arts.','In scientific innovations.','Problem solving.']],
+['Controled thinking occurs in a certain sequence · 1-preparation',['recognizing the problem, and defining the goals.']],
+['2-information gathering',['collection of data related to the problem.']],
+['3-solving state',['a) Use of different strategies for solving problems.','b) Putting the different and alternative solutions.','c) Elimination of the non-essential information and irrelevant solution.','d) Choosing the most appropriate solution.']],
+['4-evaluation state',['a) Assessment of results','b) Criticism','c) Feedback']]]],
+['Classification, strategies & obstacles','#15803d','Thinking can be subjective, objective, scientific or magical. Problems are solved with four strategies and blocked by four obstacle groups.','لو مفتاحك ضاع: تدور في كل ركن (algorithm)، أو في الأماكن المعتادة (heuristics)، أو تقسم البيت أوض (reduction)، أو تفتكر آخر مرة حصل كده (analogue).','استراتيجيات الحل: كله، تخمين ذكي، قسّم، شبّه.','A H R F','اللي بيقلب البيت كله على الريموت وهو في إيده: algorithm مع inattention 😂',
+[['Another classification of thinking',['Subjective thinking: which is directed by the person' needs, emotions and bias','Objective (realistic) thinking: which depends on objective realistic facts, usually neutral and unbiased.','Scientific thinking: which is objective, realistic, neutral and follows certain controlled rules.','Superstitious (magical) thinking: use unrealistic, magical concepts, and doesn't follow certain reasonable rules.']],
+['1- Algorithm: الخوارزمية -الشجرة',['it is systematic exploration and evaluation of all possible solutions one by one until the correct one is found.']],
+['2- Heuristics إرشادي',['putting common sense solutions that are closest to the best solution, and then act to modify and testing them in a trial and error fashion.']],
+['3- Reduction strategy اختزالي',['dividing the problem into small more manageable sub-problems.']],
+['4- Finding analogue: التناظر',['find a problem analogous to your problem and solve that.']],
+['Obstacles for effective problem solving',['Indefinite and ambiguous goal','Insufficient and irrelevant information','Use of incorrect strategies.','Some defects in the mental set as: Inattention, lack of motivation, lack of persistence, Failure of memory, Emotional factors.']],
+['Thinking together (Brain storming)',[]]]],
+['Psychopathology of thought','#1d4ed8','Assess thought form, content and possession separately.','اسأل تلات أسئلة: الكلام ماشي إزاي (form)؟ بيقول إيه (content)؟ وحاسس إن أفكاره ملكه ولا لأ (possession)؟','التقييم: شكل، محتوى، ملكية.','F C P','سألته الساعة كام، حكالك تاريخ الساعة من أيام الفراعنة وفي الآخر قالها: circumstantiality 😂',
+[['Psychopathology: assess the thought',['Separate form, content and possession/ownership.','FORM: Organization and flow','CONTENT: Beliefs and preoccupations','POSSESSION: Ownership / control']],
+['Disorders of thought form',['How does the thought flow and connect?','FLIGHT OF IDEAS: Rapid shifts; links remain understandable','LOOSENING: Weak logical connections','TANGENTIALITY: Does not return to the question','CIRCUMSTANTIALITY: Excessive detail; reaches the point']],
+['More thought-form abnormalities',['Observe speech carefully and in context.','BLOCKING: Abrupt interruption','PERSEVERATION: Inappropriate repetition','NEOLOGISM: Idiosyncratic new word','INCOHERENCE: Speech difficult to follow']],
+['Abnormalities of thought content',['What does the person believe, fear or repeatedly experience?','DELUSIONS: Fixed beliefs; assess context','OBSESSIONS: Intrusive, unwanted thoughts','OVERVALUE IDEAS: Dominant strongly held beliefs']],
+['Thought possession and agency',['Experiences of ownership or control may be disturbed.','INSERTION: Thoughts placed into the mind','WITHDRAWAL: Thoughts taken away','BROADCASTING: Thoughts accessible to others']]]]];
 // MCQ bank: [section,pairs] gives two directions per pair; [section,name,items,outsiders] gives EXCEPT questions
-var PG=[[1,"Generalization:Perceiving all four-legged animals as dogs, usually in the first three years;Differentiation:Telling apart different items such as dogs, cats and horses;Abstraction:Grasping the essentials of a whole and the common properties of a group;Preparation:Recognizing the problem and defining the goals;Information gathering:Collecting data related to the problem;Solving state:Using strategies and choosing the most appropriate solution;Evaluation state:Assessment of results, criticism and feedback"],
-[3,"Imaginative thinking:Uncontrolled, not goal directed, needs no attention;Controlled thinking:Goal directed, with a starting point and an end;Subjective thinking:Directed by needs, emotions and bias;Objective thinking:Depends on realistic facts, usually neutral and unbiased;Scientific thinking:Objective, neutral and follows certain controlled rules;Superstitious thinking:Uses magical concepts and no reasonable rules"],
-[4,"Algorithm:Systematic evaluation of all possible solutions one by one;Heuristics:Common sense solutions modified by trial and error;Reduction strategy:Dividing the problem into manageable sub-problems;Finding analogue:Solving a similar (analogous) problem"],
-[5,"Flight of ideas:Rapid shifts with understandable links;Loosening:Weak logical connections;Tangentiality:Does not return to the question;Circumstantiality:Excessive detail but reaches the point;Blocking:Abrupt interruption;Perseveration:Inappropriate repetition;Neologism:Idiosyncratic new word;Incoherence:Speech difficult to follow"],
-[5,"Delusions:Fixed beliefs, assessed in context;Obsessions:Intrusive, unwanted thoughts;Overvalued ideas:Dominant strongly held beliefs;Insertion:Thoughts placed into the mind;Withdrawal:Thoughts taken away;Broadcasting:Thoughts accessible to others"],
-[5,"Form:Organization and flow of thought;Content:Beliefs and preoccupations;Possession:Ownership and control of thoughts"],
-[2,"DLPFC:Working memory, planning and cognitive flexibility;VMPFC / OFC:Value, reward and social-emotional decisions;Parietal regions:Attention and spatial integration;Temporal regions:Semantic knowledge and memory;Anterior cingulate:Monitoring conflict and errors;Hippocampal systems:Supporting episodic memory"],
-[2,"Dopamine:Motivation, reward learning and flexibility;Acetylcholine:Attention and memory;Noradrenaline:Arousal and signal detection;Glutamate/GABA:Excitation-inhibition balance and plasticity;Serotonin:Mood and aspects of cognitive control"]];
-var EX=[[3,"features of imaginative thinking","Uncontrolled|Sometimes unrealistic|Not goal directed|Needs no attention|No mental exhaustion","Goal directed|Has a starting point and an end|Follows certain controlled rules|Needs defined goals|Includes assessment of results|Includes feedback"],
-[3,"examples of controlled thinking","Story writing|Poems|Various forms of arts|Scientific innovations|Problem solving","Day dreams|Imaginative play in children"],
-[4,"defects in the mental set","Inattention|Lack of motivation|Lack of persistence|Failure of memory|Emotional factors","Indefinite goal|Ambiguous goal|Insufficient information|Irrelevant information|Incorrect strategies|Analogous problem"],
-[4,"obstacles to problem solving","Ambiguous goal|Insufficient information|Incorrect strategies|Defects in the mental set","Defining the goals|Collecting data|Feedback|Finding analogue|Dividing into sub-problems|Criticism"],
-[3,"parts of the solving state","Using different strategies|Putting alternative solutions|Eliminating irrelevant solutions|Choosing the most appropriate solution","Recognizing the problem|Defining the goals|Collection of data|Assessment of results|Criticism|Feedback"],
-[4,"problem-solving strategies","Algorithm|Heuristics|Reduction strategy|Finding analogue","Generalization|Differentiation|Abstraction|Blocking|Perseveration|Superstitious thinking"],
-[4,"types in the second classification","Subjective|Objective (realistic)|Scientific|Superstitious (magical)","Preparation|Abstraction|Heuristic|Algorithm|Evaluation|Generalization"],
-[5,"disorders of thought form","Flight of ideas|Loosening|Tangentiality|Circumstantiality|Blocking|Perseveration|Neologism|Incoherence","Delusions|Obsessions|Overvalued ideas|Insertion|Withdrawal|Broadcasting"],
-[2,"prefrontal functions in the notes","Working memory|Planning|Cognitive flexibility|Value and reward|Social-emotional decisions|Goal maintenance|Inhibitory control","Spatial integration|Semantic knowledge|Conflict monitoring|Episodic memory|Error monitoring|Signal detection"],
-[2,"neurotransmitters listed","Dopamine|Acetylcholine|Noradrenaline|Glutamate|GABA|Serotonin","Histamine|Glycine|Melatonin|Oxytocin|Endorphin|Substance P"],
-[0,"items in the opening thinking diagram","Perception|Consciousness|Attention|Affect|Memory|Behaviour|Speech|Movement","Neologism|Algorithm|Feedback|Abstraction|Blocking|Heuristics"]];
-var Q=[],T={},AR={},SN=["صفات التفكير الخيالي", "أمثلة التفكير الموجّه", "عيوب الـ mental set", "معوقات حل المشكلات", "خطوات مرحلة الحل", "استراتيجيات حل المشكلات", "أنواع التقسيم التاني للتفكير", "اضطرابات شكل التفكير", "وظائف الـ prefrontal المذكورة", "النواقل العصبية المذكورة", "عناصر رسمة التفكير في أول المحاضرة"];
-"Generalization=التعميم: الطفل بيجمع الحاجات المتشابهة تحت اسم واحد، زي كل أربع رجلين كلب، وغالباً في أول تلات سنين\nDifferentiation=التمييز: بيبدأ يفرّق بين الحاجات، زي الكلب والقطة والحصان\nAbstraction=التجريد: بيفهم جوهر الحاجة والصفات المشتركة بين أفراد المجموعة\nPreparation=التحضير: تتعرف على المشكلة وتحدد الأهداف\nInformation gathering=جمع البيانات المتعلقة بالمشكلة\nSolving state=مرحلة الحل: استراتيجيات وبدائل، واستبعاد غير المهم، واختيار الأنسب\nEvaluation state=مرحلة التقييم: تقييم النتايج والنقد والـ feedback\nImaginative thinking=تفكير خيالي: من غير تحكم ولا هدف، ومش محتاج انتباه ولا بيتعب\nControlled thinking=تفكير موجّه: ليه بداية ونهاية وهدف\nSubjective thinking=تفكير ذاتي: بتوجهه احتياجات الشخص ومشاعره وتحيزه\nObjective thinking=تفكير موضوعي: معتمد على حقايق واقعية، وغالباً محايد\nScientific thinking=تفكير علمي: موضوعي ومحايد وماشي بقواعد منضبطة\nSuperstitious thinking=تفكير خرافي: مفاهيم سحرية من غير قواعد منطقية\nAlgorithm=تجرّب كل الحلول الممكنة واحد واحد بنظام لحد ما توصل للصح\nHeuristics=حلول منطقية قريبة من الأفضل، تعدلها وتختبرها بالمحاولة والخطأ\nReduction strategy=تقسم المشكلة لمشاكل أصغر\nFinding analogue=تدور على مشكلة شبيهة وتحلها\nFlight of ideas=تنقل سريع بين الأفكار والروابط لسه مفهومة\nLoosening=الروابط المنطقية بين الأفكار ضعيفة\nTangentiality=بيلف بعيد عن السؤال ومبيرجعش ليه\nCircumstantiality=تفاصيل زيادة بس في الآخر بيوصل للنقطة\nBlocking=توقف مفاجئ في تسلسل الكلام\nPerseveration=تكرار في غير محله\nNeologism=كلمة جديدة من اختراع الشخص\nIncoherence=كلام صعب تتابعه\nDelusions=اعتقادات ثابتة، ولازم تتقيّم في سياقها\nObsessions=أفكار متطفلة غير مرغوبة\nOvervalued ideas=اعتقادات قوية مسيطرة على الشخص\nInsertion=أفكار بتتحط في دماغه\nWithdrawal=أفكار بتتسحب من دماغه\nBroadcasting=أفكاره متاحة للناس التانية\nForm=الشكل: تنظيم الأفكار وتسلسلها\nContent=المحتوى: المعتقدات والانشغالات\nPossession=الملكية: الإحساس بإن أفكارك ملكك وتحت تحكمك\nDLPFC=الذاكرة العاملة والتخطيط والمرونة المعرفية\nVMPFC / OFC=القيمة والمكافأة والقرارات الاجتماعية العاطفية\nParietal regions=الانتباه والتكامل المكاني\nTemporal regions=المعرفة الدلالية والذاكرة\nAnterior cingulate=مراقبة التعارض والأخطاء\nHippocampal systems=دعم الذاكرة العرضية\nDopamine=الدافعية وتعلم المكافأة والمرونة\nAcetylcholine=الانتباه والذاكرة\nNoradrenaline=اليقظة ورصد الإشارات\nGlutamate/GABA=توازن الإثارة والتثبيط والـ plasticity\nSerotonin=المزاج وبعض جوانب التحكم المعرفي".split("\n").forEach(function(l){l=l.split("=");AR[l[0]]=l[1]});
+var PG=[[1,'Generalization:Perceiving all four-legged animals as dogs, usually in the first three years;Differentiation:Telling apart different items such as dogs, cats and horses;Abstraction:Grasping the essentials of a whole and the common properties of a group;Preparation:Recognizing the problem and defining the goals;Information gathering:Collecting data related to the problem;Solving state:Using strategies and choosing the most appropriate solution;Evaluation state:Assessment of results, criticism and feedback'],
+[3,'Imaginative thinking:Uncontrolled, not goal directed, needs no attention;Controlled thinking:Goal directed, with a starting point and an end;Subjective thinking:Directed by needs, emotions and bias;Objective thinking:Depends on realistic facts, usually neutral and unbiased;Scientific thinking:Objective, neutral and follows certain controlled rules;Superstitious thinking:Uses magical concepts and no reasonable rules'],
+[4,'Algorithm:Systematic evaluation of all possible solutions one by one;Heuristics:Common sense solutions modified by trial and error;Reduction strategy:Dividing the problem into manageable sub-problems;Finding analogue:Solving a similar (analogous) problem'],
+[5,'Flight of ideas:Rapid shifts with understandable links;Loosening:Weak logical connections;Tangentiality:Does not return to the question;Circumstantiality:Excessive detail but reaches the point;Blocking:Abrupt interruption;Perseveration:Inappropriate repetition;Neologism:Idiosyncratic new word;Incoherence:Speech difficult to follow'],
+[5,'Delusions:Fixed beliefs, assessed in context;Obsessions:Intrusive, unwanted thoughts;Overvalued ideas:Dominant strongly held beliefs;Insertion:Thoughts placed into the mind;Withdrawal:Thoughts taken away;Broadcasting:Thoughts accessible to others'],
+[5,'Form:Organization and flow of thought;Content:Beliefs and preoccupations;Possession:Ownership and control of thoughts'],
+[2,'DLPFC:Working memory, planning and cognitive flexibility;VMPFC / OFC:Value, reward and social-emotional decisions;Parietal regions:Attention and spatial integration;Temporal regions:Semantic knowledge and memory;Anterior cingulate:Monitoring conflict and errors;Hippocampal systems:Supporting episodic memory'],
+[2,'Dopamine:Motivation, reward learning and flexibility;Acetylcholine:Attention and memory;Noradrenaline:Arousal and signal detection;Glutamate/GABA:Excitation-inhibition balance and plasticity;Serotonin:Mood and aspects of cognitive control']];
+var EX=[[3,'features of imaginative thinking','Uncontrolled|Sometimes unrealistic|Not goal directed|Needs no attention|No mental exhaustion','Goal directed|Has a starting point and an end|Follows certain controlled rules|Needs defined goals|Includes assessment of results|Includes feedback'],
+[3,'examples of controlled thinking','Story writing|Poems|Various forms of arts|Scientific innovations|Problem solving','Day dreams|Imaginative play in children'],
+[4,'defects in the mental set','Inattention|Lack of motivation|Lack of persistence|Failure of memory|Emotional factors','Indefinite goal|Ambiguous goal|Insufficient information|Irrelevant information|Incorrect strategies|Analogous problem'],
+[4,'obstacles to problem solving','Ambiguous goal|Insufficient information|Incorrect strategies|Defects in the mental set','Defining the goals|Collecting data|Feedback|Finding analogue|Dividing into sub-problems|Criticism'],
+[3,'parts of the solving state','Using different strategies|Putting alternative solutions|Eliminating irrelevant solutions|Choosing the most appropriate solution','Recognizing the problem|Defining the goals|Collection of data|Assessment of results|Criticism|Feedback'],
+[4,'problem-solving strategies','Algorithm|Heuristics|Reduction strategy|Finding analogue','Generalization|Differentiation|Abstraction|Blocking|Perseveration|Superstitious thinking'],
+[4,'types in the second classification','Subjective|Objective (realistic)|Scientific|Superstitious (magical)','Preparation|Abstraction|Heuristic|Algorithm|Evaluation|Generalization'],
+[5,'disorders of thought form','Flight of ideas|Loosening|Tangentiality|Circumstantiality|Blocking|Perseveration|Neologism|Incoherence','Delusions|Obsessions|Overvalued ideas|Insertion|Withdrawal|Broadcasting'],
+[2,'prefrontal functions in the notes','Working memory|Planning|Cognitive flexibility|Value and reward|Social-emotional decisions|Goal maintenance|Inhibitory control','Spatial integration|Semantic knowledge|Conflict monitoring|Episodic memory|Error monitoring|Signal detection'],
+[2,'neurotransmitters listed','Dopamine|Acetylcholine|Noradrenaline|Glutamate|GABA|Serotonin','Histamine|Glycine|Melatonin|Oxytocin|Endorphin|Substance P'],
+[0,'items in the opening thinking diagram','Perception|Consciousness|Attention|Affect|Memory|Behaviour|Speech|Movement','Neologism|Algorithm|Feedback|Abstraction|Blocking|Heuristics']];
+var Q=[],T={},AR={},SN=['صفات التفكير الخيالي', 'أمثلة التفكير الموجّه', 'عيوب الـ mental set', 'معوقات حل المشكلات', 'خطوات مرحلة الحل', 'استراتيجيات حل المشكلات', 'أنواع التقسيم التاني للتفكير', 'اضطرابات شكل التفكير', 'وظائف الـ prefrontal المذكورة', 'النواقل العصبية المذكورة', 'عناصر رسمة التفكير في أول المحاضرة'];
+'Generalization=التعميم: الطفل بيجمع الحاجات المتشابهة تحت اسم واحد، زي كل أربع رجلين كلب، وغالباً في أول تلات سنين\nDifferentiation=التمييز: بيبدأ يفرّق بين الحاجات، زي الكلب والقطة والحصان\nAbstraction=التجريد: بيفهم جوهر الحاجة والصفات المشتركة بين أفراد المجموعة\nPreparation=التحضير: تتعرف على المشكلة وتحدد الأهداف\nInformation gathering=جمع البيانات المتعلقة بالمشكلة\nSolving state=مرحلة الحل: استراتيجيات وبدائل، واستبعاد غير المهم، واختيار الأنسب\nEvaluation state=مرحلة التقييم: تقييم النتايج والنقد والـ feedback\nImaginative thinking=تفكير خيالي: من غير تحكم ولا هدف، ومش محتاج انتباه ولا بيتعب\nControlled thinking=تفكير موجّه: ليه بداية ونهاية وهدف\nSubjective thinking=تفكير ذاتي: بتوجهه احتياجات الشخص ومشاعره وتحيزه\nObjective thinking=تفكير موضوعي: معتمد على حقايق واقعية، وغالباً محايد\nScientific thinking=تفكير علمي: موضوعي ومحايد وماشي بقواعد منضبطة\nSuperstitious thinking=تفكير خرافي: مفاهيم سحرية من غير قواعد منطقية\nAlgorithm=تجرّب كل الحلول الممكنة واحد واحد بنظام لحد ما توصل للصح\nHeuristics=حلول منطقية قريبة من الأفضل، تعدلها وتختبرها بالمحاولة والخطأ\nReduction strategy=تقسم المشكلة لمشاكل أصغر\nFinding analogue=تدور على مشكلة شبيهة وتحلها\nFlight of ideas=تنقل سريع بين الأفكار والروابط لسه مفهومة\nLoosening=الروابط المنطقية بين الأفكار ضعيفة\nTangentiality=بيلف بعيد عن السؤال ومبيرجعش ليه\nCircumstantiality=تفاصيل زيادة بس في الآخر بيوصل للنقطة\nBlocking=توقف مفاجئ في تسلسل الكلام\nPerseveration=تكرار في غير محله\nNeologism=كلمة جديدة من اختراع الشخص\nIncoherence=كلام صعب تتابعه\nDelusions=اعتقادات ثابتة، ولازم تتقيّم في سياقها\nObsessions=أفكار متطفلة غير مرغوبة\nOvervalued ideas=اعتقادات قوية مسيطرة على الشخص\nInsertion=أفكار بتتحط في دماغه\nWithdrawal=أفكار بتتسحب من دماغه\nBroadcasting=أفكاره متاحة للناس التانية\nForm=الشكل: تنظيم الأفكار وتسلسلها\nContent=المحتوى: المعتقدات والانشغالات\nPossession=الملكية: الإحساس بإن أفكارك ملكك وتحت تحكمك\nDLPFC=الذاكرة العاملة والتخطيط والمرونة المعرفية\nVMPFC / OFC=القيمة والمكافأة والقرارات الاجتماعية العاطفية\nParietal regions=الانتباه والتكامل المكاني\nTemporal regions=المعرفة الدلالية والذاكرة\nAnterior cingulate=مراقبة التعارض والأخطاء\nHippocampal systems=دعم الذاكرة العرضية\nDopamine=الدافعية وتعلم المكافأة والمرونة\nAcetylcholine=الانتباه والذاكرة\nNoradrenaline=اليقظة ورصد الإشارات\nGlutamate/GABA=توازن الإثارة والتثبيط والـ plasticity\nSerotonin=المزاج وبعض جوانب التحكم المعرفي'.split('\n').forEach(function(l){l=l.split('=');AR[l[0]]=l[1]});
 function pick(a,n,k){return a.slice(n%a.length).concat(a.slice(0,n%a.length)).slice(0,k)}
-PG.forEach(function(g){var a=g[1].split(";").map(function(x){return x.split(":")});a.forEach(function(x,i){[0,1].forEach(function(side){
-var other=a.filter(function(y){return y!=x}).map(function(y){return y[side]}),o=pick(other,i+side,4),pad=PG[1][1].split(";");
-for(var k=0;o.length<4;k++)o.push(pad[k].split(":")[side]);
-Q.push([g[0],side?"Which best describes “"+x[0]+"”?":x[1]+". This is:",x[side],o,"<bdi dir=\"ltr\">"+x[0]+"</bdi>: "+ar(AR[x[0]]||"")]);T[x[1]]=x[0]})})});
-EX.forEach(function(e,n){var a=e[2].split("|");e[3].split("|").slice(0,6).forEach(function(w,i){Q.push([e[0],"All of the following are "+e[1]+" EXCEPT:",w,pick(a,i,4),"<bdi dir=\"ltr\">"+w+"</bdi> مش من "+ar(SN[n])+(AR[w]?"، لأنه "+ar(AR[w]):"")+". والقايمة الصح:<div dir=\"ltr\">"+a.join(", ")+"</div>"])})});
+PG.forEach(function(g){var a=g[1].split(';').map(function(x){return x.split(':')});a.forEach(function(x,i){[0,1].forEach(function(side){
+var other=a.filter(function(y){return y!=x}).map(function(y){return y[side]}),o=pick(other,i+side,4),pad=PG[1][1].split(';');
+for(var k=0;o.length<4;k++)o.push(pad[k].split(':')[side]);
+Q.push([g[0],side?'Which best describes “'+x[0]+'”?':x[1]+'. This is:',x[side],o,'<bdi dir=\'ltr\'>'+x[0]+'</bdi>: '+ar(AR[x[0]]||'')]);T[x[1]]=x[0]})})});
+EX.forEach(function(e,n){var a=e[2].split('|');e[3].split('|').slice(0,6).forEach(function(w,i){Q.push([e[0],'All of the following are '+e[1]+' EXCEPT:',w,pick(a,i,4),'<bdi dir=\'ltr\'>'+w+'</bdi> مش من '+ar(SN[n])+(AR[w]?'، لأنه '+ar(AR[w]):'')+'. والقايمة الصح:<div dir=\'ltr\'>'+a.join(', ')+'</div>'])})});
 Q.sort(function(a,b){return a[0]-b[0]});
 var d=document,H=d.documentElement,cur=0,ans=0,score=0;
 function $(i){return d.getElementById(i)}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
-function ar(s){return s.replace(/[A-Za-z][A-Za-z0-9_\-\/ ]*[A-Za-z0-9]|[A-Za-z]/g,'<bdi dir="ltr">$&</bdi>')}
-function list(a){return a.length?'<ul><li dir="auto">'+a.join('</li><li dir="auto">')+'</li></ul>':''}
-function wrap(s,n){var o=[],l="";s.split(" ").forEach(function(w){if(l&&(l+" "+w).length>n){o.push(l);l=w}else l+=(l?" ":"")+w});o.push(l);return o}
-function map(root,br){var W=260,x=0,h=80,o="";br.forEach(function(b){var y=60;wrap(b[0],28).forEach(function(l){o+='<text x="'+(x+12)+'" y="'+y+'" font-weight="700">'+l+'</text>';y+=17});var top=y-8,last=top;b[1].forEach(function(p){y+=8;last=y-4;o+='<path d="M'+(x+12)+' '+last+'h8" stroke="#888"/>';wrap(p,30).forEach(function(l){o+='<text x="'+(x+25)+'" y="'+y+'">'+l+'</text>';y+=17})});o+='<path d="M'+(x+12)+' '+top+'V'+last+'" stroke="#888"/>';h=Math.max(h,y);x+=W});
-var w=Math.max(x,360);return '<div class="box"><div class="z"><button>−</button><button>100%</button><button>+</button></div><div class="map"><svg data-w="'+w+'" data-h="'+h+'" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><text x="12" y="25" font-size="17" font-weight="700">'+root+'</text>'+o+'</svg></div></div>'}
-var names=["Overview"].concat(S.map(function(s){return s[0]}),["High-Yield","MCQ","Written","Flashcards"]),P=[];
-P.push('<div class="hero"><h1>Thinking</h1><span class="badge">by Mostafa Elshazly</span><p>6 sections · MCQ · Written · Flashcards</p><p><button id="go">Start learning</button></p></div><p id="mem"></p>'+map("Thinking",S.map(function(s){return[s[0],s[7].map(function(c){return c[0]})]})));
+function ar(s){return s.replace(/[A-Za-z][A-Za-z0-9_\-\/ ]*[A-Za-z0-9]|[A-Za-z]/g,'<bdi dir='ltr'>$&</bdi>')}
+function list(a){return a.length?'<ul><li dir='auto'>'+a.join('</li><li dir='auto'>')+'</li></ul>':''}
+function wrap(s,n){var o=[],l='';s.split(' ').forEach(function(w){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l+=(l?' ':'')+w});o.push(l);return o}
+function map(root,br){var W=260,x=0,h=80,o='';br.forEach(function(b){var y=60;wrap(b[0],28).forEach(function(l){o+='<text x=''+(x+12)+'' y=''+y+'' font-weight='700'>'+l+'</text>';y+=17});var top=y-8,last=top;b[1].forEach(function(p){y+=8;last=y-4;o+='<path d='M'+(x+12)+' '+last+'h8' stroke='#888'/>';wrap(p,30).forEach(function(l){o+='<text x=''+(x+25)+'' y=''+y+''>'+l+'</text>';y+=17})});o+='<path d='M'+(x+12)+' '+top+'V'+last+'' stroke='#888'/>';h=Math.max(h,y);x+=W});
+var w=Math.max(x,360);return '<div class='box'><div class='z'><button>−</button><button>100%</button><button>+</button></div><div class='map'><svg data-w=''+w+'' data-h=''+h+'' width=''+w+'' height=''+h+'' viewBox='0 0 '+w+' '+h+''><text x='12' y='25' font-size='17' font-weight='700'>'+root+'</text>'+o+'</svg></div></div>'}
+var names=['Overview'].concat(S.map(function(s){return s[0]}),['High-Yield','MCQ','Written','Flashcards']),P=[];
+P.push('<div class='hero'><h1>Thinking</h1><span class='badge'>by Mostafa Elshazly</span><p>6 sections · MCQ · Written · Flashcards</p><p><button id='go'>Start learning</button></p></div><p id='mem'></p>'+map('Thinking',S.map(function(s){return[s[0],s[7].map(function(c){return c[0]})]})));
 var cards=[];
-S.forEach(function(s,i){var h='<div style="--k:'+s[1]+'"><h2>'+s[0]+'</h2>'+map(s[0],s[7])+'<div class="box"><b>Simple English</b><p>'+s[2]+'</p></div><div class="box ar"><b>بالمصري</b><p>'+ar(s[3])+'</p></div>';
-if(i==1)h+='<div class="box">Generalization → Differentiation → Abstraction</div>';
-if(i==3)h+='<div class="box">Preparation → Information gathering → Solving → Evaluation</div>';
-s[7].forEach(function(c){h+='<div class="card"><h3 dir="auto">'+c[0]+'</h3>'+list(c[1])+'</div>';if(c[1].length)cards.push([c[0],list(c[1])])});
-h+='<div class="box ar">🧠 <b><bdi dir="ltr">Memory Aid (Extra Information)</bdi></b><div>'+ar(s[4])+'</div><div dir="ltr" style="white-space:pre-line">'+s[5]+'</div></div><div class="box ar">'+ar(s[6])+'</div>';
-if(i==2)h+='<div class="box ar">Extra Information · Clinical correlation<div>'+ar("إصابة الـ prefrontal cortex ممكن تظهر في صورة ضعف تخطيط أو تحكم في الاندفاع.")+'</div></div><div class="box ar">الدوبامين بيقولك المكافأة حلوة.. فتفتح الموبايل بدل الكتاب 😂</div>';
-if(i==0)h+='<div class="box ar">قالك فكر قبل ما تتكلم.. فسكت من ساعتها 😂</div>';
-if(i==5)h+='<div class="box ar">واحد وقف في نص الجملة ونسي كان بيقول إيه: blocking.. أو سمع حد بيقول "الأكل جاهز" 😂</div>';
-if(i==3)h+='<div class="box ar">⚠️ تنبيه: مكتوب في الملف<div dir="ltr">Immaginative / Controled</div>والمقصود غالباً<div dir="ltr">Imaginative / Controlled</div></div>';
-if(i==4)h+='<div class="box ar">⚠️ تنبيه: مكتوب في الملف<div dir="ltr">person\' needs</div>والمقصود غالباً<div dir="ltr">person\'s needs</div></div>';
-if(i==5)h+='<div class="box ar">⚠️ تنبيه: مكتوب في الملف<div dir="ltr">OVERVALUE IDEAS</div>والمصطلح المعتاد<div dir="ltr">Overvalued ideas</div></div>';
-P.push(h+'<label class="box ar" style="display:block"><input type="checkbox" data-s="'+i+'"> ✅ حفظت القسم ده</label></div>')});
-P.push('<h2 style="--k:#334155">High-Yield Summary</h2>'+list(["Thinking = internal mental processing without pronouncing; concept formation","Generalization (first 3 years) → Differentiation → Abstraction","DLPFC: working memory, planning, flexibility; VMPFC/OFC: value, reward, social-emotional","Imaginative: uncontrolled, no attention or exhaustion. Controlled: goal directed","Preparation → Information gathering → Solving → Evaluation","Algorithm, Heuristics, Reduction, Analogue","Thought: form, content, possession","Circumstantiality reaches the point; tangentiality does not return"]));
-var m='<h2 style="--k:#334155">MCQ</h2><div class="box" style="position:sticky;top:110px"><span id="sc"></span> <button id="res">Show result</button> <button id="rs">Reset</button><div id="rm"></div></div>';
+S.forEach(function(s,i){var h='<div style='--k:'+s[1]+''><h2>'+s[0]+'</h2>'+map(s[0],s[7])+'<div class='box'><b>Simple English</b><p>'+s[2]+'</p></div><div class='box ar'><b>بالمصري</b><p>'+ar(s[3])+'</p></div>';
+if(i==1)h+='<div class='box'>Generalization → Differentiation → Abstraction</div>';
+if(i==3)h+='<div class='box'>Preparation → Information gathering → Solving → Evaluation</div>';
+s[7].forEach(function(c){h+='<div class='card'><h3 dir='auto'>'+c[0]+'</h3>'+list(c[1])+'</div>';if(c[1].length)cards.push([c[0],list(c[1])])});
+h+='<div class='box ar'>🧠 <b><bdi dir='ltr'>Memory Aid (Extra Information)</bdi></b><div>'+ar(s[4])+'</div><div dir='ltr' style='white-space:pre-line'>'+s[5]+'</div></div><div class='box ar'>'+ar(s[6])+'</div>';
+if(i==2)h+='<div class='box ar'>Extra Information · Clinical correlation<div>'+ar('إصابة الـ prefrontal cortex ممكن تظهر في صورة ضعف تخطيط أو تحكم في الاندفاع.')+'</div></div><div class='box ar'>الدوبامين بيقولك المكافأة حلوة.. فتفتح الموبايل بدل الكتاب 😂</div>';
+<style>
+:root{--bg:#f3f6fb;--c:#fff;--t:#172033}.dark svg text{filter:brightness(1.8)}.dark{--bg:#111827;--c:#1d2739;--t:#eef2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:5;background:var(--c);padding:6px;box-shadow:0 2px 8px #0002}
+nav,.bar,.map{display:flex;gap:6px;overflow-x:auto}nav button{white-space:nowrap}
+button,input{font:inherit;border:1px solid #8886;border-radius:8px;background:var(--c);color:var(--t);padding:4px 10px}input{min-width:90px;flex:1}
+#pg{height:4px;background:#7c3aed}main{max-width:900px;margin:auto;padding:12px 12px 100px}
+h2{background:var(--k);color:#fff;padding:10px 14px;border-radius:10px}
+.card,.box,.q{background:var(--c);border-radius:10px;padding:10px 14px;margin:10px 0;border-top:4px solid var(--k);break-inside:avoid}
+.ar{direction:rtl;text-align:right;font-size:1.1em;line-height:2}.map{display:block;direction:ltr}svg{display:block;fill:var(--t);font-size:13px}
+.hero{background:linear-gradient(135deg,#4c1d95,#0e7490);color:#fff;padding:28px 18px;border-radius:16px}.badge{background:#fde047;color:#111;padding:6px 14px;border-radius:20px;font-weight:700;display:inline-block}
+.q button{display:block;width:100%;text-align:left;margin:4px 0}.q .ok{background:#15803d!important;color:#fff}.q .no{background:#b91c1c!important;color:#fff}
+.recall li{filter:blur(5px);cursor:pointer}.recall li.s{filter:none}
+.mark{position:fixed;left:8px;bottom:8px;font-size:12px;opacity:.7}.fl{position:fixed;right:10px;bottom:10px;display:flex;gap:6px}
+section{animation:f .3s}@keyframes f{from{opacity:0}}.js section{display:none}.js section.on,.js.find section{display:block}[hidden]{display:none!important}
+nav button{background:var(--tc);color:#fff;border:0;border-radius:20px;padding:6px 14px;opacity:.75}
+nav button.act{opacity:1;box-shadow:inset 0 -4px 0 #fde047}
+.card{background:linear-gradient(var(--s,transparent),var(--s,transparent)),var(--c);border-inline-start:5px solid var(--k)}
+.card h3,.card summary{color:var(--t);border-bottom:2px solid var(--k)}
+.en,.eg,.mm,.jk,.wr{border:2px solid var(--b);border-top-width:6px;background:linear-gradient(var(--f),var(--f)),var(--c)}
+.en{--b:#2563eb;--f:#2563eb1c}.eg{--b:#ea580c;--f:#ea580c1c}.mm{--b:#9333ea;--f:#9333ea1c}.jk{--b:#db2777;--f:#db27771c}.wr{--b:#ca8a04;--f:#eab30830}
+body{background:linear-gradient(160deg,#ede9fe,#e0f2fe,#fef3c7) fixed}html.dark body{background:var(--bg)}
+.card,.q,.box{border:2px solid var(--k,#6d28d9);border-top-width:6px;background:linear-gradient(var(--s,#6d28d924),var(--s,#6d28d924)),var(--c)}
+.card>h3,.card>summary,.q>summary,.box>b:first-child{display:block;background:var(--k,#6d28d9);color:#fff;border:0;border-radius:8px;padding:6px 12px;margin:0 0 8px}
+.en,.eg,.mm,.jk,.wr{border-color:var(--b);background:linear-gradient(var(--f),var(--f)),var(--c)}
+.en{--f:#2563eb33}.eg{--f:#ea580c33}.mm{--f:#9333ea33}.jk{--f:#db277733}.wr{--f:#eab30859}.ex2{--b:#0d9488;--f:#0d948838}
+.en>b:first-child,.eg>b:first-child,.mm>b:first-child{background:var(--b)}
+.card li,section>ul li{background:var(--c);border-inline-start:5px solid var(--k,#6d28d9);border-radius:8px;padding:6px 10px;margin:6px 0;list-style:none}.card ul,section>ul{padding:0}
+.q>button{border:2px solid var(--k,#6d28d9);background:var(--c)}.q .ex{background:#0d948830;border-radius:8px;padding:8px;margin-top:6px}
+.map{background:var(--c);border-radius:8px}input[type=checkbox]{width:18px;height:18px;accent-color:#16a34a}
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .ex{font-size:1rem;line-height:1.65;padding:12px 14px}
+}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header,button,.fl{display:none!important}.js section{display:block}.recall li{filter:none}.q button{display:block!important}}
+</style><style id='navfix'>
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel='icon' type='image/png' sizes='192x192' href='../icon-192.png'>
+<link rel='apple-touch-icon' href='../apple-touch-icon.png'>
+<link rel='manifest' href='../manifest.webmanifest'>
+<meta property='og:type' content='article'>
+<meta property='og:site_name' content='Easy Medicine'>
+<meta property='og:title' content='Thinking'>
+<meta property='og:description' content='Types of thinking, problem solving and creativity'>
+<meta property='og:url' content='https://mostafaelshazly052.github.io/easy-medicine/lectures/Thinking_Interactive.html'>
+<meta property='og:image' content='https://mostafaelshazly052.github.io/easy-medicine/og.png'>
+<meta property='og:image:width' content='1200'>
+<meta property='og:image:height' content='630'>
+<meta property='og:image:alt' content='Easy Medicine'>
+<meta name='twitter:card' content='summary_large_image'>
+<meta name='twitter:title' content='Thinking'>
+<meta name='twitter:description' content='Types of thinking, problem solving and creativity'>
+<meta name='twitter:image' content='https://mostafaelshazly052.github.io/easy-medicine/og.png'>
+<link rel='stylesheet' href='em-lecture.css?v=20261212e7'></head><body>
+<header><div class='bar'><input id='find' placeholder='Search'><button id='rc'>🙈 Recall mode</button><button id='th'>🌓</button><button id='pr'>🖨️</button></div><nav id='nav'></nav><div id='pg'></div></header>
+<main id='main'></main><div class='mark'>Mostafa Elshazly</div><div class='fl'><button id='pv'>‹ Prev</button><button id='nx'>Next ›</button></div>
+<script>
+(function(){
+// [title,color,english,masry,memoryAr,memoryEn,joke,[[cardTitle,[lines]]],extra]
+var S=[
+['Thinking: Definition & Concepts','#6d28d9','Thinking is silent mental processing. It uses concepts built from life experience and stored in memory.','التفكير إنك تشغّل الصورة والفكرة جوه دماغك من غير ما تنطقها. زي ما تتخيل طريقك للبيت قبل ما تتحرك. والمفاهيم دي بتتجمع من خبرتك وتتخزن في الذاكرة لحد ما تحتاجها.','تعريفين: معالجة داخلية، أو تمثيل ذهني.','Process / Represent','بتكلم نفسك في سرك؟ ده تفكير. بصوت عالي في المواصلات؟ ده موضوع تاني 😂',
+[['Prof. Mohammed Elmahdi · الخريطة الأصلية',['التفكير','الإدراك','الوعي','الانتباه','الوجدان','الذاكرة','السلوك','كلام','حركة']],
+['Definition',['It is the process of internal mental imagination and processing of thoughts without pronouncing them out.','Or: It is the ability to mentally represent objects and events (mental image), i.e. concept formation.']],
+['Concepts',['Thinking depends on the concepts that accumulate throughout our life experiences where we learn the characteristics and names of objects, and events, which are stored in the memory in order to be used in relevant situations.']]]],
+['Phases of concept formation','#0e7490','A child first lumps things together, then tells them apart, then grasps what they share.','الطفل في الأول أي حاجة بأربع رجلين عنده كلب. بعدين يفرّق بين الكلب والقطة والحصان. بعدين يفهم إنهم كلهم حيوانات أليفة.','الترتيب: عمّم، فرّق، جرّد.','G → D → A','العيل شاف حصان وقال هاو هاو.. ده لسه في مرحلة التعميم 😂',
+[['1- Generalization',['It occurs usually during the first three years of life, e.g. children may perceive all four legged animals as dogs.']],
+['2- Differentiation',['The individual is able to make distinction between different items , e.g. children begin to differentiate between dogs, cats, horses, etc.']],
+['3- Abstraction',['it is the ability to grasp the essentials of a whole, and the common properties between items belonging to the same group, e.g. children later grasp the fact that they are all pets.']]]],
+['Brain networks & neurochemistry','#b45309','The prefrontal cortex runs executive control. Other regions and neurotransmitters support and modulate it.','الـ prefrontal cortex هو المدير: فاكر الهدف ومتحكم في التصرف. وباقي المناطق موظفين معاه، والـ neurotransmitters بتظبط الأداء، بس مفيش واحد منهم مسؤول عن فكرة بعينها.','ظهر يخطط، وبطن يقيّم.','DLPFC = plan\nVMPFC = value','الـ DLPFC بيخطط للمذاكرة، والـ VMPFC شايف إن النوم قيمته أعلى 😂',
+[['Prefrontal cortex',['Executive control: keeping goals in mind and regulating action.']],
+['DLPFC',['Working memory','Planning','Cognitive flexibility','Dorsolateral prefrontal cortex: working memory, planning and cognitive flexibility.']],
+['VMPFC / OFC',['Value and reward','Social-emotional decisions','Ventromedial/orbitofrontal regions: value, reward and social-emotional decisions.']],
+['PFC NETWORKS',['Goal maintenance','Inhibitory control','Avoid treating these functions as isolated modules.']],
+['Other key networks',['Attention • memory • language • salience','Parietal regions contribute attention and spatial integration','temporal regions support semantic knowledge and memory','anterior cingulate helps monitor conflict and errors','hippocampal systems support episodic memory.']],
+['Neurochemistry of cognition',['Neurotransmitters modulate cognitive performance — they do not map one-to-one onto a single thought.','Dopamine: motivation, reward learning and flexibility.','Acetylcholine: attention and memory.','Noradrenaline: arousal and signal detection.','Glutamate/GABA: excitation-inhibition balance and plasticity.','Serotonin influences mood and aspects of cognitive control.']]]],
+['Types of thinking & controlled sequence','#be123c','Imaginative thinking drifts freely. Controlled thinking has a goal and moves through four stages.','السرحان وأحلام اليقظة تفكير من غير سايق ومبيتعبش. إنما حل المشكلة ليه بداية ونهاية: تفهمها، تجمع معلومات، تحل، تقيّم. زي تصليح عربية عطلانة.','أربع مراحل: حضّر، اجمع، حل، قيّم.','P → I → S → E','أحلام اليقظة مجانية: لا تركيز ولا تعب.. عشان كده الكل مشترك فيها 😂',
+[['Why is thinking important ?',[]],['Types of Thinking',['Immaginative (Autistic ) Thinking','Controled Thinking']],
+['Imaginative (autistic) thinking',['It is uncontrolled.','Sometimes unrealistic.','Not goal directed.','Does not need attention.','Does not cause mental exhaustion.','Examples: Day dreams , Imaginative play in children.']],
+['Controlled thinking',['It is controlled (has a starting point and an end).','Goal directed.','Could be either imaginative(creative) or logic.','Examples: All forms of creation as in story writing, poems, and various forms of arts.','In scientific innovations.','Problem solving.']],
+['Controled thinking occurs in a certain sequence · 1-preparation',['recognizing the problem, and defining the goals.']],
+['2-information gathering',['collection of data related to the problem.']],
+['3-solving state',['a) Use of different strategies for solving problems.','b) Putting the different and alternative solutions.','c) Elimination of the non-essential information and irrelevant solution.','d) Choosing the most appropriate solution.']],
+['4-evaluation state',['a) Assessment of results','b) Criticism','c) Feedback']]]],
+['Classification, strategies & obstacles','#15803d','Thinking can be subjective, objective, scientific or magical. Problems are solved with four strategies and blocked by four obstacle groups.','لو مفتاحك ضاع: تدور في كل ركن (algorithm)، أو في الأماكن المعتادة (heuristics)، أو تقسم البيت أوض (reduction)، أو تفتكر آخر مرة حصل كده (analogue).','استراتيجيات الحل: كله، تخمين ذكي، قسّم، شبّه.','A H R F','اللي بيقلب البيت كله على الريموت وهو في إيده: algorithm مع inattention 😂',
+[['Another classification of thinking',['Subjective thinking: which is directed by the person' needs, emotions and bias','Objective (realistic) thinking: which depends on objective realistic facts, usually neutral and unbiased.','Scientific thinking: which is objective, realistic, neutral and follows certain controlled rules.','Superstitious (magical) thinking: use unrealistic, magical concepts, and doesn't follow certain reasonable rules.']],
+['1- Algorithm: الخوارزمية -الشجرة',['it is systematic exploration and evaluation of all possible solutions one by one until the correct one is found.']],
+['2- Heuristics إرشادي',['putting common sense solutions that are closest to the best solution, and then act to modify and testing them in a trial and error fashion.']],
+['3- Reduction strategy اختزالي',['dividing the problem into small more manageable sub-problems.']],
+['4- Finding analogue: التناظر',['find a problem analogous to your problem and solve that.']],
+['Obstacles for effective problem solving',['Indefinite and ambiguous goal','Insufficient and irrelevant information','Use of incorrect strategies.','Some defects in the mental set as: Inattention, lack of motivation, lack of persistence, Failure of memory, Emotional factors.']],
+['Thinking together (Brain storming)',[]]]],
+['Psychopathology of thought','#1d4ed8','Assess thought form, content and possession separately.','اسأل تلات أسئلة: الكلام ماشي إزاي (form)؟ بيقول إيه (content)؟ وحاسس إن أفكاره ملكه ولا لأ (possession)؟','التقييم: شكل، محتوى، ملكية.','F C P','سألته الساعة كام، حكالك تاريخ الساعة من أيام الفراعنة وفي الآخر قالها: circumstantiality 😂',
+[['Psychopathology: assess the thought',['Separate form, content and possession/ownership.','FORM: Organization and flow','CONTENT: Beliefs and preoccupations','POSSESSION: Ownership / control']],
+['Disorders of thought form',['How does the thought flow and connect?','FLIGHT OF IDEAS: Rapid shifts; links remain understandable','LOOSENING: Weak logical connections','TANGENTIALITY: Does not return to the question','CIRCUMSTANTIALITY: Excessive detail; reaches the point']],
+['More thought-form abnormalities',['Observe speech carefully and in context.','BLOCKING: Abrupt interruption','PERSEVERATION: Inappropriate repetition','NEOLOGISM: Idiosyncratic new word','INCOHERENCE: Speech difficult to follow']],
+['Abnormalities of thought content',['What does the person believe, fear or repeatedly experience?','DELUSIONS: Fixed beliefs; assess context','OBSESSIONS: Intrusive, unwanted thoughts','OVERVALUE IDEAS: Dominant strongly held beliefs']],
+['Thought possession and agency',['Experiences of ownership or control may be disturbed.','INSERTION: Thoughts placed into the mind','WITHDRAWAL: Thoughts taken away','BROADCASTING: Thoughts accessible to others']]]]];
+// MCQ bank: [section,pairs] gives two directions per pair; [section,name,items,outsiders] gives EXCEPT questions
+var PG=[[1,'Generalization:Perceiving all four-legged animals as dogs, usually in the first three years;Differentiation:Telling apart different items such as dogs, cats and horses;Abstraction:Grasping the essentials of a whole and the common properties of a group;Preparation:Recognizing the problem and defining the goals;Information gathering:Collecting data related to the problem;Solving state:Using strategies and choosing the most appropriate solution;Evaluation state:Assessment of results, criticism and feedback'],
+[3,'Imaginative thinking:Uncontrolled, not goal directed, needs no attention;Controlled thinking:Goal directed, with a starting point and an end;Subjective thinking:Directed by needs, emotions and bias;Objective thinking:Depends on realistic facts, usually neutral and unbiased;Scientific thinking:Objective, neutral and follows certain controlled rules;Superstitious thinking:Uses magical concepts and no reasonable rules'],
+[4,'Algorithm:Systematic evaluation of all possible solutions one by one;Heuristics:Common sense solutions modified by trial and error;Reduction strategy:Dividing the problem into manageable sub-problems;Finding analogue:Solving a similar (analogous) problem'],
+[5,'Flight of ideas:Rapid shifts with understandable links;Loosening:Weak logical connections;Tangentiality:Does not return to the question;Circumstantiality:Excessive detail but reaches the point;Blocking:Abrupt interruption;Perseveration:Inappropriate repetition;Neologism:Idiosyncratic new word;Incoherence:Speech difficult to follow'],
+[5,'Delusions:Fixed beliefs, assessed in context;Obsessions:Intrusive, unwanted thoughts;Overvalued ideas:Dominant strongly held beliefs;Insertion:Thoughts placed into the mind;Withdrawal:Thoughts taken away;Broadcasting:Thoughts accessible to others'],
+[5,'Form:Organization and flow of thought;Content:Beliefs and preoccupations;Possession:Ownership and control of thoughts'],
+[2,'DLPFC:Working memory, planning and cognitive flexibility;VMPFC / OFC:Value, reward and social-emotional decisions;Parietal regions:Attention and spatial integration;Temporal regions:Semantic knowledge and memory;Anterior cingulate:Monitoring conflict and errors;Hippocampal systems:Supporting episodic memory'],
+[2,'Dopamine:Motivation, reward learning and flexibility;Acetylcholine:Attention and memory;Noradrenaline:Arousal and signal detection;Glutamate/GABA:Excitation-inhibition balance and plasticity;Serotonin:Mood and aspects of cognitive control']];
+var EX=[[3,'features of imaginative thinking','Uncontrolled|Sometimes unrealistic|Not goal directed|Needs no attention|No mental exhaustion','Goal directed|Has a starting point and an end|Follows certain controlled rules|Needs defined goals|Includes assessment of results|Includes feedback'],
+[3,'examples of controlled thinking','Story writing|Poems|Various forms of arts|Scientific innovations|Problem solving','Day dreams|Imaginative play in children'],
+[4,'defects in the mental set','Inattention|Lack of motivation|Lack of persistence|Failure of memory|Emotional factors','Indefinite goal|Ambiguous goal|Insufficient information|Irrelevant information|Incorrect strategies|Analogous problem'],
+[4,'obstacles to problem solving','Ambiguous goal|Insufficient information|Incorrect strategies|Defects in the mental set','Defining the goals|Collecting data|Feedback|Finding analogue|Dividing into sub-problems|Criticism'],
+[3,'parts of the solving state','Using different strategies|Putting alternative solutions|Eliminating irrelevant solutions|Choosing the most appropriate solution','Recognizing the problem|Defining the goals|Collection of data|Assessment of results|Criticism|Feedback'],
+[4,'problem-solving strategies','Algorithm|Heuristics|Reduction strategy|Finding analogue','Generalization|Differentiation|Abstraction|Blocking|Perseveration|Superstitious thinking'],
+[4,'types in the second classification','Subjective|Objective (realistic)|Scientific|Superstitious (magical)','Preparation|Abstraction|Heuristic|Algorithm|Evaluation|Generalization'],
+[5,'disorders of thought form','Flight of ideas|Loosening|Tangentiality|Circumstantiality|Blocking|Perseveration|Neologism|Incoherence','Delusions|Obsessions|Overvalued ideas|Insertion|Withdrawal|Broadcasting'],
+[2,'prefrontal functions in the notes','Working memory|Planning|Cognitive flexibility|Value and reward|Social-emotional decisions|Goal maintenance|Inhibitory control','Spatial integration|Semantic knowledge|Conflict monitoring|Episodic memory|Error monitoring|Signal detection'],
+[2,'neurotransmitters listed','Dopamine|Acetylcholine|Noradrenaline|Glutamate|GABA|Serotonin','Histamine|Glycine|Melatonin|Oxytocin|Endorphin|Substance P'],
+[0,'items in the opening thinking diagram','Perception|Consciousness|Attention|Affect|Memory|Behaviour|Speech|Movement','Neologism|Algorithm|Feedback|Abstraction|Blocking|Heuristics']];
+var Q=[],T={},AR={},SN=['صفات التفكير الخيالي', 'أمثلة التفكير الموجّه', 'عيوب الـ mental set', 'معوقات حل المشكلات', 'خطوات مرحلة الحل', 'استراتيجيات حل المشكلات', 'أنواع التقسيم التاني للتفكير', 'اضطرابات شكل التفكير', 'وظائف الـ prefrontal المذكورة', 'النواقل العصبية المذكورة', 'عناصر رسمة التفكير في أول المحاضرة'];
+'Generalization=التعميم: الطفل بيجمع الحاجات المتشابهة تحت اسم واحد، زي كل أربع رجلين كلب، وغالباً في أول تلات سنين\nDifferentiation=التمييز: بيبدأ يفرّق بين الحاجات، زي الكلب والقطة والحصان\nAbstraction=التجريد: بيفهم جوهر الحاجة والصفات المشتركة بين أفراد المجموعة\nPreparation=التحضير: تتعرف على المشكلة وتحدد الأهداف\nInformation gathering=جمع البيانات المتعلقة بالمشكلة\nSolving state=مرحلة الحل: استراتيجيات وبدائل، واستبعاد غير المهم، واختيار الأنسب\nEvaluation state=مرحلة التقييم: تقييم النتايج والنقد والـ feedback\nImaginative thinking=تفكير خيالي: من غير تحكم ولا هدف، ومش محتاج انتباه ولا بيتعب\nControlled thinking=تفكير موجّه: ليه بداية ونهاية وهدف\nSubjective thinking=تفكير ذاتي: بتوجهه احتياجات الشخص ومشاعره وتحيزه\nObjective thinking=تفكير موضوعي: معتمد على حقايق واقعية، وغالباً محايد\nScientific thinking=تفكير علمي: موضوعي ومحايد وماشي بقواعد منضبطة\nSuperstitious thinking=تفكير خرافي: مفاهيم سحرية من غير قواعد منطقية\nAlgorithm=تجرّب كل الحلول الممكنة واحد واحد بنظام لحد ما توصل للصح\nHeuristics=حلول منطقية قريبة من الأفضل، تعدلها وتختبرها بالمحاولة والخطأ\nReduction strategy=تقسم المشكلة لمشاكل أصغر\nFinding analogue=تدور على مشكلة شبيهة وتحلها\nFlight of ideas=تنقل سريع بين الأفكار والروابط لسه مفهومة\nLoosening=الروابط المنطقية بين الأفكار ضعيفة\nTangentiality=بيلف بعيد عن السؤال ومبيرجعش ليه\nCircumstantiality=تفاصيل زيادة بس في الآخر بيوصل للنقطة\nBlocking=توقف مفاجئ في تسلسل الكلام\nPerseveration=تكرار في غير محله\nNeologism=كلمة جديدة من اختراع الشخص\nIncoherence=كلام صعب تتابعه\nDelusions=اعتقادات ثابتة، ولازم تتقيّم في سياقها\nObsessions=أفكار متطفلة غير مرغوبة\nOvervalued ideas=اعتقادات قوية مسيطرة على الشخص\nInsertion=أفكار بتتحط في دماغه\nWithdrawal=أفكار بتتسحب من دماغه\nBroadcasting=أفكاره متاحة للناس التانية\nForm=الشكل: تنظيم الأفكار وتسلسلها\nContent=المحتوى: المعتقدات والانشغالات\nPossession=الملكية: الإحساس بإن أفكارك ملكك وتحت تحكمك\nDLPFC=الذاكرة العاملة والتخطيط والمرونة المعرفية\nVMPFC / OFC=القيمة والمكافأة والقرارات الاجتماعية العاطفية\nParietal regions=الانتباه والتكامل المكاني\nTemporal regions=المعرفة الدلالية والذاكرة\nAnterior cingulate=مراقبة التعارض والأخطاء\nHippocampal systems=دعم الذاكرة العرضية\nDopamine=الدافعية وتعلم المكافأة والمرونة\nAcetylcholine=الانتباه والذاكرة\nNoradrenaline=اليقظة ورصد الإشارات\nGlutamate/GABA=توازن الإثارة والتثبيط والـ plasticity\nSerotonin=المزاج وبعض جوانب التحكم المعرفي'.split('\n').forEach(function(l){l=l.split('=');AR[l[0]]=l[1]});
+function pick(a,n,k){return a.slice(n%a.length).concat(a.slice(0,n%a.length)).slice(0,k)}
+PG.forEach(function(g){var a=g[1].split(';').map(function(x){return x.split(':')});a.forEach(function(x,i){[0,1].forEach(function(side){
+var other=a.filter(function(y){return y!=x}).map(function(y){return y[side]}),o=pick(other,i+side,4),pad=PG[1][1].split(';');
+for(var k=0;o.length<4;k++)o.push(pad[k].split(':')[side]);
+Q.push([g[0],side?'Which best describes “'+x[0]+'”?':x[1]+'. This is:',x[side],o,'<bdi dir=\'ltr\'>'+x[0]+'</bdi>: '+ar(AR[x[0]]||'')]);T[x[1]]=x[0]})})});
+EX.forEach(function(e,n){var a=e[2].split('|');e[3].split('|').slice(0,6).forEach(function(w,i){Q.push([e[0],'All of the following are '+e[1]+' EXCEPT:',w,pick(a,i,4),'<bdi dir=\'ltr\'>'+w+'</bdi> مش من '+ar(SN[n])+(AR[w]?'، لأنه '+ar(AR[w]):'')+'. والقايمة الصح:<div dir=\'ltr\'>'+a.join(', ')+'</div>'])})});
+Q.sort(function(a,b){return a[0]-b[0]});
+var d=document,H=d.documentElement,cur=0,ans=0,score=0;
+function $(i){return d.getElementById(i)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
+function ar(s){return s.replace(/[A-Za-z][A-Za-z0-9_\-\/ ]*[A-Za-z0-9]|[A-Za-z]/g,'<bdi dir='ltr'>$&</bdi>')}
+function list(a){return a.length?'<ul><li dir='auto'>'+a.join('</li><li dir='auto'>')+'</li></ul>':''}
+function wrap(s,n){var o=[],l='';s.split(' ').forEach(function(w){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l+=(l?' ':'')+w});o.push(l);return o}
+function map(root,br){var W=260,x=0,h=80,o='';br.forEach(function(b){var y=60;wrap(b[0],28).forEach(function(l){o+='<text x=''+(x+12)+'' y=''+y+'' font-weight='700'>'+l+'</text>';y+=17});var top=y-8,last=top;b[1].forEach(function(p){y+=8;last=y-4;o+='<path d='M'+(x+12)+' '+last+'h8' stroke='#888'/>';wrap(p,30).forEach(function(l){o+='<text x=''+(x+25)+'' y=''+y+''>'+l+'</text>';y+=17})});o+='<path d='M'+(x+12)+' '+top+'V'+last+'' stroke='#888'/>';h=Math.max(h,y);x+=W});
+var w=Math.max(x,360);return '<div class='box'><div class='z'><button>−</button><button>100%</button><button>+</button></div><div class='map'><svg data-w=''+w+'' data-h=''+h+'' width=''+w+'' height=''+h+'' viewBox='0 0 '+w+' '+h+''><text x='12' y='25' font-size='17' font-weight='700'>'+root+'</text>'+o+'</svg></div></div>'}
+var names=['Overview'].concat(S.map(function(s){return s[0]}),['High-Yield','MCQ','Written','Flashcards']),P=[];
+P.push('<div class='hero'><h1>Thinking</h1><span class='badge'>by Mostafa Elshazly</span><p>6 sections · MCQ · Written · Flashcards</p><p><button id='go'>Start learning</button></p></div><p id='mem'></p>'+map('Thinking',S.map(function(s){return[s[0],s[7].map(function(c){return c[0]})]})));
+var cards=[];
+S.forEach(function(s,i){var h='<div style='--k:'+s[1]+''><h2>'+s[0]+'</h2>'+map(s[0],s[7])+'<div class='box'><b>Simple English</b><p>'+s[2]+'</p></div><div class='box ar'><b>بالمصري</b><p>'+ar(s[3])+'</p></div>';
+if(i==1)h+='<div class='box'>Generalization → Differentiation → Abstraction</div>';
+if(i==3)h+='<div class='box'>Preparation → Information gathering → Solving → Evaluation</div>';
+<style>
+:root{--bg:#f3f6fb;--c:#fff;--t:#172033}.dark svg text{filter:brightness(1.8)}.dark{--bg:#111827;--c:#1d2739;--t:#eef2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:5;background:var(--c);padding:6px;box-shadow:0 2px 8px #0002}
+nav,.bar,.map{display:flex;gap:6px;overflow-x:auto}nav button{white-space:nowrap}
+button,input{font:inherit;border:1px solid #8886;border-radius:8px;background:var(--c);color:var(--t);padding:4px 10px}input{min-width:90px;flex:1}
+#pg{height:4px;background:#7c3aed}main{max-width:900px;margin:auto;padding:12px 12px 100px}
+h2{background:var(--k);color:#fff;padding:10px 14px;border-radius:10px}
+.card,.box,.q{background:var(--c);border-radius:10px;padding:10px 14px;margin:10px 0;border-top:4px solid var(--k);break-inside:avoid}
+.ar{direction:rtl;text-align:right;font-size:1.1em;line-height:2}.map{display:block;direction:ltr}svg{display:block;fill:var(--t);font-size:13px}
+.hero{background:linear-gradient(135deg,#4c1d95,#0e7490);color:#fff;padding:28px 18px;border-radius:16px}.badge{background:#fde047;color:#111;padding:6px 14px;border-radius:20px;font-weight:700;display:inline-block}
+.q button{display:block;width:100%;text-align:left;margin:4px 0}.q .ok{background:#15803d!important;color:#fff}.q .no{background:#b91c1c!important;color:#fff}
+.recall li{filter:blur(5px);cursor:pointer}.recall li.s{filter:none}
+.mark{position:fixed;left:8px;bottom:8px;font-size:12px;opacity:.7}.fl{position:fixed;right:10px;bottom:10px;display:flex;gap:6px}
+section{animation:f .3s}@keyframes f{from{opacity:0}}.js section{display:none}.js section.on,.js.find section{display:block}[hidden]{display:none!important}
+nav button{background:var(--tc);color:#fff;border:0;border-radius:20px;padding:6px 14px;opacity:.75}
+nav button.act{opacity:1;box-shadow:inset 0 -4px 0 #fde047}
+.card{background:linear-gradient(var(--s,transparent),var(--s,transparent)),var(--c);border-inline-start:5px solid var(--k)}
+.card h3,.card summary{color:var(--t);border-bottom:2px solid var(--k)}
+.en,.eg,.mm,.jk,.wr{border:2px solid var(--b);border-top-width:6px;background:linear-gradient(var(--f),var(--f)),var(--c)}
+.en{--b:#2563eb;--f:#2563eb1c}.eg{--b:#ea580c;--f:#ea580c1c}.mm{--b:#9333ea;--f:#9333ea1c}.jk{--b:#db2777;--f:#db27771c}.wr{--b:#ca8a04;--f:#eab30830}
+body{background:linear-gradient(160deg,#ede9fe,#e0f2fe,#fef3c7) fixed}html.dark body{background:var(--bg)}
+.card,.q,.box{border:2px solid var(--k,#6d28d9);border-top-width:6px;background:linear-gradient(var(--s,#6d28d924),var(--s,#6d28d924)),var(--c)}
+.card>h3,.card>summary,.q>summary,.box>b:first-child{display:block;background:var(--k,#6d28d9);color:#fff;border:0;border-radius:8px;padding:6px 12px;margin:0 0 8px}
+.en,.eg,.mm,.jk,.wr{border-color:var(--b);background:linear-gradient(var(--f),var(--f)),var(--c)}
+.en{--f:#2563eb33}.eg{--f:#ea580c33}.mm{--f:#9333ea33}.jk{--f:#db277733}.wr{--f:#eab30859}.ex2{--b:#0d9488;--f:#0d948838}
+.en>b:first-child,.eg>b:first-child,.mm>b:first-child{background:var(--b)}
+.card li,section>ul li{background:var(--c);border-inline-start:5px solid var(--k,#6d28d9);border-radius:8px;padding:6px 10px;margin:6px 0;list-style:none}.card ul,section>ul{padding:0}
+.q>button{border:2px solid var(--k,#6d28d9);background:var(--c)}.q .ex{background:#0d948830;border-radius:8px;padding:8px;margin-top:6px}
+.map{background:var(--c);border-radius:8px}input[type=checkbox]{width:18px;height:18px;accent-color:#16a34a}
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .ex{font-size:1rem;line-height:1.65;padding:12px 14px}
+}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header,button,.fl{display:none!important}.js section{display:block}.recall li{filter:none}.q button{display:block!important}}
+</style><style id='navfix'>
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel='icon' type='image/png' sizes='192x192' href='../icon-192.png'>
+<link rel='apple-touch-icon' href='../apple-touch-icon.png'>
+<link rel='manifest' href='../manifest.webmanifest'>
+<meta property='og:type' content='article'>
+<meta property='og:site_name' content='Easy Medicine'>
+<meta property='og:title' content='Thinking'>
+<meta property='og:description' content='Types of thinking, problem solving and creativity'>
+<meta property='og:url' content='https://mostafaelshazly052.github.io/easy-medicine/lectures/Thinking_Interactive.html'>
+<meta property='og:image' content='https://mostafaelshazly052.github.io/easy-medicine/og.png'>
+<meta property='og:image:width' content='1200'>
+<meta property='og:image:height' content='630'>
+<meta property='og:image:alt' content='Easy Medicine'>
+<meta name='twitter:card' content='summary_large_image'>
+<meta name='twitter:title' content='Thinking'>
+<meta name='twitter:description' content='Types of thinking, problem solving and creativity'>
+<meta name='twitter:image' content='https://mostafaelshazly052.github.io/easy-medicine/og.png'>
+<link rel='stylesheet' href='em-lecture.css?v=20261212e7'></head><body>
+<header><div class='bar'><input id='find' placeholder='Search'><button id='rc'>🙈 Recall mode</button><button id='th'>🌓</button><button id='pr'>🖨️</button></div><nav id='nav'></nav><div id='pg'></div></header>
+<main id='main'></main><div class='mark'>Mostafa Elshazly</div><div class='fl'><button id='pv'>‹ Prev</button><button id='nx'>Next ›</button></div>
+<script>
+(function(){
+// [title,color,english,masry,memoryAr,memoryEn,joke,[[cardTitle,[lines]]],extra]
+var S=[
+['Thinking: Definition & Concepts','#6d28d9','Thinking is silent mental processing. It uses concepts built from life experience and stored in memory.','التفكير إنك تشغّل الصورة والفكرة جوه دماغك من غير ما تنطقها. زي ما تتخيل طريقك للبيت قبل ما تتحرك. والمفاهيم دي بتتجمع من خبرتك وتتخزن في الذاكرة لحد ما تحتاجها.','تعريفين: معالجة داخلية، أو تمثيل ذهني.','Process / Represent','بتكلم نفسك في سرك؟ ده تفكير. بصوت عالي في المواصلات؟ ده موضوع تاني 😂',
+[['Prof. Mohammed Elmahdi · الخريطة الأصلية',['التفكير','الإدراك','الوعي','الانتباه','الوجدان','الذاكرة','السلوك','كلام','حركة']],
+['Definition',['It is the process of internal mental imagination and processing of thoughts without pronouncing them out.','Or: It is the ability to mentally represent objects and events (mental image), i.e. concept formation.']],
+['Concepts',['Thinking depends on the concepts that accumulate throughout our life experiences where we learn the characteristics and names of objects, and events, which are stored in the memory in order to be used in relevant situations.']]]],
+['Phases of concept formation','#0e7490','A child first lumps things together, then tells them apart, then grasps what they share.','الطفل في الأول أي حاجة بأربع رجلين عنده كلب. بعدين يفرّق بين الكلب والقطة والحصان. بعدين يفهم إنهم كلهم حيوانات أليفة.','الترتيب: عمّم، فرّق، جرّد.','G → D → A','العيل شاف حصان وقال هاو هاو.. ده لسه في مرحلة التعميم 😂',
+[['1- Generalization',['It occurs usually during the first three years of life, e.g. children may perceive all four legged animals as dogs.']],
+['2- Differentiation',['The individual is able to make distinction between different items , e.g. children begin to differentiate between dogs, cats, horses, etc.']],
+['3- Abstraction',['it is the ability to grasp the essentials of a whole, and the common properties between items belonging to the same group, e.g. children later grasp the fact that they are all pets.']]]],
+['Brain networks & neurochemistry','#b45309','The prefrontal cortex runs executive control. Other regions and neurotransmitters support and modulate it.','الـ prefrontal cortex هو المدير: فاكر الهدف ومتحكم في التصرف. وباقي المناطق موظفين معاه، والـ neurotransmitters بتظبط الأداء، بس مفيش واحد منهم مسؤول عن فكرة بعينها.','ظهر يخطط، وبطن يقيّم.','DLPFC = plan\nVMPFC = value','الـ DLPFC بيخطط للمذاكرة، والـ VMPFC شايف إن النوم قيمته أعلى 😂',
+[['Prefrontal cortex',['Executive control: keeping goals in mind and regulating action.']],
+['DLPFC',['Working memory','Planning','Cognitive flexibility','Dorsolateral prefrontal cortex: working memory, planning and cognitive flexibility.']],
+['VMPFC / OFC',['Value and reward','Social-emotional decisions','Ventromedial/orbitofrontal regions: value, reward and social-emotional decisions.']],
+['PFC NETWORKS',['Goal maintenance','Inhibitory control','Avoid treating these functions as isolated modules.']],
+['Other key networks',['Attention • memory • language • salience','Parietal regions contribute attention and spatial integration','temporal regions support semantic knowledge and memory','anterior cingulate helps monitor conflict and errors','hippocampal systems support episodic memory.']],
+['Neurochemistry of cognition',['Neurotransmitters modulate cognitive performance — they do not map one-to-one onto a single thought.','Dopamine: motivation, reward learning and flexibility.','Acetylcholine: attention and memory.','Noradrenaline: arousal and signal detection.','Glutamate/GABA: excitation-inhibition balance and plasticity.','Serotonin influences mood and aspects of cognitive control.']]]],
+['Types of thinking & controlled sequence','#be123c','Imaginative thinking drifts freely. Controlled thinking has a goal and moves through four stages.','السرحان وأحلام اليقظة تفكير من غير سايق ومبيتعبش. إنما حل المشكلة ليه بداية ونهاية: تفهمها، تجمع معلومات، تحل، تقيّم. زي تصليح عربية عطلانة.','أربع مراحل: حضّر، اجمع، حل، قيّم.','P → I → S → E','أحلام اليقظة مجانية: لا تركيز ولا تعب.. عشان كده الكل مشترك فيها 😂',
+[['Why is thinking important ?',[]],['Types of Thinking',['Immaginative (Autistic ) Thinking','Controled Thinking']],
+['Imaginative (autistic) thinking',['It is uncontrolled.','Sometimes unrealistic.','Not goal directed.','Does not need attention.','Does not cause mental exhaustion.','Examples: Day dreams , Imaginative play in children.']],
+['Controlled thinking',['It is controlled (has a starting point and an end).','Goal directed.','Could be either imaginative(creative) or logic.','Examples: All forms of creation as in story writing, poems, and various forms of arts.','In scientific innovations.','Problem solving.']],
+['Controled thinking occurs in a certain sequence · 1-preparation',['recognizing the problem, and defining the goals.']],
+['2-information gathering',['collection of data related to the problem.']],
+['3-solving state',['a) Use of different strategies for solving problems.','b) Putting the different and alternative solutions.','c) Elimination of the non-essential information and irrelevant solution.','d) Choosing the most appropriate solution.']],
+['4-evaluation state',['a) Assessment of results','b) Criticism','c) Feedback']]]],
+['Classification, strategies & obstacles','#15803d','Thinking can be subjective, objective, scientific or magical. Problems are solved with four strategies and blocked by four obstacle groups.','لو مفتاحك ضاع: تدور في كل ركن (algorithm)، أو في الأماكن المعتادة (heuristics)، أو تقسم البيت أوض (reduction)، أو تفتكر آخر مرة حصل كده (analogue).','استراتيجيات الحل: كله، تخمين ذكي، قسّم، شبّه.','A H R F','اللي بيقلب البيت كله على الريموت وهو في إيده: algorithm مع inattention 😂',
+[['Another classification of thinking',['Subjective thinking: which is directed by the person' needs, emotions and bias','Objective (realistic) thinking: which depends on objective realistic facts, usually neutral and unbiased.','Scientific thinking: which is objective, realistic, neutral and follows certain controlled rules.','Superstitious (magical) thinking: use unrealistic, magical concepts, and doesn't follow certain reasonable rules.']],
+['1- Algorithm: الخوارزمية -الشجرة',['it is systematic exploration and evaluation of all possible solutions one by one until the correct one is found.']],
+['2- Heuristics إرشادي',['putting common sense solutions that are closest to the best solution, and then act to modify and testing them in a trial and error fashion.']],
+['3- Reduction strategy اختزالي',['dividing the problem into small more manageable sub-problems.']],
+['4- Finding analogue: التناظر',['find a problem analogous to your problem and solve that.']],
+['Obstacles for effective problem solving',['Indefinite and ambiguous goal','Insufficient and irrelevant information','Use of incorrect strategies.','Some defects in the mental set as: Inattention, lack of motivation, lack of persistence, Failure of memory, Emotional factors.']],
+['Thinking together (Brain storming)',[]]]],
+['Psychopathology of thought','#1d4ed8','Assess thought form, content and possession separately.','اسأل تلات أسئلة: الكلام ماشي إزاي (form)؟ بيقول إيه (content)؟ وحاسس إن أفكاره ملكه ولا لأ (possession)؟','التقييم: شكل، محتوى، ملكية.','F C P','سألته الساعة كام، حكالك تاريخ الساعة من أيام الفراعنة وفي الآخر قالها: circumstantiality 😂',
+[['Psychopathology: assess the thought',['Separate form, content and possession/ownership.','FORM: Organization and flow','CONTENT: Beliefs and preoccupations','POSSESSION: Ownership / control']],
+['Disorders of thought form',['How does the thought flow and connect?','FLIGHT OF IDEAS: Rapid shifts; links remain understandable','LOOSENING: Weak logical connections','TANGENTIALITY: Does not return to the question','CIRCUMSTANTIALITY: Excessive detail; reaches the point']],
+['More thought-form abnormalities',['Observe speech carefully and in context.','BLOCKING: Abrupt interruption','PERSEVERATION: Inappropriate repetition','NEOLOGISM: Idiosyncratic new word','INCOHERENCE: Speech difficult to follow']],
+['Abnormalities of thought content',['What does the person believe, fear or repeatedly experience?','DELUSIONS: Fixed beliefs; assess context','OBSESSIONS: Intrusive, unwanted thoughts','OVERVALUE IDEAS: Dominant strongly held beliefs']],
+['Thought possession and agency',['Experiences of ownership or control may be disturbed.','INSERTION: Thoughts placed into the mind','WITHDRAWAL: Thoughts taken away','BROADCASTING: Thoughts accessible to others']]]]];
+// MCQ bank: [section,pairs] gives two directions per pair; [section,name,items,outsiders] gives EXCEPT questions
+var PG=[[1,'Generalization:Perceiving all four-legged animals as dogs, usually in the first three years;Differentiation:Telling apart different items such as dogs, cats and horses;Abstraction:Grasping the essentials of a whole and the common properties of a group;Preparation:Recognizing the problem and defining the goals;Information gathering:Collecting data related to the problem;Solving state:Using strategies and choosing the most appropriate solution;Evaluation state:Assessment of results, criticism and feedback'],
+[3,'Imaginative thinking:Uncontrolled, not goal directed, needs no attention;Controlled thinking:Goal directed, with a starting point and an end;Subjective thinking:Directed by needs, emotions and bias;Objective thinking:Depends on realistic facts, usually neutral and unbiased;Scientific thinking:Objective, neutral and follows certain controlled rules;Superstitious thinking:Uses magical concepts and no reasonable rules'],
+[4,'Algorithm:Systematic evaluation of all possible solutions one by one;Heuristics:Common sense solutions modified by trial and error;Reduction strategy:Dividing the problem into manageable sub-problems;Finding analogue:Solving a similar (analogous) problem'],
+[5,'Flight of ideas:Rapid shifts with understandable links;Loosening:Weak logical connections;Tangentiality:Does not return to the question;Circumstantiality:Excessive detail but reaches the point;Blocking:Abrupt interruption;Perseveration:Inappropriate repetition;Neologism:Idiosyncratic new word;Incoherence:Speech difficult to follow'],
+[5,'Delusions:Fixed beliefs, assessed in context;Obsessions:Intrusive, unwanted thoughts;Overvalued ideas:Dominant strongly held beliefs;Insertion:Thoughts placed into the mind;Withdrawal:Thoughts taken away;Broadcasting:Thoughts accessible to others'],
+[5,'Form:Organization and flow of thought;Content:Beliefs and preoccupations;Possession:Ownership and control of thoughts'],
+[2,'DLPFC:Working memory, planning and cognitive flexibility;VMPFC / OFC:Value, reward and social-emotional decisions;Parietal regions:Attention and spatial integration;Temporal regions:Semantic knowledge and memory;Anterior cingulate:Monitoring conflict and errors;Hippocampal systems:Supporting episodic memory'],
+[2,'Dopamine:Motivation, reward learning and flexibility;Acetylcholine:Attention and memory;Noradrenaline:Arousal and signal detection;Glutamate/GABA:Excitation-inhibition balance and plasticity;Serotonin:Mood and aspects of cognitive control']];
+var EX=[[3,'features of imaginative thinking','Uncontrolled|Sometimes unrealistic|Not goal directed|Needs no attention|No mental exhaustion','Goal directed|Has a starting point and an end|Follows certain controlled rules|Needs defined goals|Includes assessment of results|Includes feedback'],
+[3,'examples of controlled thinking','Story writing|Poems|Various forms of arts|Scientific innovations|Problem solving','Day dreams|Imaginative play in children'],
+[4,'defects in the mental set','Inattention|Lack of motivation|Lack of persistence|Failure of memory|Emotional factors','Indefinite goal|Ambiguous goal|Insufficient information|Irrelevant information|Incorrect strategies|Analogous problem'],
+[4,'obstacles to problem solving','Ambiguous goal|Insufficient information|Incorrect strategies|Defects in the mental set','Defining the goals|Collecting data|Feedback|Finding analogue|Dividing into sub-problems|Criticism'],
+[3,'parts of the solving state','Using different strategies|Putting alternative solutions|Eliminating irrelevant solutions|Choosing the most appropriate solution','Recognizing the problem|Defining the goals|Collection of data|Assessment of results|Criticism|Feedback'],
+[4,'problem-solving strategies','Algorithm|Heuristics|Reduction strategy|Finding analogue','Generalization|Differentiation|Abstraction|Blocking|Perseveration|Superstitious thinking'],
+[4,'types in the second classification','Subjective|Objective (realistic)|Scientific|Superstitious (magical)','Preparation|Abstraction|Heuristic|Algorithm|Evaluation|Generalization'],
+[5,'disorders of thought form','Flight of ideas|Loosening|Tangentiality|Circumstantiality|Blocking|Perseveration|Neologism|Incoherence','Delusions|Obsessions|Overvalued ideas|Insertion|Withdrawal|Broadcasting'],
+[2,'prefrontal functions in the notes','Working memory|Planning|Cognitive flexibility|Value and reward|Social-emotional decisions|Goal maintenance|Inhibitory control','Spatial integration|Semantic knowledge|Conflict monitoring|Episodic memory|Error monitoring|Signal detection'],
+[2,'neurotransmitters listed','Dopamine|Acetylcholine|Noradrenaline|Glutamate|GABA|Serotonin','Histamine|Glycine|Melatonin|Oxytocin|Endorphin|Substance P'],
+[0,'items in the opening thinking diagram','Perception|Consciousness|Attention|Affect|Memory|Behaviour|Speech|Movement','Neologism|Algorithm|Feedback|Abstraction|Blocking|Heuristics']];
+var Q=[],T={},AR={},SN=['صفات التفكير الخيالي', 'أمثلة التفكير الموجّه', 'عيوب الـ mental set', 'معوقات حل المشكلات', 'خطوات مرحلة الحل', 'استراتيجيات حل المشكلات', 'أنواع التقسيم التاني للتفكير', 'اضطرابات شكل التفكير', 'وظائف الـ prefrontal المذكورة', 'النواقل العصبية المذكورة', 'عناصر رسمة التفكير في أول المحاضرة'];
+'Generalization=التعميم: الطفل بيجمع الحاجات المتشابهة تحت اسم واحد، زي كل أربع رجلين كلب، وغالباً في أول تلات سنين\nDifferentiation=التمييز: بيبدأ يفرّق بين الحاجات، زي الكلب والقطة والحصان\nAbstraction=التجريد: بيفهم جوهر الحاجة والصفات المشتركة بين أفراد المجموعة\nPreparation=التحضير: تتعرف على المشكلة وتحدد الأهداف\nInformation gathering=جمع البيانات المتعلقة بالمشكلة\nSolving state=مرحلة الحل: استراتيجيات وبدائل، واستبعاد غير المهم، واختيار الأنسب\nEvaluation state=مرحلة التقييم: تقييم النتايج والنقد والـ feedback\nImaginative thinking=تفكير خيالي: من غير تحكم ولا هدف، ومش محتاج انتباه ولا بيتعب\nControlled thinking=تفكير موجّه: ليه بداية ونهاية وهدف\nSubjective thinking=تفكير ذاتي: بتوجهه احتياجات الشخص ومشاعره وتحيزه\nObjective thinking=تفكير موضوعي: معتمد على حقايق واقعية، وغالباً محايد\nScientific thinking=تفكير علمي: موضوعي ومحايد وماشي بقواعد منضبطة\nSuperstitious thinking=تفكير خرافي: مفاهيم سحرية من غير قواعد منطقية\nAlgorithm=تجرّب كل الحلول الممكنة واحد واحد بنظام لحد ما توصل للصح\nHeuristics=حلول منطقية قريبة من الأفضل، تعدلها وتختبرها بالمحاولة والخطأ\nReduction strategy=تقسم المشكلة لمشاكل أصغر\nFinding analogue=تدور على مشكلة شبيهة وتحلها\nFlight of ideas=تنقل سريع بين الأفكار والروابط لسه مفهومة\nLoosening=الروابط المنطقية بين الأفكار ضعيفة\nTangentiality=بيلف بعيد عن السؤال ومبيرجعش ليه\nCircumstantiality=تفاصيل زيادة بس في الآخر بيوصل للنقطة\nBlocking=توقف مفاجئ في تسلسل الكلام\nPerseveration=تكرار في غير محله\nNeologism=كلمة جديدة من اختراع الشخص\nIncoherence=كلام صعب تتابعه\nDelusions=اعتقادات ثابتة، ولازم تتقيّم في سياقها\nObsessions=أفكار متطفلة غير مرغوبة\nOvervalued ideas=اعتقادات قوية مسيطرة على الشخص\nInsertion=أفكار بتتحط في دماغه\nWithdrawal=أفكار بتتسحب من دماغه\nBroadcasting=أفكاره متاحة للناس التانية\nForm=الشكل: تنظيم الأفكار وتسلسلها\nContent=المحتوى: المعتقدات والانشغالات\nPossession=الملكية: الإحساس بإن أفكارك ملكك وتحت تحكمك\nDLPFC=الذاكرة العاملة والتخطيط والمرونة المعرفية\nVMPFC / OFC=القيمة والمكافأة والقرارات الاجتماعية العاطفية\nParietal regions=الانتباه والتكامل المكاني\nTemporal regions=المعرفة الدلالية والذاكرة\nAnterior cingulate=مراقبة التعارض والأخطاء\nHippocampal systems=دعم الذاكرة العرضية\nDopamine=الدافعية وتعلم المكافأة والمرونة\nAcetylcholine=الانتباه والذاكرة\nNoradrenaline=اليقظة ورصد الإشارات\nGlutamate/GABA=توازن الإثارة والتثبيط والـ plasticity\nSerotonin=المزاج وبعض جوانب التحكم المعرفي'.split('\n').forEach(function(l){l=l.split('=');AR[l[0]]=l[1]});
+function pick(a,n,k){return a.slice(n%a.length).concat(a.slice(0,n%a.length)).slice(0,k)}
+PG.forEach(function(g){var a=g[1].split(';').map(function(x){return x.split(':')});a.forEach(function(x,i){[0,1].forEach(function(side){
+var other=a.filter(function(y){return y!=x}).map(function(y){return y[side]}),o=pick(other,i+side,4),pad=PG[1][1].split(';');
+for(var k=0;o.length<4;k++)o.push(pad[k].split(':')[side]);
+Q.push([g[0],side?'Which best describes “'+x[0]+'”?':x[1]+'. This is:',x[side],o,'<bdi dir=\'ltr\'>'+x[0]+'</bdi>: '+ar(AR[x[0]]||'')]);T[x[1]]=x[0]})})});
+EX.forEach(function(e,n){var a=e[2].split('|');e[3].split('|').slice(0,6).forEach(function(w,i){Q.push([e[0],'All of the following are '+e[1]+' EXCEPT:',w,pick(a,i,4),'<bdi dir=\'ltr\'>'+w+'</bdi> مش من '+ar(SN[n])+(AR[w]?'، لأنه '+ar(AR[w]):'')+'. والقايمة الصح:<div dir=\'ltr\'>'+a.join(', ')+'</div>'])})});
+Q.sort(function(a,b){return a[0]-b[0]});
+var d=document,H=d.documentElement,cur=0,ans=0,score=0;
+function $(i){return d.getElementById(i)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
+function ar(s){return s.replace(/[A-Za-z][A-Za-z0-9_\-\/ ]*[A-Za-z0-9]|[A-Za-z]/g,'<bdi dir='ltr'>$&</bdi>')}
+function list(a){return a.length?'<ul><li dir='auto'>'+a.join('</li><li dir='auto'>')+'</li></ul>':''}
+function wrap(s,n){var o=[],l='';s.split(' ').forEach(function(w){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l+=(l?' ':'')+w});o.push(l);return o}
+function map(root,br){var W=260,x=0,h=80,o='';br.forEach(function(b){var y=60;wrap(b[0],28).forEach(function(l){o+='<text x=''+(x+12)+'' y=''+y+'' font-weight='700'>'+l+'</text>';y+=17});var top=y-8,last=top;b[1].forEach(function(p){y+=8;last=y-4;o+='<path d='M'+(x+12)+' '+last+'h8' stroke='#888'/>';wrap(p,30).forEach(function(l){o+='<text x=''+(x+25)+'' y=''+y+''>'+l+'</text>';y+=17})});o+='<path d='M'+(x+12)+' '+top+'V'+last+'' stroke='#888'/>';h=Math.max(h,y);x+=W});
+var w=Math.max(x,360);return '<div class='box'><div class='z'><button>−</button><button>100%</button><button>+</button></div><div class='map'><svg data-w=''+w+'' data-h=''+h+'' width=''+w+'' height=''+h+'' viewBox='0 0 '+w+' '+h+''><text x='12' y='25' font-size='17' font-weight='700'>'+root+'</text>'+o+'</svg></div></div>'}
+var names=['Overview'].concat(S.map(function(s){return s[0]}),['High-Yield','MCQ','Written','Flashcards']),P=[];
+P.push('<div class='hero'><h1>Thinking</h1><span class='badge'>by Mostafa Elshazly</span><p>6 sections · MCQ · Written · Flashcards</p><p><button id='go'>Start learning</button></p></div><p id='mem'></p>'+map('Thinking',S.map(function(s){return[s[0],s[7].map(function(c){return c[0]})]})));
+var cards=[];
+S.forEach(function(s,i){var h='<div style='--k:'+s[1]+''><h2>'+s[0]+'</h2>'+map(s[0],s[7])+'<div class='box'><b>Simple English</b><p>'+s[2]+'</p></div><div class='box ar'><b>بالمصري</b><p>'+ar(s[3])+'</p></div>';
+if(i==1)h+='<div class='box'>Generalization → Differentiation → Abstraction</div>';
+if(i==3)h+='<div class='box'>Preparation → Information gathering → Solving → Evaluation</div>';
+<style>
+:root{--bg:#f3f6fb;--c:#fff;--t:#172033}.dark svg text{filter:brightness(1.8)}.dark{--bg:#111827;--c:#1d2739;--t:#eef2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+header{position:sticky;top:0;z-index:5;background:var(--c);padding:6px;box-shadow:0 2px 8px #0002}
+nav,.bar,.map{display:flex;gap:6px;overflow-x:auto}nav button{white-space:nowrap}
+button,input{font:inherit;border:1px solid #8886;border-radius:8px;background:var(--c);color:var(--t);padding:4px 10px}input{min-width:90px;flex:1}
+#pg{height:4px;background:#7c3aed}main{max-width:900px;margin:auto;padding:12px 12px 100px}
+h2{background:var(--k);color:#fff;padding:10px 14px;border-radius:10px}
+.card,.box,.q{background:var(--c);border-radius:10px;padding:10px 14px;margin:10px 0;border-top:4px solid var(--k);break-inside:avoid}
+.ar{direction:rtl;text-align:right;font-size:1.1em;line-height:2}.map{display:block;direction:ltr}svg{display:block;fill:var(--t);font-size:13px}
+.hero{background:linear-gradient(135deg,#4c1d95,#0e7490);color:#fff;padding:28px 18px;border-radius:16px}.badge{background:#fde047;color:#111;padding:6px 14px;border-radius:20px;font-weight:700;display:inline-block}
+.q button{display:block;width:100%;text-align:left;margin:4px 0}.q .ok{background:#15803d!important;color:#fff}.q .no{background:#b91c1c!important;color:#fff}
+.recall li{filter:blur(5px);cursor:pointer}.recall li.s{filter:none}
+.mark{position:fixed;left:8px;bottom:8px;font-size:12px;opacity:.7}.fl{position:fixed;right:10px;bottom:10px;display:flex;gap:6px}
+section{animation:f .3s}@keyframes f{from{opacity:0}}.js section{display:none}.js section.on,.js.find section{display:block}[hidden]{display:none!important}
+nav button{background:var(--tc);color:#fff;border:0;border-radius:20px;padding:6px 14px;opacity:.75}
+nav button.act{opacity:1;box-shadow:inset 0 -4px 0 #fde047}
+.card{background:linear-gradient(var(--s,transparent),var(--s,transparent)),var(--c);border-inline-start:5px solid var(--k)}
+.card h3,.card summary{color:var(--t);border-bottom:2px solid var(--k)}
+.en,.eg,.mm,.jk,.wr{border:2px solid var(--b);border-top-width:6px;background:linear-gradient(var(--f),var(--f)),var(--c)}
+.en{--b:#2563eb;--f:#2563eb1c}.eg{--b:#ea580c;--f:#ea580c1c}.mm{--b:#9333ea;--f:#9333ea1c}.jk{--b:#db2777;--f:#db27771c}.wr{--b:#ca8a04;--f:#eab30830}
+body{background:linear-gradient(160deg,#ede9fe,#e0f2fe,#fef3c7) fixed}html.dark body{background:var(--bg)}
+.card,.q,.box{border:2px solid var(--k,#6d28d9);border-top-width:6px;background:linear-gradient(var(--s,#6d28d924),var(--s,#6d28d924)),var(--c)}
+.card>h3,.card>summary,.q>summary,.box>b:first-child{display:block;background:var(--k,#6d28d9);color:#fff;border:0;border-radius:8px;padding:6px 12px;margin:0 0 8px}
+.en,.eg,.mm,.jk,.wr{border-color:var(--b);background:linear-gradient(var(--f),var(--f)),var(--c)}
+.en{--f:#2563eb33}.eg{--f:#ea580c33}.mm{--f:#9333ea33}.jk{--f:#db277733}.wr{--f:#eab30859}.ex2{--b:#0d9488;--f:#0d948838}
+.en>b:first-child,.eg>b:first-child,.mm>b:first-child{background:var(--b)}
+.card li,section>ul li{background:var(--c);border-inline-start:5px solid var(--k,#6d28d9);border-radius:8px;padding:6px 10px;margin:6px 0;list-style:none}.card ul,section>ul{padding:0}
+.q>button{border:2px solid var(--k,#6d28d9);background:var(--c)}.q .ex{background:#0d948830;border-radius:8px;padding:8px;margin-top:6px}
+.map{background:var(--c);border-radius:8px}input[type=checkbox]{width:18px;height:18px;accent-color:#16a34a}
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .ex{font-size:1rem;line-height:1.65;padding:12px 14px}
+}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header,button,.fl{display:none!important}.js section{display:block}.recall li{filter:none}.q button{display:block!important}}
+</style><style id='navfix'>
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel='icon' type='image/png' sizes='192x192' href='../icon-192.png'>
+<link rel='apple-touch-icon' href='../apple-touch-icon.png'>
+<link rel='manifest' href='../manifest.webmanifest'>
+<meta property='og:type' content='article'>
+<meta property='og:site_name' content='Easy Medicine'>
+<meta property='og:title' content='Thinking'>
+<meta property='og:description' content='Types of thinking, problem solving and creativity'>
+<meta property='og:url' content='https://mostafaelshazly052.github.io/easy-medicine/lectures/Thinking_Interactive.html'>
+<meta property='og:image' content='https://mostafaelshazly052.github.io/easy-medicine/og.png'>
+<meta property='og:image:width' content='1200'>
+<meta property='og:image:height' content='630'>
+<meta property='og:image:alt' content='Easy Medicine'>
+<meta name='twitter:card' content='summary_large_image'>
+<meta name='twitter:title' content='Thinking'>
+<meta name='twitter:description' content='Types of thinking, problem solving and creativity'>
+<meta name='twitter:image' content='https://mostafaelshazly052.github.io/easy-medicine/og.png'>
+<link rel='stylesheet' href='em-lecture.css?v=20261212e7'></head><body>
+<header><div class='bar'><input id='find' placeholder='Search'><button id='rc'>🙈 Recall mode</button><button id='th'>🌓</button><button id='pr'>🖨️</button></div><nav id='nav'></nav><div id='pg'></div></header>
+<main id='main'></main><div class='mark'>Mostafa Elshazly</div><div class='fl'><button id='pv'>‹ Prev</button><button id='nx'>Next ›</button></div>
+<script>
+(function(){
+// [title,color,english,masry,memoryAr,memoryEn,joke,[[cardTitle,[lines]]],extra]
+var S=[
+['Thinking: Definition & Concepts','#6d28d9','Thinking is silent mental processing. It uses concepts built from life experience and stored in memory.','التفكير إنك تشغّل الصورة والفكرة جوه دماغك من غير ما تنطقها. زي ما تتخيل طريقك للبيت قبل ما تتحرك. والمفاهيم دي بتتجمع من خبرتك وتتخزن في الذاكرة لحد ما تحتاجها.','تعريفين: معالجة داخلية، أو تمثيل ذهني.','Process / Represent','بتكلم نفسك في سرك؟ ده تفكير. بصوت عالي في المواصلات؟ ده موضوع تاني 😂',
+[['Prof. Mohammed Elmahdi · الخريطة الأصلية',['التفكير','الإدراك','الوعي','الانتباه','الوجدان','الذاكرة','السلوك','كلام','حركة']],
+['Definition',['It is the process of internal mental imagination and processing of thoughts without pronouncing them out.','Or: It is the ability to mentally represent objects and events (mental image), i.e. concept formation.']],
+['Concepts',['Thinking depends on the concepts that accumulate throughout our life experiences where we learn the characteristics and names of objects, and events, which are stored in the memory in order to be used in relevant situations.']]]],
+['Phases of concept formation','#0e7490','A child first lumps things together, then tells them apart, then grasps what they share.','الطفل في الأول أي حاجة بأربع رجلين عنده كلب. بعدين يفرّق بين الكلب والقطة والحصان. بعدين يفهم إنهم كلهم حيوانات أليفة.','الترتيب: عمّم، فرّق، جرّد.','G → D → A','العيل شاف حصان وقال هاو هاو.. ده لسه في مرحلة التعميم 😂',
+[['1- Generalization',['It occurs usually during the first three years of life, e.g. children may perceive all four legged animals as dogs.']],
+['2- Differentiation',['The individual is able to make distinction between different items , e.g. children begin to differentiate between dogs, cats, horses, etc.']],
+['3- Abstraction',['it is the ability to grasp the essentials of a whole, and the common properties between items belonging to the same group, e.g. children later grasp the fact that they are all pets.']]]],
+['Brain networks & neurochemistry','#b45309','The prefrontal cortex runs executive control. Other regions and neurotransmitters support and modulate it.','الـ prefrontal cortex هو المدير: فاكر الهدف ومتحكم في التصرف. وباقي المناطق موظفين معاه، والـ neurotransmitters بتظبط الأداء، بس مفيش واحد منهم مسؤول عن فكرة بعينها.','ظهر يخطط، وبطن يقيّم.','DLPFC = plan\nVMPFC = value','الـ DLPFC بيخطط للمذاكرة، والـ VMPFC شايف إن النوم قيمته أعلى 😂',
+[['Prefrontal cortex',['Executive control: keeping goals in mind and regulating action.']],
+['DLPFC',['Working memory','Planning','Cognitive flexibility','Dorsolateral prefrontal cortex: working memory, planning and cognitive flexibility.']],
+['VMPFC / OFC',['Value and reward','Social-emotional decisions','Ventromedial/orbitofrontal regions: value, reward and social-emotional decisions.']],
+['PFC NETWORKS',['Goal maintenance','Inhibitory control','Avoid treating these functions as isolated modules.']],
+['Other key networks',['Attention • memory • language • salience','Parietal regions contribute attention and spatial integration','temporal regions support semantic knowledge and memory','anterior cingulate helps monitor conflict and errors','hippocampal systems support episodic memory.']],
+['Neurochemistry of cognition',['Neurotransmitters modulate cognitive performance — they do not map one-to-one onto a single thought.','Dopamine: motivation, reward learning and flexibility.','Acetylcholine: attention and memory.','Noradrenaline: arousal and signal detection.','Glutamate/GABA: excitation-inhibition balance and plasticity.','Serotonin influences mood and aspects of cognitive control.']]]],
+['Types of thinking & controlled sequence','#be123c','Imaginative thinking drifts freely. Controlled thinking has a goal and moves through four stages.','السرحان وأحلام اليقظة تفكير من غير سايق ومبيتعبش. إنما حل المشكلة ليه بداية ونهاية: تفهمها، تجمع معلومات، تحل، تقيّم. زي تصليح عربية عطلانة.','أربع مراحل: حضّر، اجمع، حل، قيّم.','P → I → S → E','أحلام اليقظة مجانية: لا تركيز ولا تعب.. عشان كده الكل مشترك فيها 😂',
+[['Why is thinking important ?',[]],['Types of Thinking',['Immaginative (Autistic ) Thinking','Controled Thinking']],
+['Imaginative (autistic) thinking',['It is uncontrolled.','Sometimes unrealistic.','Not goal directed.','Does not need attention.','Does not cause mental exhaustion.','Examples: Day dreams , Imaginative play in children.']],
+['Controlled thinking',['It is controlled (has a starting point and an end).','Goal directed.','Could be either imaginative(creative) or logic.','Examples: All forms of creation as in story writing, poems, and various forms of arts.','In scientific innovations.','Problem solving.']],
+['Controled thinking occurs in a certain sequence · 1-preparation',['recognizing the problem, and defining the goals.']],
+['2-information gathering',['collection of data related to the problem.']],
+['3-solving state',['a) Use of different strategies for solving problems.','b) Putting the different and alternative solutions.','c) Elimination of the non-essential information and irrelevant solution.','d) Choosing the most appropriate solution.']],
+['4-evaluation state',['a) Assessment of results','b) Criticism','c) Feedback']]]],
+['Classification, strategies & obstacles','#15803d','Thinking can be subjective, objective, scientific or magical. Problems are solved with four strategies and blocked by four obstacle groups.','لو مفتاحك ضاع: تدور في كل ركن (algorithm)، أو في الأماكن المعتادة (heuristics)، أو تقسم البيت أوض (reduction)، أو تفتكر آخر مرة حصل كده (analogue).','استراتيجيات الحل: كله، تخمين ذكي، قسّم، شبّه.','A H R F','اللي بيقلب البيت كله على الريموت وهو في إيده: algorithm مع inattention 😂',
+[['Another classification of thinking',['Subjective thinking: which is directed by the person' needs, emotions and bias','Objective (realistic) thinking: which depends on objective realistic facts, usually neutral and unbiased.','Scientific thinking: which is objective, realistic, neutral and follows certain controlled rules.','Superstitious (magical) thinking: use unrealistic, magical concepts, and doesn't follow certain reasonable rules.']],
+['1- Algorithm: الخوارزمية -الشجرة',['it is systematic exploration and evaluation of all possible solutions one by one until the correct one is found.']],
+['2- Heuristics إرشادي',['putting common sense solutions that are closest to the best solution, and then act to modify and testing them in a trial and error fashion.']],
+['3- Reduction strategy اختزالي',['dividing the problem into small more manageable sub-problems.']],
+['4- Finding analogue: التناظر',['find a problem analogous to your problem and solve that.']],
+['Obstacles for effective problem solving',['Indefinite and ambiguous goal','Insufficient and irrelevant information','Use of incorrect strategies.','Some defects in the mental set as: Inattention, lack of motivation, lack of persistence, Failure of memory, Emotional factors.']],
+['Thinking together (Brain storming)',[]]]],
+['Psychopathology of thought','#1d4ed8','Assess thought form, content and possession separately.','اسأل تلات أسئلة: الكلام ماشي إزاي (form)؟ بيقول إيه (content)؟ وحاسس إن أفكاره ملكه ولا لأ (possession)؟','التقييم: شكل، محتوى، ملكية.','F C P','سألته الساعة كام، حكالك تاريخ الساعة من أيام الفراعنة وفي الآخر قالها: circumstantiality 😂',
+[['Psychopathology: assess the thought',['Separate form, content and possession/ownership.','FORM: Organization and flow','CONTENT: Beliefs and preoccupations','POSSESSION: Ownership / control']],
+['Disorders of thought form',['How does the thought flow and connect?','FLIGHT OF IDEAS: Rapid shifts; links remain understandable','LOOSENING: Weak logical connections','TANGENTIALITY: Does not return to the question','CIRCUMSTANTIALITY: Excessive detail; reaches the point']],
+['More thought-form abnormalities',['Observe speech carefully and in context.','BLOCKING: Abrupt interruption','PERSEVERATION: Inappropriate repetition','NEOLOGISM: Idiosyncratic new word','INCOHERENCE: Speech difficult to follow']],
+['Abnormalities of thought content',['What does the person believe, fear or repeatedly experience?','DELUSIONS: Fixed beliefs; assess context','OBSESSIONS: Intrusive, unwanted thoughts','OVERVALUE IDEAS: Dominant strongly held beliefs']],
+['Thought possession and agency',['Experiences of ownership or control may be disturbed.','INSERTION: Thoughts placed into the mind','WITHDRAWAL: Thoughts taken away','BROADCASTING: Thoughts accessible to others']]]]];
+// MCQ bank: [section,pairs] gives two directions per pair; [section,name,items,outsiders] gives EXCEPT questions
+var PG=[[1,'Generalization:Perceiving all four-legged animals as dogs, usually in the first three years;Differentiation:Telling apart different items such as dogs, cats and horses;Abstraction:Grasping the essentials of a whole and the common properties of a group;Preparation:Recognizing the problem and defining the goals;Information gathering:Collecting data related to the problem;Solving state:Using strategies and choosing the most appropriate solution;Evaluation state:Assessment of results, criticism and feedback'],
+[3,'Imaginative thinking:Uncontrolled, not goal directed, needs no attention;Controlled thinking:Goal directed, with a starting point and an end;Subjective thinking:Directed by needs, emotions and bias;Objective thinking:Depends on realistic facts, usually neutral and unbiased;Scientific thinking:Objective, neutral and follows certain controlled rules;Superstitious thinking:Uses magical concepts and no reasonable rules'],
+[4,'Algorithm:Systematic evaluation of all possible solutions one by one;Heuristics:Common sense solutions modified by trial and error;Reduction strategy:Dividing the problem into manageable sub-problems;Finding analogue:Solving a similar (analogous) problem'],
+[5,'Flight of ideas:Rapid shifts with understandable links;Loosening:Weak logical connections;Tangentiality:Does not return to the question;Circumstantiality:Excessive detail but reaches the point;Blocking:Abrupt interruption;Perseveration:Inappropriate repetition;Neologism:Idiosyncratic new word;Incoherence:Speech difficult to follow'],
+[5,'Delusions:Fixed beliefs, assessed in context;Obsessions:Intrusive, unwanted thoughts;Overvalued ideas:Dominant strongly held beliefs;Insertion:Thoughts placed into the mind;Withdrawal:Thoughts taken away;Broadcasting:Thoughts accessible to others'],
+[5,'Form:Organization and flow of thought;Content:Beliefs and preoccupations;Possession:Ownership and control of thoughts'],
+[2,'DLPFC:Working memory, planning and cognitive flexibility;VMPFC / OFC:Value, reward and social-emotional decisions;Parietal regions:Attention and spatial integration;Temporal regions:Semantic knowledge and memory;Anterior cingulate:Monitoring conflict and errors;Hippocampal systems:Supporting episodic memory'],
+[2,'Dopamine:Motivation, reward learning and flexibility;Acetylcholine:Attention and memory;Noradrenaline:Arousal and signal detection;Glutamate/GABA:Excitation-inhibition balance and plasticity;Serotonin:Mood and aspects of cognitive control']];
+var EX=[[3,'features of imaginative thinking','Uncontrolled|Sometimes unrealistic|Not goal directed|Needs no attention|No mental exhaustion','Goal directed|Has a starting point and an end|Follows certain controlled rules|Needs defined goals|Includes assessment of results|Includes feedback'],
+[3,'examples of controlled thinking','Story writing|Poems|Various forms of arts|Scientific innovations|Problem solving','Day dreams|Imaginative play in children'],
+[4,'defects in the mental set','Inattention|Lack of motivation|Lack of persistence|Failure of memory|Emotional factors','Indefinite goal|Ambiguous goal|Insufficient information|Irrelevant information|Incorrect strategies|Analogous problem'],
+[4,'obstacles to problem solving','Ambiguous goal|Insufficient information|Incorrect strategies|Defects in the mental set','Defining the goals|Collecting data|Feedback|Finding analogue|Dividing into sub-problems|Criticism'],
+[3,'parts of the solving state','Using different strategies|Putting alternative solutions|Eliminating irrelevant solutions|Choosing the most appropriate solution','Recognizing the problem|Defining the goals|Collection of data|Assessment of results|Criticism|Feedback'],
+[4,'problem-solving strategies','Algorithm|Heuristics|Reduction strategy|Finding analogue','Generalization|Differentiation|Abstraction|Blocking|Perseveration|Superstitious thinking'],
+[4,'types in the second classification','Subjective|Objective (realistic)|Scientific|Superstitious (magical)','Preparation|Abstraction|Heuristic|Algorithm|Evaluation|Generalization'],
+[5,'disorders of thought form','Flight of ideas|Loosening|Tangentiality|Circumstantiality|Blocking|Perseveration|Neologism|Incoherence','Delusions|Obsessions|Overvalued ideas|Insertion|Withdrawal|Broadcasting'],
+[2,'prefrontal functions in the notes','Working memory|Planning|Cognitive flexibility|Value and reward|Social-emotional decisions|Goal maintenance|Inhibitory control','Spatial integration|Semantic knowledge|Conflict monitoring|Episodic memory|Error monitoring|Signal detection'],
+[2,'neurotransmitters listed','Dopamine|Acetylcholine|Noradrenaline|Glutamate|GABA|Serotonin','Histamine|Glycine|Melatonin|Oxytocin|Endorphin|Substance P'],
+[0,'items in the opening thinking diagram','Perception|Consciousness|Attention|Affect|Memory|Behaviour|Speech|Movement','Neologism|Algorithm|Feedback|Abstraction|Blocking|Heuristics']];
+var Q=[],T={},AR={},SN=['صفات التفكير الخيالي', 'أمثلة التفكير الموجّه', 'عيوب الـ mental set', 'معوقات حل المشكلات', 'خطوات مرحلة الحل', 'استراتيجيات حل المشكلات', 'أنواع التقسيم التاني للتفكير', 'اضطرابات شكل التفكير', 'وظائف الـ prefrontal المذكورة', 'النواقل العصبية المذكورة', 'عناصر رسمة التفكير في أول المحاضرة'];
+'Generalization=التعميم: الطفل بيجمع الحاجات المتشابهة تحت اسم واحد، زي كل أربع رجلين كلب، وغالباً في أول تلات سنين\nDifferentiation=التمييز: بيبدأ يفرّق بين الحاجات، زي الكلب والقطة والحصان\nAbstraction=التجريد: بيفهم جوهر الحاجة والصفات المشتركة بين أفراد المجموعة\nPreparation=التحضير: تتعرف على المشكلة وتحدد الأهداف\nInformation gathering=جمع البيانات المتعلقة بالمشكلة\nSolving state=مرحلة الحل: استراتيجيات وبدائل، واستبعاد غير المهم، واختيار الأنسب\nEvaluation state=مرحلة التقييم: تقييم النتايج والنقد والـ feedback\nImaginative thinking=تفكير خيالي: من غير تحكم ولا هدف، ومش محتاج انتباه ولا بيتعب\nControlled thinking=تفكير موجّه: ليه بداية ونهاية وهدف\nSubjective thinking=تفكير ذاتي: بتوجهه احتياجات الشخص ومشاعره وتحيزه\nObjective thinking=تفكير موضوعي: معتمد على حقايق واقعية، وغالباً محايد\nScientific thinking=تفكير علمي: موضوعي ومحايد وماشي بقواعد منضبطة\nSuperstitious thinking=تفكير خرافي: مفاهيم سحرية من غير قواعد منطقية\nAlgorithm=تجرّب كل الحلول الممكنة واحد واحد بنظام لحد ما توصل للصح\nHeuristics=حلول منطقية قريبة من الأفضل، تعدلها وتختبرها بالمحاولة والخطأ\nReduction strategy=تقسم المشكلة لمشاكل أصغر\nFinding analogue=تدور على مشكلة شبيهة وتحلها\nFlight of ideas=تنقل سريع بين الأفكار والروابط لسه مفهومة\nLoosening=الروابط المنطقية بين الأفكار ضعيفة\nTangentiality=بيلف بعيد عن السؤال ومبيرجعش ليه\nCircumstantiality=تفاصيل زيادة بس في الآخر بيوصل للنقطة\nBlocking=توقف مفاجئ في تسلسل الكلام\nPerseveration=تكرار في غير محله\nNeologism=كلمة جديدة من اختراع الشخص\nIncoherence=كلام صعب تتابعه\nDelusions=اعتقادات ثابتة، ولازم تتقيّم في سياقها\nObsessions=أفكار متطفلة غير مرغوبة\nOvervalued ideas=اعتقادات قوية مسيطرة على الشخص\nInsertion=أفكار بتتحط في دماغه\nWithdrawal=أفكار بتتسحب من دماغه\nBroadcasting=أفكاره متاحة للناس التانية\nForm=الشكل: تنظيم الأفكار وتسلسلها\nContent=المحتوى: المعتقدات والانشغالات\nPossession=الملكية: الإحساس بإن أفكارك ملكك وتحت تحكمك\nDLPFC=الذاكرة العاملة والتخطيط والمرونة المعرفية\nVMPFC / OFC=القيمة والمكافأة والقرارات الاجتماعية العاطفية\nParietal regions=الانتباه والتكامل المكاني\nTemporal regions=المعرفة الدلالية والذاكرة\nAnterior cingulate=مراقبة التعارض والأخطاء\nHippocampal systems=دعم الذاكرة العرضية\nDopamine=الدافعية وتعلم المكافأة والمرونة\nAcetylcholine=الانتباه والذاكرة\nNoradrenaline=اليقظة ورصد الإشارات\nGlutamate/GABA=توازن الإثارة والتثبيط والـ plasticity\nSerotonin=المزاج وبعض جوانب التحكم المعرفي'.split('\n').forEach(function(l){l=l.split('=');AR[l[0]]=l[1]});
+function pick(a,n,k){return a.slice(n%a.length).concat(a.slice(0,n%a.length)).slice(0,k)}
+PG.forEach(function(g){var a=g[1].split(';').map(function(x){return x.split(':')});a.forEach(function(x,i){[0,1].forEach(function(side){
+var other=a.filter(function(y){return y!=x}).map(function(y){return y[side]}),o=pick(other,i+side,4),pad=PG[1][1].split(';');
+for(var k=0;o.length<4;k++)o.push(pad[k].split(':')[side]);
+Q.push([g[0],side?'Which best describes “'+x[0]+'”?':x[1]+'. This is:',x[side],o,'<bdi dir=\'ltr\'>'+x[0]+'</bdi>: '+ar(AR[x[0]]||'')]);T[x[1]]=x[0]})})});
+EX.forEach(function(e,n){var a=e[2].split('|');e[3].split('|').slice(0,6).forEach(function(w,i){Q.push([e[0],'All of the following are '+e[1]+' EXCEPT:',w,pick(a,i,4),'<bdi dir=\'ltr\'>'+w+'</bdi> مش من '+ar(SN[n])+(AR[w]?'، لأنه '+ar(AR[w]):'')+'. والقايمة الصح:<div dir=\'ltr\'>'+a.join(', ')+'</div>'])})});
+Q.sort(function(a,b){return a[0]-b[0]});
+var d=document,H=d.documentElement,cur=0,ans=0,score=0;
+function $(i){return d.getElementById(i)}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}return null}
+function ar(s){return s.replace(/[A-Za-z][A-Za-z0-9_\-\/ ]*[A-Za-z0-9]|[A-Za-z]/g,'<bdi dir='ltr'>$&</bdi>')}
+function list(a){return a.length?'<ul><li dir='auto'>'+a.join('</li><li dir='auto'>')+'</li></ul>':''}
+function wrap(s,n){var o=[],l='';s.split(' ').forEach(function(w){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l+=(l?' ':'')+w});o.push(l);return o}
+function map(root,br){var W=260,x=0,h=80,o='';br.forEach(function(b){var y=60;wrap(b[0],28).forEach(function(l){o+='<text x=''+(x+12)+'' y=''+y+'' font-weight='700'>'+l+'</text>';y+=17});var top=y-8,last=top;b[1].forEach(function(p){y+=8;last=y-4;o+='<path d='M'+(x+12)+' '+last+'h8' stroke='#888'/>';wrap(p,30).forEach(function(l){o+='<text x=''+(x+25)+'' y=''+y+''>'+l+'</text>';y+=17})});o+='<path d='M'+(x+12)+' '+top+'V'+last+'' stroke='#888'/>';h=Math.max(h,y);x+=W});
+var w=Math.max(x,360);return '<div class='box'><div class='z'><button>−</button><button>100%</button><button>+</button></div><div class='map'><svg data-w=''+w+'' data-h=''+h+'' width=''+w+'' height=''+h+'' viewBox='0 0 '+w+' '+h+''><text x='12' y='25' font-size='17' font-weight='700'>'+root+'</text>'+o+'</svg></div></div>'}
+var names=['Overview'].concat(S.map(function(s){return s[0]}),['High-Yield','MCQ','Written','Flashcards']),P=[];
+P.push('<div class='hero'><h1>Thinking</h1><span class='badge'>by Mostafa Elshazly</span><p>6 sections · MCQ · Written · Flashcards</p><p><button id='go'>Start learning</button></p></div><p id='mem'></p>'+map('Thinking',S.map(function(s){return[s[0],s[7].map(function(c){return c[0]})]})));
+var cards=[];
+S.forEach(function(s,i){var h='<div style='--k:'+s[1]+''><h2>'+s[0]+'</h2>'+map(s[0],s[7])+'<div class='box'><b>Simple English</b><p>'+s[2]+'</p></div><div class='box ar'><b>بالمصري</b><p>'+ar(s[3])+'</p></div>';
+if(i==1)h+='<div class='box'>Generalization → Differentiation → Abstraction</div>';
+if(i==3)h+='<div class='box'>Preparation → Information gathering → Solving → Evaluation</div>';
+s[7].forEach(function(c){h+='<div class='card'><h3 dir='auto'>'+c[0]+'</h3>'+list(c[1])+'</div>';if(c[1].length)cards.push([c[0],list(c[1])])});
+h+='<div class='box ar'>🧠 <b><bdi dir='ltr'>Memory Aid (Extra Information)</bdi></b><div>'+ar(s[4])+'</div><div dir='ltr' style='white-space:pre-line'>'+s[5]+'</div></div><div class='box ar'>'+ar(s[6])+'</div>';
+if(i==2)h+='<div class='box ar'>Extra Information · Clinical correlation<div>'+ar('إصابة الـ prefrontal cortex ممكن تظهر في صورة ضعف تخطيط أو تحكم في الاندفاع.')+'</div></div><div class='box ar'>الدوبامين بيقولك المكافأة حلوة.. فتفتح الموبايل بدل الكتاب 😂</div>';
+if(i==0)h+='<div class='box ar'>قالك فكر قبل ما تتكلم.. فسكت من ساعتها 😂</div>';
+if(i==5)h+='<div class='box ar'>واحد وقف في نص الجملة ونسي كان بيقول إيه: blocking.. أو سمع حد بيقول 'الأكل جاهز' 😂</div>';
+if(i==3)h+='<div class='box ar'>⚠️ تنبيه: مكتوب في الملف<div dir='ltr'>Immaginative / Controled</div>والمقصود غالباً<div dir='ltr'>Imaginative / Controlled</div></div>';
+if(i==4)h+='<div class='box ar'>⚠️ تنبيه: مكتوب في الملف<div dir='ltr'>person\' needs</div>والمقصود غالباً<div dir='ltr'>person\'s needs</div></div>';
+if(i==5)h+='<div class='box ar'>⚠️ تنبيه: مكتوب في الملف<div dir='ltr'>OVERVALUE IDEAS</div>والمصطلح المعتاد<div dir='ltr'>Overvalued ideas</div></div>';
+P.push(h+'<label class='box ar' style='display:block'><input type='checkbox' data-s=''+i+''> ✅ حفظت القسم ده</label></div>')});
+P.push('<h2 style='--k:#334155'>High-Yield Summary</h2>'+list(['Thinking = internal mental processing without pronouncing; concept formation','Generalization (first 3 years) → Differentiation → Abstraction','DLPFC: working memory, planning, flexibility; VMPFC/OFC: value, reward, social-emotional','Imaginative: uncontrolled, no attention or exhaustion. Controlled: goal directed','Preparation → Information gathering → Solving → Evaluation','Algorithm, Heuristics, Reduction, Analogue','Thought: form, content, possession','Circumstantiality reaches the point; tangentiality does not return']));
+var m='<h2 style='--k:#334155'>MCQ</h2><div class='box' style='position:sticky;top:110px'><span id='sc'></span> <button id='res'>Show result</button> <button id='rs'>Reset</button><div id='rm'></div></div>';
 Q.forEach(function(x,n){var o=x[3].slice(),k;o.splice(n%5,0,x[2]);
-m+='<div class="q" data-a="'+n%5+'"><b>'+(n+1)+'. '+x[1]+'</b>';for(k=0;k<5;k++)m+='<button data-i="'+k+'" dir="auto">'+"ABCDE"[k]+'. '+o[k]+'</button>';
-m+='<div class="ex ar" hidden>الإجابة الصحيحة:<div dir="ltr">'+"ABCDE"[n%5]+'. '+x[2]+'</div>'+x[4]+'</div></div>'});P.push(m);
-P.push('<h2 style="--k:#334155">Written Questions</h2>'+[2,3,4,7,8,9,11,13,14,18,22,23,27].map(function(i){var c=cards[i];return c?'<details class="q"><summary>Write short notes on: '+c[0]+' (Show model answer)</summary>'+c[1]+'</details>':''}).join(""));
-P.push('<h2 style="--k:#334155">Flashcards</h2>'+cards.slice(1,20).map(function(c){return'<details class="card"><summary>'+c[0]+'</summary>'+c[1]+'</details>'}).join("")+'<h3>Checklist</h3>'+cards.map(function(c){return'<label style="display:block"><input type="checkbox"> '+c[0]+'</label>'}).join(""));
-$("main").innerHTML=P.map(function(p){return'<section>'+p+'</section>'}).join("")+'<footer>by Mostafa Elshazly</footer>';
-var secs=d.getElementsByTagName("section");
-S.forEach(function(x,i){secs[i+1].firstChild.style.setProperty("--s",x[1]+"14")});
-[].forEach.call(d.querySelectorAll(".box"),function(b){var t=b.textContent,c=t.indexOf("Simple English")==0?"en":t.indexOf("بالمصري")==0?"eg":t.indexOf("🧠")==0?"mm":t.indexOf("😂")>-1?"jk":t.indexOf("⚠")==0?"wr":"";if(c)b.classList.add(c)});
-$("nav").innerHTML=names.map(function(n,i){return'<button data-t="'+i+'">'+n+'</button>'}).join("");
-var TC=["#334155"].concat(S.map(function(x){return x[1]}),["#a16207","#0f766e","#9d174d","#4338ca"]);
-[].forEach.call($("nav").children,function(b,j){b.style.setProperty("--tc",TC[j])});
-function show(i){cur=Math.max(0,Math.min(names.length-1,i));[].forEach.call(secs,function(s,j){s.className=j==cur?"on":""});$("pg").style.width=(cur+1)/names.length*100+"%";[].forEach.call($("nav").children,function(b,j){b.classList.toggle("act",j==cur)});window.scrollTo(0,0)}
-function mem(){var n=0;S.forEach(function(s,i){var v=store("em-think-m"+i)=="1";if(v)n++;d.querySelector('[data-s="'+i+'"]').checked=v;$("nav").children[i+1].textContent=(v?"✓ ":"")+s[0]});$("mem").textContent="Memorized "+n+" / "+S.length}
-function sc(){$("sc").textContent="Answered "+ans+" / "+Q.length+" · Score "+score}
-function zoom(svg,z){z=Math.max(40,Math.min(300,z));svg.setAttribute("data-z",z);svg.setAttribute("width",svg.getAttribute("data-w")*z/100);svg.setAttribute("height",svg.getAttribute("data-h")*z/100);svg.parentNode.previousSibling.children[1].textContent=z+"%"}
-d.addEventListener("click",function(e){var t=e.target,p=t.parentNode;
-if(t.hasAttribute("data-t"))show(+t.getAttribute("data-t"));
-if(p.className=="z"){var s=p.nextSibling.firstChild,i=[].indexOf.call(p.children,t);zoom(s,i==1?100:(+s.getAttribute("data-z")||100)+(i?25:-25))}
-if(t.tagName=="LI")t.classList.toggle("s");
-if(t.hasAttribute("data-i")&&!p.done){p.done=1;ans++;var a=+p.getAttribute("data-a"),b=p.getElementsByTagName("button");b[a].className="ok";if(+t.getAttribute("data-i")==a)score++;else{t.className="no";var v=t.textContent.slice(3),k=T[v]||(AR[v]?v:v+" thinking");if(AR[k])p.lastChild.insertAdjacentHTML("beforeend",'<div class="you">❌ اختيارك <bdi dir="ltr">'+k+'</bdi> معناه: '+ar(AR[k])+'</div>')}p.lastChild.hidden=false;sc()}});
-d.addEventListener("change",function(e){var i=e.target.getAttribute("data-s");if(i!==null){store("em-think-m"+i,e.target.checked?"1":"0");mem()}});
-d.addEventListener("wheel",function(e){var m=e.target.closest&&e.target.closest(".map");if(m&&e.ctrlKey){e.preventDefault();zoom(m.firstChild,(+m.firstChild.getAttribute("data-z")||100)+(e.deltaY<0?25:-25))}},{passive:false});
-d.addEventListener("keydown",function(e){if(e.target.tagName!="INPUT"){if(e.key=="ArrowRight")show(cur+1);if(e.key=="ArrowLeft")show(cur-1)}});
-$("find").oninput=function(){var v=this.value.toLowerCase();H.classList.toggle("find",!!v);[].forEach.call(d.querySelectorAll("section .card,section .box,section .q,section li"),function(el){el.hidden=!!v&&el.textContent.toLowerCase().indexOf(v)<0})};
-$("go").onclick=$("nx").onclick=function(){show(cur+1)};$("pv").onclick=function(){show(cur-1)};
-$("rc").onclick=function(){d.body.classList.toggle("recall")};
-$("th").onclick=function(){store("em-think-dark",H.classList.toggle("dark")?"1":"0")};if(store("em-think-dark")=="1")H.classList.add("dark");
-$("pr").onclick=function(){window.print()};
-window.onbeforeprint=function(){[].forEach.call(d.querySelectorAll("details"),function(x){x.open=true});[].forEach.call(d.querySelectorAll(".ex"),function(x){x.hidden=false})};
-$("res").onclick=function(){var p=Math.round(score/Q.length*100);$("rm").textContent=score+" / "+Q.length+" = "+p+"% · "+(p>=80?"ممتاز يا بطل":"كمّل، إنت قربت")};
-$("rs").onclick=function(){ans=score=0;[].forEach.call(d.querySelectorAll("div.q"),function(q){q.done=0;q.lastChild.hidden=true;var u=q.querySelector(".you");if(u)u.parentNode.removeChild(u);[].forEach.call(q.getElementsByTagName("button"),function(b){b.className=""})});$("rm").textContent="";sc()};
-var PL=["#6d28d9","#0e7490","#b45309","#be123c","#15803d","#1d4ed8"];
-function paint(el,c){el.style.setProperty("--k",c);el.style.setProperty("--s",c+"26")}
+m+='<div class='q' data-a=''+n%5+''><b>'+(n+1)+'. '+x[1]+'</b>';for(k=0;k<5;k++)m+='<button data-i=''+k+'' dir='auto'>'+'ABCDE'[k]+'. '+o[k]+'</button>';
+m+='<div class='ex ar' hidden>الإجابة الصحيحة:<div dir='ltr'>'+'ABCDE'[n%5]+'. '+x[2]+'</div>'+x[4]+'</div></div>'});P.push(m);
+P.push('<h2 style='--k:#334155'>Written Questions</h2>'+[2,3,4,7,8,9,11,13,14,18,22,23,27].map(function(i){var c=cards[i];return c?'<details class='q'><summary>Write short notes on: '+c[0]+' (Show model answer)</summary>'+c[1]+'</details>':''}).join(''));
+P.push('<h2 style='--k:#334155'>Flashcards</h2>'+cards.slice(1,20).map(function(c){return'<details class='card'><summary>'+c[0]+'</summary>'+c[1]+'</details>'}).join('')+'<h3>Checklist</h3>'+cards.map(function(c){return'<label style='display:block'><input type='checkbox'> '+c[0]+'</label>'}).join(''));
+$('main').innerHTML=P.map(function(p){return'<section>'+p+'</section>'}).join('')+'<footer>by Mostafa Elshazly</footer>';
+var secs=d.getElementsByTagName('section');
+S.forEach(function(x,i){secs[i+1].firstChild.style.setProperty('--s',x[1]+'14')});
+[].forEach.call(d.querySelectorAll('.box'),function(b){var t=b.textContent,c=t.indexOf('Simple English')==0?'en':t.indexOf('بالمصري')==0?'eg':t.indexOf('🧠')==0?'mm':t.indexOf('😂')>-1?'jk':t.indexOf('⚠')==0?'wr':'';if(c)b.classList.add(c)});
+$('nav').innerHTML=names.map(function(n,i){return'<button data-t=''+i+''>'+n+'</button>'}).join('');
+var TC=['#334155'].concat(S.map(function(x){return x[1]}),['#a16207','#0f766e','#9d174d','#4338ca']);
+[].forEach.call($('nav').children,function(b,j){b.style.setProperty('--tc',TC[j])});
+function show(i){cur=Math.max(0,Math.min(names.length-1,i));[].forEach.call(secs,function(s,j){s.className=j==cur?'on':''});$('pg').style.width=(cur+1)/names.length*100+'%';[].forEach.call($('nav').children,function(b,j){b.classList.toggle('act',j==cur)});window.scrollTo(0,0)}
+function mem(){var n=0;S.forEach(function(s,i){var v=store('em-think-m'+i)=='1';if(v)n++;d.querySelector('[data-s=''+i+'']').checked=v;$('nav').children[i+1].textContent=(v?'✓ ':'')+s[0]});$('mem').textContent='Memorized '+n+' / '+S.length}
+function sc(){$('sc').textContent='Answered '+ans+' / '+Q.length+' · Score '+score}
+function zoom(svg,z){z=Math.max(40,Math.min(300,z));svg.setAttribute('data-z',z);svg.setAttribute('width',svg.getAttribute('data-w')*z/100);svg.setAttribute('height',svg.getAttribute('data-h')*z/100);svg.parentNode.previousSibling.children[1].textContent=z+'%'}
+d.addEventListener('click',function(e){var t=e.target,p=t.parentNode;
+if(t.hasAttribute('data-t'))show(+t.getAttribute('data-t'));
+if(p.className=='z'){var s=p.nextSibling.firstChild,i=[].indexOf.call(p.children,t);zoom(s,i==1?100:(+s.getAttribute('data-z')||100)+(i?25:-25))}
+if(t.tagName=='LI')t.classList.toggle('s');
+if(t.hasAttribute('data-i')&&!p.done){p.done=1;ans++;var a=+p.getAttribute('data-a'),b=p.getElementsByTagName('button');b[a].className='ok';if(+t.getAttribute('data-i')==a)score++;else{t.className='no';var v=t.textContent.slice(3),k=T[v]||(AR[v]?v:v+' thinking');if(AR[k])p.lastChild.insertAdjacentHTML('beforeend','<div class='you'>❌ اختيارك <bdi dir='ltr'>'+k+'</bdi> معناه: '+ar(AR[k])+'</div>')}p.lastChild.hidden=false;sc()}});
+d.addEventListener('change',function(e){var i=e.target.getAttribute('data-s');if(i!==null){store('em-think-m'+i,e.target.checked?'1':'0');mem()}});
+d.addEventListener('wheel',function(e){var m=e.target.closest&&e.target.closest('.map');if(m&&e.ctrlKey){e.preventDefault();zoom(m.firstChild,(+m.firstChild.getAttribute('data-z')||100)+(e.deltaY<0?25:-25))}},{passive:false});
+d.addEventListener('keydown',function(e){if(e.target.tagName!='INPUT'){if(e.key=='ArrowRight')show(cur+1);if(e.key=='ArrowLeft')show(cur-1)}});
+$('find').oninput=function(){var v=this.value.toLowerCase();H.classList.toggle('find',!!v);[].forEach.call(d.querySelectorAll('section .card,section .box,section .q,section li'),function(el){el.hidden=!!v&&el.textContent.toLowerCase().indexOf(v)<0})};
+$('go').onclick=$('nx').onclick=function(){show(cur+1)};$('pv').onclick=function(){show(cur-1)};
+$('rc').onclick=function(){d.body.classList.toggle('recall')};
+$('th').onclick=function(){store('em-think-dark',H.classList.toggle('dark')?'1':'0')};if(store('em-think-dark')=='1')H.classList.add('dark');
+$('pr').onclick=function(){window.print()};
+window.onbeforeprint=function(){[].forEach.call(d.querySelectorAll('details'),function(x){x.open=true});[].forEach.call(d.querySelectorAll('.ex'),function(x){x.hidden=false})};
+$('res').onclick=function(){var p=Math.round(score/Q.length*100);$('rm').textContent=score+' / '+Q.length+' = '+p+'% · '+(p>=80?'ممتاز يا بطل':'كمّل، إنت قربت')};
+$('rs').onclick=function(){ans=score=0;[].forEach.call(d.querySelectorAll('div.q'),function(q){q.done=0;q.lastChild.hidden=true;var u=q.querySelector('.you');if(u)u.parentNode.removeChild(u);[].forEach.call(q.getElementsByTagName('button'),function(b){b.className=''})});$('rm').textContent='';sc()};
+var PL=['#6d28d9','#0e7490','#b45309','#be123c','#15803d','#1d4ed8'];
+function paint(el,c){el.style.setProperty('--k',c);el.style.setProperty('--s',c+'26')}
 [].forEach.call(secs,function(sec,i){var own=i>0&&i<=S.length?S[i-1][1]:null;
-[].forEach.call(sec.querySelectorAll(".card,.q,.box,li"),function(el,j){paint(el,own||PL[j%6])});
-[].forEach.call(sec.querySelectorAll('svg text[font-weight="700"]'),function(t,j){t.style.fill=PL[j%6]})});
-[].forEach.call(d.querySelectorAll(".box"),function(b){if(b.textContent.indexOf("Extra Information · Clinical")==0)b.classList.add("ex2")});
-[].forEach.call(d.querySelectorAll("button.q,div.q>button"),function(b){b.style.background=""});
-mem();sc();show(0);H.classList.add("js");
+[].forEach.call(sec.querySelectorAll('.card,.q,.box,li'),function(el,j){paint(el,own||PL[j%6])});
+[].forEach.call(sec.querySelectorAll('svg text[font-weight='700']'),function(t,j){t.style.fill=PL[j%6]})});
+[].forEach.call(d.querySelectorAll('.box'),function(b){if(b.textContent.indexOf('Extra Information · Clinical')==0)b.classList.add('ex2')});
+[].forEach.call(d.querySelectorAll('button.q,div.q>button'),function(b){b.style.background=''});
+mem();sc();show(0);H.classList.add('js');
 })();
-</script><script src="../askai.js?v=20261212e7" defer></script>
+</script><script src='../askai.js?v=20261212e7' defer></script>
 </body></html>
