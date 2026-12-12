@@ -33,6 +33,17 @@
     try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; }
   }
   function keep(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function themeGet() { try { return localStorage.getItem('em-theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } }
+  function themeSet(t) { try { localStorage.setItem('em-theme', t); } catch (e) {} }
+  function applyTheme(t) {
+    var h = document.documentElement;
+    ['data-theme', 'data-t', 'data-th'].forEach(function (a) { h.setAttribute(a, t); });
+    if (t === 'dark') h.classList.add('dark'); else h.classList.remove('dark');
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'dark' ? '#070c0e' : '#f3f8f7');
+    var b = document.getElementById('emTheme');
+    if (b) b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
   function opened() { return store(K_OPENED, {}) || {}; }
   function saved() { return store(K_SAVED, {}) || {}; }
   function markOpened(file) { var o = opened(); o[file] = Date.now(); keep(K_OPENED, o); }
@@ -107,6 +118,8 @@
 
   var panelEl = null;
 
+  applyTheme(themeGet());
+
   function buildChrome() {
     var bar = document.createElement('header');
     bar.className = 'top';
@@ -114,6 +127,9 @@
       '<a class="mark" href="' + url('') + '" aria-label="Easy Medicine home">' + icon('mark') + '</a>' +
       '<div class="wm"><a href="' + url('') + '">Easy Medicine</a><small>by Mostafa Elshazly</small></div>' +
       '<div class="sp"></div>' +
+      '<button class="bell theme" id="emTheme" type="button" aria-label="Switch to light theme" title="Light / Dark">' +
+        '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><path d="M12 4.4a7.6 7.6 0 0 0 0 15.2z" fill="currentColor" stroke="none"/></svg>' +
+      '</button>' +
       '<button class="bell" id="emBell" type="button" aria-label="Recent additions" aria-expanded="false">' +
         '<svg viewBox="0 0 24 24"><path d="M6.2 9.4a5.8 5.8 0 0 1 11.6 0c0 4.6 1.9 5.9 1.9 5.9H4.3s1.9-1.3 1.9-5.9"/><path d="M10 19.4a2.1 2.1 0 0 0 4 0"/></svg>' +
         '<span class="cnt" hidden></span><span class="dot" hidden></span>' +
@@ -145,6 +161,11 @@
     Array.prototype.forEach.call(nav.querySelectorAll('.nv'), function (a) {
       var key = a.getAttribute('data-nav').replace('/', '');
       if (key === here || (isMod && key === 'library')) a.classList.add('on');
+    });
+
+    document.getElementById('emTheme').addEventListener('click', function () {
+      var next = themeGet() === 'dark' ? 'light' : 'dark';
+      applyTheme(next); themeSet(next);
     });
 
     document.getElementById('emBell').addEventListener('click', function (e) {
