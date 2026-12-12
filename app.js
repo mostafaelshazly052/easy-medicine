@@ -148,7 +148,7 @@
     nav.innerHTML = [
       ['', 'Home', 'M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z'],
       ['library/', 'Library', 'M4 5h7v14H4zM13 5h7v14h-7z'],
-      ['new/', 'New', 'M12 4v10M8 10l4 4 4-4M4 18h16'],
+      ['questions/', 'Practise', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 12.6v.01M9.6 9.4a2.5 2.5 0 1 1 3.2 2.4c-.6.2-.8.7-.8 1.3'],
       ['saved/', 'Saved', 'M6 4h12v16l-6-4-6 4z']
     ].map(function (x) {
       return '<a class="nv" data-nav="' + x[0] + '" href="' + url(x[0]) + '">' +
@@ -255,13 +255,74 @@
       '<span class="cnt">' + n + '</span><i class="fill"></i></a>';
   }
 
+  var QIDX = { pages: [] };
+
+  function qCount(name) {
+    var n = 0;
+    (QIDX.pages || []).forEach(function (p) { if (p.page === name) n = p.count; });
+    return n;
+  }
+
+  function qTotal() {
+    var n = 0;
+    (QIDX.pages || []).forEach(function (p) { n += p.count || 0; });
+    return n;
+  }
+
+  function practiseCard() {
+    if (!qTotal()) return '';
+    return '<a class="prac" href="' + url('questions/') + '">' +
+      '<span class="ic">?</span>' +
+      '<span class="tx"><span class="t">Practise questions</span>' +
+      '<span class="s">Every file, one question at a time</span></span>' +
+      '<span class="go"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></a>';
+  }
+
+  function viewQuestions(q) {
+    var seen = {}, rows = [];
+    (DATA.modules || []).forEach(function (mod) {
+      (mod.subjects || []).forEach(function (sub) {
+        (sub.items || []).forEach(function (it) {
+          var name = (it.file || '').split('/').pop();
+          var n = qCount(name);
+          if (!n || seen[name]) return;
+          seen[name] = 1;
+          rows.push({ it: it, mod: mod.title, n: n });
+        });
+      });
+    });
+    if (q) {
+      var needle = q.toLowerCase();
+      rows = rows.filter(function (r) {
+        return (r.it.title + ' ' + r.mod).toLowerCase().indexOf(needle) >= 0;
+      });
+    }
+    var html = '<div class="kick">Practise</div><h1>Questions</h1>' +
+      '<p class="sub">Pick a file and drill it. Your answers stay on this phone.</p>' + searchBox(q);
+    if (!rows.length) {
+      html += '<div class="err">' + (q ? 'No file matches that.' : 'No question banks yet.') + '</div>';
+    } else {
+      html += '<div class="qrows">';
+      rows.forEach(function (r) {
+        var href = url(r.it.file);
+        html += '<div class="qrow"><a class="t" href="' + href + '">' + esc(r.it.title) + '</a>' +
+          '<span class="m">' + esc(r.mod) + ' · ' + r.n + ' questions</span>' +
+          '<a class="go" href="' + href + '?practice=1">Practise</a></div>';
+      });
+      html += '</div>';
+    }
+    app.innerHTML = html;
+    wire();
+    paintBell();
+  }
+
   function viewHome(q) {
     var t = totals(), o = opened();
     var read = 0; eachItem(function (it) { if (o[it.file]) read++; });
     var html = '<div class="kick">Second year · Al-Azhar, New Damietta</div>' +
-      '<h1>Nineteen files,<br><em>no digging.</em></h1>' +
-      '<p class="sub">' + files(t.files) + ', ' + t.modules + ' modules. Tap one and it opens.</p>' +
-      searchBox(q);
+      '<h1>Every lecture,<br><em>and the questions.</em></h1>' +
+      '<p class="sub">Read a file, then drill it. Tap one and it opens.</p>' +
+      searchBox(q) + practiseCard();
 
     if (q) { html += searchResults(q); }
     else {
@@ -454,6 +515,7 @@
     var p = PARTS;
     if (!p.length) return viewHome(q || '');
     if (p[0] === 'library') return viewLibrary(q || '');
+    if (p[0] === 'questions') return viewQuestions(q || '');
     if (p[0] === 'new') return viewNew();
     if (p[0] === 'saved') return viewSaved();
     var mod = null, sub = null;
@@ -469,8 +531,10 @@
     if (window.emIntro) window.emIntro();
     Promise.all([
       fetch(url('files.json'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
-      fetch(url('news.json') + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetch(url('news.json') + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch(url('questions.json') + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (res) {
+      QIDX = res[2] || { pages: [] };
       DATA = res[0];
       BASE = (res[1] && res[1].base) ? new Date(res[1].base).getTime() : 0;
       NEWS = (res[1] && res[1].items) || [];
