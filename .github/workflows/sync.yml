@@ -52,6 +52,12 @@ jobs:
           set -o pipefail
           python3 .github/scripts/gate_content.py 2>&1 | tee -a /tmp/sync.log
 
+      - name: scan new executable code
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 .github/scripts/gate_scripts.py . --base=HEAD 2>&1 | tee -a /tmp/sync.log
+
       - name: commit and push when something changed
         if: success()
         run: |
