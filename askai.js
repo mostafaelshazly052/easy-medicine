@@ -328,7 +328,7 @@
     + '#nav::-webkit-scrollbar{display:none}'
     + '#nav a{flex:0 0 auto!important;white-space:nowrap!important;font-size:14px!important;padding:8px 14px!important}'
     + '#search{order:2;flex:1 1 auto!important;width:auto!important;min-width:0!important;margin-left:auto!important;font-size:15px!important;padding:9px 12px!important}'
-    + '#print{order:2;flex:0 0 auto!important;padding:9px 12px!important}'
+    + '#theme,#print{order:2;flex:0 0 auto!important;padding:9px 12px!important}'
     + '.card,.bx,.box{padding:16px 15px!important;border-radius:14px!important}'
     + 'p,li{line-height:1.68!important}'
     + '.chips{gap:9px!important}.chip{padding:8px 13px!important;font-size:14px!important}'
@@ -643,8 +643,8 @@
   function addStyle() {
     if (document.getElementById('yn-shell-style')) return;
     var css = [
-      '#topbar{position:sticky;top:0;z-index:120;background:#070c0e;border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 2px 10px rgba(30,41,59,.07)}',
-      'html[data-theme="dark"] #topbar,html[data-t="dark"] #topbar{background:#0a1113;border-bottom-color:rgba(255,255,255,.09)}',
+      '#topbar{position:sticky;top:0;z-index:120;background:#f3f8f7;border-bottom:1px solid #d5e3e0;box-shadow:0 2px 10px rgba(30,41,59,.07)}',
+      'html[data-theme="dark"] #topbar,html[data-t="dark"] #topbar,html[data-th="dark"] #topbar{background:#070c0e;border-bottom-color:rgba(255,255,255,.09)}',
       '#topbar #progress{height:4px;width:0;background:linear-gradient(90deg,#5eead4,#a3e635)}',
       '#topbar .bar-row{display:flex;align-items:center;gap:14px;padding:6px 10px;flex-wrap:nowrap}',
       '#yn-navrow{flex:1 1 auto;min-width:0;display:flex;overflow:hidden}',
@@ -654,12 +654,14 @@
       '#topbar #tabs::-webkit-scrollbar{display:none}',
       '#topbar #tabs>*{flex:0 0 auto!important;white-space:nowrap!important;border:1px solid #d5e3e0!important;background:#ffffff!important;color:#0b1a18!important;border-radius:999px!important;padding:7px 13px!important;margin:0!important;font-size:13px!important;font-weight:600!important;box-shadow:none!important;transform:none!important;min-width:0!important;height:auto!important;width:auto!important}',
       'html[data-theme="dark"] #topbar #tabs>*,html[data-t="dark"] #topbar #tabs>*,html[data-th="dark"] #topbar #tabs>*{background:rgba(255,255,255,.035)!important;color:#e8f1ef!important;border:1px solid rgba(255,255,255,.09)!important}',
-      '#topbar #tabs>*.on,#topbar #tabs>*.active{background:rgba(94,234,212,.18)!important;color:#e8f1ef!important;border:1px solid rgba(94,234,212,.55)!important}',
+      '#topbar #tabs>*.on,#topbar #tabs>*.active{background:rgba(15,118,110,.12)!important;color:#0b1a18!important;border:1px solid rgba(15,118,110,.45)!important}',
+      'html[data-theme="dark"] #topbar #tabs>*.on,html[data-theme="dark"] #topbar #tabs>*.active,html[data-t="dark"] #topbar #tabs>*.on,html[data-t="dark"] #topbar #tabs>*.active,html[data-th="dark"] #topbar #tabs>*.on,html[data-th="dark"] #topbar #tabs>*.active{background:rgba(94,234,212,.18)!important;color:#e8f1ef!important;border:1px solid rgba(94,234,212,.55)!important}',
       '#topbar #search{flex:0 0 auto;width:180px;min-width:0;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.09);background:#f4f7fb;color:#1e293b;font-size:14px;font-family:inherit}',
       'html[data-t="dark"] #topbar #search,html[data-theme="dark"] #topbar #search{background:#0e1618;color:#e8f1ef;border-color:rgba(255,255,255,.09)}',
       '#topbar .btn{flex:0 0 auto;border:0;background:#eef2f7;color:#1e293b;border-radius:12px;padding:8px 11px;font-size:15px;line-height:1;cursor:pointer}',
       'html[data-t="dark"] #topbar .btn,html[data-theme="dark"] #topbar .btn{background:rgba(255,255,255,.045);color:#e8f1ef}',
-      '#topbar #count{flex:0 0 auto;font-size:12px;color:#64748b;white-space:nowrap}',
+      '#topbar #count{flex:0 0 auto;font-size:12px;color:#4d625e;white-space:nowrap}',
+      'html[data-theme="dark"] #topbar #count,html[data-t="dark"] #topbar #count,html[data-th="dark"] #topbar #count{color:#8ba39e}',
       '#nav.yn-fade,#topbar #tabs.yn-fade{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),rgba(0,0,0,0));mask-image:linear-gradient(90deg,#000 calc(100% - 34px),rgba(0,0,0,0))}',
       'html.yn-shell .scorebar{top:calc(var(--yn-barh,54px) + 8px)}',
       'html.has-scorebar #credit{bottom:calc(var(--yn-scoreh,50px) + 20px)!important}',
@@ -740,6 +742,7 @@
     tb.id = 'topbar';
     tb.innerHTML = '<div id="progress"></div><div class="bar-row"><div id="yn-navrow"></div>'
       + '<input id="search" type="search" placeholder="Search…" aria-label="Search">'
+      + '<button class="btn" id="yn-theme" title="Light / Dark" aria-label="Light or dark theme">🌓</button>'
       + '<button class="btn" id="yn-print" title="Print">🖨️</button></div>';
     document.body.insertBefore(tb, document.body.firstChild);
     tb.querySelector('#yn-navrow').appendChild(strip);
@@ -765,7 +768,7 @@
 
     var row = tb.querySelector('.bar-row');
     var count = document.getElementById('count');
-    if (count) row.appendChild(count);
+    if (count) row.insertBefore(count, tb.querySelector('#yn-theme'));
 
     if (document.getElementById('recall')) {
       var rb = document.createElement('button');
@@ -804,6 +807,26 @@
       if (b) b.click(); else window.print();
     });
 
+    /* light / dark: the page's own switch drives its palette, so click it when it has one,
+       then keep every attribute, the class hook and the saved choice in step */
+    tb.querySelector('#yn-theme').addEventListener('click', function () {
+      var h = document.documentElement;
+      var own = document.getElementById('theme') || document.getElementById('th') || document.getElementById('themeBtn');
+      if (own && !tb.contains(own)) { own.click(); }
+      else {
+        var cur0 = h.getAttribute('data-theme') || h.getAttribute('data-t') || h.getAttribute('data-th')
+          || (h.classList.contains('dark') ? 'dark' : 'light');
+        var n0 = cur0 === 'dark' ? 'light' : 'dark';
+        h.setAttribute('data-theme', n0); h.setAttribute('data-t', n0); h.setAttribute('data-th', n0);
+        if (n0 === 'dark') h.classList.add('dark'); else h.classList.remove('dark');
+      }
+      var n = h.getAttribute('data-theme') || h.getAttribute('data-t') || h.getAttribute('data-th')
+        || (h.classList.contains('dark') ? 'dark' : 'light');
+      ['data-theme', 'data-t', 'data-th'].forEach(function (a) { h.setAttribute(a, n); });
+      if (n === 'dark') h.classList.add('dark'); else h.classList.remove('dark');
+      try { localStorage.setItem('em-theme', n); } catch (e) {}
+    });
+
     var pr = tb.querySelector('#progress');
     var onScroll = function () {
       var h = document.documentElement;
@@ -831,14 +854,73 @@
     }, 60);
   }
 
+  /* keep data-theme / data-t / data-th in step with the class hook some pages use (.dark),
+     so a page's own switch drives the shared palette too */
+  function watchTheme() {
+    if (window.__ynThemeWatch) return;
+    window.__ynThemeWatch = 1;
+    var h = document.documentElement;
+    var usesClass = false;
+    try {
+      Array.prototype.forEach.call(document.styleSheets, function (ss) {
+        var rules; try { rules = ss.cssRules; } catch (e) { return; }
+        if (!rules) return;
+        Array.prototype.forEach.call(rules, function (r) {
+          if (r && r.selectorText && r.selectorText.indexOf('.dark') > -1) usesClass = true;
+        });
+      });
+    } catch (e) {}
+    if (!usesClass) return;
+    var cur = h.getAttribute('data-theme') || h.getAttribute('data-t') || h.getAttribute('data-th') || 'dark';
+    if (cur === 'dark') h.classList.add('dark'); else h.classList.remove('dark');
+    var last = h.classList.contains('dark');
+    try {
+      new MutationObserver(function () {
+        var now = h.classList.contains('dark');
+        if (now === last) return;
+        last = now;
+        var want = now ? 'dark' : 'light';
+        ['data-theme', 'data-t', 'data-th'].forEach(function (a) { h.setAttribute(a, want); });
+      }).observe(h, { attributes: true, attributeFilter: ['class'] });
+    } catch (e) {}
+  }
+  /* pages without a tab strip get no shared bar, so give them a small switch of their own */
+  function looseTheme() {
+    if (document.getElementById('theme') || document.getElementById('th') || document.getElementById('themeBtn')) return;
+    if (document.getElementById('yn-theme-f')) return;
+    var b = document.createElement('button');
+    b.id = 'yn-theme-f';
+    b.type = 'button';
+    b.title = 'Light / Dark';
+    b.setAttribute('aria-label', 'Light or dark theme');
+    b.textContent = '🌓';
+    b.style.cssText = 'position:fixed;right:12px;bottom:74px;z-index:95;width:40px;height:40px;border-radius:999px;'
+      + 'border:1px solid rgba(255,255,255,.14);background:rgba(18,28,30,.92);color:#e8f1ef;font-size:17px;line-height:1;'
+      + 'box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;padding:0';
+    b.addEventListener('click', function () {
+      var h = document.documentElement;
+      var cur = h.getAttribute('data-theme') || h.getAttribute('data-t') || h.getAttribute('data-th') || 'dark';
+      var n = cur === 'dark' ? 'light' : 'dark';
+      ['data-theme', 'data-t', 'data-th'].forEach(function (a) { h.setAttribute(a, n); });
+      if (n === 'dark') h.classList.add('dark'); else h.classList.remove('dark');
+      try { localStorage.setItem('em-theme', n); } catch (e) {}
+      b.style.background = n === 'dark' ? 'rgba(18,28,30,.92)' : 'rgba(255,255,255,.94)';
+      b.style.color = n === 'dark' ? '#e8f1ef' : '#0b1a18';
+      b.style.borderColor = n === 'dark' ? 'rgba(255,255,255,.14)' : 'rgba(9,40,36,.18)';
+    });
+    document.body.appendChild(b);
+  }
+
   function boot() {
     addStyle();
+    watchTheme();
     document.addEventListener('click', function (ev) {
       var t = ev.target && ev.target.closest && ev.target.closest('#nav a,#nav button,#tabs button,.tab,.tabs a,.tabs button');
       if (t) animateSwitch();
     }, true);
     Array.prototype.forEach.call(document.querySelectorAll('.corner,#mark'), function (e) { e.remove(); });
     document.documentElement.classList.add('has-askai');
+    if (!document.getElementById('tabs') && !document.querySelector('.tabs,.nav-tabs')) looseTheme();
     var existing = document.querySelector('#topbar #nav');
     if (existing) { if (document.querySelectorAll('#topbar .bar-row .btn').length >= 3) document.getElementById('topbar').classList.add('yn-3icons'); autoHide(document.getElementById('score'), 'down'); autoHide(document.querySelector('.scorebar'), 'up'); watchFade(existing); return; }
     convert();

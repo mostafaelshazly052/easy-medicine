@@ -2,19 +2,43 @@
    Pure overrides: no markup, no class names, no behaviour touched. */
 @import url("../assets/fonts.css");
 
-/* ---------- palette: one theme, black ---------- */
+/* ---------- palette: black by default, light is an opt-in ---------- */
 :root,html[data-theme=dark],html[data-t=dark],html[data-th=dark],
-:root[data-theme=dark],:root[data-t=dark],:root[data-th=dark],
-html[data-theme=light],html[data-t=light],html[data-th=light],
-:root[data-theme=light],:root[data-t=light],:root[data-th=light]{
+:root[data-theme=dark],:root[data-t=dark],:root[data-th=dark]{
   color-scheme:dark;
   --bg:#070c0e;--card:#0e1618;--card2:#121c1e;--cd:#0e1618;--tx:#e8f1ef;--fg:#e8f1ef;
-  --mut:#8ba39e;--bd:rgba(255,255,255,.10);--tab:#0a1113;--rowalt:rgba(255,255,255,.035);
+  --mut:#8ba39e;--mu:#8ba39e;--bd:rgba(255,255,255,.10);--tab:#0a1113;--rowalt:rgba(255,255,255,.035);
   --ok:#a3e635;--okbg:rgba(163,230,53,.13);--bad:#ff8f8f;--badbg:rgba(255,90,90,.13);--info:rgba(94,234,212,.09);
   --sh:0 2px 14px rgba(0,0,0,.5);--ac:#5eead4;
   --teal:#5eead4;--lime:#a3e635;--violet:#a78bfa;--amber:#fbbf24;--purple:#a78bfa;--red:#fb7185;--blue:#67e8f9;
   --em-panel:rgba(255,255,255,.035);--em-line:rgba(255,255,255,.08);--em-ink:#e8f1ef;--em-mut:#8ba39e;--em-glow:rgba(94,234,212,.12);
 }
+/* light palette, only after the reader switches the page to light */
+html[data-theme=light],html[data-t=light],html[data-th=light],
+:root[data-theme=light],:root[data-t=light],:root[data-th=light]{
+  color-scheme:light;
+  --bg:#f3f8f7;--card:#fff;--card2:#f7fbfa;--cd:#fff;--tx:#0b1a18;--fg:#0b1a18;
+  --mut:#4d625e;--mu:#4d625e;--bd:#d5e3e0;--tab:#fff;--rowalt:rgba(15,118,110,.055);
+  --ok:#0f766e;--okbg:#ddf2ed;--bad:#b42318;--badbg:#fde8e6;--info:#eaf7f4;
+  --sh:0 2px 10px rgba(9,40,36,.08);--ac:#0f766e;
+  --teal:#0f766e;--lime:#4d7c0f;--violet:#6d5bd0;--amber:#b45309;--purple:#6d5bd0;--red:#b42318;--blue:#0e7490;
+  --em-panel:#fff;--em-line:#d5e3e0;--em-ink:#0b1a18;--em-mut:#4d625e;--em-glow:rgba(15,118,110,.10);
+}
+html[data-theme=light] .hero,html[data-t=light] .hero,html[data-th=light] .hero,
+html[data-theme=light] #hero,html[data-t=light] #hero,html[data-th=light] #hero,
+html[data-theme=light] header.hero,html[data-t=light] header.hero,html[data-th=light] header.hero{
+  background:
+    radial-gradient(70% 90% at 88% -10%,rgba(15,118,110,.16),transparent 62%),
+    radial-gradient(60% 80% at 6% 108%,rgba(77,124,15,.12),transparent 66%),
+    linear-gradient(160deg,#ffffff,#f3f8f7 70%)!important;
+  color:var(--em-ink)!important;border-bottom:1px solid var(--em-line)!important;
+}
+html[data-theme=light] .hero p,html[data-t=light] .hero p,html[data-th=light] .hero p,
+html[data-theme=light] .hero .sub,html[data-t=light] .hero .sub,html[data-th=light] .hero .sub,
+html[data-theme=light] .hero .lead,html[data-t=light] .hero .lead,html[data-th=light] .hero .lead{color:var(--em-mut)!important}
+html[data-theme=light] .badge,html[data-t=light] .badge,html[data-th=light] .badge{color:#fff!important}
+html[data-theme=light] *::-webkit-scrollbar-thumb,html[data-t=light] *::-webkit-scrollbar-thumb,html[data-th=light] *::-webkit-scrollbar-thumb{background:rgba(9,40,36,.18)}
+
 /* ---------- base ---------- */
 html{background:var(--bg)}
 html body{
@@ -43,14 +67,15 @@ mark{background:rgba(163,230,53,.22);color:var(--tx)}
 *::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:99px}
 
 /* ---------- progress rails ---------- */
-#prog,#progress,.prog,#topbar .prog{
+#prog,#pg,#progress,.prog,#topbar .prog{
   background:linear-gradient(90deg,var(--teal),var(--lime))!important;
   box-shadow:0 0 10px rgba(94,234,212,.45);
 }
 #prog i,#progress i{background:linear-gradient(90deg,var(--teal),var(--lime))!important}
 
 /* ---------- sticky bars, tools, tabs, search ---------- */
-#top,.bar,#bar,#topbar,.nav,.navfix,#navfix,#tabfix,.toolbar{
+#top,.bar,#bar,#topbar,.nav,.navfix,#navfix,#tabfix,.toolbar,
+header,header.bar,header#top,header.top{
   background:color-mix(in srgb,var(--bg) 88%,transparent)!important;
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border-bottom:1px solid var(--em-line)!important;box-shadow:none!important;
@@ -61,6 +86,13 @@ mark{background:rgba(163,230,53,.22);color:var(--tx)}
   font-family:'Inter',sans-serif!important;
 }
 .tools input::placeholder,input::placeholder,textarea::placeholder{color:var(--mut)!important}
+header button,header input,header select,header .tab,header a.btn,nav button{
+  background:var(--em-panel)!important;color:var(--tx)!important;
+  border:1px solid var(--em-line)!important;border-radius:10px!important;box-shadow:none!important;
+}
+header button:hover,header input:focus,nav button:hover{border-color:var(--teal)!important;color:var(--teal)!important}
+header svg{color:var(--mut)}
+header{color:var(--tx)!important}
 .tools input:focus,input:focus,textarea:focus,select:focus{outline:0!important;border-color:var(--teal)!important;box-shadow:0 0 0 3px rgba(94,234,212,.14)}
 .tb,.tools button,.btn,.pbtn,.go,.bar button,#theme,#print,#recall,#th,#start,.tabs button,.tab{
   background:var(--em-panel)!important;color:var(--tx)!important;
@@ -324,7 +356,6 @@ html footer b,html .yn-cbar b,html .yn-cfmark b,html footer .yn-cfmark b{
 html .yn-cbar,html .yn-cbar p{background:transparent!important}
 
 /* ---------- no theme control: the site is black only ---------- */
-#theme,#th,#themeBtn,#yn-theme,.theme-toggle{display:none!important}
 
 /* ---------- inline SVG mind maps: keep the bars, make the labels readable on black ---------- */
 .map svg text,.mmbox svg text,.mmwrap svg text,.mm svg text,.mindmap svg text,svg.mm-svg text{
