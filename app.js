@@ -247,15 +247,25 @@
   function moduleCard(mod, i) {
     var n = moduleCount(mod), sn = (mod.subjects || []).length;
     var seen = moduleSeen(mod), pct = n ? Math.round(seen / n * 100) : 0;
+    var qn = moduleQuestions(mod);
+    var qp = qn ? '<span class="cnt" aria-label="' + qn + ' questions" title="' + qn + ' questions">' + qn + ' Q</span>' : '';
     return '<a class="mod" href="' + url(encodeURIComponent(mod.id) + '/') + '" style="--ac:' + esc(mod.accent || '#5eead4') + ';--w:' + pct + '%">' +
       '<span class="num">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' +
       '<span class="ico">' + icon(mod.icon || 'folder') + '</span>' +
       '<span class="mb"><span class="mt">' + esc(mod.title) + '</span>' +
-        '<span class="mm">' + files(n) + (sn > 1 ? ' · ' + subs(sn) : (mod.sub ? ' · ' + esc(mod.sub) : '')) + '</span></span>' +
-      '<span class="cnt">' + n + '</span><i class="fill"></i></a>';
+        '<span class="mm">' + files(n) + (sn > 1 ? ' · ' + subs(sn) : '') + '</span></span>' +
+      qp + '<i class="fill"></i></a>';
   }
 
   var QIDX = { pages: [] };
+
+  function moduleQuestions(mod) {
+    var n = 0;
+    (mod.subjects || []).forEach(function (s) {
+      (s.items || []).forEach(function (it) { n += qCount((it.file || '').split('/').pop()); });
+    });
+    return n;
+  }
 
   function qCount(name) {
     var n = 0;
@@ -320,8 +330,8 @@
     var t = totals(), o = opened();
     var read = 0; eachItem(function (it) { if (o[it.file]) read++; });
     var html = '<div class="kick">Second year · Al-Azhar, New Damietta</div>' +
-      '<h1>Every lecture,<br><em>and the questions.</em></h1>' +
-      '<p class="sub">Read a file, then drill it. Tap one and it opens.</p>' +
+      '<h1>Read a file,<br><em>then drill its questions.</em></h1>' +
+      '<p class="sub">Tap a file to open it, then practise what you read.</p>' +
       searchBox(q) + practiseCard();
 
     if (q) { html += searchResults(q); }
@@ -340,7 +350,7 @@
           '<span class="go"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></a>';
       }
 
-      html += '<div class="lab"><b>Modules</b><span>' + read + ' of ' + t.files + ' opened</span></div><div class="mods">';
+      html += '<div class="lab"><b>Modules</b><span>' + read + ' opened</span></div><div class="mods">';
       (DATA.modules || []).forEach(function (mod, i) { html += moduleCard(mod, i); });
       html += '</div>';
 
