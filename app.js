@@ -157,7 +157,7 @@
     document.body.appendChild(nav);
 
     var here = PARTS[0] || '';
-    var isMod = !!(here && here !== 'library' && here !== 'new' && here !== 'saved');
+    var isMod = !!(here && here !== 'library' && here !== 'new' && here !== 'saved' && here !== 'questions');
     Array.prototype.forEach.call(nav.querySelectorAll('.nv'), function (a) {
       var key = a.getAttribute('data-nav').replace('/', '');
       if (key === here || (isMod && key === 'library')) a.classList.add('on');
