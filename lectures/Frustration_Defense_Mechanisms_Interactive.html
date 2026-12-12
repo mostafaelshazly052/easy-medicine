@@ -105,11 +105,11 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 <meta name="twitter:title" content="Frustration & Defense Mechanisms">
 <meta name="twitter:description" content="Patients' psychological reactions and how to handle them">
 <meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
-<link rel="stylesheet" href="em-lecture.css?v=20261212e10"></head><body>
+<link rel="stylesheet" href="em-lecture.css?v=20261212e11"></head><body>
 <div id="pg"></div>
 <div id="bar"><div id="tabs"></div><div class="tools"><button id="tm">🌙 Mode</button><button id="rc">🙈 Recall mode</button><button id="pr">🖨 Print</button><input id="sq" placeholder="Search… بحث"></div></div>
 <div class="wrap" id="app"></div>
-<footer>by <b>Mostafa Elshazly</b> · Source: Dr. Mohammad Abo Alabbass, Al-Azhar University</footer>
+<footer>by <b>Mostafa Elshazly</b></footer>
 <div id="nm">Mostafa Elshazly</div>
 <div id="nv"><button id="pv" aria-label="Previous">‹</button><button id="nx" aria-label="Next">›</button></div>
 <script>
@@ -216,7 +216,7 @@ function box(l,t,x){return '<div class="ar '+(x||'')+'"><b class="l">'+l+'</b>'+
 function add(name,col,html){var d=document.createElement('section');d.className='sec';d.style.setProperty('--c',col);d.innerHTML=html;app.appendChild(d);secs.push(d);var b=document.createElement('button');b.textContent=name;b.style.setProperty('--tc',col);tb.appendChild(b);var n=secs.length-1;b.onclick=function(){go(n)};tabs.push(b)}
 var mem=0,store={};try{store=JSON.parse(localStorage.getItem('em-mem')||'{}')}catch(e){}
 function cnt(){var n=0;for(var k in store)if(store[k])n++;var e=document.getElementById('mc');if(e)e.textContent='Memorized '+n+' / '+S.length;for(var i=0;i<S.length;i++)tabs[i+1].textContent=(store[i]?'✓ ':'')+S[i].t}
-var ov='<div class="hero"><h1>Frustration &amp; Defense Mechanisms</h1><p>Understanding emotional reactions, anxiety, and the mind’s protective strategies</p><span class="chip">Psychiatry</span><span class="chip">Dr. Mohammad Abo Alabbass</span><span class="chip">Al-Azhar University</span><div class="by">by Mostafa Elshazly</div><br><button class="b" id="st">Start learning</button></div><div class="card" style="--c:#1e5aa0"><h3>Learning objectives</h3><ul><li class="pt">Define frustration</li><li class="pt">Describe reactions to frustration</li><li class="pt">Compare direct and defensive coping</li><li class="pt">Explain the role of defense mechanisms</li><li class="pt">Classify defenses and recognize examples</li></ul></div><h3 id="mc" style="padding:6px 0"></h3>'+mm('Frustration & Defense Mechanisms',[['Frustration',['Goal blocked']],['Reactions',['Aggression','Apathy','Fantasy','Regression','Anxiety']],['Coping',['Direct','Defensive']],['Defenses',['Unconscious','4 categories']],['Types',['Denial … Sublimation']],['Recap',['Key takeaways']]])+box('😂 تحشيشة','المحاضرة كلها بتقولك: لما الدنيا تقفل في وشك، متزعقش للي مالوش دعوة!','joke');
+var ov='<div class="hero"><h1>Frustration &amp; Defense Mechanisms</h1><p>Understanding emotional reactions, anxiety, and the mind’s protective strategies</p><span class="chip">Psychiatry</span><span class="chip">Al-Azhar University</span><div class="by">by Mostafa Elshazly</div><br><button class="b" id="st">Start learning</button></div><div class="card" style="--c:#1e5aa0"><h3>Learning objectives</h3><ul><li class="pt">Define frustration</li><li class="pt">Describe reactions to frustration</li><li class="pt">Compare direct and defensive coping</li><li class="pt">Explain the role of defense mechanisms</li><li class="pt">Classify defenses and recognize examples</li></ul></div><h3 id="mc" style="padding:6px 0"></h3>'+mm('Frustration & Defense Mechanisms',[['Frustration',['Goal blocked']],['Reactions',['Aggression','Apathy','Fantasy','Regression','Anxiety']],['Coping',['Direct','Defensive']],['Defenses',['Unconscious','4 categories']],['Types',['Denial … Sublimation']],['Recap',['Key takeaways']]])+box('😂 تحشيشة','المحاضرة كلها بتقولك: لما الدنيا تقفل في وشك، متزعقش للي مالوش دعوة!','joke');
 add('Overview','#1e5aa0',ov);
 for(var i=0;i<S.length;i++){var s=S[i],h='<h2>'+s.t+'</h2>'+mm(s.root,s.br)+'<div class="card"><h3>Simple English</h3>'+s.simple+'</div>'+box('شرح بالمصري',s.masri);
 if(s.mech){h+='<div class="mech">';for(var j=0;j<s.mech.length;j++)h+=(j?'<i>→</i>':'')+'<span>'+s.mech[j]+'</span>';h+='</div>'}
@@ -255,5 +255,5 @@ try{if(localStorage.getItem('em-theme')==='dk')document.documentElement.classLis
 document.getElementById('sq').oninput=function(){var q=this.value.toLowerCase(),first=-1;for(var i=0;i<secs.length;i++){var m=!q||secs[i].textContent.toLowerCase().indexOf(q)>-1;tabs[i].style.display=m?'':'none';if(m&&first<0)first=i}if(q&&first>-1&&tabs[cur].style.display==='none')go(first)};
 cnt();go(0);
 })();
-</script><script src="../intro.js?v=20261212e10"></script><script src="../askai.js?v=20261212e10" defer></script>
+</script><script src="../intro.js?v=20261212e11"></script><script src="../askai.js?v=20261212e11" defer></script>
 </body></html>
