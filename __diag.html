@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0}#f{width:390px;height:844px;border:0}</style></head><body>
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0}#f{width:1280px;height:800px;border:0}</style></head><body>
 <script>try{sessionStorage.setItem('em-intro-path','/skip')}catch(e){}</script>
 <iframe id="f" src="/lectures/Renal_Pathology_Interactive.html"></iframe><pre id="o">waiting</pre>
 <script>
@@ -7,21 +7,15 @@ f.addEventListener('load',function(){setTimeout(function(){
  var d=f.contentDocument,w=f.contentWindow,out={};
  try{
   var btns=[].filter.call(d.querySelectorAll('button.yn-zoom'),function(b){return /Expand/.test(b.textContent)});
-  out.expandButtons=btns.length;
-  if(btns[0]){ btns[0].click(); }
+  out.buttons=btns.length;
+  if(btns[0])btns[0].click();
   var wrap=d.querySelector('.yn-wide.yn-fs');
-  out.hasWrap=!!wrap;
-  if(wrap){
-    var wr=wrap.getBoundingClientRect(); out.wrap={w:Math.round(wr.width),h:Math.round(wr.height),cls:wrap.className};
-    var g=wrap.querySelector('svg');
-    out.hasSvg=!!g;
-    if(g){
-      var gr=g.getBoundingClientRect();
-      out.svg={w:Math.round(gr.width),h:Math.round(gr.height),vw:g.getAttribute('viewBox'),styleW:g.style.width,styleH:g.style.height,display:w.getComputedStyle(g).display,vis:w.getComputedStyle(g).visibility};
-      out.svgChildPaths=g.querySelectorAll('path,rect,text').length;
-    }
-  }
- }catch(e){ out.err=String(e); }
- document.getElementById('o').textContent=JSON.stringify(out,null,1);
-},1500);});
+  out.open=!!wrap;
+  if(wrap){var cs=w.getComputedStyle(wrap),r=wrap.getBoundingClientRect(),g=wrap.querySelector('svg').getBoundingClientRect();
+    out.pos=cs.position; out.wrap=[Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)];
+    out.svg=[Math.round(g.x),Math.round(g.y),Math.round(g.width),Math.round(g.height)];
+    out.bar=!!wrap.querySelector('.yn-zoombar');}
+ }catch(e){out.err=String(e);}
+ document.getElementById('o').textContent=JSON.stringify(out);
+},1600);});
 </script></body></html>

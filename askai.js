@@ -309,11 +309,7 @@
     + 'html.has-nav #pv,html.has-nav #prev{left:4px!important;right:auto!important}'
     + 'html.has-nav #nx,html.has-nav #next{right:4px!important;left:auto!important}'
     + 'html.has-nav main,html.has-nav #m,html.has-nav #main{padding-left:44px!important;padding-right:44px!important}}'
-    /* phones and small tablets: whole diagram scaled to the card, full-screen reader on demand */
-    + '@media (max-width:900px){.yn-wide{overflow:visible!important;padding:0!important;margin:0!important;max-width:100%!important}'
-    + '.yn-wide svg{display:block;width:100%!important;height:auto!important;min-width:0!important;max-width:100%!important}'
-    + '.yn-zoom{display:inline-flex;align-items:center;gap:5px;margin:0 0 8px;font:600 11.5px system-ui,-apple-system,Segoe UI,Roboto;'
-    + 'padding:5px 11px;border-radius:99px;border:0;background:#0f3b36;color:#fff;box-shadow:0 1px 4px rgba(10,42,38,.18);cursor:pointer;line-height:1.35}'
+    /* the full-screen reader: same behaviour at every width, so these rules sit outside the phone query */
     + '.yn-wide.yn-fs{position:fixed!important;inset:0!important;z-index:2147483000!important;background:#0b2b27!important;'
     + 'overflow:auto!important;padding:0 12px 12px!important;margin:0!important;max-width:none!important;box-sizing:border-box!important}'
     + '.yn-wide.yn-fs svg{min-width:0!important;max-width:none!important;margin:0 auto!important}'
@@ -321,6 +317,13 @@
     + '.yn-zoombar{position:fixed;right:12px;top:12px;z-index:2147483001;display:flex;gap:8px}'
     + '.yn-zoombar button{font:600 16px system-ui,-apple-system,Segoe UI,Roboto;min-width:42px;height:42px;border-radius:99px;border:0;'
     + 'background:#fffdf6;color:#0f3b36;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}'
+    + '.yn-zoom{display:inline-flex;align-items:center;gap:5px;margin:0 0 8px;font:600 11.5px system-ui,-apple-system,Segoe UI,Roboto;'
+    + 'padding:5px 11px;border-radius:99px;border:0;background:#0f3b36;color:#fff;box-shadow:0 1px 4px rgba(10,42,38,.18);cursor:pointer;line-height:1.35}'
+    /* phones and small tablets: whole diagram scaled to the card, full-screen reader on demand */
+    + '@media (max-width:900px){.yn-wide{overflow:visible!important;padding:0!important;margin:0!important;max-width:100%!important}'
+    + '.yn-wide svg{display:block;width:100%!important;height:auto!important;min-width:0!important;max-width:100%!important}'
+    + '.yn-zoom{display:inline-flex;align-items:center;gap:5px;margin:0 0 8px;font:600 11.5px system-ui,-apple-system,Segoe UI,Roboto;'
+    + 'padding:5px 11px;border-radius:99px;border:0;background:#0f3b36;color:#fff;box-shadow:0 1px 4px rgba(10,42,38,.18);cursor:pointer;line-height:1.35}'
     + '.yn-zoombar button.yn-x{min-width:auto;padding:0 16px;font-size:14px}}'
     + '@media (max-width:700px){'
     + '.bar-row{flex-wrap:wrap!important;gap:8px!important;padding:8px 10px!important;align-items:center!important}'
