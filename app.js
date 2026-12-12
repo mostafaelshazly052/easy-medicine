@@ -466,6 +466,7 @@
 
   function boot() {
     buildChrome();
+    runIntro();
     Promise.all([
       fetch(url('files.json'), { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
       fetch(url('news.json') + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
@@ -499,6 +500,116 @@
     check();
     window.addEventListener('pageshow', function (e) { if (e.persisted) check(); });
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+  }
+
+
+  /* ---------- opening: one ECG beat, once per browser session ---------- */
+  var K_INTRO = 'em-intro';
+  function introDone() { try { return sessionStorage.getItem(K_INTRO) === '1'; } catch (e) { return true; } }
+  function introMark() { try { sessionStorage.setItem(K_INTRO, '1'); } catch (e) {} }
+
+  function runIntro() {
+    if (introDone()) return;
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    introMark();
+    if (reduce) return;
+
+    var cs = getComputedStyle(document.documentElement);
+    var dark = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark';
+    var bg = (cs.getPropertyValue('--bg') || (dark ? '#070c0e' : '#f3f8f7')).trim() || '#070c0e';
+    var trace = dark ? '#a3e635' : '#4d7c0f';
+    var glow = dark ? 'rgba(163,230,53,.45)' : 'rgba(15,118,110,.35)';
+    var inkA = dark ? '#5eead4' : '#0f766e', inkB = dark ? '#a3e635' : '#4d7c0f';
+    var cap = dark ? '#6f8a85' : '#5b6f6b';
+    var stamp = dark ? '#06211d' : '#ffffff';
+
+    var box = document.createElement('div');
+    box.id = 'emIntro';
+    box.setAttribute('aria-hidden', 'true');
+    box.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;background:' + bg;
+
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 390 844');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
+    var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M0 430 L74 430 C82 430 86 424 92 424 C98 424 102 430 110 430 L138 430 L146 430 L152 392 L160 486 L168 414 L176 430 L250 430 C258 430 262 421 270 421 C278 421 282 430 290 430 L390 430');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', trace);
+    path.setAttribute('stroke-width', '2');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    path.style.filter = 'drop-shadow(0 0 6px ' + glow + ')';
+    svg.appendChild(path);
+    box.appendChild(svg);
+
+    var dot = document.createElement('div');
+    dot.style.cssText = 'position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:99px;background:' + trace + ';box-shadow:0 0 14px 4px ' + glow + ';opacity:0';
+    box.appendChild(dot);
+
+    var mark = document.createElement('div');
+    mark.style.cssText = 'position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:17px;'
+      + 'background:linear-gradient(140deg,' + inkA + ',' + inkB + ');display:grid;place-items:center;opacity:0;'
+      + 'box-shadow:0 10px 34px ' + glow + ';font:700 30px/1 "Space Grotesk","Inter",sans-serif;color:' + stamp + ';letter-spacing:-.03em';
+    mark.textContent = 'E';
+    box.appendChild(mark);
+
+    var caption = document.createElement('div');
+    caption.style.cssText = 'position:absolute;left:0;right:0;top:calc(50% + 54px);text-align:center;opacity:0;'
+      + 'font:500 10.5px/1 "Inter",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:' + cap;
+    caption.textContent = 'Easy Medicine';
+    box.appendChild(caption);
+
+    document.body.appendChild(box);
+
+    var LEN = 0;
+    try { LEN = path.getTotalLength(); } catch (e) { LEN = 900; }
+    path.style.strokeDasharray = LEN;
+
+    function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+    function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
+    function easeInOut(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+    function seg(t, a, b) { return clamp((t - a) / (b - a)); }
+
+    function frame(t) {
+      var d = easeInOut(seg(t, 0.10, 0.62));
+      path.style.strokeDashoffset = (LEN * (1 - d)).toFixed(2);
+      svg.style.opacity = d > 0 ? 1 : 0;
+      if (d > 0 && d < 1) {
+        var pt = path.getPointAtLength(LEN * d);
+        dot.style.left = pt.x + 'px'; dot.style.top = pt.y + 'px';
+        dot.style.opacity = (0.9 * Math.min(1, (1 - d) * 6)).toFixed(3);
+      } else { dot.style.opacity = 0; }
+
+      var col = easeInOut(seg(t, 0.72, 1.00));
+      svg.style.transform = 'scaleX(' + (1 - 0.86 * col).toFixed(4) + ')';
+      svg.style.transformOrigin = '50% 50%';
+      svg.style.opacity = d > 0 ? (1 - col).toFixed(3) : 0;
+
+      var mk = easeOut(seg(t, 0.80, 1.02));
+      mark.style.opacity = mk;
+      mark.style.transform = 'scale(' + (0.72 + 0.28 * mk).toFixed(4) + ')';
+      caption.style.opacity = (0.9 * easeOut(seg(t, 0.88, 1.06)) * (1 - easeInOut(seg(t, 1.12, 1.38)))).toFixed(3);
+
+      var out = easeInOut(seg(t, 1.10, 1.42));
+      mark.style.opacity = (mk * (1 - out)).toFixed(3);
+      mark.style.transform = 'scale(' + (1 + 0.18 * out).toFixed(4) + ')';
+      box.style.opacity = (1 - out).toFixed(3);
+    }
+
+    var t0 = 0, END = 1.44;
+    function tick(now) {
+      if (!t0) t0 = now;
+      var t = (now - t0) / 1000;
+      if (t >= END) { frame(END); if (box.parentNode) box.parentNode.removeChild(box); return; }
+      frame(t);
+      requestAnimationFrame(tick);
+    }
+    frame(0);
+    requestAnimationFrame(tick);
+    /* last resort: if rAF is throttled away, still take it out of the page */
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 2600);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
