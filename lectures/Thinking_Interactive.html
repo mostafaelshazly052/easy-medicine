@@ -71,7 +71,7 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 <meta name="twitter:title" content="Thinking">
 <meta name="twitter:description" content="Types of thinking, problem solving and creativity">
 <meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
-<link rel="stylesheet" href="em-lecture.css?v=20261212e5"></head><body>
+<link rel="stylesheet" href="em-lecture.css?v=20261212e6"></head><body>
 <header><div class="bar"><input id="find" placeholder="Search"><button id="rc">🙈 Recall mode</button><button id="th">🌓</button><button id="pr">🖨️</button></div><nav id="nav"></nav><div id="pg"></div></header>
 <main id="main"></main><div class="mark">Mostafa Elshazly</div><div class="fl"><button id="pv">‹ Prev</button><button id="nx">Next ›</button></div>
 <script>
@@ -182,7 +182,7 @@ $("nav").innerHTML=names.map(function(n,i){return'<button data-t="'+i+'">'+n+'</
 var TC=["#334155"].concat(S.map(function(x){return x[1]}),["#a16207","#0f766e","#9d174d","#4338ca"]);
 [].forEach.call($("nav").children,function(b,j){b.style.setProperty("--tc",TC[j])});
 function show(i){cur=Math.max(0,Math.min(names.length-1,i));[].forEach.call(secs,function(s,j){s.className=j==cur?"on":""});$("pg").style.width=(cur+1)/names.length*100+"%";[].forEach.call($("nav").children,function(b,j){b.classList.toggle("act",j==cur)});window.scrollTo(0,0)}
-function mem(){var n=0;S.forEach(function(s,i){var v=store("m"+i)=="1";if(v)n++;d.querySelector('[data-s="'+i+'"]').checked=v;$("nav").children[i+1].textContent=(v?"✓ ":"")+s[0]});$("mem").textContent="Memorized "+n+" / "+S.length}
+function mem(){var n=0;S.forEach(function(s,i){var v=store("em-think-m"+i)=="1";if(v)n++;d.querySelector('[data-s="'+i+'"]').checked=v;$("nav").children[i+1].textContent=(v?"✓ ":"")+s[0]});$("mem").textContent="Memorized "+n+" / "+S.length}
 function sc(){$("sc").textContent="Answered "+ans+" / "+Q.length+" · Score "+score}
 function zoom(svg,z){z=Math.max(40,Math.min(300,z));svg.setAttribute("data-z",z);svg.setAttribute("width",svg.getAttribute("data-w")*z/100);svg.setAttribute("height",svg.getAttribute("data-h")*z/100);svg.parentNode.previousSibling.children[1].textContent=z+"%"}
 d.addEventListener("click",function(e){var t=e.target,p=t.parentNode;
@@ -190,13 +190,13 @@ if(t.hasAttribute("data-t"))show(+t.getAttribute("data-t"));
 if(p.className=="z"){var s=p.nextSibling.firstChild,i=[].indexOf.call(p.children,t);zoom(s,i==1?100:(+s.getAttribute("data-z")||100)+(i?25:-25))}
 if(t.tagName=="LI")t.classList.toggle("s");
 if(t.hasAttribute("data-i")&&!p.done){p.done=1;ans++;var a=+p.getAttribute("data-a"),b=p.getElementsByTagName("button");b[a].className="ok";if(+t.getAttribute("data-i")==a)score++;else{t.className="no";var v=t.textContent.slice(3),k=T[v]||(AR[v]?v:v+" thinking");if(AR[k])p.lastChild.insertAdjacentHTML("beforeend",'<div class="you">❌ اختيارك <bdi dir="ltr">'+k+'</bdi> معناه: '+ar(AR[k])+'</div>')}p.lastChild.hidden=false;sc()}});
-d.addEventListener("change",function(e){var i=e.target.getAttribute("data-s");if(i!==null){store("m"+i,e.target.checked?"1":"0");mem()}});
+d.addEventListener("change",function(e){var i=e.target.getAttribute("data-s");if(i!==null){store("em-think-m"+i,e.target.checked?"1":"0");mem()}});
 d.addEventListener("wheel",function(e){var m=e.target.closest&&e.target.closest(".map");if(m&&e.ctrlKey){e.preventDefault();zoom(m.firstChild,(+m.firstChild.getAttribute("data-z")||100)+(e.deltaY<0?25:-25))}},{passive:false});
 d.addEventListener("keydown",function(e){if(e.target.tagName!="INPUT"){if(e.key=="ArrowRight")show(cur+1);if(e.key=="ArrowLeft")show(cur-1)}});
 $("find").oninput=function(){var v=this.value.toLowerCase();H.classList.toggle("find",!!v);[].forEach.call(d.querySelectorAll("section .card,section .box,section .q,section li"),function(el){el.hidden=!!v&&el.textContent.toLowerCase().indexOf(v)<0})};
 $("go").onclick=$("nx").onclick=function(){show(cur+1)};$("pv").onclick=function(){show(cur-1)};
 $("rc").onclick=function(){d.body.classList.toggle("recall")};
-$("th").onclick=function(){store("dark",H.classList.toggle("dark")?"1":"0")};if(store("dark")=="1")H.classList.add("dark");
+$("th").onclick=function(){store("em-think-dark",H.classList.toggle("dark")?"1":"0")};if(store("em-think-dark")=="1")H.classList.add("dark");
 $("pr").onclick=function(){window.print()};
 window.onbeforeprint=function(){[].forEach.call(d.querySelectorAll("details"),function(x){x.open=true});[].forEach.call(d.querySelectorAll(".ex"),function(x){x.hidden=false})};
 $("res").onclick=function(){var p=Math.round(score/Q.length*100);$("rm").textContent=score+" / "+Q.length+" = "+p+"% · "+(p>=80?"ممتاز يا بطل":"كمّل، إنت قربت")};
@@ -210,5 +210,5 @@ function paint(el,c){el.style.setProperty("--k",c);el.style.setProperty("--s",c+
 [].forEach.call(d.querySelectorAll("button.q,div.q>button"),function(b){b.style.background=""});
 mem();sc();show(0);H.classList.add("js");
 })();
-</script><script src="../askai.js?v=20261212e5" defer></script>
+</script><script src="../askai.js?v=20261212e6" defer></script>
 </body></html>
