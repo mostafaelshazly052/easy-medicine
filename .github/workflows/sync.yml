@@ -80,3 +80,16 @@ jobs:
           else
             gh issue create --title "$title" --body "$body"
           fi
+
+      - name: clear the failure notice once a run gets through
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --state open --search 'in:title "Sync from the old site failed"' --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue close "$number"
+            echo "closed issue $number"
+          else
+            echo "no open failure issue"
+          fi
