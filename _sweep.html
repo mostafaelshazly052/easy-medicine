@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><body style="font:10px monospace;background:#111;color:#0f0"><pre id="o"></pre>
+<iframe id="f" style="width:390px;height:1000px" src="about:blank"></iframe>
+<script>
+var pages=["Aggression_Interactive.html", "Biochemistry_CVS_Interactive.html", "Biological_Bases_of_Behavior_Interactive.html", "CVS_Microbiology_Interactive.html", "Constructing_Reality_Interactive.html", "Developmental_Psychology_Interactive.html", "Doctor_Patient_Relationship_Interactive.html", "Emotion_Module_Interactive.html", "Frustration_Defense_Mechanisms_Interactive.html", "Personality_Psychology_Interactive.html", "Physiology_CVS_QA_Interactive.html", "Psychology_of_Attention_Interactive.html", "Psychology_of_Motivation_Interactive.html", "Psychology_of_Stress_Interactive.html", "Renal_Pathology_Interactive.html", "Renal_Physiology_MCQs_Interactive.html", "Sensory_Deprivation_Interactive.html", "SocialPsych_Interactive.html", "Thinking_Interactive.html"];
+var out=[],i=0,f=document.getElementById('f');
+function sat(c){var m=c.match(/[\d.]+/g); if(!m||m.length<3)return null; var r=+m[0]/255,g=+m[1]/255,b=+m[2]/255;
+ var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,s=mx===0?0:d/(1-Math.abs(2*l-1));
+ return {s:s,l:l,rgb:c,a:m[3]!==undefined?+m[3]:1};}
+function path(el){var p=[],n=el,d=0;while(n&&n.tagName!=='BODY'&&d<3){var s=n.tagName.toLowerCase();if(n.id)s+='#'+n.id;else if(n.className&&typeof n.className==='string')s+='.'+n.className.trim().split(/\s+/).slice(0,2).join('.');p.unshift(s);n=n.parentElement;d++;}return p.join('>');}
+function next(){ if(i>=pages.length){document.getElementById('o').textContent=out.join('\n');return;}
+ var p=pages[i];
+ f.onload=function(){setTimeout(function(){
+  var d=f.contentDocument,w=f.contentWindow,res=[];
+  var all=d.querySelectorAll('*');
+  for(var k=0;k<all.length;k++){var el=all[k];
+    if(['SVG','PATH','RECT','CIRCLE','TEXT','G','LINE','POLYLINE','MARK'].indexOf(el.tagName)>=0)continue;
+    var c=w.getComputedStyle(el); var sc=sat(c.backgroundColor);
+    if(!sc||sc.a<0.5)continue;
+    if(sc.s>0.42&&sc.l>0.18&&sc.l<0.8){
+      var r=el.getBoundingClientRect(); if(r.width*r.height<2500)continue;
+      res.push(path(el)+' '+c.backgroundColor+' s='+sc.s.toFixed(2)+' l='+sc.l.toFixed(2));
+    }
+  }
+  var uniq=[...new Set(res)].slice(0,14);
+  out.push('### '+p+'\n  '+(uniq.join('\n  ')||'clean'));
+  i++;next();
+ },1600);};
+ f.src='/lectures/'+p;}
+next();
+</script></body></html>

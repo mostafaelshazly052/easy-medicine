@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><body style="font:11px monospace;background:#111;color:#0f0"><pre id="o"></pre>
+<iframe id="f" style="width:390px;height:900px" src="about:blank"></iframe>
+<script>
+var pages=['SocialPsych_Interactive.html','Renal_Pathology_Interactive.html','Physiology_CVS_QA_Interactive.html'];
+var out=[],i=0,f=document.getElementById('f');
+function info(el,w){ if(!el) return null; var c=w.getComputedStyle(el);
+ return {tag:el.tagName+'.'+(el.className||'').toString().slice(0,22), bg:c.backgroundColor, bgi:(c.backgroundImage||'').slice(0,34), col:c.color, op:c.opacity, filt:c.filter, anim:c.animationName};}
+function next(){
+ if(i>=pages.length){document.getElementById('o').textContent=out.join('\n');return;}
+ var p=pages[i];
+ f.onload=function(){setTimeout(function(){
+   var d=f.contentDocument,w=f.contentWindow; var r=[];
+   r.push('### '+p);
+   ['.hero','.hero h1','.hero .sub','.tab','.tab.on','.tab.active','.q','.q h3','.q h4','.card','.card h3','.card h4','#top','.bar','.tb','#pv'].forEach(function(sel){
+     var el=d.querySelector(sel); if(el){var o=info(el,w); if(o) r.push(sel.padEnd(11)+' '+JSON.stringify(o));}
+   });
+   var h=d.querySelector('.hero'); var chain=[]; var n=h;
+   while(n && n!==d.documentElement){var c=w.getComputedStyle(n); if(c.opacity!=='1'||c.filter!=='none'||c.animationName!=='none')chain.push(n.tagName+'.'+((n.className||'')+'').slice(0,18)+' op='+c.opacity+' f='+c.filter+' a='+c.animationName); n=n.parentElement;}
+   r.push('  dim-chain: '+(chain.join(' | ')||'none'));
+   out.push(r.join('\n')); i++; next();
+ },1500);};
+ f.src='/lectures/'+p;
+}
+next();
+</script></body></html>

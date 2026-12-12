@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><body><pre id="o"></pre>
+<iframe id="f" src="/lectures/Biological_Bases_of_Behavior_Interactive.html" style="width:390px;height:900px"></iframe>
+<script>document.getElementById('f').onload=function(){var d=this.contentDocument;setTimeout(function(){
+var b=d.querySelector('#tabs button.on');var out=[];
+out.push('style attr: '+(b.getAttribute('style')||'none'));
+out.push('class: '+b.className);
+var sheets=[...d.styleSheets];
+sheets.forEach(function(sh,si){var rules;try{rules=sh.cssRules}catch(e){return}
+ [].forEach.call(rules,function(r){ if(r.selectorText&&/tabs/.test(r.selectorText)&&/on/.test(r.selectorText)) out.push('sheet'+si+' '+r.selectorText+' {'+r.style.cssText.slice(0,120)+'}'); });});
+out.push('computed bg: '+getComputedStyle(b).backgroundColor);
+document.getElementById('o').textContent=out.join('\n');},1800);};
+</script></body></html>
