@@ -568,12 +568,16 @@
             function layout() {
               var gw = wrap.clientWidth - 24, gh = wrap.clientHeight - 24;
               var fit = Math.min(gw / vb2[2], gh / vb2[3]);
-              var sc = fit * zoom;
+              /* the reader exists to make a wide map readable, so it never shrinks it
+                 below natural size: fit-to-width on a phone left the map 109px tall.
+                 Zoom out with the minus button to see the whole thing at once. */
+              var base = fit >= 1 ? fit : 1;
+              var sc = base * zoom;
               g.style.setProperty('width', Math.round(vb2[2] * sc) + 'px', 'important');
               g.style.setProperty('height', Math.round(vb2[3] * sc) + 'px', 'important');
               var padTop = Math.max(12, Math.round((wrap.clientHeight - vb2[3] * sc) / 2));
               wrap.style.setProperty('padding-top', padTop + 'px', 'important');
-              wrap.scrollLeft = Math.round((wrap.scrollWidth - wrap.clientWidth) / 2);
+              wrap.scrollLeft = 0;
               wrap.scrollTop = Math.round((wrap.scrollHeight - wrap.clientHeight) / 2);
             }
             document.body.appendChild(wrap);
@@ -587,7 +591,7 @@
             zin.type = 'button'; zin.textContent = '+'; zin.title = 'Zoom in';
             var x = document.createElement('button');
             x.type = 'button'; x.className = 'yn-x'; x.textContent = 'Close';
-            out.addEventListener('click', function () { zoom = Math.max(1, zoom / 1.6); layout(); });
+            out.addEventListener('click', function () { zoom = Math.max(0.25, zoom / 1.6); layout(); });
             zin.addEventListener('click', function () { zoom = Math.min(5, zoom * 1.6); layout(); });
             x.addEventListener('click', function () { btn.click(); });
             bar.appendChild(out); bar.appendChild(zin); bar.appendChild(x);
