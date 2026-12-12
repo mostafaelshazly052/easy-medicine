@@ -174,7 +174,7 @@
         '<span class="t">' + esc(n.title) + '</span>' +
         '<span class="m">' + esc(n.module || '') + ' · ' + addedAgo(n.at).replace('added ', '') + '</span></a>';
     }).join('');
-    panelEl.innerHTML = '<h4>Recent additions</h4><span class="psub">Newest first · ' + list.length + ' in the library</span>' +
+    panelEl.innerHTML = '<h4>Just added</h4><span class="psub">Latest first · ' + list.length + ' in the library</span>' +
       (rows || '<p class="psub">Nothing added yet.</p>');
   }
   function paintBell() {
@@ -194,8 +194,8 @@
   }
 
   function footer() {
-    return '<div class="foot"><div class="by">Easy Medicine · a study library <b>by Mostafa Elshazly</b></div>' +
-      '<div class="ar">ضيف الصفحة على شاشتك الرئيسية</div></div>';
+    return '<div class="foot"><div class="by">Easy Medicine · <b>by Mostafa Elshazly</b></div>' +
+      '<div class="ar">ثبّت الموقع على شاشتك الرئيسية وارجع له وقت ما تحب</div></div>';
   }
 
   function itemRow(it, m, s, opts) {
@@ -238,8 +238,8 @@
     var t = totals(), o = opened();
     var read = 0; eachItem(function (it) { if (o[it.file]) read++; });
     var html = '<div class="kick">Second year · Al-Azhar, New Damietta</div>' +
-      '<h1>Every lecture,<br><em>ready to revise.</em></h1>' +
-      '<p class="sub">Read, practise and revise. ' + files(t.files) + ', ' + t.modules + ' modules.</p>' +
+      '<h1>Nineteen files,<br><em>no digging.</em></h1>' +
+      '<p class="sub">' + files(t.files) + ', ' + t.modules + ' modules. Tap one and it opens.</p>' +
       searchBox(q);
 
     if (q) { html += searchResults(q); }
@@ -253,17 +253,17 @@
       } else if (nn.length) {
         var f = findItem(nn[0].file);
         if (f) html += '<a class="cont" href="' + url(f.it.file) + '" data-file="' + esc(f.it.file) + '">' +
-          '<span><span class="k">START HERE</span><span class="t">' + esc(f.it.title) + '</span>' +
+          '<span><span class="k">PICK UP HERE</span><span class="t">' + esc(f.it.title) + '</span>' +
           '<span class="m">' + esc(f.m.title) + ' · ' + addedAgo(nn[0].at) + '</span></span>' +
           '<span class="go"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span></a>';
       }
 
-      html += '<div class="lab"><b>Modules</b><span>' + read + ' of ' + t.files + ' read</span></div><div class="mods">';
+      html += '<div class="lab"><b>Modules</b><span>' + read + ' of ' + t.files + ' opened</span></div><div class="mods">';
       (DATA.modules || []).forEach(function (mod, i) { html += moduleCard(mod, i); });
       html += '</div>';
 
       if (nn.length) {
-        html += '<div class="lab"><b>Recently added</b><span>newest first</span></div>';
+        html += '<div class="lab"><b>Just added</b><span>latest first</span></div>';
         nn.slice(0, 4).forEach(function (n) {
           html += '<a class="row" href="' + url('lectures/' + n.file) + '" data-file="' + esc(n.file) + '">' +
             '<i class="dot' + (isNew(n) ? ' f' : '') + '"></i>' +
@@ -278,12 +278,12 @@
     }
     app.innerHTML = html;
     wire();
-    document.title = 'Easy Medicine · interactive medical study files';
+    document.title = 'Easy Medicine · second-year medicine files';
   }
 
   function searchBox(q) {
     return '<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>' +
-      '<input id="q" type="search" autocomplete="off" placeholder="Search lectures, subjects, topics…" value="' + esc(q || '') + '" aria-label="Search the library">' +
+      '<input id="q" type="search" autocomplete="off" placeholder="Search by topic, subject or file" value="' + esc(q || '') + '" aria-label="Search the library">' +
       '<button class="x" id="qx" type="button" aria-label="Clear search"' + (q ? '' : ' hidden') + '>×</button></div>';
   }
   function searchResults(q) {
@@ -305,13 +305,13 @@
       '<div class="kick">Module ' + (idx < 10 ? '0' : '') + idx + '</div>' +
       '<h1>' + esc(mod.title) + '</h1>' +
       '<p class="sub">' + subs(subsArr.length) + ' · ' + files(moduleCount(mod)) + '</p>' +
-      '<div class="lab"><b>Subjects</b><span>' + moduleSeen(mod) + ' of ' + moduleCount(mod) + ' read</span></div><div class="subs">';
+      '<div class="lab"><b>Subjects</b><span>' + moduleSeen(mod) + ' of ' + moduleCount(mod) + ' opened</span></div><div class="subs">';
     subsArr.forEach(function (s) {
       var items = s.items || [], seen = items.filter(function (it) { return opened()[it.file]; }).length;
       var pct = items.length ? Math.round(seen / items.length * 100) : 0;
       html += '<a class="mod" href="' + url(encodeURIComponent(mod.id) + '/' + encodeURIComponent(s.id) + '/') + '" style="--ac:' + esc(s.accent || mod.accent || '#5eead4') + ';--w:' + pct + '%">' +
         '<span class="ico">' + icon(s.icon || mod.icon || 'folder') + '</span>' +
-        '<span class="mb"><span class="mt">' + esc(s.title) + '</span><span class="mm">' + files(items.length) + (seen ? ' · ' + seen + ' read' : '') + '</span></span>' +
+        '<span class="mb"><span class="mt">' + esc(s.title) + '</span><span class="mm">' + files(items.length) + (seen ? ' · ' + seen + ' opened' : '') + '</span></span>' +
         '<span class="cnt">' + items.length + '</span><i class="fill"></i></a>';
     });
     html += '</div>' + footer();
@@ -328,7 +328,7 @@
     var html = back + '<div class="kick">' + esc(mod.title) + '</div>' +
       '<h1>' + esc(sub.title) + '</h1>' +
       '<p class="sub">' + files(items.length) + (sub.sub ? ' · ' + esc(sub.sub) : '') + '</p>' +
-      '<div class="lab"><b>Files</b><span>' + items.filter(function (it) { return opened()[it.file]; }).length + ' of ' + items.length + ' read</span></div>' +
+      '<div class="lab"><b>Files</b><span>' + items.filter(function (it) { return opened()[it.file]; }).length + ' of ' + items.length + ' opened</span></div>' +
       '<div class="items">' + items.map(function (it) { return itemRow(it, mod, sub); }).join('') + '</div>' + footer();
     app.innerHTML = html;
     wire();
@@ -356,11 +356,11 @@
 
   function viewNew() {
     var list = newestNews();
-    var html = '<div class="kick">What\'s new</div><h1>Recently added</h1>' +
-      '<p class="sub">Every file in the library, newest first.</p>';
+    var html = '<div class="kick">What\'s new</div><h1>Just added</h1>' +
+      '<p class="sub">Everything in the library, latest first.</p>';
     if (!list.length) html += '<div class="empty">Nothing has been added yet.</div>';
     else {
-      html += '<div class="lab"><b>' + list.length + ' entries</b><span>newest first</span></div><div class="items">';
+      html += '<div class="lab"><b>' + list.length + ' entries</b><span>latest first</span></div><div class="items">';
       list.forEach(function (n) {
         var f = findItem(n.file);
         if (!f) return;

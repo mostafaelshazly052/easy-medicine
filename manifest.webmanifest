@@ -1,8 +1,8 @@
 {
   "id": "/easy-medicine/",
-  "name": "Easy Medicine - Interactive Medical Study Files",
+  "name": "Easy Medicine",
   "short_name": "Easy Medicine",
-  "description": "Every lecture in one place. Read, practise and revise. Al-Azhar Faculty of Medicine, New Damietta.",
+  "description": "Second-year medicine, Al-Azhar New Damietta. Open a file, read it, quiz yourself, offline too.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./",

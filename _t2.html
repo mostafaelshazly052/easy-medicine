@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000">
+<iframe id="f" src="/lectures/Physiology_CVS_QA_Interactive.html" style="width:390px;height:1400px;border:0;display:block" scrolling="no"></iframe>
+<script>
+document.getElementById('f').onload=function(){var d=this.contentDocument,w=this.contentWindow;
+ setTimeout(function(){try{
+   var b=d.querySelector('#start'); if(b)b.click();
+   var o=d.querySelectorAll('#main button, #main .opt, #main li'); 
+   if(o.length>1)o[1].click();
+ }catch(e){document.title='ERR '+e.message}},900);};
+</script></body></html>

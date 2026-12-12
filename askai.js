@@ -46,7 +46,7 @@
   var go = document.getElementById('askaiGo'), cp = document.getElementById('askaiCopy');
   var CP_ICON = COPY;
   var TICK = '<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.8 9.4 17.6 19.5 6.8"/></svg>';
-  var QUESTION = 'Explain this question in Arabic, in the simplest possible way, for a student who understands nothing about it yet. Go step by step, keep every sentence short, give one clinical example, and finish with a short funny memory hook that helps me remember it.';
+  var QUESTION = 'Walk me through it in Arabic as simply as you can, as if I am seeing it for the first time. One small step at a time, short sentences, one clinical example, and end with a short funny hook so it sticks.';
 
   function clean(t) { return String(t || '').replace(/\s+/g, ' ').replace(/([.?!])(?=[A-Z])/g, '$1 ').trim(); }
   function trim(t, max) {
@@ -168,13 +168,13 @@
     var sec = p.el ? headingFor(p.el) : '';
     if (sec && sec === lecture) sec = '';
     function build(body) {
-      var out = 'I am a second-year medical student at Al-Azhar University.\n';
-      out += 'Lecture: "' + lecture + '"' + (sec ? ' | Section: ' + sec : '') + '\n\n';
+      var out = 'I am in my second year of medicine at Al-Azhar, New Damietta, reading on Easy Medicine, the study site I keep my lectures on.\n';
+      out += 'The lecture is "' + lecture + '"' + (sec ? ', section ' + sec : '') + '.\n\n';
       if (body) {
-        out += (p.fromSelection ? 'The passage I selected:\n' : 'The card I am looking at, with its answer:\n');
+        out += (p.fromSelection ? 'The part I have selected reads:\n' : 'The card in front of me, answer included, reads:\n');
         out += '"' + body + '"\n\n';
       }
-      out += 'My question: ' + QUESTION;
+      out += 'What I need: ' + QUESTION;
       return out;
     }
     if (full) return build(p.text ? trim(p.text, 3000) : '');
@@ -923,12 +923,12 @@
     var f=document.createElement('footer'); f.className='yn-cbar';
     var ICO_LIB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7v14H4z"/><path d="M13 5h7v14h-7z"/></svg>';
     var ICO_NEW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M4 18h16"/></svg>';
-    f.innerHTML='<p class="yn-cfmark"><svg class="yn-cfsp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.7 9.6 20 11.3 13.7 13 12 19.4 10.3 13 4 11.3 10.3 9.6z"/></svg><b>Easy Medicine</b> · a study library by <span>Mostafa Elshazly</span></p>'
+    f.innerHTML='<p class="yn-cfmark"><svg class="yn-cfsp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.7 9.6 20 11.3 13.7 13 12 19.4 10.3 13 4 11.3 10.3 9.6z"/></svg><b>Easy Medicine</b> · by <span>Mostafa Elshazly</span></p>'
       + '<div class="yn-fcontact">'
       + '<a href="../">'+ICO_LIB+'All lectures</a>'
       + '<a href="../new/">'+ICO_NEW+'What&rsquo;s new</a>'
       + '</div>'
-      + '<p class="yn-cnote" dir="rtl">ضيف الصفحة على شاشتك الرئيسية للوصول السريع</p>';
+      + '<p class="yn-cnote" dir="rtl">ثبّت الموقع على شاشتك الرئيسية وارجع له وقت ما تحب</p>';
     document.body.appendChild(f);
     tunePill(f);
     var cr=document.getElementById('credit'); if(cr) cr.style.display='none';
