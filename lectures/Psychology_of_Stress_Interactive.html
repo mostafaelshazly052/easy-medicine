@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stress · Easy Medicine</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--tx:#1e293b;--mut:#64748b;--bd:#e2e8f0;--teal:#0d9488;--purple:#7c3aed;--red:#dc2626;--amber:#d97706;--blue:#2563eb;--green:#16a34a;--tealbg:#ccfbf1;--purplebg:#ede9fe;--redbg:#fee2e2;--amberbg:#fef3c7;--bluebg:#dbeafe;--greenbg:#dcfce7;--sh:0 2px 10px rgba(15,23,42,.08)}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--tx:#e2e8f0;--mut:#94a3b8;--bd:#334155;--teal:#2dd4bf;--purple:#a78bfa;--red:#f87171;--amber:#fbbf24;--blue:#60a5fa;--green:#4ade80;--tealbg:#134e4a;--purplebg:#3b2a6b;--redbg:#5b1f1f;--amberbg:#5a430f;--bluebg:#1e3a6b;--greenbg:#14532d;--sh:0 2px 10px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;font-size:16px;overflow-x:hidden}
+#pbar{position:fixed;top:0;left:0;height:4px;width:0;z-index:100;background:linear-gradient(90deg,#0d9488,#7c3aed,#dc2626,#d97706,#2563eb);transition:width .2s}
+header.top{position:sticky;top:4px;z-index:50;background:var(--card);border-bottom:1px solid var(--bd);box-shadow:var(--sh)}
+.bar1{display:flex;gap:8px;align-items:center;padding:8px 12px}
+.bar1 .ttl{font-weight:700;font-size:14px;white-space:nowrap}
+.bar1 input{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:14px}
+.bar1 button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 12px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+#tabs button{flex:0 0 auto;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+#tabs button.act{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:700}
+#tabs button.hit{outline:2px solid var(--amber)}
+main{max-width:1150px;margin:0 auto;padding:14px 12px 120px}
+html.js .sec{display:none}
+html.js .sec.on{display:block;animation:fi .35s ease}
+html.js.searching .sec.on{display:none}
+html.js.searching .sec.hit{display:block}
+html.searching .hero{display:none}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec>h2{font-size:24px;margin:6px 0 2px}
+.src{color:var(--mut);font-size:13px;margin:0 0 12px}
+.hero{border-radius:20px;padding:28px 18px;color:#fff;text-align:center;background:linear-gradient(135deg,#0d9488,#2563eb 35%,#7c3aed 65%,#dc2626 100%);box-shadow:var(--sh);margin-bottom:16px}
+.hero .ic{font-size:64px;line-height:1}
+.hero h1{margin:8px 0;font-size:30px}
+.hero p{margin:4px 0 12px;opacity:.95}
+.badge{display:inline-block;background:#facc15;color:#1e293b;font-weight:800;font-size:20px;padding:9px 20px;border-radius:30px;margin:6px 0;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 14px}
+.chips span{background:rgba(255,255,255,.22);padding:5px 12px;border-radius:20px;font-size:13px}
+.btn{background:#fff;color:#0f172a;border:0;border-radius:24px;padding:10px 24px;font-weight:700;font-size:16px;cursor:pointer}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:760px){.grid.g2,.grid.g3,.grid.g4{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.grid.g3{grid-template-columns:repeat(3,1fr)}.grid.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--bd);border-top:5px solid var(--teal);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);min-width:0}
+.card h3{margin:0 0 8px;font-size:18px;color:var(--teal)}
+.c-purple{border-top-color:var(--purple)}.c-purple h3{color:var(--purple)}
+.c-red{border-top-color:var(--red)}.c-red h3{color:var(--red)}
+.c-amber{border-top-color:var(--amber)}.c-amber h3{color:var(--amber)}
+.c-blue{border-top-color:var(--blue)}.c-blue h3{color:var(--blue)}
+.card.hide{display:none}
+.card ul{margin:6px 0;padding-left:20px}
+.term{font-weight:700;color:var(--blue)}
+.box{border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.box b.lb{display:block;margin-bottom:3px}
+.eg{background:var(--tealbg);border-left:5px solid var(--teal)}
+.imp{background:var(--amberbg);border-left:5px solid var(--amber)}
+.extra{background:var(--purplebg);border-left:5px solid var(--purple)}
+.clin{background:var(--redbg);border-left:5px solid var(--red)}
+.joke{background:var(--bluebg);border:2px dashed var(--blue)}
+.warn{background:var(--greenbg);border-left:5px solid var(--green)}
+[dir=rtl]{text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.9}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{border:1px solid var(--bd);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--tealbg);color:var(--tx)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.fb{background:var(--bluebg);border:2px solid var(--blue);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:600}
+.fb.r{background:var(--redbg);border-color:var(--red)}.fb.g{background:var(--greenbg);border-color:var(--green)}.fb.a{background:var(--amberbg);border-color:var(--amber)}.fb.p{background:var(--purplebg);border-color:var(--purple)}
+.ar{color:var(--mut);font-weight:700}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+svg text{fill:var(--tx);font-family:system-ui,Arial,sans-serif}
+.s-line{fill:none;stroke:var(--red);stroke-width:4}
+.s-ax{stroke:var(--mut);stroke-width:1.5;fill:none}
+.s-dash{stroke:var(--mut);stroke-dasharray:5 4;fill:none}
+.n-t{fill:var(--tealbg);stroke:var(--teal);stroke-width:2}.n-p{fill:var(--purplebg);stroke:var(--purple);stroke-width:2}.n-r{fill:var(--redbg);stroke:var(--red);stroke-width:2}.n-a{fill:var(--amberbg);stroke:var(--amber);stroke-width:2}.n-b{fill:var(--bluebg);stroke:var(--blue);stroke-width:2}
+.br{fill:none;stroke-width:3}
+.mm{min-width:760px}
+.qbar{position:sticky;top:104px;z-index:20;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:var(--sh)}
+.qbar button{border:1px solid var(--bd);background:var(--teal);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.qbar button.sec2{background:var(--bg);color:var(--tx)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);cursor:pointer;font-size:15px}
+.opt.ok{background:var(--greenbg);border-color:var(--green);font-weight:700}
+.opt.no{background:var(--redbg);border-color:var(--red)}
+.ex{display:none;margin-top:8px}
+.q.done .ex{display:block}
+#res{display:none}
+details{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.fcs{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:620px){.fcs{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.fcs{grid-template-columns:repeat(4,1fr)}}
+.fc{min-height:120px;border:2px solid var(--purple);background:var(--purplebg);color:var(--tx);border-radius:12px;padding:12px;cursor:pointer;font-size:15px;text-align:center}
+.fc .bk{display:none}.fc.flip .fr{display:none}.fc.flip .bk{display:block}.fc.flip{background:var(--tealbg);border-color:var(--teal)}
+.ck label{display:block;margin:6px 0;cursor:pointer}
+.nav{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px;z-index:60}
+.nav button{background:var(--teal);color:#fff;border:0;border-radius:24px;padding:10px 16px;font-weight:700;box-shadow:var(--sh);cursor:pointer;font-size:14px}
+.nm{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));background:#facc15;color:#1e293b;font-weight:700;font-size:12px;padding:3px 10px;border-radius:12px;z-index:60;opacity:.92}
+footer{text-align:center;padding:18px 12px 70px;color:var(--mut)}
+footer b{display:block;font-size:22px;color:var(--tx)}
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .opt{padding:13px 15px;font-size:1.02rem;margin:8px 0}
+  .ex{font-size:1rem;line-height:1.65;padding:12px 14px}
+}
+@media print{header.top,.nav,#pbar,.qbar,.hero .btn{display:none!important}html.js .sec{display:block!important}.card{break-inside:avoid;box-shadow:none}.ex{display:block!important}.fc .bk{display:block!important}.fc .fr{display:block!important}.card.hide{display:block!important}body{background:#fff;color:#000}.nm{display:block}}
+</style>
+<style id="tabfix">
+/* tabfix: full-width tablet layout, section tabs scroll in one row */
+@media (min-width:560px){
+  body{max-width:none!important;margin-left:0!important;margin-right:0!important;box-shadow:none!important}
+  #prog{max-width:none!important;left:0!important;right:0!important}
+  #prev{left:12px!important}
+  #next{right:12px!important}
+  .tabs,#tabs{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;row-gap:0!important}
+  .tab,#tabs>*{flex:0 0 auto!important}
+}
+</style>
+<style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Easy Medicine">
+<meta property="og:title" content="Stress">
+<meta property="og:description" content="Sources of stress and how body and mind respond">
+<meta property="og:url" content="https://mostafaelshazly052.github.io/easy-medicine/lectures/Psychology_of_Stress_Interactive.html">
+<meta property="og:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Easy Medicine - interactive medical study files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stress">
+<meta name="twitter:description" content="Sources of stress and how body and mind respond">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+</head>
+<body>
+<div id="pbar"></div>
+<header class="top">
+<div class="bar1"><span class="ttl">🧠 Stress</span><input id="q" type="search" placeholder="Search all sections..." aria-label="Search"><button id="th" type="button" title="Dark / Light">🌓</button><button id="pr" type="button" title="Print">🖨️</button></div>
+<nav id="tabs" aria-label="Sections"></nav>
+</header>
+<main>
+
+<!-- ===================== 0 OVERVIEW ===================== -->
+<section class="sec on" data-title="Overview">
+<div class="hero">
+<div class="ic">🧠</div>
+<h1>Psychology of Stress</h1>
+<p>By Dr. Abdelaziz Gawish · Lecturer of Psychiatry (source: lecture slides)</p>
+<div class="badge">by Mostafa Elshazly</div>
+<div class="chips"><span>Definition &amp; Types</span><span>Stress &amp; the Body</span><span>Models of Stress</span><span>Coping</span><span>MCQs &amp; Flashcards</span></div>
+<button class="btn" type="button" id="start">Start learning ▶</button>
+</div>
+<h2>Lecture Overview</h2>
+<p class="src">Source: slides 1–3</p>
+<div class="grid g4">
+<div class="card"><h3>1. Understanding Stress</h3><p>Definition, stressors, characteristics, and the types of stress (eustress, neustress, distress, hyperstress, hypostress).</p></div>
+<div class="card c-red"><h3>2. Stress and the Body</h3><p>Hormonal changes (adrenal cortex &amp; medulla), symptoms, and effects of stress on different body systems.</p></div>
+<div class="card c-purple"><h3>3. Models of Stress</h3><p>Response (Selye, GAS), Stimulus (Holmes &amp; Rahe), and Transactional (Lazarus) models.</p></div>
+<div class="card c-amber"><h3>4. Coping with Stress</h3><p>Five coping styles, adaptive vs maladaptive strategies, and the types of responses.</p></div>
+</div>
+<div class="card c-blue" style="margin-top:14px"><h3>Objectives (slide 2)</h3>
+<ul><li>Definition of stress</li><li>Models of stress</li><li>Coping with stress</li></ul>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>المحاضرة دي بتجاوب على 3 أسئلة: يعني إيه ضغط (stress)؟ إزاي نفهمه (3 نماذج: Selye وHolmes-Rahe وLazarus)؟ وإزاي نتعامل معاه (coping)؟ في النص كمان هنشوف جسمك بيعمل إيه وقت الضغط من هرمونات وأعراض وأمراض.</div>
+<div class="box warn"><b class="lb">📌 ملاحظة عن مصدر المحتوى</b>الملف ده متحوّل من ملف <b>stress_organized.pptx</b> (42 سلايد). سلايدات <b>11, 12, 13, 35</b> كانت صور/رسومات فقط بدون نص وصل، فالشرح اللي عليها معلّم <b>Extra Information</b> وإعادة رسم مني مش نسخة من الأصل. تفاصيل ذلك في كل قسم.</div>
+<div class="box imp"><b class="lb">How to use this file</b>Use the tabs (or ← → keys) to move between sections. Boxes: <b>Egyptian explanation</b> (teal), <b>Important</b> (amber), <b>Extra Information</b> (purple, not from the slides), <b>Clinical correlation</b> (red), <b>تحشيشة</b> (blue dashed).</div>
+</div>
+</section>
+
+<!-- ===================== 1 UNDERSTANDING ===================== -->
+<section class="sec" data-title="1. Understanding Stress">
+<h2>01 · Understanding Stress</h2>
+<p class="src">Source: slides 3–8</p>
+<div class="grid g2">
+<div class="card"><h3>Definition of Stress</h3>
+<p>Everyone experiences stress to some degree. Four definitions are given:</p>
+<ul>
+<li><span class="term">A reaction to pressure:</span> how we react when we feel under pressure or threatened; usually in a situation we don't feel we can manage or control.</li>
+<li><span class="term">Any change that strains:</span> any type of change that causes <b>physical, emotional or psychological strain</b>.</li>
+<li><span class="term">The body's response:</span> the body's response to anything that requires attention or action.</li>
+</ul>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>الـ stress ببساطة: لما حاجة تضغط عليك وتحس إنك مش قادر تتحكم فيها. مش لازم تكون حاجة وحشة، أي <b>تغيير</b> بيشدّ جسمك أو مشاعرك أو تفكيرك يعتبر ضغط. زي ما تقول: ليلة الامتحان، وصلت متأخر، أو حتى فرحك!</div>
+<div class="box joke" dir="rtl"><b class="lb">😂 تحشيشة</b>الـ stress زي الإشعار "Battery 1%": جسمك كله بيقف على رجل واحدة ويدوّر على الشاحن 😅</div>
+<div class="box warn"><b class="lb">Note</b>The slide lists three definitions under four numbered markers (1–4 are slide-layout numbers); no further detail is given on the slide.</div>
+</div>
+<div class="card c-purple"><h3>Stressors</h3>
+<div class="box imp"><b class="lb">What is a stressor?</b>Any event or stimulus that causes an individual to experience stress. Stressors may be <b>neither positive nor negative in themselves</b>, but they have positive or negative <b>effects</b>.</div>
+<table style="min-width:0"><tr><th>Type</th><th>Meaning / examples (from slide)</th></tr>
+<tr><td>Internal</td><td>Illness, hormonal change, fear</td></tr>
+<tr><td>External</td><td>Loud noise, cold temperature</td></tr>
+<tr><td>Developmental</td><td>Linked to life stages and transitions</td></tr>
+<tr><td>Situational</td><td>Arising from a particular situation</td></tr></table>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>الـ stressor هو "اللي بيضغط عليك". داخلي (جواك: مرض، هرمونات، خوف)، خارجي (برّه: دوشة، برد)، تطوري (مراحل العمر زي المراهقة أو التخرج)، وموقفي (موقف معيّن زي حادثة أو امتحان).</div>
+</div>
+<div class="card c-amber"><h3>Stress Characteristics</h3>
+<ul><li><span class="term">Universal:</span> a universal phenomenon.</li><li><span class="term">Individual:</span> an individual experience.</li><li><span class="term">Growth:</span> provides stimulus for growth and change.</li></ul>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>كل الناس بتتضغط (عالمي)، بس كل واحد بيحس بيه بطريقته (فردي)، ومرات الضغط ده بيخليك تتطور وتتغير.</div>
+</div>
+<div class="card c-blue"><h3>Types of Stress</h3>
+<table style="min-width:0"><tr><th>Type</th><th>Meaning</th></tr>
+<tr><td><b>Eustress</b></td><td>"Good stress": positive response to a desired stressor (wedding, new job)</td></tr>
+<tr><td><b>Neustress</b></td><td>Neither helpful nor harmful</td></tr>
+<tr><td><b>Distress</b></td><td>The type most people associate with stress; <b>acute</b> (intense but short-lived) or <b>chronic</b> (less intense but prolonged)</td></tr>
+<tr><td><b>Hyperstress</b></td><td>Excessive stress</td></tr>
+<tr><td><b>Hypostress</b></td><td>Insufficient stress</td></tr></table>
+<div class="flow"><span class="fb g">Eustress<br><small>Positive</small></span><span class="fb r">Distress<br><small>Negative</small></span><span class="fb a">Acute<br><small>Episodic</small></span><span class="fb p">Chronic<br><small>Toxic</small></span></div>
+<div class="box warn"><b class="lb">⚠️ Source note</b>Slide 8 labels acute stress as "Episodic" and chronic stress as "Toxic". Written as in the file; the main text (slide 7) defines acute = intense but short-lived, chronic = less intense but prolonged.</div>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>Eustress = ضغط حلو (فرحك). Distress = ضغط وحش. Hyper = زيادة عن اللزوم. Hypo = قليل أوي (مفيش تحدي). Neu = لا بيفيد ولا بيضر. والـ distress يا حاد (شدة عالية ومدة قصيرة) يا مزمن (أخف شوية بس طويل).</div>
+<div class="box joke" dir="rtl"><b class="lb">😂 تحشيشة</b>Eustress: ضغط إنك بتجهّز لفرحك. Distress: ضغط إنك بتجهّز لـ"فرح" كل صحابك وإنت مفلس. نفس الضغط، التقييم هو اللي بيفرّق 😄</div>
+</div>
+</div>
+</section>
+
+<!-- ===================== 2 STRESS AND BODY ===================== -->
+<section class="sec" data-title="2. Stress & the Body">
+<h2>02 · Stress and the Body</h2>
+<p class="src">Source: slides 9–17 (slides 11, 12, 13 are images only)</p>
+<div class="grid g2">
+<div class="card c-red"><h3>Hormonal Changes (slide 10)</h3>
+<div class="tw"><table><tr><th>Adrenal Cortex</th><th>Adrenal Medulla</th></tr>
+<tr><td><b>Mineralocorticoids → Aldosterone</b><ul><li>Sodium (Na⁺) retention</li><li>Water retention</li><li>Protein anabolism (as listed)</li></ul>
+<b>Glucocorticoids → Cortisol</b><ul><li>Anti-inflammatory</li><li>Protein catabolism</li><li>Gluconeogenesis</li></ul></td>
+<td><b>Norepinephrine</b><ul><li>Peripheral vasoconstriction</li><li>Decreased blood flow to the kidney</li><li>Increased renin (angiotensin)</li></ul>
+<b>Epinephrine</b><ul><li>Tachycardia</li><li>Increased myocardial activity</li><li>Increased bronchial dilatation</li><li>Increased blood clotting</li><li>Increased metabolism</li><li>Increased fat metabolism</li></ul></td></tr></table></div>
+<div class="box warn"><b class="lb">⚠️ Source note</b>On the slide, "Protein anabolism" appears right after aldosterone's effects, while cortisol is listed with protein <b>catabolism</b>. Written exactly as in the file; check your reference book for the usual classification.</div>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>الغدة الكظرية (adrenal) نصين: <b>القشرة (cortex)</b> بتطلّع aldosterone (يحتفظ بالملح والمية) وcortisol (مضاد التهاب، بيكسّر البروتين ويعمل سكر جديد gluconeogenesis). و<b>النخاع (medulla)</b> بتطلّع epinephrine وnorepinephrine: القلب يدق أسرع، الشعب الهوائية تتوسع، الدم يتجلط أسرع، والأيض يزيد.</div>
+<div class="box joke" dir="rtl"><b class="lb">😂 تحشيشة</b>الـ cortisol زي المدير في أسبوع الامتحانات: بيكسّر فيك (catabolism) عشان يوفّرلك سكر (gluconeogenesis) تكمّل بيه الليلة 😅</div>
+</div>
+<div class="card c-purple"><h3>Hormonal Pathway &amp; Axes (slides 11–13, 23)</h3>
+<p>From slide 23 (GAS: the hormonal pathway):</p>
+<div class="flow"><span class="fb">Hypothalamus</span><span class="ar">→</span><span class="fb">Anterior pituitary</span><span class="ar">→</span><span class="fb">Adrenal gland</span><span class="ar">→</span><span class="fb r">Cortex: cortisol &amp; other corticosteroids</span></div>
+<div class="flow"><span class="fb a">Adrenal medulla: epinephrine &amp; norepinephrine</span></div>
+<div class="box warn"><b class="lb">🖼️ Image-only slides</b>Slides 11 (Sympathetic activation of the adrenal medulla), 12 (The HPA axis) and 13 (Renin–Angiotensin response) contained only diagrams; their text did not reach me. The boxes below are my own explanation, not a copy of the original figures.</div>
+<div class="box extra"><b class="lb">Extra Information (not from the slides)</b>
+<b>HPA axis:</b> Stressor → Hypothalamus (CRH) → Anterior pituitary (ACTH) → Adrenal cortex → Cortisol.<br>
+<b>Sympathetic–adrenal medulla:</b> Stressor → Hypothalamus → Sympathetic nervous system → Adrenal medulla → Epinephrine / Norepinephrine.<br>
+<b>Renin–Angiotensin:</b> ↓ Renal blood flow → Renin → Angiotensin I → Angiotensin II (vasoconstriction) → Aldosterone → Na⁺ and water retention.</div>
+<div class="flow"><span class="fb r">Stressor</span><span class="ar">→</span><span class="fb">Hypothalamus</span><span class="ar">→</span><span class="fb">Pituitary</span><span class="ar">→</span><span class="fb a">Adrenal</span><span class="ar">→</span><span class="fb g">Hormones (cortisol / epinephrine)</span></div>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>الدماغ (hypothalamus) بيدّي أمر للغدة النخامية، والنخامية بتدّي أمر للغدة الكظرية، والكظرية تفرز الهرمونات. زي سلسلة أوامر: مدير → مشرف → عامل. والجهاز السمبثاوي بيشغّل الـ medulla بسرعة أكبر.</div>
+</div>
+<div class="card c-amber"><h3>Symptoms of Stress (slides 14–16)</h3>
+<p>Stress can affect behaviour, cognition, emotions and physical health. Each individual reacts differently, but certain symptoms are common.</p>
+<div class="grid g2">
+<div><b style="color:var(--red)">Emotional</b><ul><li>Frustration</li><li>Irritability, agitation, short temper</li><li>Moodiness</li><li>Feeling overwhelmed</li><li>Feelings of worthlessness</li><li>Loneliness and isolation</li><li>Depression / general unhappiness</li></ul></div>
+<div><b style="color:var(--blue)">Physical</b><ul><li>Low energy</li><li>Stomach upset</li><li>Headaches and migraines</li><li>Aches and pains</li><li>Chest pain and rapid heartbeat</li><li>Dry mouth</li><li>Muscle tension</li><li>Lack of sleep</li></ul></div>
+<div><b style="color:var(--purple)">Cognitive</b><ul><li>Constant worrying</li><li>Racing thoughts</li><li>Disorganised thinking</li><li>Forgetfulness</li><li>Difficulty focusing</li><li>Poor judgement</li><li>Pessimism</li></ul></div>
+<div><b style="color:var(--teal)">Behavioural</b><ul><li>Declining performance</li><li>Substance use</li><li>Proneness to accidents</li><li>Nervous mannerisms</li><li>Poor time management</li><li>Checking rituals</li><li>Changes in appetite</li><li>Procrastination</li><li>Talking, walking or eating faster</li></ul></div>
+</div>
+<div class="box joke" dir="rtl"><b class="lb">😂 تحشيشة</b>أعراض الضغط المعرفية: "Forgetfulness + Procrastination + Difficulty focusing" = تفتح الكتاب، وتقفل، وتفتح فيسبوك "دقيقة بس" 😂</div>
+</div>
+<div class="card c-blue"><h3>Effects of Stress on the Body (slide 17)</h3>
+<div class="tw"><table><tr><th>System</th><th>Conditions listed</th></tr>
+<tr><td>Cardiovascular (CVD)</td><td>Coronary artery disease, essential hypertension, congestive heart failure (CHF)</td></tr>
+<tr><td>Respiratory</td><td>Asthma, hay fever, tuberculosis</td></tr>
+<tr><td>GIT</td><td>Constipation, diarrhoea, duodenal ulcer, anorexia nervosa, obesity, ulcerative colitis</td></tr>
+<tr><td>Skin</td><td>Eczema, pruritus, urticaria, psoriasis</td></tr>
+<tr><td>Metabolic</td><td>Hyper/hypothyroidism, diabetes</td></tr>
+<tr><td>Musculoskeletal</td><td>Rheumatoid arthritis (RA), low back pain (LBP), migraine headache, muscle tension</td></tr>
+<tr><td>Also linked to</td><td>Cancer, accident proneness, menstrual irregularities</td></tr></table></div>
+<div class="box warn"><b class="lb">⚠️ Source notes</b>Written as in the file: tuberculosis is listed under respiratory, anorexia nervosa and obesity under GIT, and migraine under musculoskeletal. Many references classify these differently (e.g. TB is infectious, anorexia nervosa is a psychiatric eating disorder, migraine is neurological). Know the slide version, but be aware of the difference.</div>
+<div class="box clin"><b class="lb">Clinical correlation (Extra Information)</b>Chronic stress is a risk/aggravating factor in many conditions, so a good history in a patient with hypertension, asthma, peptic ulcer or psoriasis flares should include life stressors.</div>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>الضغط المزمن بيلعب في كل الأجهزة تقريباً: القلب (ضغط، شرايين)، الصدر (ربو)، الهضمي (قرحة، قولون)، الجلد (إكزيما، صدفية)، الأيض (سكر، غدة درقية)، العضلات (ألم ضهر، روماتويد). عشان كده الدكتور بيسألك "حصل إيه في حياتك؟".</div>
+</div>
+</div>
+</section>
+
+<!-- ===================== 3 MODELS: RESPONSE ===================== -->
+<section class="sec" data-title="3. Response Model (GAS)">
+<h2>03 · Models of Stress: Response (Selye)</h2>
+<p class="src">Source: slides 18–30</p>
+<div class="card c-purple"><h3>Three Ways to Understand Stress (slides 18–19)</h3>
+<div class="tw"><table><tr><th>Model</th><th>Stress is seen as…</th></tr>
+<tr><td>Response-based</td><td>A response (physiological)</td></tr>
+<tr><td>Stimulus-based</td><td>A stimulus (life events)</td></tr>
+<tr><td>Transactional</td><td>A complex, systemic transaction between stressor and response</td></tr></table></div>
+<div class="box warn"><b class="lb">⚠️ Source note</b>Slide 19 is a diagram. Its text shows "alarm, resistance, exhaustion" under the stimulus-based column, but later slides place these three stages in Selye's response model (GAS). This is probably a layout/extraction mix-up; follow slides 20–28.</div>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>3 مدارس بتبص للضغط: (1) <b>رد فعل</b> الجسم (Selye)، (2) <b>مؤثر</b> خارجي زي أحداث الحياة (Holmes-Rahe)، (3) <b>تفاعل</b> بين الشخص والبيئة (Lazarus).</div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h3>Stress as a Response (slides 20–21)</h3>
+<p>Introduced by <b>Hans Selye (1956)</b>: stress as a physiological response pattern, captured in his <b>General Adaptation Syndrome (GAS)</b>.</p>
+<ul><li>Stress is a <b>defensive mechanism</b>.</li><li>Three stages: <b>alarm, resistance, exhaustion</b>.</li><li>If prolonged or severe → <b>diseases of adaptation</b> or even death.</li></ul>
+<div class="box imp"><b class="lb">Focus: reactions of the body</b>Selye used the term "stressor" for the stimulus/agent that evokes a stress response. A stressor may be anything that places a demand on the person for change or adaptation.</div>
+<table style="min-width:0"><tr><th style="background:var(--greenbg)">Advantage</th><th style="background:var(--redbg)">Disadvantage</th></tr><tr><td>The response is purely physiological; it determines the physiological response to stress.</td><td>Does not consider individual differences in response patterns.</td></tr></table>
+</div>
+<div class="card c-red"><h3>Selye's Two Adaptation Responses (slide 22)</h3>
+<table style="min-width:0"><tr><th>GAS</th><th>LAS</th></tr>
+<tr><td>Physiologic responses of the <b>whole body</b>; involves autonomic nervous system and endocrine system; release of adaptive hormones and changes in the whole body</td><td><b>Local</b>: reflex pain response and inflammatory response</td></tr></table>
+<p>Both follow the same three stages: alarm, resistance, exhaustion.</p>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>GAS = رد فعل الجسم كله (أعصاب + هرمونات). LAS = رد فعل مكان واحد بس (زي إيدك تتسحب من حاجة سخنة). الاتنين بيمشوا بنفس المراحل التلاتة.</div>
+</div>
+</div>
+<div class="card c-amber" style="margin-top:14px"><h3>GAS: Three Stages (slides 24–28)</h3>
+<div class="flow"><span class="fb r">Stressor</span><span class="ar">→</span><span class="fb a">Alarm<br><small>Sympathetic mobilised</small></span><span class="ar">→</span><span class="fb g">Resistance<br><small>Adaptation takes place</small></span><span class="ar">→</span><span class="fb p">Exhaustion<br><small>Adaptation cannot be maintained</small></span></div>
+<p><b>Possible outcomes:</b> Rest (body recovers) · Death (if stressor severe or prolonged).</p>
+<svg viewBox="0 0 620 250" role="img" aria-label="GAS curve (redrawn)">
+<line class="s-ax" x1="40" y1="20" x2="40" y2="210"/><line class="s-ax" x1="40" y1="210" x2="600" y2="210"/>
+<line class="s-dash" x1="40" y1="120" x2="600" y2="120"/>
+<text x="48" y="114" font-size="11">Normal level of resistance</text>
+<path class="s-line" d="M40 120 C70 120 90 175 120 175 C150 175 160 60 200 55 C260 48 340 48 420 52 C470 56 500 100 520 150 C535 185 550 200 585 202"/>
+<rect x="40" y="215" width="160" height="22" fill="none" stroke="var(--amber)"/><text x="75" y="231" font-size="13">1 · Alarm</text>
+<rect x="200" y="215" width="220" height="22" fill="none" stroke="var(--green)"/><text x="270" y="231" font-size="13">2 · Resistance</text>
+<rect x="420" y="215" width="180" height="22" fill="none" stroke="var(--purple)"/><text x="465" y="231" font-size="13">3 · Exhaustion</text>
+<text x="85" y="195" font-size="11">Shock</text><text x="150" y="40" font-size="11">Countershock</text>
+<text x="8" y="14" font-size="11">Resistance ↑</text><text x="550" y="200" font-size="11" style="display:none">time</text>
+</svg>
+<div class="box extra"><b class="lb">Extra Information</b>This curve is my redrawing of slide 25 (the original figure's image did not carry text): resistance first dips, then rises, peaks during resistance, and falls in exhaustion.</div>
+<div class="grid g3">
+<div class="card c-amber"><h3>A · Alarm reaction</h3><ul><li>Initial reaction: "fight or flight"</li><li>Mobilisation of body and mind defences</li><li><b>Shock phase:</b> ANS reacts, epinephrine and cortisol released</li><li><b>Countershock phase:</b> reversal of the shock-phase changes</li></ul></div>
+<div class="card c-blue"><h3>R · Resistance</h3><p>Body stabilises: hormone levels, heart rate, blood pressure and cardiac output return to normal.</p><ul><li><b>Adaptation succeeds:</b> returns to normal, resolving and repairing body damage</li><li><b>Adaptation fails:</b> stressor remains (e.g. long-term terminal illness, mental illness, continuous blood loss)</li></ul></div>
+<div class="card c-purple"><h3>E · Exhaustion</h3><ul><li>Body can no longer resist; energy depleted</li><li>Energy level compromised, adaptation diminishes</li><li>May be unable to defend itself, may end in death</li></ul></div>
+</div>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>تخيّل بطارية موبايل: <b>Alarm</b> = الموبايل يلقى تهديد فيشغّل كل الطاقة (fight or flight). <b>Resistance</b> = بيحاول يتأقلم ويشتغل بكفاءة. <b>Exhaustion</b> = البطارية خلصت ومفيش طاقة. وإن الضغط كمل كتير: أمراض التكيّف أو الوفاة.</div>
+<div class="box joke" dir="rtl"><b class="lb">😂 تحشيشة</b>الـ GAS في أسبوع الامتحانات: Alarm = "الامتحان بعد أسبوع؟!" · Resistance = قهوة + سهر + "هخلّص المنهج" · Exhaustion = نايم على الكتاب من غير ما تحس 💀📚</div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card c-purple"><h3>Selye's Later View (1983, slide 29)</h3>
+<ul><li>Refines the model to include <b>interpretation and coping</b>.</li><li>The stress response can have positive or negative outcomes depending on how the person <b>cognitively interprets</b> the physical symptoms or physiological experience.</li><li>Adaptation (coping) is inherent to GAS at both alarm and resistance stages.</li><li>Alarm activates the sympathetic nervous system to combat or avoid the stressor: ↑ heart rate, temperature, adrenaline and glucose levels.</li></ul></div>
+<div class="card c-red"><h3>Local Adaptation Syndrome (slide 30)</h3>
+<b>Reflex pain response</b><ul><li>Localised CNS response to pain; protects tissue from further damage</li><li>Involves sensory receptor → sensory nerve to spinal cord → connector neuron → motor nerve → effector muscles</li><li>Examples: unconscious removal of the hand from a hot surface, sneezing</li></ul>
+<b>Inflammatory response</b><ul><li>Stimulated by trauma or infection; prevents spread and promotes healing</li><li>Signs: pain, heat, redness, swelling</li></ul>
+<div class="flow"><span class="fb r">Stimulus</span><span class="ar">→</span><span class="fb">Receptor</span><span class="ar">→</span><span class="fb">Sensory nerve</span><span class="ar">→</span><span class="fb a">Connector neuron</span><span class="ar">→</span><span class="fb">Motor nerve</span><span class="ar">→</span><span class="fb g">Effector muscle</span></div>
+<div class="box clin"><b class="lb">Clinical correlation</b>Pulling the hand from a hot surface happens before you "feel" the pain: that is the reflex arc protecting tissue.</div></div>
+</div>
+</section>
+
+<!-- ===================== 4 STIMULUS & TRANSACTIONAL ===================== -->
+<section class="sec" data-title="4. Stimulus & Transactional">
+<h2>03 · Models of Stress: Stimulus &amp; Transactional</h2>
+<p class="src">Source: slides 31–36 (slide 35 is an image only)</p>
+<div class="grid g2">
+<div class="card c-blue"><h3>Stress as a Stimulus (slides 31–32)</h3>
+<ul><li><b>1960s view:</b> stress is a significant life event or change that demands response, adjustment or adaptation.</li>
+<li><b>Holmes and Rahe (1967):</b> created the <b>Social Readjustment Rating Scale (SRRS)</b>: <b>42</b> life events, each scored by the degree of adjustment it demands (marriage, divorce, relocation, change/loss of job, loss of a loved one).</li>
+<li>Stress is an <b>independent variable</b> in the health–stress–coping equation: the cause of an experience, not the experience itself.</li></ul>
+<b>The theory assumes</b><ul><li>Change is inherently stressful.</li><li>Life events demand the same level of adjustment across the population.</li><li>A common threshold of adjustment exists beyond which illness will result.</li></ul>
+<b>Limitations</b><ul><li>Initially viewed the person as a <b>passive recipient</b>, with no role in determining degree, intensity or valence.</li><li><b>Rahe and Arthur (1978)</b> added interpretation: an event may be seen as positive or negative depending on cognitive and emotional factors.</li><li>Still ignored prior learning, environment, support networks, personality and life experience.</li></ul>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>المدرسة دي بتقول: الضغط = الحدث نفسه (طلاق، جواز، فقد شغل). كل حدث ليه "درجة" وبنجمعهم. بس انتقادها: بتفترض إن كل الناس بتتأثر بنفس الطريقة، وده مش حقيقي.</div>
+<div class="box joke" dir="rtl"><b class="lb">😂 تحشيشة</b>الـ SRRS زي حساب الدرجات في الامتحان: كل حدث له علامة، وفي الآخر "مجموعك في الضغط 😅". بس المشكلة إن ما بيسألش إنت شايف الحدث إزاي!</div>
+</div>
+<div class="card c-purple"><h3>Stress as a Transaction (slide 33)</h3>
+<p><b>Richard Lazarus</b>: transactional theory of stress and coping (TTSC).</p>
+<ul><li>Stress is the product of a <b>transaction</b> between a person (cognitive, physiological, affective, psychological, neurological systems) and a complex environment.</li>
+<li>The person's <b>appraisal</b> of the stressor is at the centre and determines how he/she copes or responds.</li>
+<li>Whether a stressor is discomforting depends on personal and contextual factors: capacities, skills, abilities, constraints, resources and norms.</li></ul>
+<svg viewBox="0 0 420 210" role="img" aria-label="Person Appraisal Environment">
+<rect class="n-t" x="10" y="150" width="130" height="46" rx="10"/><text x="75" y="178" text-anchor="middle" font-size="15" font-weight="700">Person</text>
+<rect class="n-b" x="280" y="150" width="130" height="46" rx="10"/><text x="345" y="178" text-anchor="middle" font-size="15" font-weight="700">Environment</text>
+<rect class="n-a" x="145" y="14" width="130" height="46" rx="10"/><text x="210" y="43" text-anchor="middle" font-size="15" font-weight="700">Appraisal</text>
+<path class="s-ax" d="M75 150 L185 60"/><path class="s-ax" d="M345 150 L235 60"/><path class="s-ax" d="M140 173 L280 173"/>
+<text x="210" y="125" text-anchor="middle" font-size="12">Transaction</text>
+</svg>
+<div class="box extra"><b class="lb">Extra Information</b>Diagram is my own drawing of the slide's three labels (Person, Appraisal, Environment); arrows are illustrative.</div>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>عند Lazarus الضغط مش في الحدث ولا في الشخص لوحده، هو في <b>التفاعل</b> بينهم. المهم إنت <b>قيّمت</b> الموقف إزاي (appraisal): تهديد ولا مش مشكلة؟ ومعاك موارد تكفي ولا لأ؟</div>
+</div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card c-amber"><h3>The Appraisal Process (slide 34)</h3>
+<div class="flow"><span class="fb r">Stressor</span><span class="ar">→</span><span class="fb a">Primary appraisal</span><span class="ar">→</span><span class="fb p">Secondary appraisal</span><span class="ar">→</span><span class="fb g">Coping response</span></div>
+<ul><li><b>Primary appraisal:</b> determining whether the stressor poses a threat.</li><li><b>Secondary appraisal:</b> the individual's evaluation of resources/coping strategies available to address perceived threats.</li><li><b>Reappraisal:</b> an ongoing process of continually reappraising both the nature of the stressor and the resources available.</li></ul>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>أول حاجة تسأل: "ده خطر عليّ؟" (primary). تاني حاجة: "أنا معايا إيه أواجه بيه؟" (secondary). وبعدها كل شوية تراجع الموقف وإمكانياتك (reappraisal).</div>
+<div class="box joke" dir="rtl"><b class="lb">😂 تحشيشة</b>Primary: "الدكتور بيبصلي كده ليه؟" Secondary: "أنا مذاكر ولا هلبّس؟" Reappraisal: "تمام، هو بس بيبص على الساعة" 😂</div></div>
+<div class="card c-red"><h3>Individual's Response &amp; Modulating Factors (slides 35–36)</h3>
+<div class="box warn"><b class="lb">🖼️ Image-only slide</b>Slide 35 (Individual's Response to Stress) was a figure with no text available to me, so no detail is given from it. It likely summarises the individual's overall response; that is not confirmed.</div>
+<p><b>Factors modulating the response to stress:</b></p>
+<ol><li>Prior experience</li><li>Preparatory information</li><li>Individual differences and personality styles</li><li>Ability to control the unpleasant stimulus</li><li>Social support</li></ol>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>5 حاجات بتحدد هتتأثر بالضغط قد إيه: خبرتك قبل كده، لو اتحذّرت من قبل، شخصيتك، إنت تقدر تتحكم ولا لأ، ومين واقف جنبك.</div>
+<div class="box clin"><b class="lb">Clinical correlation (Extra Information)</b>Patients with strong social support and information before a procedure usually cope better; this is why pre-operative counselling matters.</div></div>
+</div>
+</section>
+
+<!-- ===================== 5 COPING ===================== -->
+<section class="sec" data-title="5. Coping">
+<h2>04 · Coping with Stress</h2>
+<p class="src">Source: slides 37–41</p>
+<div class="grid g2">
+<div class="card c-amber"><h3>What is Coping? (slide 38)</h3>
+<p>A person's efforts to manage stress, <b>whether or not</b> the process of dealing with stress is adaptive.</p>
+<p>We need to consider: the <b>intensity</b> of the stressor · the <b>context</b> of coping · the individual's <b>appraisal</b> of coping expectations.</p>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>Coping = كل المحاولات اللي بتعملها عشان تتعامل مع الضغط، سواء نفعت ولا لأ.</div></div>
+<div class="card c-blue"><h3>Five Coping Styles (slide 39)</h3>
+<table style="min-width:0"><tr><th>Style</th><th>Meaning</th></tr>
+<tr><td><b>Problem-focused</b></td><td>Cognitive and behavioural efforts to manage or alter the problem</td></tr>
+<tr><td><b>Emotion-focused</b></td><td>Manage the emotional response by focusing directly on it, in a constructive way</td></tr>
+<tr><td><b>Seeking understanding</b></td><td>Find meaning; not a positive spin, but learning from it</td></tr>
+<tr><td><b>Seeking help</b></td><td>Use others as a resource: find a solution, understand the problem, or express distress</td></tr>
+<tr><td><b>Avoiding the stressor</b></td><td>Avoidant actions and cognitive avoidance</td></tr></table>
+<div class="box joke" dir="rtl"><b class="lb">😂 تحشيشة</b>الـ coping style عند الطالب: Problem-focused = يذاكر. Emotion-focused = يعيّط ويكمّل. Seeking help = يتصل بصاحبه "فاهم ده؟". Avoidance = ينام ويقول "بكرة". 😴</div></div>
+</div>
+<div class="card c-purple" style="margin-top:14px"><h3>Coping Strategies (slides 40–41)</h3>
+<p>Coping strategies are the <b>choices a person makes</b> in order to respond to a stressor. They may be <span class="term" style="color:var(--green)">Adaptive (effective)</span> or <span class="term" style="color:var(--red)">Maladaptive (ineffective or harmful)</span>. The ideal adaptive strategy varies with the context and personality traits.</p>
+<div class="tw"><table><tr><th>Coping strategy</th><th>Type of response</th></tr>
+<tr><td>Problem-solving or active</td><td>Work on solving the problem in the situation · Make a plan for action and follow up</td></tr>
+<tr><td>Emotional expression and regulation</td><td>Let emotions out; get in touch with feelings · Tell someone about my feelings · Keep emotions under control by appeasing activities · <b>Cognitive restructuring</b>: reorganise the way I look at the situation</td></tr>
+<tr><td>Seeking understanding</td><td>Try to understand or find meaning in the situation; look for learning</td></tr>
+<tr><td>Help-seeking and support-seeking</td><td>Seek instrumental aid or advice · Seek comfort or understanding from others</td></tr>
+<tr><td>Problem avoidance and distraction</td><td>Act as if nothing had happened · Avoid thinking or doing anything about the problem · Leave the scenario and stay away · Avoid thinking about it by using distractions or entertainment</td></tr></table></div>
+<div class="box warn"><b class="lb">Note</b>The slides do not state which of these strategies are adaptive and which are maladaptive; only the general rule that it depends on the context and personality.</div>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>مفيش استراتيجية "صح" دايماً. اللي بينفع في موقف ممكن ميبقاش ينفع في موقف تاني. المهم تكون مرن وتختار حسب الموقف وحسب شخصيتك.</div>
+<div class="box clin"><b class="lb">Clinical correlation (Extra Information)</b>When assessing a patient, ask how they usually cope. Heavy reliance on avoidance or substance use (listed as a behavioural symptom) may signal maladaptive coping.</div></div>
+</section>
+
+<!-- ===================== 6 COMPARISON ===================== -->
+<section class="sec" data-title="6. Comparisons">
+<h2>Comparison Tables</h2>
+<p class="src">Compiled from slides 7–8, 19–36, 39–41</p>
+<div class="card"><h3>Three Models of Stress</h3>
+<div class="tw"><table><tr><th></th><th>Response (Selye)</th><th>Stimulus (Holmes &amp; Rahe)</th><th>Transactional (Lazarus)</th></tr>
+<tr><td><b>Stress is</b></td><td>A physiological response</td><td>A stimulus / life event</td><td>A transaction person ↔ environment</td></tr>
+<tr><td><b>Key idea</b></td><td>GAS: alarm, resistance, exhaustion</td><td>SRRS, 42 life events</td><td>Appraisal (primary, secondary, reappraisal)</td></tr>
+<tr><td><b>Year</b></td><td>1956 (later view 1983)</td><td>1967 (Rahe &amp; Arthur 1978)</td><td>Not stated in slides</td></tr>
+<tr><td><b>Weakness</b></td><td>Ignores individual differences</td><td>Passive person; ignores personality, support, experience</td><td>Not stated in slides</td></tr></table></div></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card c-purple"><h3>GAS vs LAS</h3><div class="tw"><table><tr><th></th><th>GAS</th><th>LAS</th></tr><tr><td>Extent</td><td>Whole body</td><td>Local</td></tr><tr><td>Systems</td><td>ANS + endocrine</td><td>CNS reflex / inflammation</td></tr><tr><td>Examples</td><td>Adaptive hormone release</td><td>Hand withdrawn from heat, sneezing; pain-heat-redness-swelling</td></tr><tr><td>Stages</td><td colspan="2">Same: alarm, resistance, exhaustion</td></tr></table></div></div>
+<div class="card c-amber"><h3>Types of Stress</h3><div class="tw"><table><tr><th>Type</th><th>Key point</th></tr><tr><td>Eustress</td><td>Good, positive</td></tr><tr><td>Neustress</td><td>Neither helpful nor harmful</td></tr><tr><td>Distress</td><td>Negative; acute or chronic</td></tr><tr><td>Hyperstress</td><td>Excessive</td></tr><tr><td>Hypostress</td><td>Insufficient</td></tr></table></div></div>
+<div class="card c-red"><h3>Adrenal Cortex vs Medulla</h3><div class="tw"><table><tr><th></th><th>Cortex</th><th>Medulla</th></tr><tr><td>Hormones</td><td>Aldosterone, cortisol</td><td>Epinephrine, norepinephrine</td></tr><tr><td>Main effects</td><td>Na⁺/water retention; catabolism, gluconeogenesis, anti-inflammatory</td><td>Tachycardia, vasoconstriction, bronchodilatation, ↑ clotting, ↑ metabolism</td></tr></table></div></div>
+<div class="card c-blue"><h3>Primary vs Secondary Appraisal</h3><div class="tw"><table><tr><th></th><th>Primary</th><th>Secondary</th></tr><tr><td>Question</td><td>Is it a threat?</td><td>What resources do I have?</td></tr><tr><td>Then</td><td colspan="2">Reappraisal: ongoing re-evaluation of both</td></tr></table></div></div>
+</div>
+<div class="box joke" dir="rtl"><b class="lb">😂 تحشيشة</b>حفظ النماذج التلاتة: Selye = "الجسم اتصدم" · Holmes-Rahe = "الحدث هو الغلطان" · Lazarus = "إنت اللي شايف الموضوع إزاي". التلاتة صح بس كل واحد بيبص من زاوية 😎</div>
+</section>
+
+<!-- ===================== 7 MIND MAP ===================== -->
+<section class="sec" data-title="7. Mind Map">
+<h2>Mind Map</h2>
+<p class="src">Compiled from the whole lecture (my own drawing)</p>
+<div class="card"><div class="tw"><svg class="mm" viewBox="0 0 900 540" role="img" aria-label="Mind map of stress">
+<path class="br" style="stroke:var(--teal)" d="M450 270 L200 110"/><path class="br" style="stroke:var(--red)" d="M450 270 L700 110"/><path class="br" style="stroke:var(--purple)" d="M450 270 L200 430"/><path class="br" style="stroke:var(--amber)" d="M450 270 L700 430"/>
+<ellipse class="n-b" cx="450" cy="270" rx="70" ry="38"/><text x="450" y="276" text-anchor="middle" font-weight="700" font-size="20">STRESS</text>
+<rect class="n-t" x="120" y="86" width="160" height="40" rx="12"/><text x="200" y="111" text-anchor="middle" font-weight="700" font-size="14">Understanding</text>
+<rect class="n-r" x="620" y="86" width="160" height="40" rx="12"/><text x="700" y="111" text-anchor="middle" font-weight="700" font-size="14">Body</text>
+<rect class="n-p" x="120" y="410" width="160" height="40" rx="12"/><text x="200" y="435" text-anchor="middle" font-weight="700" font-size="14">Models</text>
+<rect class="n-a" x="620" y="410" width="160" height="40" rx="12"/><text x="700" y="435" text-anchor="middle" font-weight="700" font-size="14">Coping</text>
+<text x="20" y="40" font-size="13">Definition · Stressors</text><text x="20" y="60" font-size="13">Characteristics</text><text x="20" y="165" font-size="13">Types: Eu / Neu / Di / Hyper / Hypo</text>
+<text x="640" y="40" font-size="13">Adrenal cortex &amp; medulla</text><text x="640" y="60" font-size="13">Symptoms (4 groups)</text><text x="640" y="165" font-size="13">Effects on systems</text>
+<text x="20" y="480" font-size="13">Response: Selye, GAS (A-R-E), LAS</text><text x="20" y="500" font-size="13">Stimulus: Holmes &amp; Rahe, SRRS</text><text x="20" y="520" font-size="13">Transaction: Lazarus, appraisal</text>
+<text x="640" y="480" font-size="13">5 styles</text><text x="640" y="500" font-size="13">Adaptive vs maladaptive</text><text x="640" y="520" font-size="13">Strategies &amp; responses</text>
+</svg></div></div>
+</section>
+
+<!-- ===================== 8 HIGH YIELD ===================== -->
+<section class="sec" data-title="8. High-Yield">
+<h2>High-Yield Summary</h2>
+<p class="src">Key points to revise last</p>
+<div class="grid g2">
+<div class="card c-red"><h3>Must-know facts</h3><ul>
+<li>Stress = reaction to pressure; any change causing physical, emotional, or psychological strain.</li>
+<li>Stressors: internal, external, developmental, situational; effect is positive or negative.</li>
+<li>Types: eustress, neustress, distress (acute/chronic), hyperstress, hypostress.</li>
+<li>Aldosterone: Na⁺ and water retention. Cortisol: anti-inflammatory, catabolism, gluconeogenesis.</li>
+<li>Epinephrine: tachycardia, bronchodilatation, ↑ clotting, ↑ metabolism. Norepinephrine: vasoconstriction, ↓ renal flow, ↑ renin.</li>
+<li>Selye (1956) GAS: alarm → resistance → exhaustion. Shock/countershock inside alarm.</li>
+<li>LAS: reflex pain response + inflammatory response (pain, heat, redness, swelling).</li>
+<li>Holmes &amp; Rahe (1967) SRRS: 42 life events. Rahe &amp; Arthur (1978): interpretation.</li>
+<li>Lazarus: transaction; primary appraisal (threat?), secondary (resources?), reappraisal.</li>
+<li>5 modulating factors: prior experience, information, personality, control, social support.</li>
+<li>5 coping styles: problem-focused, emotion-focused, seeking understanding, seeking help, avoidance.</li></ul></div>
+<div class="card c-teal"><h3>Quick memory aids (Extra Information)</h3>
+<div class="box extra"><b class="lb">A-R-E</b>Alarm · Resistance · Exhaustion.</div>
+<div class="box eg" dir="rtl"><b class="lb">🗣️ بالمصري</b>للمراجعة السريعة: ثلاث مدارس (رد فعل / مؤثر / تفاعل)، ثلاث مراحل (Alarm-Resistance-Exhaustion)، خمس أنماط للتعامل. واللي يفتكره الدكتور: الأسماء والسنين (Selye 1956، Holmes-Rahe 1967، Rahe-Arthur 1978، Selye 1983).</div>
+<div class="box imp"><b class="lb">Don't mix</b>Response model = physiological (Selye). Stimulus model = life events. Transactional = appraisal (Lazarus).</div></div>
+</div>
+</section>
+
+<!-- ===================== 9 MCQ ===================== -->
+<section class="sec" data-title="9. MCQs">
+<h2>Interactive MCQs</h2>
+<p class="src">28 questions based on the lecture only</p>
+<div class="qbar"><b id="sc">Answered 0 / 28 · Score 0</b><button type="button" id="shr">Show result</button><button type="button" class="sec2" id="rst">Reset</button></div>
+<div class="card c-amber" id="res"></div>
+<div id="mcqs" class="grid g2"></div>
+</section>
+
+<!-- ===================== 10 WRITTEN ===================== -->
+<section class="sec" data-title="10. Written Qs">
+<h2>Written Questions</h2>
+<p class="src">12 short/essay questions with model answers</p>
+<div id="wq" class="grid g2"></div>
+</section>
+
+<!-- ===================== 11 REVISION ===================== -->
+<section class="sec" data-title="11. Final Revision">
+<h2>Final Revision</h2>
+<p class="src">Tap a card to flip it</p>
+<div class="card c-purple"><h3>Flashcards</h3><div id="fcs" class="fcs"></div></div>
+<div class="card c-teal ck" style="margin-top:14px"><h3>Checklist</h3><div id="ck"></div></div>
+</section>
+
+</main>
+<div class="nm">Mostafa Elshazly</div>
+<div class="nav"><button type="button" id="pv">◀ Prev</button><button type="button" id="nx">Next ▶</button></div>
+<footer><b>by Mostafa Elshazly</b>Psychology of Stress · Source: lecture by Dr. Abdelaziz Gawish</footer>
+
+<script>
+(function(){
+var root=document.documentElement;
+var secs=[].slice.call(document.querySelectorAll('.sec'));
+var tabs=document.getElementById('tabs');
+var cur=0;
+var btns=[];
+secs.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.getAttribute('data-title');b.addEventListener('click',function(){show(i);});tabs.appendChild(b);btns.push(b);});
+function prog(){var h=document.documentElement.scrollHeight-window.innerHeight;var f=h>0?Math.min(1,window.pageYOffset/h):0;document.getElementById('pbar').style.width=(((cur+f)/secs.length)*100)+'%';}
+function show(i,keep){
+ if(i<0||i>=secs.length)return;
+ if(root.className.indexOf('searching')>-1){clearSearch();}
+ secs.forEach(function(s,k){if(k===i)s.classList.add('on');else s.classList.remove('on');});
+ btns.forEach(function(b,k){if(k===i)b.classList.add('act');else b.classList.remove('act');});
+ cur=i;
+ if(!keep)window.scrollTo(0,0);
+ var a=btns[i];try{tabs.scrollLeft=a.offsetLeft-(tabs.clientWidth/2)+(a.offsetWidth/2);}catch(e){}
+ if(root.className.indexOf('js')<0)root.className+=' js';
+ prog();
+}
+window.addEventListener('scroll',prog);
+document.getElementById('nx').addEventListener('click',function(){show(cur+1);});
+document.getElementById('pv').addEventListener('click',function(){show(cur-1);});
+document.getElementById('start').addEventListener('click',function(){show(1);});
+document.addEventListener('keydown',function(e){var t=e.target&&e.target.tagName;if(t==='INPUT')return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+/* theme */
+var th=document.getElementById('th');
+try{var st=localStorage.getItem('stress_theme');if(st)root.setAttribute('data-theme',st);}catch(e){}
+th.addEventListener('click',function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('stress_theme',n);}catch(e){}});
+/* print */
+document.getElementById('pr').addEventListener('click',function(){window.print();});
+window.addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('details'),function(d){d.open=true;});});
+/* MCQ data */
+var Q=[
+["Who introduced stress as a physiological response pattern (GAS), and in which year?",["Holmes and Rahe (1967)","Richard Lazarus","Rahe and Arthur (1978)","Hans Selye (1956)","Selye (1983) only"],3,"Selye introduced the response model and GAS in 1956. Holmes and Rahe created the SRRS; Lazarus is the transactional model; Rahe and Arthur (1978) added interpretation to the stimulus model; 1983 was Selye's later refinement."],
+["Stress that is neither helpful nor harmful is called:",["Eustress","Distress","Hyperstress","Hypostress","Neustress"],4,"Neustress is neither helpful nor harmful. Eustress is good stress, distress is negative, hyper = excessive, hypo = insufficient."],
+["Excessive stress is termed:",["Hyperstress","Hypostress","Neustress","Eustress","Acute stress"],0,"Hyperstress = excessive stress; hypostress = insufficient. Acute stress is a form of distress (intense but short-lived)."],
+["What is the correct order of Selye's GAS stages?",["Resistance, alarm, exhaustion","Alarm, exhaustion, resistance","Alarm, resistance, exhaustion","Exhaustion, alarm, resistance","Shock, countershock, rest"],2,"GAS: alarm, then resistance, then exhaustion. Shock and countershock are phases inside the alarm stage; rest/death are the possible outcomes."],
+["In the shock phase of the alarm reaction, which hormones are released?",["Aldosterone and renin","Epinephrine and cortisol","Insulin and glucagon","Thyroxine only","Oxytocin and prolactin"],1,"The shock phase involves the autonomic nervous system with release of epinephrine and cortisol. The countershock phase reverses these changes."],
+["How many life events are scored in the Social Readjustment Rating Scale (SRRS)?",["12","24","36","42","52"],3,"The SRRS by Holmes and Rahe (1967) scores 42 life events by the adjustment they demand."],
+["Which glucocorticoid is anti-inflammatory and causes protein catabolism and gluconeogenesis?",["Cortisol","Aldosterone","Epinephrine","Norepinephrine","Renin"],0,"Cortisol is the glucocorticoid. Aldosterone is a mineralocorticoid; epinephrine and norepinephrine come from the medulla; renin is an enzyme."],
+["Aldosterone causes:",["Sodium excretion and diuresis","Gluconeogenesis","Sodium and water retention","Tachycardia","Bronchoconstriction"],2,"Aldosterone (mineralocorticoid) retains Na⁺ and water. Gluconeogenesis is a cortisol effect; tachycardia is epinephrine."],
+["Which pair of effects belongs to epinephrine?",["Peripheral vasoconstriction and decreased renal flow","Increased renin and Na⁺ retention","Gluconeogenesis and anti-inflammation","Protein anabolism and water retention","Tachycardia and increased bronchial dilatation"],4,"Epinephrine: tachycardia, increased myocardial activity, bronchial dilatation, clotting, metabolism. Vasoconstriction, decreased renal flow and increased renin are listed under norepinephrine."],
+["The term 'stressor' was used by Selye for:",["The coping response","The stimulus or agent that evokes a stress response","A reappraisal process","A type of eustress","A hormonal pathway"],1,"A stressor is any stimulus/agent evoking a stress response; anything placing a demand on the person for change or adaptation."],
+["Which model has the disadvantage of not considering individual differences in response patterns?",["Transactional model","Primary appraisal","Local adaptation","Response model","Secondary appraisal"],3,"The response (Selye) model is purely physiological and does not consider individual differences."],
+["Holmes and Rahe viewed stress as:",["A stimulus (life event or change)","A physiological response","A transaction","A coping style","An appraisal"],0,"They treated stress as a life event/change demanding adjustment (stimulus model), measured by the SRRS."],
+["Who developed the transactional theory of stress and coping (TTSC)?",["Hans Selye","Holmes and Rahe","Richard Lazarus","Rahe and Arthur","None of the above"],2,"Richard Lazarus developed TTSC, with appraisal at its centre."],
+["Primary appraisal is:",["Evaluating the resources available","Determining whether the stressor poses a threat","Continual re-evaluation of the stressor","Choosing the coping strategy","Seeking help from others"],1,"Primary = is it a threat? Secondary = what resources/coping options do I have? Reappraisal = ongoing re-evaluation."],
+["Secondary appraisal is:",["Deciding if an event is a threat","Re-evaluating the nature of the stressor","Hormonal release in alarm","Reflex pain response","The individual's evaluation of resources and coping strategies for perceived threats"],4,"Secondary appraisal evaluates the available resources/coping strategies."],
+["Which is a response of Local Adaptation Syndrome?",["Inflammatory response","Alarm reaction","Shock phase","Exhaustion","Hypothalamic-pituitary-adrenal release"],0,"LAS = reflex pain response and inflammatory response. Alarm, shock and exhaustion belong to GAS."],
+["Which set lists the signs of the inflammatory response?",["Pain, cold, pallor, atrophy","Pain, numbness, swelling, cyanosis","Heat, cold, redness, itching","Pain, heat, redness and swelling","Fever, cough, rash, oedema"],3,"The lecture lists pain, heat, redness and swelling."],
+["Which is an example of a failed adaptation in the resistance stage?",["Hormone levels return to normal","Heart rate and BP normalise","Continuous blood loss","Sneezing","A wedding"],2,"Adaptation fails when the stressor remains, e.g. long-term terminal illness, mental illness, continuous blood loss."],
+["Efforts to manage the emotional response by focusing on it constructively define which coping style?",["Problem-focused","Emotion-focused","Seeking understanding","Seeking help","Avoidance"],1,"Emotion-focused coping manages the emotional response directly and constructively. Problem-focused alters the problem."],
+["Finding meaning in the situation and learning from it, without putting a positive interpretation on it, is:",["Problem-focused coping","Emotion-focused coping","Seeking help","Avoiding the stressor","Seeking understanding"],4,"This is the 'seeking understanding' style."],
+["Which is NOT listed as a factor modulating the response to stress?",["Blood group","Prior experience","Social support","Ability to control the unpleasant stimulus","Preparatory information"],0,"The five factors: prior experience, preparatory information, individual differences/personality, ability to control the stimulus, and social support."],
+["Which is an external stressor?",["Illness","Hormonal change","Fear","Loud noise","Life-stage transition"],3,"External stressors: loud noise, cold temperature. Internal: illness, hormonal change, fear. Developmental: life stages."],
+["A wedding or a new job is an example of:",["Distress","Neustress","Eustress","Hypostress","Chronic stress"],2,"Eustress is a positive response to a desired stressor."],
+["Chronic distress is described as:",["Intense but short-lived","Less intense but prolonged","A positive response to a desired stressor","Insufficient stress","Neither helpful nor harmful"],1,"Acute = intense but short-lived; chronic = less intense but prolonged."],
+["Which is listed under cardiovascular disorders linked to stress?",["Psoriasis","Asthma","Diabetes","Duodenal ulcer","Essential hypertension"],4,"CVD list: coronary artery disease, essential hypertension, CHF."],
+["Which is listed as a skin disorder linked to stress?",["Urticaria","Ulcerative colitis","Rheumatoid arthritis","Hay fever","Diabetes"],0,"Skin: eczema, pruritus, urticaria, psoriasis."],
+["Which is a cognitive symptom of stress?",["Frustration","Headaches","Racing thoughts","Procrastination","Dry mouth"],2,"Cognitive: constant worrying, racing thoughts, disorganised thinking, forgetfulness, difficulty focusing, poor judgement, pessimism. Procrastination is behavioural; frustration is emotional."],
+["Rahe and Arthur (1978) added to the stimulus model:",["The alarm reaction","Reappraisal","Local adaptation","Interpretation: events seen as positive or negative depending on cognitive and emotional factors","The 42-event scale"],3,"They added interpretation; the scale itself was created by Holmes and Rahe (1967)."]
+];
+var done=0,score=0,box=document.getElementById('mcqs'),L='ABCDE';
+function build(){
+ box.innerHTML='';done=0;score=0;
+ Q.forEach(function(q,qi){
+  var c=document.createElement('div');c.className='card q';
+  var h='<h3>Q'+(qi+1)+'</h3><p>'+q[0]+'</p>';
+  c.innerHTML=h;
+  q[1].forEach(function(o,oi){
+   var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=L.charAt(oi)+'. '+o;
+   b.addEventListener('click',function(){
+    if(c.classList.contains('done'))return;
+    c.classList.add('done');done++;
+    var bs=c.querySelectorAll('.opt');
+    if(oi===q[2]){b.classList.add('ok');score++;}else{b.classList.add('no');bs[q[2]].classList.add('ok');}
+    upd();
+   });
+   c.appendChild(b);
+  });
+  var e=document.createElement('div');e.className='box extra ex';e.innerHTML='<b class="lb">Explanation</b>Correct answer: '+L.charAt(q[2])+'. '+q[3];
+  c.appendChild(e);box.appendChild(c);
+ });
+ upd();document.getElementById('res').style.display='none';
+}
+function upd(){document.getElementById('sc').textContent='Answered '+done+' / '+Q.length+' · Score '+score;}
+document.getElementById('shr').addEventListener('click',function(){
+ var p=Math.round(score/Q.length*100),m=p>=85?'Excellent! You are exam-ready 🔥':p>=65?'Good job, review the missed points 💪':'Keep going, re-read the sections and try again 📚';
+ var r=document.getElementById('res');r.style.display='block';r.innerHTML='<h3>Result</h3><p><b>'+score+' / '+Q.length+'</b> ('+p+'%) · answered '+done+'</p><p>'+m+'</p>';
+});
+document.getElementById('rst').addEventListener('click',build);
+build();
+/* written */
+var W=[
+["Define stress and mention three of its definitions given in the lecture.","Stress is how we react when we feel under pressure or threatened, usually in a situation we feel we cannot manage or control. It is also any type of change that causes physical, emotional or psychological strain, and the body's response to anything that requires attention or action."],
+["List the types of stress.","Eustress (good stress), neustress (neither helpful nor harmful), distress (acute: intense but short-lived; chronic: less intense but prolonged), hyperstress (excessive) and hypostress (insufficient)."],
+["What is a stressor? Name its types with examples.","Any event or stimulus that causes an individual to experience stress; it may be neither positive nor negative itself but has positive or negative effects. Internal (illness, hormonal change, fear), external (loud noise, cold temperature), developmental (life stages and transitions), situational (a particular situation)."],
+["Compare the hormonal effects of the adrenal cortex and medulla in stress.","Cortex: aldosterone (Na⁺ and water retention) and cortisol (anti-inflammatory, protein catabolism, gluconeogenesis). Medulla: norepinephrine (peripheral vasoconstriction, decreased renal blood flow, increased renin) and epinephrine (tachycardia, increased myocardial activity, bronchodilatation, increased clotting, metabolism and fat metabolism)."],
+["Classify the symptoms of stress with two examples of each.","Emotional (irritability, feeling overwhelmed), physical (headaches, muscle tension), cognitive (racing thoughts, forgetfulness), behavioural (procrastination, changes in appetite)."],
+["Name the body systems affected by stress with examples.","Cardiovascular (essential hypertension), respiratory (asthma), GIT (duodenal ulcer, ulcerative colitis), skin (eczema, psoriasis), metabolic (diabetes), musculoskeletal (RA, low back pain); also linked to cancer, accident proneness and menstrual irregularities (as listed in the lecture)."],
+["Describe Selye's General Adaptation Syndrome.","Introduced in 1956 as stress seen as a response. Three stages: alarm (fight or flight; shock phase with epinephrine and cortisol, countershock phase reversing changes), resistance (body stabilises; either adaptation succeeds or fails if the stressor persists), exhaustion (energy depleted, adaptation diminishes, may end in death). Prolonged stress may cause diseases of adaptation."],
+["What are the advantage and disadvantage of the response model?","Advantage: the response is purely physiological and determines the physiological response to stress. Disadvantage: it does not consider individual differences in response patterns."],
+["What is Local Adaptation Syndrome?","A local response of the body to a stressor: the reflex pain response (e.g. withdrawing the hand from a hot surface, sneezing) and the inflammatory response (pain, heat, redness, swelling). It follows the same three stages as GAS."],
+["Explain the stimulus model of stress and its limitations.","Stress is a life event or change that demands adjustment. Holmes and Rahe (1967) created the SRRS with 42 life events. Assumes change is inherently stressful, same adjustment for everyone, and a common illness threshold. Limitations: the person is passive; Rahe and Arthur (1978) added interpretation, but personality, support, learning and environment were still ignored."],
+["Explain Lazarus' transactional model and the appraisal process.","Stress results from a transaction between person and environment, with appraisal central. Primary appraisal decides whether the stressor is a threat; secondary appraisal evaluates available resources and coping strategies; reappraisal is a continuous re-evaluation of the stressor and resources."],
+["Describe the five coping styles and give two coping strategy types.","Problem-focused, emotion-focused, seeking understanding, seeking help, and avoiding the stressor. Strategies are adaptive (effective) or maladaptive (ineffective or harmful), e.g. problem-solving/active, emotional expression and regulation, help-seeking, or avoidance and distraction."]
+];
+var wq=document.getElementById('wq');
+W.forEach(function(w,i){var c=document.createElement('div');c.className='card c-purple';c.innerHTML='<h3>Q'+(i+1)+'</h3><p>'+w[0]+'</p><details><summary>Show model answer</summary><p>'+w[1]+'</p></details>';wq.appendChild(c);});
+/* flashcards */
+var F=[["Eustress","Good stress: positive response to a desired stressor (wedding, new job)"],["Neustress","Stress that is neither helpful nor harmful"],["Distress","Negative stress; acute (intense, short) or chronic (less intense, prolonged)"],["Hyperstress vs Hypostress","Excessive vs insufficient stress"],["Aldosterone","Mineralocorticoid: Na⁺ and water retention"],["Cortisol","Glucocorticoid: anti-inflammatory, protein catabolism, gluconeogenesis"],["Epinephrine effects","Tachycardia, ↑ myocardial activity, bronchodilatation, ↑ clotting, ↑ metabolism"],["Norepinephrine effects","Peripheral vasoconstriction, ↓ renal blood flow, ↑ renin"],["GAS stages","Alarm → Resistance → Exhaustion (Selye 1956)"],["Shock vs countershock","Shock: ANS reacts, epinephrine + cortisol released. Countershock: reversal of those changes"],["LAS","Reflex pain response + inflammatory response (pain, heat, redness, swelling)"],["SRRS","Holmes & Rahe 1967: 42 life events scored by adjustment demanded"],["Rahe & Arthur 1978","Added interpretation: events positive or negative depending on cognitive/emotional factors"],["Primary appraisal","Is the stressor a threat?"],["Secondary appraisal","What resources/coping strategies do I have?"],["Five coping styles","Problem-focused, emotion-focused, seeking understanding, seeking help, avoidance"]];
+var fb=document.getElementById('fcs');
+F.forEach(function(f){var b=document.createElement('button');b.type='button';b.className='fc';b.innerHTML='<span class="fr"><b>'+f[0]+'</b></span><span class="bk">'+f[1]+'</span>';b.addEventListener('click',function(){b.classList.toggle('flip');});fb.appendChild(b);});
+var CK=["I can define stress and name the 3 definitions","I know the stressor types (internal, external, developmental, situational)","I can list the 5 types of stress","I know cortex vs medulla hormones and effects","I can classify the symptoms of stress (4 groups)","I know the body systems affected","I can draw and explain the GAS (A-R-E)","I know GAS vs LAS","I know Holmes & Rahe, SRRS (42), Rahe & Arthur 1978","I can explain Lazarus: primary, secondary, reappraisal","I know the 5 modulating factors","I know the 5 coping styles and strategy types"];
+var ck=document.getElementById('ck');
+CK.forEach(function(t){var l=document.createElement('label');l.innerHTML='<input type="checkbox"> '+t;ck.appendChild(l);});
+/* search */
+var qi=document.getElementById('q');
+function clearSearch(){root.className=root.className.replace(' searching','');secs.forEach(function(s){s.classList.remove('hit');});[].forEach.call(document.querySelectorAll('.card.hide'),function(c){c.classList.remove('hide');});btns.forEach(function(b){b.classList.remove('hit');});qi.value='';}
+qi.addEventListener('input',function(){
+ var v=qi.value.trim().toLowerCase();
+ if(!v){var c0=cur;root.className=root.className.replace(' searching','');secs.forEach(function(s){s.classList.remove('hit');});[].forEach.call(document.querySelectorAll('.card.hide'),function(c){c.classList.remove('hide');});btns.forEach(function(b){b.classList.remove('hit');});show(c0,true);return;}
+ if(root.className.indexOf('searching')<0)root.className+=' searching';
+ secs.forEach(function(s,i){
+  var any=false;
+  [].forEach.call(s.querySelectorAll('.card'),function(c){
+   if(c.parentNode.closest&&c.parentNode.closest('.card')){return;}
+   var m=c.textContent.toLowerCase().indexOf(v)>-1;
+   if(m){c.classList.remove('hide');any=true;}else c.classList.add('hide');
+  });
+  if(any){s.classList.add('hit');btns[i].classList.add('hit');}else{s.classList.remove('hit');btns[i].classList.remove('hit');}
+ });
+ window.scrollTo(0,0);
+});
+show(0,true);
+})();
+</script>
+<script src="../askai.js?v=20261212e1" defer></script>
+</body>
+</html>

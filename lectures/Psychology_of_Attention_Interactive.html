@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attention · Easy Medicine</title>
+<style>
+:root{--bg:#f3f6fb;--card:#ffffff;--card2:#f6f8fc;--text:#1b2433;--muted:#5b6678;--border:#dbe3ee;
+--teal:#0d9488;--purple:#7c3aed;--red:#dc2626;--amber:#d97706;--blue:#2563eb;--green:#16a34a;
+--eg-bg:#eefaf8;--imp-bg:#fff6e5;--extra-bg:#f1ecff;--clin-bg:#fdecec;--joke-bg:#fff9d6;--flag-bg:#eaf2ff;--shadow:0 2px 10px rgba(20,30,60,.08)}
+[data-theme="dark"]{--bg:#0e1420;--card:#172033;--card2:#1d2840;--text:#e8edf6;--muted:#9fb0c8;--border:#2c3a56;
+--teal:#2dd4bf;--purple:#a78bfa;--red:#f87171;--amber:#fbbf24;--blue:#60a5fa;--green:#4ade80;
+--eg-bg:#10302f;--imp-bg:#35290f;--extra-bg:#251d45;--clin-bg:#3b1a1d;--joke-bg:#383311;--flag-bg:#14284a;--shadow:0 2px 12px rgba(0,0,0,.4)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;font-size:16px}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 8px}
+p{margin:0 0 10px}
+ul,ol{margin:6px 0 10px;padding-left:22px}
+li{margin-bottom:4px}
+button{font:inherit;color:inherit}
+#prog{position:fixed;top:0;left:0;height:4px;width:0;z-index:100;background:linear-gradient(90deg,#0d9488,#2563eb,#7c3aed,#dc2626,#d97706);transition:width .25s}
+.top{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--border);padding-top:4px;box-shadow:var(--shadow)}
+.tools{display:flex;gap:8px;align-items:center;padding:8px 12px 4px}
+.brand{font-weight:800;color:var(--teal);white-space:nowrap;display:none}
+#q{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font:inherit}
+.ib{border:1px solid var(--border);background:var(--card2);border-radius:10px;padding:8px 11px;cursor:pointer}
+.tabs{display:flex;overflow-x:auto;gap:6px;padding:6px 12px 9px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:1px solid var(--border);background:var(--card2);padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;font-size:14px}
+.tab.on{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;border-color:transparent;font-weight:700}
+main{max-width:1200px;margin:0 auto;padding:16px 14px 100px}
+.sec{display:block}
+.js .sec{display:none}
+.js .sec.active{display:block;animation:fade .35s ease}
+.js.searching .sec{display:none}
+.js.searching .sec.hit{display:block}
+.searching .hero{display:none}
+.card.hide{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sh{margin:4px 0 14px}
+.sh h2{font-size:clamp(22px,5vw,30px);margin:0}
+.src{display:inline-block;font-size:12px;background:var(--card2);border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--muted);margin:0 0 8px}
+.hero{border-radius:22px;padding:30px 16px;color:#fff;text-align:center;margin-bottom:16px;background:linear-gradient(135deg,#0d9488 0%,#2563eb 30%,#7c3aed 60%,#dc2626 85%,#d97706 100%);box-shadow:var(--shadow)}
+.hero .ic{font-size:clamp(56px,14vw,96px);line-height:1;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hero h1{font-size:clamp(26px,6.5vw,44px);margin:8px 0}
+.hero p{max-width:760px;margin:0 auto 10px;opacity:.95}
+.badge{display:inline-block;background:#facc15;color:#1b1400;font-weight:800;font-size:clamp(18px,4.6vw,28px);padding:10px 24px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);padding:5px 12px;border-radius:999px;font-size:13px}
+.start{background:#fff;color:#0d4f6b;border:0;font-weight:800;padding:12px 28px;border-radius:999px;font-size:17px;cursor:pointer;margin-top:6px}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-bottom:14px}
+@media(min-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1150px){.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--shadow);border-top:5px solid var(--c,var(--teal));margin-bottom:14px;min-width:0}
+.grid>.card{margin-bottom:0}
+.card h3{color:var(--c,var(--teal));font-size:19px}
+.c-teal{--c:var(--teal)}.c-purple{--c:var(--purple)}.c-red{--c:var(--red)}.c-amber{--c:var(--amber)}.c-blue{--c:var(--blue)}.c-green{--c:var(--green)}
+.box{border-radius:12px;padding:11px 13px;margin:10px 0;border-left:5px solid var(--bc,var(--teal));background:var(--bg2,var(--eg-bg))}
+.box .bt{display:block;font-weight:800;margin-bottom:4px;color:var(--bc,var(--teal))}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.eg{--bc:var(--teal);--bg2:var(--eg-bg)}
+.eg[dir="rtl"]{border-left:0;border-right:5px solid var(--teal);text-align:right;font-size:16.5px;line-height:1.9}
+.eg ul{padding-left:0;padding-right:22px}
+.imp{--bc:var(--amber);--bg2:var(--imp-bg)}
+.extra{--bc:var(--purple);--bg2:var(--extra-bg)}
+.clin{--bc:var(--red);--bg2:var(--clin-bg)}
+.joke{--bc:var(--amber);--bg2:var(--joke-bg);text-align:right}
+.joke[dir="rtl"]{border-left:0;border-right:5px solid var(--amber);line-height:1.9}
+.flag{--bc:var(--blue);--bg2:var(--flag-bg)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:10px;margin:8px 0;max-width:100%}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--teal);color:#fff;white-space:nowrap}
+[data-theme="dark"] th{color:#06201d}
+tr:nth-child(even) td{background:var(--card2)}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:700;color:#fff;background:var(--c,var(--teal))}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:10px 0}
+.fb{flex:1 1 130px;border:2px solid var(--c,var(--teal));border-radius:10px;padding:8px 10px;background:var(--card2);font-size:14px;text-align:center}
+.fa{align-self:center;font-size:22px;color:var(--muted)}
+.eq{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-weight:800;margin:10px 0}
+.eq .t{border:2px solid var(--amber);border-radius:12px;padding:10px 14px;background:var(--imp-bg)}
+.eq .r{border:2px solid var(--red);border-radius:12px;padding:10px 16px;background:var(--clin-bg);color:var(--red);font-size:22px}
+.svgw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:12px;background:var(--card2);margin:10px 0}
+.svgw svg{display:block;width:100%;height:auto;min-width:560px}
+.sv-t{fill:var(--text);font-family:system-ui,Arial,sans-serif;font-size:13px}
+.sv-m{fill:var(--muted);font-family:system-ui,Arial,sans-serif;font-size:11.5px}
+.sv-b{font-weight:700}
+.sv-box{fill:var(--card);stroke:var(--border);stroke-width:1.5}
+.fl-teal{fill:var(--teal)}.fl-blue{fill:var(--blue)}.fl-red{fill:var(--red)}.fl-amber{fill:var(--amber)}.fl-purple{fill:var(--purple)}.fl-green{fill:var(--green)}.fl-mut{fill:var(--muted)}
+.st-teal{stroke:var(--teal)}.st-blue{stroke:var(--blue)}.st-red{stroke:var(--red)}.st-amber{stroke:var(--amber)}.st-purple{stroke:var(--purple)}.st-mut{stroke:var(--muted)}
+.ln{fill:none;stroke-width:2.5}
+.o3{opacity:.28}.o5{opacity:.5}
+.mini{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:10px 0}
+.mini>div{border-radius:12px;padding:10px 12px;border:1px solid var(--border);border-top:4px solid var(--c);background:var(--card2)}
+.mini b{color:var(--c);display:block}
+.qcard h4{font-size:16.5px;margin-bottom:8px}
+.opts{margin:6px 0}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:var(--card2);border:1.5px solid var(--border);padding:10px 12px;border-radius:10px;margin:6px 0;cursor:pointer;color:var(--text)}
+.opt .lt{flex:0 0 26px;height:26px;border-radius:50%;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.opt .tx{flex:1;min-width:0}
+.opt:disabled{cursor:default;color:var(--text);opacity:1}
+.opt.ok{background:rgba(22,163,74,.22);border-color:var(--green)}
+.opt.no{background:rgba(220,38,38,.2);border-color:var(--red)}
+.exp{display:none;margin-top:8px;font-size:14.5px}
+.qcard.done .exp{display:block}
+.mbar{position:sticky;top:var(--topH,100px);z-index:20;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;box-shadow:var(--shadow)}
+.mbar .sc{font-weight:800}
+.btn{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+.btn.g{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+#res{display:none;text-align:center;font-size:18px;font-weight:700}
+#res.show{display:block}
+details.wq{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:var(--shadow);border-top:5px solid var(--purple)}
+details.wq summary{cursor:pointer;font-weight:700}
+details.wq .ans{margin-top:10px;border-left:4px solid var(--green);padding:6px 12px;background:var(--card2);border-radius:8px}
+.fcg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.fc{min-height:130px;border-radius:14px;padding:14px;cursor:pointer;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;user-select:none;box-shadow:var(--shadow)}
+.fc .b{display:none;font-weight:500;font-size:14px}
+.fc.flip{background:linear-gradient(135deg,var(--purple),var(--red))}
+.fc.flip .f{display:none}.fc.flip .b{display:block}
+.fc:nth-child(3n+2){background:linear-gradient(135deg,var(--amber),var(--red))}
+.fc:nth-child(3n){background:linear-gradient(135deg,var(--purple),var(--blue))}
+.fc.flip{background:linear-gradient(135deg,#111827,#334155)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:3px;flex:0 0 auto}
+.fnav{position:fixed;right:12px;bottom:12px;display:flex;gap:8px;z-index:60}
+@supports(padding:max(0px)){.fnav{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}.me{left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom))}}
+.fnav button{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-size:22px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.fnav button:disabled{opacity:.35}
+.me{position:fixed;left:10px;bottom:10px;z-index:55;background:#facc15;color:#1b1400;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+footer{text-align:center;padding:26px 14px 90px;color:var(--muted);border-top:1px solid var(--border)}
+footer .by{font-size:clamp(20px,5vw,30px);font-weight:800;color:var(--text)}
+@media(min-width:700px){.brand{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .opt{padding:13px 15px;font-size:1.02rem;margin:8px 0}
+  .ans{font-size:1rem;line-height:1.65;padding:12px 14px}
+}
+@media print{
+ .top,.fnav,#prog,.mbar,.start,#res{display:none!important}
+ .js .sec,.js.searching .sec{display:block!important}
+ body{background:#fff;color:#000}
+ .card,details.wq,.box{break-inside:avoid;box-shadow:none}
+ .exp{display:block!important}
+ .fc .b,.fc .f{display:block!important}
+ .fc{background:#fff!important;color:#000!important;border:1px solid #999}
+ .hero{background:#0d9488!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .me{display:block;position:fixed}
+}
+</style>
+<style id="tabfix">
+/* tabfix: full-width tablet layout, section tabs scroll in one row */
+@media (min-width:560px){
+  body{max-width:none!important;margin-left:0!important;margin-right:0!important;box-shadow:none!important}
+  #prog{max-width:none!important;left:0!important;right:0!important}
+  #prev{left:12px!important}
+  #next{right:12px!important}
+  .tabs,#tabs{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;row-gap:0!important}
+  .tab,#tabs>*{flex:0 0 auto!important}
+}
+</style>
+<style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Easy Medicine">
+<meta property="og:title" content="Attention">
+<meta property="og:description" content="Types and properties of attention, with interactive tests">
+<meta property="og:url" content="https://mostafaelshazly052.github.io/easy-medicine/lectures/Psychology_of_Attention_Interactive.html">
+<meta property="og:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Easy Medicine - interactive medical study files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Attention">
+<meta name="twitter:description" content="Types and properties of attention, with interactive tests">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+</head>
+<body>
+<div id="prog"></div>
+<div class="top" id="top">
+ <div class="tools">
+  <span class="brand">🧠 Attention</span>
+  <input id="q" type="search" placeholder="Search all sections..." aria-label="Search">
+  <button class="ib" id="themeBtn" type="button" title="Light / Dark">🌙</button>
+  <button class="ib" id="printBtn" type="button" title="Print">🖨️</button>
+ </div>
+ <div class="tabs" id="tabs"></div>
+</div>
+<div class="me">Mostafa Elshazly</div>
+<main>
+
+<!-- ===================== 1. OVERVIEW ===================== -->
+<section class="sec active" data-title="1 · Overview">
+ <div class="hero">
+  <div class="ic">🧠</div>
+  <h1>The Psychology of Attention</h1>
+  <p>Translating cognitive neurobiology into clinical practice for medical professionals</p>
+  <p style="font-size:14px">Based on the lectures of Prof. Mohamed Elmahdy, Al-Azhar University (as written on slide 1)</p>
+  <div class="badge">by Mostafa Elshazly</div>
+  <div class="chips">
+   <span class="chip">Definition &amp; boundaries</span><span class="chip">Forms &amp; functions</span><span class="chip">Bottom-up / Top-down</span><span class="chip">Brain networks</span><span class="chip">Neurotransmitters</span><span class="chip">Executive control</span><span class="chip">Arousal curve</span><span class="chip">ADHD vs Delirium</span><span class="chip">Assessment</span>
+  </div>
+  <button class="start" type="button" id="startBtn">Start learning ▶</button>
+ </div>
+
+ <div class="sh"><h2>Lecture Overview</h2></div>
+ <div class="grid g3">
+  <div class="card c-teal"><h3>1) What is attention?</h3><p>A selective gateway (not a universal spotlight) that allocates limited processing resources to goal-relevant information. Separate it from arousal, perception and working memory.</p></div>
+  <div class="card c-purple"><h3>2) Types</h3><p>By form: involuntary/exogenous, voluntary/endogenous, habitual. By function: alerting, orienting, executive control, selective, sustained, divided.</p></div>
+  <div class="card c-red"><h3>3) What controls it?</h3><p>Competition between bottom-up salience and top-down goals, modulated by external factors (intensity, novelty, location, meaning) and internal state (needs, emotion, expectations, load).</p></div>
+  <div class="card c-amber"><h3>4) The brain</h3><p>A distributed network: dorsal, ventral, executive, memory/context and ascending arousal systems; noradrenaline, acetylcholine, dopamine work together.</p></div>
+  <div class="card c-blue"><h3>5) Failure</h3><p>Inattention, distractibility, narrowing, hypervigilance, perseveration; stressors; ADHD vs delirium vs anxiety/OCD vs dementia/injury.</p></div>
+  <div class="card c-green"><h3>6) Practice</h3><p>Assessment toolkit and confounders; study and ward protocols that protect the cognitive bottleneck.</p></div>
+ </div>
+
+ <div class="card c-teal">
+  <h3>Overview in simple English</h3>
+  <p>Your brain receives far more input than it can process. Attention decides which inputs are prioritized, based on your goals and on how salient (eye-catching, threatening, new) the input is. It is distributed across many brain regions, it is easily degraded by sleep loss, pain, drugs and stress, and in the clinic <b>inattention is a symptom, not a diagnosis</b>.</p>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p>المحاضرة بتقولك إن الانتباه مش «كشاف» بينوّر مكان واحد في المخ، لكنه أشبه بـ <b>بوابة</b> بتختار إيه اللي يعدّي وإيه اللي لأ. هنفرّق بين الـ arousal (صاحي ولا نايم) والـ attention (بركّز على إيه) والـ perception (فهمت اللي شفته) والـ working memory (شايل المعلومة في دماغي). وبعدين هنعرف إيه اللي بيشدّ الانتباه، المخ بيعمل ده إزاي، إيه اللي بيبوظه، وإزاي نفرّق بين ADHD و delirium، ونحمي تركيزنا في المذاكرة وفي المستشفى.</p>
+  </div>
+  <div class="box joke" dir="rtl" lang="ar"><b class="bt">😂 تحشيشة</b>
+   <p>الانتباه زي النت في الامتحان: محدود، والكل بيتخانق عليه، ولما يتشدّ ناحية حاجة تانية حاجتك بتفصل! 📶😅</p>
+  </div>
+ </div>
+
+ <div class="card c-purple">
+  <h3>Source note and slide map</h3>
+  <div class="box imp"><b class="bt">Note about the source</b><p>The file is a 20-slide PDF (each slide is an image generated with Gemini Notebook). The text of the slides was readable and is used as the main source. Slides 1 and 7 contain illustrations (labelled brain; flashlight myth vs network) whose drawings are not text; they are re-drawn here, not copied.</p></div>
+  <div class="tw"><table>
+   <tr><th>Slides</th><th>Topic</th><th>Tab</th></tr>
+   <tr><td>1–3</td><td>Title, definition, diagnostic boundaries</td><td>2</td></tr>
+   <tr><td>4</td><td>Forms and functions</td><td>3</td></tr>
+   <tr><td>5–6</td><td>Bottom-up vs top-down; modulators</td><td>4</td></tr>
+   <tr><td>7–10</td><td>Networks, neurotransmitters, bottleneck</td><td>5</td></tr>
+   <tr><td>11–12</td><td>Executive control, arousal curve</td><td>6</td></tr>
+   <tr><td>13–17</td><td>Failure, stressors, pathologies, ADHD, delirium</td><td>7</td></tr>
+   <tr><td>18–19</td><td>Assessment and protocols</td><td>8</td></tr>
+   <tr><td>20</td><td>Core maxims</td><td>10</td></tr>
+  </table></div>
+ </div>
+</section>
+
+<!-- ===================== 2. BASICS ===================== -->
+<section class="sec" data-title="2 · Definition">
+ <div class="sh"><h2>Definition &amp; Diagnostic Boundaries</h2></div>
+ <div class="card c-teal">
+  <span class="src">Slide 2</span>
+  <h3>Attention acts as a selective gateway, not a universal spotlight</h3>
+  <div class="box imp"><b class="bt">Definition (from the slide)</b><p>Attention is the <b>selective allocation of limited processing resources</b> to information relevant to <b>current goals</b>. It increases the priority of selected data but guarantees <b>neither perfect perception nor total awareness</b>.</p></div>
+  <p><b>Simple English:</b> Your brain cannot process everything. Attention picks what is relevant to what you are trying to do and boosts it. It does not promise you will see or notice everything.</p>
+  <p><b>The slide's scene:</b> a clinician looks at a patient monitor (showing vital-sign numbers such as 78, 120/80, 98%, 16) while nurses and other equipment around are dimmed. The orange beam shows what was selected; everything else fades.</p>
+  <div class="svgw"><svg viewBox="0 0 600 190" role="img" aria-label="Selective gateway diagram (re-drawn)">
+   <circle cx="50" cy="62" r="16" class="fl-blue"/><rect x="36" y="82" width="28" height="78" rx="10" class="fl-blue"/>
+   <text x="14" y="180" class="sv-m">Clinician</text>
+   <polygon points="70,80 470,25 470,165" class="fl-amber o3"/>
+   <rect x="470" y="40" width="110" height="110" rx="12" class="sv-box st-amber"/>
+   <text x="487" y="70" class="sv-t sv-b">Monitor</text><text x="487" y="92" class="sv-m">vital signs</text><text x="487" y="114" class="sv-t sv-b">SELECTED</text>
+   <circle cx="200" cy="80" r="10" class="fl-mut o5"/><rect x="190" y="92" width="20" height="50" rx="7" class="fl-mut o5"/>
+   <circle cx="320" cy="140" r="10" class="fl-mut o5"/><rect x="310" y="152" width="20" height="30" rx="7" class="fl-mut o5"/>
+   <text x="170" y="165" class="sv-m">other people / objects: dimmed</text>
+  </svg></div>
+  <div class="box extra"><b class="bt">Extra Information (not from the file)</b><p>This drawing is my own re-drawing of the idea on the slide; it is not a copy of the original image.</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p>الانتباه مش «كاميرا بتسجّل كل حاجة». هو <b>بوّاب</b> بيسيب اللي ليه علاقة بهدفك يعدّي. تخيّل دكتور واقف في العناية وعينه على شاشة المريض؛ باقي الممرضات والأجهزة موجودين لكن مش في دايرة التركيز. والأهم: حتى اللي اخترته مش مضمون تشوفه صح 100%، ولا مضمون تكون واخد بالك من كل اللي حواليك.</p>
+  </div>
+  <div class="box joke" dir="rtl" lang="ar"><b class="bt">😂 تحشيشة</b>
+   <p>بتدوّر على علبة اللبن في التلاجة وهي قدّام عينك بالظبط! الانتباه ما وعدكش إنك تشوف كل حاجة، هو بس رتّب الأولويات 🥛🙈</p>
+  </div>
+ </div>
+
+ <div class="card c-purple">
+  <span class="src">Slide 3</span>
+  <h3>Precise diagnostic boundaries prevent clinical blurring</h3>
+  <div class="tw"><table>
+   <tr><th>Concept</th><th>Meaning (slide)</th><th>Example (slide)</th></tr>
+   <tr><td><span class="pill" style="--c:var(--amber)">Arousal</span></td><td>Level of wakefulness and baseline physiological readiness</td><td>The sleep-deprived student sitting awake in class</td></tr>
+   <tr><td><span class="pill" style="--c:var(--teal)">Attention</span></td><td>Selection, filtering, and prioritization of sensory input</td><td>The student attempting to focus on the lecturer's voice over background noise</td></tr>
+   <tr><td><span class="pill" style="--c:var(--blue)">Perception</span></td><td>Cognitive interpretation and integration of sensory input</td><td>Recognizing the spoken words as specific medical terminology</td></tr>
+   <tr><td><span class="pill" style="--c:var(--purple)">Working Memory</span></td><td>Temporary maintenance and active manipulation of data</td><td>Failing to recall the information later because it was never adequately attended to and encoded</td></tr>
+  </table></div>
+  <div class="flow">
+   <div class="fb" style="--c:var(--amber)"><b>Arousal</b><br>awake?</div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--teal)"><b>Attention</b><br>select</div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--blue)"><b>Perception</b><br>interpret</div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--purple)"><b>Working memory</b><br>hold / use</div>
+  </div>
+  <div class="box extra"><b class="bt">Extra Information</b><p>The arrows above are a teaching order I added to show how the four concepts relate. The slide lists them side by side without arrows.</p></div>
+  <div class="box flag"><b class="bt">⚠️ Note on the source</b><p>On the slide, the working-memory example describes a failure to recall because the information was never attended to and encoded. Strictly this is an <b>attention/encoding failure</b>, which is exactly the "blurring" the slide warns about. It is written here as it appears in the file.</p></div>
+  <div class="box clin"><b class="bt">Clinical correlation</b><p>A patient who "can't remember" may be drowsy (arousal), distracted (attention), misinterpreting (perception) or truly unable to hold/manipulate data (working memory). Naming the right domain guides the right work-up.</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <ul><li><b>Arousal:</b> إنت صاحي ولا نعسان؟ (الطالب اللي ساهر وقاعد في المحاضرة).</li>
+   <li><b>Attention:</b> بتختار تسمع صوت الدكتور وتتجاهل الدوشة.</li>
+   <li><b>Perception:</b> فهمت إن الكلام اللي سمعته ده مصطلح طبي معيّن.</li>
+   <li><b>Working memory:</b> ماسك المعلومة في دماغك ومشغّلها. ولو ما ركّزتش من الأول، مش هتفتكرها بعدين لأنها ما اتسجّلتش أصلاً.</li></ul>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 3. TYPES ===================== -->
+<section class="sec" data-title="3 · Forms &amp; Functions">
+ <div class="sh"><h2>Forms &amp; Functions of Attention</h2></div>
+ <div class="card c-blue">
+  <span class="src">Slide 4</span>
+  <h3>Attention takes multiple forms and serves distinct functions</h3>
+  <h4>By Form</h4>
+  <div class="tw"><table>
+   <tr><th>Form</th><th>Meaning (slide)</th></tr>
+   <tr><td><b>Involuntary / Exogenous</b></td><td>Captured automatically by salient events</td></tr>
+   <tr><td><b>Voluntary / Endogenous</b></td><td>Directed intentionally by current goals</td></tr>
+   <tr><td><b>Habitual</b></td><td>Guided by learned routines and familiar cues</td></tr>
+  </table></div>
+  <h4>By Function</h4>
+  <div class="tw"><table>
+   <tr><th>Function</th><th>Meaning (slide)</th></tr>
+   <tr><td><span class="pill" style="--c:var(--red)">Alerting</span></td><td>Achieving and maintaining readiness</td></tr>
+   <tr><td><span class="pill" style="--c:var(--amber)">Orienting</span></td><td>Selecting information from a location</td></tr>
+   <tr><td><span class="pill" style="--c:var(--purple)">Executive Control</span></td><td>Resolving conflict and regulating responses</td></tr>
+   <tr><td><span class="pill" style="--c:var(--teal)">Selective</span></td><td>Prioritizing one sensory stream</td></tr>
+   <tr><td><span class="pill" style="--c:var(--blue)">Sustained</span></td><td>Maintaining performance over time</td></tr>
+   <tr><td><span class="pill" style="--c:var(--green)">Divided</span></td><td>Coordinating multiple tasks simultaneously</td></tr>
+  </table></div>
+  <div class="box imp"><b class="bt">Clinical Note (slide)</b><p>These are <b>overlapping functional frameworks for assessment</b>, not entirely separate brain modules.</p></div>
+  <div class="box extra"><b class="bt">Extra Information (not from the file)</b><p>The first three functions (alerting, orienting, executive control) are commonly known as a three-network model of attention (usually credited to Posner and colleagues). The slide does not name it.</p></div>
+  <div class="box flag"><b class="bt">⚠️ Note on the source</b><p>The slide puts six items under "By Function", but the first three (alerting, orienting, executive control) describe <i>processes</i>, while selective, sustained and divided describe <i>task demands</i>. This is why the slide stresses that they overlap. Written as in the file.</p></div>
+  <div class="box clin"><b class="bt">Clinical correlation</b><p>In a bedside exam, sustained attention is checked by how long the patient keeps performing; divided attention by doing two things at once; executive control by tasks with conflict (e.g. Stroop-type tasks, see tab 8).</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <ul><li><b>Exogenous:</b> حاجة قوية شدّت انتباهك غصب عنك، زي صوت إنذار أو موبايل بيرن.</li>
+   <li><b>Endogenous:</b> إنت اللي قرّرت تركّز عشان هدفك، زي وإنت بتتابع شرح الدكتور.</li>
+   <li><b>Habitual:</b> بتروح على حاجة بحكم العادة، زي دكتور متعوّد أول ما يدخل الأوضة يبص على الـ vitals.</li>
+   <li><b>Alerting:</b> جاهز ومستعد. <b>Orienting:</b> بتختار المكان اللي تبص عليه. <b>Executive:</b> بتحسم الخناقة لما أكتر من حاجة تتصادم.</li>
+   <li><b>Selective:</b> بتسمع مصدر واحد. <b>Sustained:</b> بتفضل مركّز مدة طويلة. <b>Divided:</b> بتحاول تعمل أكتر من حاجة مع بعض.</li></ul>
+  </div>
+  <div class="box joke" dir="rtl" lang="ar"><b class="bt">😂 تحشيشة</b>
+   <p>Alerting = الحارس الصاحي، Orienting = الدليل اللي بيشاور على المكان، Executive control = المدير اللي بيحسم الخناقة بينهم. ولو المدير نايم… الفوضى 😴🏢</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 4. CONTROL ===================== -->
+<section class="sec" data-title="4 · Control &amp; Modulators">
+ <div class="sh"><h2>What Controls Attention?</h2></div>
+ <div class="card c-red">
+  <span class="src">Slide 5</span>
+  <h3>Focus emerges from continuous competition between salience and goals</h3>
+  <div class="grid">
+   <div class="box clin" style="margin:0"><b class="bt">Bottom-Up Control</b><p>Driven by the stimulus: sirens, flashes, alerts (alarm light, lightning bolt, exclamation mark on the slide).</p></div>
+   <div class="box eg" style="margin:0"><b class="bt">Top-Down Control</b><p>Driven by goals: searching for a letter "F" in a grid, listening with a stethoscope (images on the slide).</p></div>
+  </div>
+  <div class="svgw"><svg viewBox="0 0 600 240" role="img" aria-label="Tug-of-war balance (re-drawn)">
+   <polygon points="300,120 270,200 330,200" class="fl-mut o5"/>
+   <line x1="90" y1="112" x2="510" y2="112" class="ln st-mut"/>
+   <rect x="40" y="112" width="120" height="8" rx="4" class="fl-red"/>
+   <rect x="440" y="112" width="120" height="8" rx="4" class="fl-teal"/>
+   <text x="100" y="95" text-anchor="middle" class="sv-t">🚨 ⚡ ❗</text>
+   <text x="500" y="95" text-anchor="middle" class="sv-t">🔎 🩺</text>
+   <text x="100" y="145" text-anchor="middle" class="sv-t sv-b">Bottom-Up</text><text x="100" y="162" text-anchor="middle" class="sv-m">salience</text>
+   <text x="500" y="145" text-anchor="middle" class="sv-t sv-b">Top-Down</text><text x="500" y="162" text-anchor="middle" class="sv-m">goals</text>
+   <text x="300" y="60" text-anchor="middle" class="sv-t sv-b">Attention = the winning result</text>
+   <text x="300" y="225" text-anchor="middle" class="sv-m">Threat, novelty, severe physiological needs can "rig the scale"</text>
+  </svg></div>
+  <div class="box imp"><b class="bt">Key sentence (slide)</b><p><b>Attention is the winning result</b> of this neural tug-of-war. Threat, novelty, and severe physiological needs can instantly rig the scale and alter priorities, <b>overriding top-down goals</b>.</p></div>
+  <div class="flow">
+   <div class="fb" style="--c:var(--red)">Salient / threatening stimulus<br>(bottom-up)</div><div class="fa">⚔️</div>
+   <div class="fb" style="--c:var(--teal)">Current goal<br>(top-down)</div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--amber)"><b>Winner = attention</b></div>
+  </div>
+  <div class="box clin"><b class="bt">Clinical correlation</b><p>A monitor alarm (bottom-up) interrupts the doctor writing a note (top-down goal). Severe pain or hunger can also override a planned task.</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p>جواك «شدّ حبل»: طرف بيشدّ بالحاجة اللي <b>جاية عليك بقوة</b> (صوت عالي، خطر، حاجة جديدة) وده الـ bottom-up. والطرف التاني بيشدّ بـ <b>هدفك</b> (عايز أذاكر الفصل ده) وده الـ top-down. اللي يكسب هو «انتباهك». وفي حالات زي الخطر أو الألم الشديد أو الجوع الشديد، الطرف الأول بيكسب حتى لو إنت عايز غير كده.</p>
+  </div>
+  <div class="box joke" dir="rtl" lang="ar"><b class="bt">😂 تحشيشة</b>
+   <p>الجوع في آخر المحاضرة = bottom-up control: المعدة بتعلن حالة طوارئ، والدكتور مش قادر ينافس ريحة الأكل من الكافيتريا 🍕🔊</p>
+  </div>
+ </div>
+
+ <div class="card c-amber">
+  <span class="src">Slide 6</span>
+  <h3>Internal states and external environments continuously modulate focus</h3>
+  <div class="grid">
+   <div>
+    <h4>External environment</h4>
+    <div class="tw"><table>
+     <tr><th>Factor</th><th>Meaning (slide)</th></tr>
+     <tr><td>Intensity</td><td>Louder sounds, brighter lights</td></tr>
+     <tr><td>Contrast &amp; Novelty</td><td>Difference from the baseline background</td></tr>
+     <tr><td>Location &amp; Movement</td><td>Spatial proximity and sudden shifts</td></tr>
+     <tr><td>Meaning</td><td>Intrinsic relevance of the stimulus</td></tr>
+    </table></div>
+   </div>
+   <div>
+    <h4>Internal state</h4>
+    <div class="tw"><table>
+     <tr><th>Factor</th><th>Meaning (slide)</th></tr>
+     <tr><td>Needs &amp; Drives</td><td>Hunger, fatigue, pain, thirst</td></tr>
+     <tr><td>Emotion &amp; Threat</td><td>Anxiety increasing broad vigilance</td></tr>
+     <tr><td>Expectations</td><td>Prior learning priming specific pathways</td></tr>
+     <tr><td>Cognitive Load</td><td>Current working memory capacity</td></tr>
+    </table></div>
+   </div>
+  </div>
+  <div class="box imp"><b class="bt">Myth-Buster (slide)</b><p>Repetition is <b>not</b> a universal fix. Repeated <b>neutral</b> stimuli lead to <b>habituation</b> (tuning out), while repeated <b>meaningful</b> cues improve detection.</p></div>
+  <div class="box clin"><b class="bt">Clinical correlation</b><p>An alarm that sounds constantly with no meaning gets tuned out; a meaningful, specific cue (e.g. a particular critical alert) is detected better when repeated.</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p>اللي بيشدّ انتباهك من برّه: صوت أعلى، حاجة مختلفة عن اللي حواليها أو جديدة، حاجة بتتحرك أو قريبة منك، وحاجة <b>ليها معنى</b> بالنسبة لك (زي اسمك). واللي من جوّه: جوع، تعب، ألم، عطش، قلق، توقّعاتك، ومدى «زحمة» الـ working memory بتاعتك. وماتفتكرش إن التكرار دايماً بيفيد: الكلام اللي بيتكرر وملوش معنى مخّك بيتعوّد عليه ويتجاهله (habituation).</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 5. BRAIN ===================== -->
+<section class="sec" data-title="5 · Brain &amp; Chemistry">
+ <div class="sh"><h2>Brain Networks, Neurotransmitters &amp; the Bottleneck</h2></div>
+ <div class="card c-purple">
+  <span class="src">Slide 1 (labels) · Slide 7</span>
+  <h3>The single-center spotlight is a fallacy; attention is a distributed network</h3>
+  <p>Slide 7 contrasts <b>The Myth</b> (a flashlight lighting one spot of the brain, crossed out) with <b>The Biological Reality</b> (a brain with many nodes connected by arrows). This slide has no further text.</p>
+  <div class="svgw"><svg viewBox="0 0 640 250" role="img" aria-label="Myth vs distributed network (re-drawn)">
+   <text x="20" y="28" class="sv-t sv-b">The Myth</text><text x="350" y="28" class="sv-t sv-b">The Biological Reality</text>
+   <ellipse cx="150" cy="130" rx="105" ry="75" class="sv-box"/>
+   <circle cx="120" cy="115" r="30" class="fl-amber o5"/>
+   <line x1="40" y1="40" x2="260" y2="220" class="ln st-red"/><line x1="260" y1="40" x2="40" y2="220" class="ln st-red"/>
+   <line x1="400" y1="90" x2="520" y2="70" class="ln st-teal"/><line x1="400" y1="90" x2="440" y2="190" class="ln st-purple"/>
+   <line x1="520" y1="70" x2="580" y2="150" class="ln st-blue"/><line x1="440" y1="190" x2="580" y2="150" class="ln st-amber"/>
+   <line x1="520" y1="70" x2="440" y2="190" class="ln st-mut"/><line x1="400" y1="90" x2="580" y2="150" class="ln st-mut"/>
+   <circle cx="400" cy="90" r="16" class="fl-teal"/><circle cx="520" cy="70" r="16" class="fl-blue"/><circle cx="580" cy="150" r="16" class="fl-purple"/><circle cx="440" cy="190" r="16" class="fl-amber"/>
+   <text x="372" y="66" class="sv-m">Frontal</text><text x="500" y="46" class="sv-m">Parietal</text><text x="545" y="182" class="sv-m">Ventral</text><text x="400" y="225" class="sv-m">Brainstem arousal</text>
+  </svg></div>
+  <div class="box extra"><b class="bt">Extra Information</b><p>This is a re-drawing of the concept, not the original picture. The node names (frontal, parietal, ventral, brainstem) match the networks listed on slide 8; the exact anatomical layout is illustrative.</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p>فكرة «في مركز واحد في المخ هو اللي بيعمل الانتباه» دي غلط. الانتباه شبكة موزّعة بين أجزاء كتير بتشتغل مع بعض: من جذع المخ (للصحيان) لحد الفص الجبهي (للأهداف والتحكم).</p>
+  </div>
+ </div>
+
+ <div class="card c-teal">
+  <span class="src">Slide 8 · Slide 1 labels</span>
+  <h3>Neural machinery spans interacting cortical and subcortical regions</h3>
+  <div class="tw"><table>
+   <tr><th>System</th><th>Role (slide 8)</th></tr>
+   <tr><td><span class="pill" style="--c:var(--blue)">Dorsal Network</span></td><td>Responsible for <b>top-down, goal-directed orienting</b></td></tr>
+   <tr><td><span class="pill" style="--c:var(--red)">Ventral Network</span></td><td>Responsible for <b>bottom-up reorienting</b> to unexpected, relevant events</td></tr>
+   <tr><td><span class="pill" style="--c:var(--purple)">Executive Network</span></td><td>Manages executive control, continuous monitoring, and conflict resolution</td></tr>
+   <tr><td><span class="pill" style="--c:var(--amber)">Memory &amp; Context</span></td><td>Supplies episodic memory and learned context. <b>Not a primary attention center</b></td></tr>
+   <tr><td><span class="pill" style="--c:var(--teal)">Ascending Arousal Systems</span></td><td>Regulates wakefulness and baseline signal flow. <b>Global impairment occurs here</b> via delirium or sleep deprivation</td></tr>
+  </table></div>
+  <div class="box imp"><b class="bt">Regions labelled on the title slide (slide 1)</b><p>Frontal Eye Fields, Prefrontal Cortex, Dorsolateral Prefrontal Cortex, Intraparietal Sulcus, Superior Parietal Lobule, all grouped as the "Attention Network".</p></div>
+  <div class="box extra"><b class="bt">Extra Information (not from the file)</b><p>In the standard literature, frontal eye fields and the intraparietal sulcus/superior parietal lobule are the classic core of the <b>dorsal</b> network, while the <b>ventral</b> network is usually described as involving the temporo-parietal junction and ventral frontal cortex (often right-lateralized). The slides do not assign these regions to networks explicitly.</p></div>
+  <div class="box flag"><b class="bt">⚠️ Note on the source</b><p>Slide 8 attributes bottom-up reorienting to the <b>ventral network</b>, while slide 10 describes external salience as "Parietal/Thalamus". Different wording for related ideas; both are written as in the file.</p></div>
+  <div class="box clin"><b class="bt">Clinical correlation</b><p>Global attention failure (delirium, sleep deprivation) points to the <b>arousal systems</b>; a focal, lateralized problem (e.g. spatial neglect, see tab 7) points to cortical networks.</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <ul><li><b>Dorsal:</b> «أنا عارف أنا عايز إيه فببص عليه» (من فوق لتحت، بالهدف).</li>
+   <li><b>Ventral:</b> «حصل حاجة مفاجئة ومهمة، لازم أحوّل تركيزي!».</li>
+   <li><b>Executive:</b> المراقب اللي بيتابع ويحلّ التعارض.</li>
+   <li><b>Memory &amp; Context:</b> بيدّي خلفية من الذاكرة والخبرة، بس مش هو مركز الانتباه.</li>
+   <li><b>Arousal:</b> مفتاح التشغيل. لو بايظ (زي في delirium أو قلة النوم) الانتباه كله بيتأثر.</li></ul>
+  </div>
+ </div>
+
+ <div class="card c-amber">
+  <span class="src">Slide 9</span>
+  <h3>Neurotransmitters operate as an integrated control panel</h3>
+  <div class="mini">
+   <div style="--c:var(--red)"><b>1 · Noradrenaline</b>Regulates arousal, alerting, and optimizes the signal-to-noise ratio in neural circuits</div>
+   <div style="--c:var(--blue)"><b>2 · Acetylcholine</b>Modulates sensory processing and bottom-up attentional capture</div>
+   <div style="--c:var(--purple)"><b>3 · Dopamine</b>Drives motivation, rewards learning, and supports cognitive control in working memory</div>
+  </div>
+  <div class="box clin"><b class="bt">Clinical Caution (slide)</b><p><b>Dopamine ≠ Attention.</b> Avoid simplistic claims. Neurotransmitters act across interacting circuits; no single chemical "causes" attention in isolation.</p></div>
+  <div class="box flag"><b class="bt">⚠️ Note on the source</b><p>The slide text for acetylcholine repeats a word ("bottom-up attentional attentional capture"); it is read here as "bottom-up attentional capture".</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <ul><li><b>Noradrenaline:</b> زي «المنبّه»: بيصحّي ويجهّز، وبيخلّي الإشارة المهمة تبان وسط الدوشة (signal-to-noise).</li>
+   <li><b>Acetylcholine:</b> بيظبط معالجة الحواس وبيساعد الحاجة اللي بتشدّك من برّه (bottom-up).</li>
+   <li><b>Dopamine:</b> الدافع والمكافأة والتحكم في الـ working memory.</li>
+   <li>التحذير: ماتقولش «الدوبامين هو الانتباه»! كل ده شغّال مع بعض في دوائر متشابكة.</li></ul>
+  </div>
+  <div class="box joke" dir="rtl" lang="ar"><b class="bt">😂 تحشيشة</b>
+   <p>الدوبامين زي الحماس لما تفتح الكتاب… بس الحماس لوحده مش هو اللي بيذاكر! Dopamine ≠ Attention 📖⚡</p>
+  </div>
+ </div>
+
+ <div class="card c-blue">
+  <span class="src">Slide 10</span>
+  <h3>Sensory input must survive a severe neural bottleneck</h3>
+  <p>Millions of sensory data points try to enter; three forces squeeze them through a narrow neck; only a small stream reaches <b>Perceived Reality &amp; Working Memory</b>.</p>
+  <div class="svgw"><svg viewBox="0 0 640 330" role="img" aria-label="Neural bottleneck funnel (re-drawn)">
+   <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--muted)"/></marker></defs>
+   <circle cx="230" cy="24" r="5" class="fl-mut o5"/><circle cx="290" cy="18" r="6" class="fl-mut o5"/><circle cx="350" cy="26" r="5" class="fl-mut o5"/><circle cx="410" cy="20" r="6" class="fl-mut o5"/><circle cx="320" cy="42" r="4" class="fl-mut o5"/><circle cx="260" cy="48" r="4" class="fl-mut o5"/><circle cx="380" cy="50" r="4" class="fl-mut o5"/>
+   <text x="320" y="12" text-anchor="middle" class="sv-m">Millions of sensory data points</text>
+   <polygon points="190,70 450,70 335,235 305,235" class="fl-blue o3"/>
+   <polygon points="305,235 335,235 328,270 312,270" class="fl-amber o5"/>
+   <rect x="205" y="282" width="230" height="36" rx="10" class="sv-box st-amber"/>
+   <text x="320" y="305" text-anchor="middle" class="sv-t sv-b">Perceived Reality &amp; Working Memory</text>
+   <line x1="30" y1="130" x2="235" y2="130" class="ln st-teal" marker-end="url(#ar)"/>
+   <text x="30" y="118" class="sv-t sv-b">Arousal level (Brainstem)</text>
+   <line x1="30" y1="195" x2="270" y2="195" class="ln st-purple" marker-end="url(#ar)"/>
+   <text x="30" y="183" class="sv-t sv-b">Internal goals (Frontal)</text>
+   <line x1="620" y1="160" x2="385" y2="160" class="ln st-red" marker-end="url(#ar)"/>
+   <text x="620" y="148" text-anchor="end" class="sv-t sv-b">External salience (Parietal/Thalamus)</text>
+  </svg></div>
+  <div class="flow">
+   <div class="fb" style="--c:var(--muted)">Millions of inputs</div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--blue)"><b>Bottleneck</b><br>arousal + goals + salience</div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--amber)">Perceived reality &amp; working memory</div>
+  </div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p>تخيّل قمع (قِمع) واسع من فوق وضيّق من تحت. فوق: ملايين المعلومات من العين والودن واللمس… التحت الضيّق هو «اللي هتحس بيه وتفتكره». اللي بيحدّد مين يعدّي: 3 حاجات: <b>مستوى الصحيان</b> (جذع المخ)، <b>أهدافك</b> (الفص الجبهي)، و<b>مدى بروز المثير من برّه</b> (الجداري/الثالامس).</p>
+  </div>
+  <div class="box joke" dir="rtl" lang="ar"><b class="bt">😂 تحشيشة</b>
+   <p>ملايين المعلومات عايزة تدخل دماغك زي زحمة المترو وقت الذروة، والـ bottleneck هو باب العربية الضيّق 🚇😵</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 6. EXECUTIVE & AROUSAL ===================== -->
+<section class="sec" data-title="6 · Executive &amp; Arousal">
+ <div class="sh"><h2>Executive Control &amp; the Arousal Curve</h2></div>
+ <div class="card c-purple">
+  <span class="src">Slide 11</span>
+  <h3>Executive control fails under simultaneous cognitive demands</h3>
+  <div class="grid">
+   <div>
+    <h4>Stream A: Stroop interference</h4>
+    <div class="flow">
+     <div class="fb" style="--c:var(--blue)">Automatic reading of the word (e.g. "RED")</div><div class="fa">+</div>
+     <div class="fb" style="--c:var(--amber)">Task goal of naming the color</div>
+    </div>
+    <div class="flow"><div class="fb" style="--c:var(--purple)"><b>Conflict resolution node</b></div><div class="fa">→</div><div class="fb" style="--c:var(--red)">Slower response times and high error rates</div></div>
+   </div>
+   <div>
+    <h4>Stream B: Divided attention</h4>
+    <div class="flow">
+     <div class="fb" style="--c:var(--blue)">Writing a sentence</div><div class="fa">+</div>
+     <div class="fb" style="--c:var(--amber)">Spoken math</div>
+    </div>
+    <div class="flow"><div class="fb" style="--c:var(--purple)"><b>Shared resource pathway</b></div><div class="fa">→</div><div class="fb" style="--c:var(--red)">Severe time and error costs</div></div>
+   </div>
+  </div>
+  <div class="box clin"><b class="bt">Clinical Link (slide)</b><p>Multitasking and interruptions <b>severely compromise medication checks and clinical handovers</b>.</p></div>
+  <div class="box extra"><b class="bt">Extra Information (not from the file)</b><p>In the classic Stroop task, a color word is printed in an ink of a <i>different</i> color (e.g. the word RED printed in blue) and you must name the <i>ink</i>. The automatic reading of the word interferes. The slide shows this idea with the word "RED" only.</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p><b>Stroop:</b> مخّك بيقرأ الكلمة أوتوماتيك، لكن المطلوب منك تقول <b>لون</b> الحبر. الاتنين بيتخانقوا، والـ executive control لازم يحسم الخناقة، فبتتأخر وبتغلط أكتر.</p>
+   <p><b>Divided attention:</b> تكتب جملة وفي نفس الوقت حد بيقولك مسائل حساب شفهي؟ الاتنين بيستخدموا نفس «المجرى» المشترك فبتدفع تمن: وقت أكتر وأخطاء أكتر. وعشان كده المقاطعات والـ multitasking خطر في تحضير الأدوية وتسليم المرضى.</p>
+  </div>
+  <div class="box joke" dir="rtl" lang="ar"><b class="bt">😂 تحشيشة</b>
+   <p>عقلك: «أنا بقرا الكلمة وخلاص!» وإنت: «قول لي اللون بس». عقلك: «بس هي مكتوب عليها RED يا عم!» 🎨🧠</p>
+  </div>
+ </div>
+
+ <div class="card c-amber">
+  <span class="src">Slide 12</span>
+  <h3>Peak performance requires highly calibrated arousal levels</h3>
+  <div class="svgw"><svg viewBox="0 0 640 300" role="img" aria-label="Arousal-performance inverted U (re-drawn)">
+   <line x1="60" y1="30" x2="60" y2="250" class="ln st-mut"/><line x1="60" y1="250" x2="610" y2="250" class="ln st-mut"/>
+   <path d="M70,246 C160,246 220,50 330,50 C440,50 500,246 600,246" class="ln st-blue" style="fill:none"/>
+   <circle cx="90" cy="246" r="7" class="fl-blue"/><circle cx="330" cy="50" r="8" class="fl-green"/><circle cx="575" cy="246" r="7" class="fl-red"/>
+   <text x="90" y="226" text-anchor="middle" class="sv-t sv-b">The Sleep-Deprived Student</text>
+   <text x="330" y="32" text-anchor="middle" class="sv-t sv-b">The Focused Surgeon</text><text x="330" y="94" text-anchor="middle" class="sv-m">optimal alerting &amp; orienting</text>
+   <text x="545" y="226" text-anchor="middle" class="sv-t sv-b">The Panicking Examinee</text>
+   <text x="90" y="270" text-anchor="middle" class="sv-m">sluggish responding</text>
+   <text x="545" y="270" text-anchor="middle" class="sv-m">impaired complex working memory</text>
+   <text x="335" y="292" text-anchor="middle" class="sv-t sv-b">Arousal / Stress →</text>
+   <text x="14" y="140" class="sv-t sv-b" transform="rotate(-90 14,140)">Performance</text>
+  </svg></div>
+  <div class="tw"><table>
+   <tr><th>Point on the curve</th><th>Arousal</th><th>Result (slide)</th></tr>
+   <tr><td>The Sleep-Deprived Student</td><td>Too low</td><td>Sluggish responding</td></tr>
+   <tr><td>The Focused Surgeon</td><td>Optimal</td><td>Optimal alerting and orienting</td></tr>
+   <tr><td>The Panicking Examinee</td><td>Too high</td><td>Impaired complex working memory</td></tr>
+  </table></div>
+  <div class="box imp"><b class="bt">Note (slide)</b><p>This is a <b>teaching heuristic</b>. Curves vary heavily by task complexity and individual context.</p></div>
+  <div class="box extra"><b class="bt">Extra Information</b><p>This inverted-U relationship is widely known as the Yerkes–Dodson law. The slide does not use that name.</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p>الأداء بيعمل شكل «جرس» (حرف U مقلوب): لو إنت <b>نعسان جداً</b> هتبقى بطيء، ولو إنت <b>متوتّر جداً</b> هتتلخبط وشغل الـ working memory المعقّد هيبوظ، وأحسن أداء بيبقى في النص زي جرّاح مركّز. ومتنساش إن ده «تبسيط للتدريس» والمنحنى بيختلف حسب صعوبة المهمة وحالة كل شخص.</p>
+  </div>
+  <div class="box joke" dir="rtl" lang="ar"><b class="bt">😂 تحشيشة</b>
+   <p>قبل الامتحان بساعتين: ٣ أكواب قهوة… المسافة بين «الجرّاح المركّز» و«الطالب اللي بيصرخ» على المنحنى خطوة واحدة بس ☕😅</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 7. CLINICAL ===================== -->
+<section class="sec" data-title="7 · Clinical">
+ <div class="sh"><h2>Clinical: Failure, Stressors &amp; Pathologies</h2></div>
+ <div class="card c-red">
+  <span class="src">Slide 13</span>
+  <h3>Attentional failure presents through specific clinical behaviors</h3>
+  <p>Centre of the slide: <b>Flexible, Goal-Directed Focus</b> (normal). Around it, five failure patterns:</p>
+  <div class="mini">
+   <div style="--c:var(--red)"><b>Inattention</b>Difficulty initiating or maintaining focus on tasks</div>
+   <div style="--c:var(--amber)"><b>Distractibility</b>Attention shifts too readily to irrelevant environmental stimuli</div>
+   <div style="--c:var(--purple)"><b>Attentional Narrowing</b>Focus severely restricted under intense physiological stress</div>
+   <div style="--c:var(--blue)"><b>Hypervigilance</b>Excessive, exhausting scanning for environmental threats</div>
+   <div style="--c:var(--teal)"><b>Perseveration / Overfocus</b>Inability to disengage when contextual demands change</div>
+  </div>
+  <div class="box imp"><b class="bt">Warning (slide)</b><p>Terms like <b>"hyperprosexia"</b> or <b>"hyperattention"</b> are merely descriptive. They are <b>not inherently pathological</b> without associated distress and functional impairment.</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p>الانتباه الطبيعي مرن وبيتّجه للهدف. لما يبوظ بيبان بصور مختلفة: ما بتعرفش تبدأ أو تكمّل (inattention)، أو بتتشتّت لأي حاجة (distractibility)، أو بتضيق دايرة التركيز جداً تحت ضغط جسدي شديد (narrowing)، أو بتفضل «رادار» دايماً بتدوّر على خطر (hypervigilance)، أو بتلزق في حاجة ومش عارف تسيبها لما الظروف تتغير (perseveration). وكلمة «زيادة تركيز» لوحدها مش مرض إلا لو معاها معاناة وتعطّل في الحياة.</p>
+  </div>
+ </div>
+
+ <div class="card c-amber">
+  <span class="src">Slide 14</span>
+  <h3>Physiological and environmental stressors rapidly degrade attention</h3>
+  <div class="mini">
+   <div style="--c:var(--blue)"><b>Metabolic &amp; Physical</b>Pain, fever, hypoxia, systemic disturbance</div>
+   <div style="--c:var(--purple)"><b>Psychological</b>Anxiety, depression, mania, trauma, psychosis</div>
+   <div style="--c:var(--teal)"><b>Chemical</b>Alcohol, sedatives, excessive anticholinergic burden</div>
+   <div style="--c:var(--red)"><b>Rhythm &amp; Load</b>Sleep loss, circadian disruption, excessive environmental distraction</div>
+  </div>
+  <div class="box imp"><b class="bt">Core Takeaway (slide)</b><p><b>Inattention is a symptom, not a diagnosis by itself.</b> Always evaluate the physiological baseline first.</p></div>
+  <div class="box clin"><b class="bt">Clinical correlation</b><p>Before labelling a patient "inattentive" or "psychiatric", check vitals, oxygenation, infection/fever, pain, sleep, alcohol/sedatives and anticholinergic drugs.</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p>«الانتباه ماكينة» وفي 4 أنواع من الحاجات بتبوّظها: <b>جسدية/أيضية</b> (ألم، حرارة، نقص أكسجين)، <b>نفسية</b> (قلق، اكتئاب، mania، صدمة، ذهان)، <b>كيميائية</b> (كحول، مهدّئات، أدوية مضادة للكولين بجرعة زايدة)، و<b>إيقاع وحِمل</b> (قلة نوم، اضطراب الساعة البيولوجية، دوشة). فأول ما تلاقي عدم تركيز، متستعجلش في التشخيص؛ شوف الأساسيات الأول.</p>
+  </div>
+  <div class="box joke" dir="rtl" lang="ar"><b class="bt">😂 تحشيشة</b>
+   <p>عدم الانتباه زي ارتفاع الحرارة: بيقولك «في حاجة غلط»، بس مش بيقولك إيه هي! لازم تدوّر على السبب 🌡️🔍</p>
+  </div>
+ </div>
+
+ <div class="card c-blue">
+  <span class="src">Slide 15</span>
+  <h3>Distinct attentional pathologies require precise clinical differentiation</h3>
+  <div class="tw"><table>
+   <tr><th>Pathology</th><th>Onset &amp; core deficit</th><th>Key clinical clue</th></tr>
+   <tr><td><span class="pill" style="--c:var(--purple)">ADHD</span></td><td>Lifelong / childhood onset. Persistent inattention or impulsivity across multiple settings</td><td>Rule out mimics. Diagnosis strictly requires significant, pervasive functional impairment</td></tr>
+   <tr><td><span class="pill" style="--c:var(--red)">Delirium</span></td><td>Acute / fluctuating onset. Globally disrupted attention and altered awareness</td><td>Seek immediate underlying medical cause (infection, metabolic, toxicity)</td></tr>
+   <tr><td><span class="pill" style="--c:var(--amber)">Anxiety / OCD</span></td><td>Variable onset. Attention captured by intrusive threats or obsessions</td><td>Not simple "hyperattention"; the attentional pattern depends on the specific fear</td></tr>
+   <tr><td><span class="pill" style="--c:var(--blue)">Dementia / Injury</span></td><td>Subacute or event-driven. Domain-specific limits or spatial neglect</td><td>Often involves right-hemisphere injury resulting in left-sided neglect</td></tr>
+  </table></div>
+  <div class="box flag"><b class="bt">⚠️ Note on the source</b><p>The slide groups "Dementia / Injury" in one row although their time-courses differ (dementia is typically gradual, injury is event-driven). The row's wording "Subacute or Event-driven" covers both. Written as in the file.</p></div>
+  <div class="box extra"><b class="bt">Extra Information</b><p>Spatial neglect: the patient ignores one side of space (here the left) even though basic sensation/vision may be intact. It is typically linked to right parietal-network damage. The slide only mentions right-hemisphere injury.</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <ul><li><b>ADHD:</b> من الطفولة ومستمر، وفي أكتر من مكان (البيت والمدرسة…)، وبتأثير كبير على الحياة.</li>
+   <li><b>Delirium:</b> فجأة وبيتذبذب، الانتباه والوعي مضروبين، ولازم تدوّر فوراً على السبب الطبي (عدوى، اضطراب أيضي، سُمّية).</li>
+   <li><b>Anxiety/OCD:</b> الانتباه بيتخطف بالأفكار المخيفة أو الوساوس، ونمطه بيعتمد على الخوف نفسه.</li>
+   <li><b>Dementia/Injury:</b> ضعف في مجال معيّن أو إهمال مكاني، وغالباً إصابة نصف المخ الأيمن بتدّي إهمال للجهة اليسرى.</li></ul>
+  </div>
+ </div>
+
+ <div class="card c-purple">
+  <span class="src">Slide 16</span>
+  <h3>True ADHD requires a pervasive, developmental pattern of impairment</h3>
+  <div class="svgw"><svg viewBox="0 0 640 230" role="img" aria-label="ADHD pattern vs acute stress mimic (re-drawn)">
+   <text x="20" y="22" class="sv-t sv-b">The Clinical Reality of ADHD</text>
+   <rect x="30" y="52" width="580" height="12" rx="6" class="fl-red"/>
+   <circle cx="45" cy="58" r="9" class="fl-amber"/><circle cx="225" cy="58" r="9" class="fl-amber"/><circle cx="405" cy="58" r="9" class="fl-amber"/><circle cx="590" cy="58" r="9" class="fl-amber"/>
+   <text x="45" y="42" text-anchor="middle" class="sv-m">Childhood</text><text x="225" y="42" text-anchor="middle" class="sv-m">Home</text><text x="405" y="42" text-anchor="middle" class="sv-m">School</text><text x="590" y="42" text-anchor="middle" class="sv-m">Social</text>
+   <text x="320" y="88" text-anchor="middle" class="sv-m">Persistent symptoms across all settings → chronic, significant impairment</text>
+   <text x="20" y="130" class="sv-t sv-b">The Acute Stress Mimic</text>
+   <polyline points="30,170 400,170 430,150 450,190 470,150 490,190 510,170 610,170" class="ln st-blue" style="fill:none"/>
+   <text x="470" y="136" text-anchor="middle" class="sv-m">3-week exam period</text>
+   <text x="320" y="212" text-anchor="middle" class="sv-m">4 hours sleep · high caffeine intake · extreme worry · poor concentration</text>
+  </svg></div>
+  <div class="box imp"><b class="bt">Key sentence (slide)</b><p>A brief period of poor concentration during examinations <b>does not establish ADHD</b>. Diagnosis demands a <b>comprehensive developmental history</b>.</p></div>
+  <div class="box clin"><b class="bt">Clinical correlation</b><p>Ask: since childhood? in several settings? with significant impairment? If the problem started recently with sleep loss, caffeine and worry, treat it as a mimic and address the baseline.</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p>الـ ADHD الحقيقي بيبقى «طول العمر»: من الطفولة، في البيت والمدرسة والمجتمع، وبيعطّل الحياة بجد. أما واحد قعد 3 أسابيع امتحانات بينام 4 ساعات وبيشرب قهوة كتير وقلقان جداً ومش عارف يركّز، فده <b>تقليد مؤقت (mimic)</b> بسبب الضغط، مش ADHD. التشخيص محتاج تاريخ نمو كامل.</p>
+  </div>
+  <div class="box joke" dir="rtl" lang="ar"><b class="bt">😂 تحشيشة</b>
+   <p>٣ أسابيع امتحانات + ٤ ساعات نوم + قهوة = تركيز زي السمكة. ده مش تشخيص، ده «موسم امتحانات»! (الكلام للفكاهة بس، ومحدش بيشخّص نفسه 😉☕)</p>
+  </div>
+ </div>
+
+ <div class="card c-red">
+  <span class="src">Slide 17</span>
+  <h3>Acute attentional fluctuation signals a medical emergency</h3>
+  <div class="eq">
+   <div class="t">Acute / Fluctuating Inattention</div><div>+</div>
+   <div class="t">Altered Level of Awareness</div><div>=</div>
+   <div class="r">DELIRIUM</div>
+  </div>
+  <div class="box clin"><b class="bt">Actionable Clinical Directive (slide)</b><p><b>Do not default to a psychiatric diagnosis.</b> Urgent medical evaluation is required to rule out hypoxia, metabolic crisis, infection, or anticholinergic toxicity.</p><p><b>Attention is the foundational component of the bedside mental-status examination.</b></p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p>لو لقيت مريض <b>انتباهه بيروح ويجي فجأة</b> و<b>مستوى وعيه متغيّر</b> = Delirium. ده <b>طوارئ طبية</b>. ما تقولش «ده نفسي» وتمشي؛ ابحث فوراً عن السبب: نقص أكسجين، اضطراب أيضي، عدوى، أو تسمّم بالأدوية المضادة للكولين. والانتباه هو أول حاجة بتتفحص في فحص الحالة العقلية جنب السرير.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 8. ASSESSMENT ===================== -->
+<section class="sec" data-title="8 · Assessment &amp; Protocols">
+ <div class="sh"><h2>Assessment &amp; Protocols</h2></div>
+ <div class="card c-teal">
+  <span class="src">Slide 18</span>
+  <h3>Comprehensive assessment requires clinical context, not just isolated tests</h3>
+  <div class="tw"><table>
+   <tr><th>Toolkit item</th><th>What it gives (slide)</th></tr>
+   <tr><td>Clinical Interview &amp; Observation</td><td><b>Primary</b></td></tr>
+   <tr><td>Digit Span</td><td>Working memory proxy</td></tr>
+   <tr><td>Trail Making &amp; Stroop</td><td>Executive control</td></tr>
+   <tr><td>Continuous Performance Tests</td><td>Sustained focus</td></tr>
+  </table></div>
+  <div class="flow">
+   <div class="fb" style="--c:var(--teal)"><b>Toolkit</b></div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--amber)"><b>Filters</b><br>Language &amp; Education · Sleep Debt &amp; Motivation · Motor Speed &amp; Vision</div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--blue)"><b>Interpretation</b><br>Valid clinical picture</div>
+  </div>
+  <div class="box imp"><b class="bt">Core Takeaway (slide)</b><p>No single test measures "attention" in its entirety. Results must be interpreted through the patient's baseline context.</p></div>
+  <div class="box extra"><b class="bt">Extra Information</b><p>Digit span is commonly done forward (attention/span) and backward (needs manipulation, so it taxes working memory more). The slide only says "working memory proxy".</p></div>
+  <div class="box clin"><b class="bt">Clinical correlation</b><p>A poor score may reflect language or education limits, sleep debt, low motivation, slow motor speed or poor vision, not necessarily an attention disorder.</p></div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p>مفيش اختبار واحد يقيس «الانتباه» كله. الأساس هو <b>المقابلة والملاحظة</b>، وبعدين أدوات مساعدة: digit span (بديل لقياس الـ working memory)، Trail Making و Stroop (للتحكم التنفيذي)، واختبارات الأداء المستمر (للتركيز على المدى الطويل). لكن قبل ما تفسّر النتيجة لازم تراعي: لغته وتعليمه، نومه ودافعيته، وسرعة حركته ونظره.</p>
+  </div>
+ </div>
+
+ <div class="card c-green">
+  <span class="src">Slide 19</span>
+  <h3>Protect cognitive capacity using structured behavioral protocols</h3>
+  <div class="grid">
+   <div>
+    <h4>Academic / Study Protocols</h4>
+    <ul><li>Implement focused study blocks with brief, strict breaks</li>
+    <li>Eliminate environmental noise (remove notifications, close unnecessary tabs)</li>
+    <li>Define one highly specific goal prior to beginning a block</li>
+    <li>Prioritize sleep and utilize spaced active recall over repetitive rereading</li></ul>
+   </div>
+   <div>
+    <h4>Clinical / Ward Protocols</h4>
+    <ul><li>Rely on externalized memory (e.g., clinical checklists)</li>
+    <li>Enforce read-backs during critical communication</li>
+    <li>Establish strict interruption-management routines during medication administration</li>
+    <li>Protect the cognitive bottleneck during patient handovers</li></ul>
+   </div>
+  </div>
+  <div class="box eg" dir="rtl" lang="ar"><b class="bt">🗣️ شرح بالمصري</b>
+   <p><b>في المذاكرة:</b> ذاكر على فترات تركيز قصيرة بينها راحات قصيرة وحازمة، شيل الإشعارات والتابات الزيادة، حدّد هدف واحد محدد قبل ما تبدأ، ونام كويس واعتمد على الاسترجاع النشط المتباعد بدل إعادة القراءة. <b>في المستشفى:</b> استخدم قوائم التحقق (ماتعتمدش على الذاكرة)، اطلب إعادة الكلام (read-back) في الرسائل المهمة، ونظّم المقاطعات وقت إعطاء الأدوية، واحمي «عنق الزجاجة» وقت تسليم المرضى.</p>
+  </div>
+  <div class="box joke" dir="rtl" lang="ar"><b class="bt">😂 تحشيشة</b>
+   <p>فاتح ١٧ تاب وإشعارات الواتساب شغالة وبتقول «أنا بذاكر بتركيز»! الـ bottleneck بيقولك: يا ابني سيبني أتنفّس 😮‍💨📱</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== 9. COMPARE & MAPS ===================== -->
+<section class="sec" data-title="9 · Compare &amp; Maps">
+ <div class="sh"><h2>Comparison Tables, Flowcharts &amp; Mind Map</h2></div>
+ <div class="card c-blue">
+  <h3>Bottom-up vs Top-down</h3>
+  <div class="tw"><table>
+   <tr><th></th><th>Bottom-up</th><th>Top-down</th></tr>
+   <tr><td><b>Driven by</b></td><td>Salience (threat, novelty, severe needs)</td><td>Current goals</td></tr>
+   <tr><td><b>Matching form</b></td><td>Involuntary / Exogenous</td><td>Voluntary / Endogenous</td></tr>
+   <tr><td><b>Network (slide 8)</b></td><td>Ventral: reorienting to unexpected, relevant events</td><td>Dorsal: goal-directed orienting</td></tr>
+   <tr><td><b>Example</b></td><td>Alarm, siren, flash</td><td>Searching for a letter, using a stethoscope</td></tr>
+  </table></div>
+  <div class="box extra"><b class="bt">Extra Information</b><p>The row "Matching form" is my linking of slide 4 (forms) with slide 5 (control types); the slides do not state this pairing explicitly.</p></div>
+ </div>
+ <div class="card c-purple">
+  <h3>Neurotransmitters</h3>
+  <div class="tw"><table>
+   <tr><th>Transmitter</th><th>Main role (slide 9)</th></tr>
+   <tr><td>Noradrenaline</td><td>Arousal, alerting, signal-to-noise ratio</td></tr>
+   <tr><td>Acetylcholine</td><td>Sensory processing, bottom-up attentional capture</td></tr>
+   <tr><td>Dopamine</td><td>Motivation, reward learning, cognitive control in working memory (<b>≠ attention</b>)</td></tr>
+  </table></div>
+ </div>
+ <div class="card c-red">
+  <h3>ADHD vs Acute stress mimic vs Delirium</h3>
+  <div class="tw"><table>
+   <tr><th></th><th>ADHD</th><th>Acute stress mimic</th><th>Delirium</th></tr>
+   <tr><td><b>Onset</b></td><td>Lifelong / childhood</td><td>Brief period (e.g. 3-week exams)</td><td>Acute, fluctuating</td></tr>
+   <tr><td><b>Settings</b></td><td>Home, school, social</td><td>Linked to the stressful period</td><td>Global</td></tr>
+   <tr><td><b>Awareness</b></td><td>Not the core feature</td><td>Not the core feature</td><td>Altered level of awareness</td></tr>
+   <tr><td><b>Action</b></td><td>Developmental history; strict criteria</td><td>Fix sleep, caffeine, worry</td><td>Urgent medical work-up</td></tr>
+  </table></div>
+  <div class="box extra"><b class="bt">Extra Information</b><p>This three-way table is my synthesis of slides 15–17. The "Awareness" row for ADHD and the stress mimic is inferred by contrast with delirium and is not written on the slides.</p></div>
+ </div>
+
+ <div class="card c-amber">
+  <h3>Flowchart: how attention reaches awareness</h3>
+  <div class="flow">
+   <div class="fb" style="--c:var(--muted)">Sensory input (millions of data points)</div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--teal)">Arousal gate (brainstem)</div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--purple)">Goals (frontal) vs Salience (parietal/thalamus)</div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--amber)">Winner selected = attention</div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--blue)">Perceived reality &amp; working memory</div>
+  </div>
+ </div>
+ <div class="card c-teal">
+  <h3>Flowchart: approaching a patient with inattention</h3>
+  <div class="flow">
+   <div class="fb" style="--c:var(--amber)"><b>Inattention</b> (a symptom)</div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--blue)">Check baseline: pain, fever, hypoxia, drugs, sleep</div><div class="fa">→</div>
+   <div class="fb" style="--c:var(--purple)">Acute &amp; fluctuating + altered awareness?</div>
+  </div>
+  <div class="flow">
+   <div class="fb" style="--c:var(--red)"><b>YES → Delirium:</b> urgent medical cause search</div>
+   <div class="fb" style="--c:var(--teal)"><b>NO, lifelong + pervasive →</b> developmental history (ADHD?)</div>
+   <div class="fb" style="--c:var(--green)"><b>NO, brief stress period →</b> acute stress mimic</div>
+  </div>
+  <div class="box extra"><b class="bt">Extra Information (synthesis)</b><p>This decision flow is my own summary built from the directives on slides 14, 16 and 17. It is a study aid, not a clinical guideline.</p></div>
+ </div>
+
+ <div class="card c-purple">
+  <h3>Mind map</h3>
+  <div class="svgw"><svg viewBox="0 0 800 520" role="img" aria-label="Mind map of attention (re-drawn)">
+   <g class="ln st-mut" style="stroke-width:1.5">
+    <line x1="400" y1="260" x2="145" y2="62"/><line x1="400" y1="260" x2="400" y2="42"/><line x1="400" y1="260" x2="655" y2="62"/>
+    <line x1="400" y1="260" x2="105" y2="260"/><line x1="400" y1="260" x2="695" y2="260"/>
+    <line x1="400" y1="260" x2="145" y2="458"/><line x1="400" y1="260" x2="400" y2="478"/><line x1="400" y1="260" x2="655" y2="458"/>
+   </g>
+   <ellipse cx="400" cy="260" rx="82" ry="42" class="fl-teal"/><text x="400" y="266" text-anchor="middle" style="fill:#fff;font:700 18px system-ui,Arial">Attention</text>
+   <rect x="40" y="38" width="210" height="48" rx="12" class="sv-box st-amber"/><text x="145" y="58" text-anchor="middle" class="sv-t sv-b">Boundaries</text><text x="145" y="75" text-anchor="middle" class="sv-m">Arousal · Perception · WM</text>
+   <rect x="295" y="18" width="210" height="48" rx="12" class="sv-box st-blue"/><text x="400" y="38" text-anchor="middle" class="sv-t sv-b">Forms &amp; Functions</text><text x="400" y="55" text-anchor="middle" class="sv-m">exo/endo/habitual · 6 functions</text>
+   <rect x="550" y="38" width="210" height="48" rx="12" class="sv-box st-red"/><text x="655" y="58" text-anchor="middle" class="sv-t sv-b">Control</text><text x="655" y="75" text-anchor="middle" class="sv-m">Bottom-up vs Top-down</text>
+   <rect x="10" y="236" width="190" height="48" rx="12" class="sv-box st-purple"/><text x="105" y="256" text-anchor="middle" class="sv-t sv-b">Modulators</text><text x="105" y="273" text-anchor="middle" class="sv-m">external + internal</text>
+   <rect x="600" y="236" width="190" height="48" rx="12" class="sv-box st-teal"/><text x="695" y="256" text-anchor="middle" class="sv-t sv-b">Brain &amp; Chemistry</text><text x="695" y="273" text-anchor="middle" class="sv-m">networks · NA · ACh · DA</text>
+   <rect x="40" y="434" width="210" height="48" rx="12" class="sv-box st-amber"/><text x="145" y="454" text-anchor="middle" class="sv-t sv-b">Executive &amp; Arousal</text><text x="145" y="471" text-anchor="middle" class="sv-m">Stroop · divided · inverted U</text>
+   <rect x="295" y="454" width="210" height="48" rx="12" class="sv-box st-blue"/><text x="400" y="474" text-anchor="middle" class="sv-t sv-b">Assessment &amp; Protocols</text><text x="400" y="491" text-anchor="middle" class="sv-m">toolkit · study · ward</text>
+   <rect x="550" y="434" width="210" height="48" rx="12" class="sv-box st-red"/><text x="655" y="454" text-anchor="middle" class="sv-t sv-b">Clinical failure</text><text x="655" y="471" text-anchor="middle" class="sv-m">ADHD · Delirium · Anx/OCD · Dem/Inj</text>
+  </svg></div>
+  <div class="box extra"><b class="bt">Extra Information</b><p>The mind map is my own organisation of the lecture's main branches.</p></div>
+ </div>
+</section>
+
+<!-- ===================== 10. SUMMARY ===================== -->
+<section class="sec" data-title="10 · High-Yield Summary">
+ <div class="sh"><h2>High-Yield Summary</h2></div>
+ <div class="card c-red">
+  <span class="src">Slide 20</span>
+  <h3>Core maxims for clinical and academic practice</h3>
+  <ol>
+   <li><b>Attention is finite and goal-sensitive:</b> a selective filter, not a universal recorder of reality.</li>
+   <li><b>The system is distributed:</b> arousal, orienting and executive control rely on interacting brain-wide networks, not a single locus.</li>
+   <li><b>Inattention is a symptom, not a diagnosis:</b> always investigate baseline physiology, sleep and environment before assuming pathology.</li>
+   <li><b>Context dictates performance:</b> multitasking and high-stress environments rapidly exhaust executive control. Protect the cognitive bottleneck.</li>
+  </ol>
+  <div class="box imp"><b class="bt">Closing line (slide)</b><p>For persistent, pervasive impairment, seek rigorous clinical assessment.</p></div>
+ </div>
+ <div class="card c-teal">
+  <h3>High-yield points</h3>
+  <ul>
+   <li>Attention = selective allocation of limited resources to goal-relevant information; no guarantee of perfect perception or total awareness.</li>
+   <li>Arousal ≠ Attention ≠ Perception ≠ Working memory.</li>
+   <li>Forms: exogenous (automatic), endogenous (goal-directed), habitual (routines). Functions: alerting, orienting, executive control, selective, sustained, divided (overlapping frameworks).</li>
+   <li>Attention is the winner of bottom-up vs top-down competition; threat, novelty and severe needs can override goals.</li>
+   <li>Repetition of neutral stimuli → habituation; repetition of meaningful cues → better detection.</li>
+   <li>Dorsal = top-down orienting; Ventral = bottom-up reorienting; Executive = monitoring and conflict; Memory/Context ≠ primary attention center; Arousal systems = global impairment (delirium, sleep loss).</li>
+   <li>NA (arousal, alerting, signal-to-noise), ACh (sensory processing, bottom-up capture), DA (motivation, reward, WM control); Dopamine ≠ Attention.</li>
+   <li>Stroop = word-reading vs color-naming conflict → slower, more errors; divided attention = shared resource pathway → time and error costs.</li>
+   <li>Arousal inverted-U is a teaching heuristic: too low = sluggish; optimal = focused; too high = impaired complex WM.</li>
+   <li>"Hyperprosexia/hyperattention" are descriptive only without distress and impairment.</li>
+   <li>ADHD: lifelong, multi-setting, significant impairment; brief exam stress does not establish ADHD.</li>
+   <li>Delirium: acute/fluctuating inattention + altered awareness → urgent medical evaluation (hypoxia, metabolic, infection, anticholinergic toxicity); don't default to psychiatric.</li>
+   <li>Right-hemisphere injury → left-sided neglect.</li>
+   <li>No single test measures attention; interview and observation are primary; interpret via baseline context.</li>
+   <li>Protocols: checklists, read-backs, interruption management, protect handovers; study blocks, no notifications, one goal, sleep, spaced active recall.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- ===================== 11. MCQ ===================== -->
+<section class="sec" data-title="11 · MCQs">
+ <div class="sh"><h2>Interactive MCQs</h2></div>
+ <div class="mbar">
+  <span class="sc" id="mscore">Answered 0 / 0 · Score 0</span>
+  <span><button class="btn" type="button" id="mshow">Show result</button> <button class="btn g" type="button" id="mreset">Reset</button></span>
+ </div>
+ <div class="card c-amber" id="res"></div>
+ <div id="mcq"></div>
+</section>
+
+<!-- ===================== 12. WRITTEN ===================== -->
+<section class="sec" data-title="12 · Written Questions">
+ <div class="sh"><h2>Written Questions</h2></div>
+
+ <details class="wq card"><summary>1. Define attention and state what it does and does not guarantee.</summary>
+  <div class="ans">Attention is the selective allocation of limited processing resources to information relevant to current goals. It increases the priority of selected data but guarantees neither perfect perception nor total awareness (it is a selective gateway, not a universal spotlight).</div></details>
+
+ <details class="wq card"><summary>2. Differentiate arousal, attention, perception and working memory with an example for each.</summary>
+  <div class="ans"><b>Arousal:</b> level of wakefulness and baseline physiological readiness (sleep-deprived student awake in class). <b>Attention:</b> selection, filtering and prioritization of sensory input (focusing on the lecturer's voice over noise). <b>Perception:</b> cognitive interpretation and integration of sensory input (recognizing the words as medical terminology). <b>Working memory:</b> temporary maintenance and active manipulation of data (failing to recall later because the information was never attended to and encoded).</div></details>
+
+ <details class="wq card"><summary>3. List the forms and the functions of attention.</summary>
+  <div class="ans"><b>Forms:</b> involuntary/exogenous (captured automatically by salient events), voluntary/endogenous (directed intentionally by goals), habitual (learned routines and familiar cues). <b>Functions:</b> alerting (readiness), orienting (selecting information from a location), executive control (resolving conflict and regulating responses), selective (one sensory stream), sustained (performance over time), divided (multiple tasks simultaneously). They are overlapping functional frameworks, not separate brain modules.</div></details>
+
+ <details class="wq card"><summary>4. Explain bottom-up versus top-down control and what can override top-down goals.</summary>
+  <div class="ans">Bottom-up control is driven by stimulus salience (alarms, flashes); top-down control is driven by goals (searching for a target). Attention is the winning result of this continuous competition. Threat, novelty and severe physiological needs can instantly alter priorities and override top-down goals.</div></details>
+
+ <details class="wq card"><summary>5. What modulates attention? Include the repetition myth-buster.</summary>
+  <div class="ans">External: intensity, contrast and novelty, location and movement, meaning. Internal: needs and drives (hunger, fatigue, pain, thirst), emotion and threat (anxiety increases broad vigilance), expectations (prior learning primes pathways), cognitive load (current working-memory capacity). Repetition is not a universal fix: repeated neutral stimuli lead to habituation (tuning out), whereas repeated meaningful cues improve detection.</div></details>
+
+ <details class="wq card"><summary>6. Why is the "single-center spotlight" model a fallacy? Name the networks involved.</summary>
+  <div class="ans">Attention depends on a distributed network spanning cortical and subcortical regions: dorsal network (top-down, goal-directed orienting), ventral network (bottom-up reorienting to unexpected relevant events), executive network (control, monitoring, conflict resolution), memory and context (episodic memory and learned context, not a primary attention center) and ascending arousal systems (wakefulness and baseline signal flow; global impairment occurs here, e.g. delirium or sleep deprivation).</div></details>
+
+ <details class="wq card"><summary>7. Describe the roles of noradrenaline, acetylcholine and dopamine, and the clinical caution.</summary>
+  <div class="ans">Noradrenaline regulates arousal and alerting and optimizes the signal-to-noise ratio. Acetylcholine modulates sensory processing and bottom-up attentional capture. Dopamine drives motivation, reward learning and supports cognitive control in working memory. Caution: dopamine ≠ attention; neurotransmitters act across interacting circuits and no single chemical causes attention in isolation.</div></details>
+
+ <details class="wq card"><summary>8. Explain the neural bottleneck and the three forces that shape it.</summary>
+  <div class="ans">Millions of sensory data points try to enter, but only a small stream reaches perceived reality and working memory. Three forces shape what passes: arousal level (brainstem), internal goals (frontal) and external salience (parietal/thalamus).</div></details>
+
+ <details class="wq card"><summary>9. Explain Stroop interference and divided attention, and their clinical link.</summary>
+  <div class="ans">Stroop: automatic reading of the word conflicts with the goal of naming the color; the conflict-resolution process leads to slower response times and high error rates. Divided attention: tasks such as writing a sentence while doing spoken math share a resource pathway, producing severe time and error costs. Clinically, multitasking and interruptions severely compromise medication checks and clinical handovers.</div></details>
+
+ <details class="wq card"><summary>10. Describe the arousal-performance curve and its limitations.</summary>
+  <div class="ans">Performance is low with very low arousal (sleep-deprived student: sluggish responding), highest at optimal arousal (focused surgeon: optimal alerting and orienting) and falls again with excessive arousal or stress (panicking examinee: impaired complex working memory). It is only a teaching heuristic; curves vary heavily by task complexity and individual context.</div></details>
+
+ <details class="wq card"><summary>11. List patterns of attentional failure and the stressors that degrade attention.</summary>
+  <div class="ans">Patterns: inattention, distractibility, attentional narrowing (under intense physiological stress), hypervigilance, perseveration/overfocus. Terms like hyperprosexia/hyperattention are descriptive and not pathological without distress and functional impairment. Stressors: metabolic and physical (pain, fever, hypoxia, systemic disturbance), psychological (anxiety, depression, mania, trauma, psychosis), chemical (alcohol, sedatives, excessive anticholinergic burden), rhythm and load (sleep loss, circadian disruption, excessive environmental distraction). Inattention is a symptom, not a diagnosis; evaluate the physiological baseline first.</div></details>
+
+ <details class="wq card"><summary>12. Compare ADHD, delirium, anxiety/OCD and dementia/injury.</summary>
+  <div class="ans"><b>ADHD:</b> lifelong/childhood onset, persistent inattention or impulsivity across settings; rule out mimics; needs significant pervasive impairment. <b>Delirium:</b> acute/fluctuating, globally disrupted attention and altered awareness; seek an immediate medical cause (infection, metabolic, toxicity). <b>Anxiety/OCD:</b> variable onset, attention captured by intrusive threats or obsessions; pattern depends on the specific fear. <b>Dementia/injury:</b> subacute or event-driven, domain-specific limits or spatial neglect; often right-hemisphere injury with left-sided neglect.</div></details>
+
+ <details class="wq card"><summary>13. A student with 3 weeks of poor concentration during exams (4 h sleep, caffeine, worry) asks if he has ADHD. What is the lecture's position?</summary>
+  <div class="ans">A brief period of poor concentration during examinations does not establish ADHD. True ADHD is a pervasive, developmental pattern across childhood, home, school and social settings with chronic significant impairment, so diagnosis demands a comprehensive developmental history; the acute stress mimic should be addressed through sleep, caffeine and worry.</div></details>
+
+ <details class="wq card"><summary>14. What is the assessment toolkit for attention and which confounders must be considered?</summary>
+  <div class="ans">Toolkit: clinical interview and observation (primary), digit span (working-memory proxy), Trail Making and Stroop (executive control), continuous performance tests (sustained focus). Interpretation must consider language and education, sleep debt and motivation, and motor speed and vision. No single test measures attention in its entirety; results are interpreted through baseline context.</div></details>
+
+ <details class="wq card"><summary>15. State the study and ward protocols that protect cognitive capacity.</summary>
+  <div class="ans"><b>Study:</b> focused blocks with brief strict breaks; remove notifications and close extra tabs; one specific goal per block; prioritize sleep and spaced active recall over rereading. <b>Ward:</b> externalized memory (checklists), read-backs in critical communication, strict interruption-management during medication administration, protect the cognitive bottleneck during handovers.</div></details>
+</section>
+
+<!-- ===================== 13. REVISION ===================== -->
+<section class="sec" data-title="13 · Final Revision">
+ <div class="sh"><h2>Final Revision</h2></div>
+ <div class="card c-teal">
+  <h3>Flashcards (tap to flip)</h3>
+  <div class="fcg" id="fcg"></div>
+ </div>
+ <div class="card c-green chk">
+  <h3>Final checklist</h3>
+  <div id="chk"></div>
+ </div>
+</section>
+
+</main>
+<footer>
+ <div class="by">by Mostafa Elshazly</div>
+ <div>The Psychology of Attention · based on the lectures of Prof. Mohamed Elmahdy, Al-Azhar University</div>
+ <div style="font-size:13px;margin-top:6px">Study aid only. Re-drawn diagrams are not copies of the original slide images.</div>
+</footer>
+<div class="fnav"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button></div>
+
+<script>
+(function(){
+"use strict";
+var D=document,H=D.documentElement;
+function $(id){return D.getElementById(id);}
+function el(t,c,x){var e=D.createElement(t);if(c){e.className=c;}if(x!==undefined){e.textContent=x;}return e;}
+function qa(s,r){return [].slice.call((r||D).querySelectorAll(s));}
+
+var secs=qa(".sec"),tabsEl=$("tabs"),tabBtns=[],cur=0,prevB=$("prev"),nextB=$("next");
+
+function prog(){
+ try{
+  var h=Math.max(1,H.scrollHeight-window.innerHeight);
+  var y=window.pageYOffset||H.scrollTop||0;
+  var f=Math.min(1,Math.max(0,y/h));
+  $("prog").style.width=(((cur+f)/secs.length)*100)+"%";
+ }catch(e){}
+}
+function setTop(){try{H.style.setProperty("--topH",$("top").offsetHeight+"px");}catch(e){}}
+
+function show(i){
+ if(i<0||i>=secs.length){return;}
+ cur=i;
+ secs.forEach(function(s,k){if(k===i){s.classList.add("active");}else{s.classList.remove("active");}});
+ tabBtns.forEach(function(b,k){if(k===i){b.classList.add("on");}else{b.classList.remove("on");}});
+ prevB.disabled=(i===0);nextB.disabled=(i===secs.length-1);
+ try{window.scrollTo(0,0);}catch(e){}
+ try{var b=tabBtns[i];tabsEl.scrollLeft=b.offsetLeft-(tabsEl.clientWidth-b.offsetWidth)/2;}catch(e){}
+ prog();
+}
+
+secs.forEach(function(s,i){
+ var b=el("button","tab");b.type="button";b.innerHTML=s.getAttribute("data-title");
+ b.onclick=function(){clearSearch();show(i);};
+ tabsEl.appendChild(b);tabBtns.push(b);
+});
+prevB.onclick=function(){clearSearch();show(cur-1);};
+nextB.onclick=function(){clearSearch();show(cur+1);};
+$("startBtn").onclick=function(){show(1);};
+D.addEventListener("keydown",function(e){
+ var t=e.target&&e.target.tagName;
+ if(t==="INPUT"||t==="TEXTAREA"){return;}
+ if(e.key==="ArrowRight"||e.keyCode===39){show(cur+1);}
+ else if(e.key==="ArrowLeft"||e.keyCode===37){show(cur-1);}
+});
+window.addEventListener("scroll",prog);
+window.addEventListener("resize",function(){setTop();prog();});
+
+/* theme */
+var KEY="em_attention_theme";
+function setTheme(t){H.setAttribute("data-theme",t);$("themeBtn").textContent=(t==="dark")?"☀️":"🌙";}
+var saved=null;
+try{saved=localStorage.getItem(KEY);}catch(e){}
+if(!saved){try{saved=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}catch(e){saved="light";}}
+setTheme(saved);
+$("themeBtn").onclick=function(){
+ var n=(H.getAttribute("data-theme")==="dark")?"light":"dark";
+ setTheme(n);try{localStorage.setItem(KEY,n);}catch(e){}
+};
+
+/* print */
+function openAll(){qa("details").forEach(function(d){d.open=true;});}
+$("printBtn").onclick=function(){openAll();try{window.print();}catch(e){}};
+window.addEventListener("beforeprint",openAll);
+
+/* search */
+var qi=$("q");
+function clearSearch(){
+ if(!qi.value&&!/searching/.test(H.className)){return;}
+ qi.value="";doSearch();
+}
+function doSearch(){
+ var v=qi.value.replace(/^\s+|\s+$/g,"").toLowerCase();
+ if(!v){
+  H.className=H.className.replace(/\s*searching/g,"");
+  qa(".card").forEach(function(c){c.classList.remove("hide");});
+  secs.forEach(function(s){s.classList.remove("hit");});
+  show(cur);return;
+ }
+ if(!/searching/.test(H.className)){H.className+=" searching";}
+ secs.forEach(function(s){
+  var n=0;
+  qa(".card",s).forEach(function(c){
+   if((c.textContent||"").toLowerCase().indexOf(v)>-1){c.classList.remove("hide");n++;}else{c.classList.add("hide");}
+  });
+  if(n>0){s.classList.add("hit");}else{s.classList.remove("hit");}
+ });
+ try{window.scrollTo(0,0);}catch(e){}
+}
+qi.addEventListener("input",doSearch);
+
+/* start: sections stay visible unless first show succeeds */
+show(0);
+H.className+=" js";
+setTop();prog();
+
+/* MCQ */
+var L=["A","B","C","D","E"];
+function mk(q,c,w,pos,e){var o=w.slice(0,4);o.splice(pos,0,c);return {q:q,o:o,a:pos,e:e,done:false};}
+var Q=[
+mk("According to the lecture, which statement best defines attention?","Selective allocation of limited processing resources to information relevant to current goals",["Passive recording of all incoming sensory information","The level of wakefulness and baseline physiological readiness","Temporary maintenance and active manipulation of data","Cognitive interpretation and integration of sensory input"],2,"Attention is selective and limited and serves current goals. Passive recording is the 'universal recorder' myth; wakefulness is arousal; maintenance and manipulation is working memory; interpretation is perception."),
+mk("'Level of wakefulness and baseline physiological readiness' describes:","Arousal",["Attention","Perception","Working memory","Habituation"],0,"This is the definition of arousal (example: the sleep-deprived student sitting awake in class). Attention is selection/filtering, perception is interpretation, working memory is maintenance/manipulation."),
+mk("Recognizing spoken words as specific medical terminology is an example of:","Perception",["Arousal","Selective attention","Working memory","Executive control"],4,"Cognitive interpretation and integration of sensory input = perception. Selective attention would be choosing the lecturer's voice over noise."),
+mk("A student trying to focus on the lecturer's voice over background noise illustrates:","Attention",["Arousal","Perception","Working memory","Habituation"],1,"Selection, filtering and prioritization of sensory input = attention. Arousal is wakefulness; perception is interpreting words; working memory is holding/manipulating data."),
+mk("Attention that is captured automatically by salient events is called:","Involuntary / Exogenous attention",["Voluntary / Endogenous attention","Habitual attention","Sustained attention","Divided attention"],3,"Exogenous = automatic capture by salient events. Endogenous is goal-directed; habitual is guided by learned routines; sustained and divided are functions (over time / multiple tasks)."),
+mk("Attention directed intentionally by current goals is:","Voluntary / Endogenous",["Involuntary / Exogenous","Habitual","Alerting","Divided"],0,"Endogenous = intentional, goal-directed. Exogenous is automatic; habitual is routine/cue-guided; alerting is readiness; divided is coordinating several tasks."),
+mk("Which function of attention is 'resolving conflict and regulating responses'?","Executive control",["Alerting","Orienting","Selective attention","Sustained attention"],2,"Executive control resolves conflict and regulates responses. Alerting = readiness; orienting = selecting information from a location; selective = prioritizing one stream; sustained = performance over time."),
+mk("Which function means 'achieving and maintaining readiness'?","Alerting",["Orienting","Executive control","Divided attention","Habitual attention"],4,"Alerting = readiness. Orienting selects information from a location; executive control resolves conflict; divided coordinates several tasks; habitual is a form, not a function."),
+mk("According to the slide, threat, novelty and severe physiological needs can:","Instantly alter priorities and override top-down goals",["Be ignored whenever a goal is active","Only affect arousal, not attention","Be habituated within seconds","Permanently replace executive control"],1,"They 'rig the scale' toward bottom-up control and override top-down goals. The other options contradict the slide."),
+mk("Repeated presentation of a neutral stimulus leads to:","Habituation (tuning out)",["Improved detection","Increased bottom-up salience","Perseveration","Attentional narrowing"],3,"Repeated neutral stimuli are tuned out (habituation); repeated meaningful cues improve detection."),
+mk("Which of the following is an INTERNAL-state modulator of attention?","Cognitive load (current working memory capacity)",["Intensity (louder sounds, brighter lights)","Contrast and novelty","Location and movement","Meaning (intrinsic relevance of the stimulus)"],3,"Internal states: needs and drives, emotion and threat, expectations, cognitive load. Intensity, contrast and novelty, location and movement, and meaning are external-environment factors on slide 6."),
+mk("The lecture describes the 'single-center spotlight' model of attention as:","A fallacy; attention is a distributed network",["The accepted biological model","Correct for top-down attention only","Correct for the ventral network only","Proved by the dorsal network"],1,"Slide 7: the single-center spotlight is a fallacy; attention is a distributed network."),
+mk("Which network is responsible for top-down, goal-directed orienting?","Dorsal network",["Ventral network","Ascending arousal systems","Memory and context","Executive network"],0,"Dorsal = top-down goal-directed orienting. Ventral = bottom-up reorienting; arousal systems = wakefulness; memory/context = episodic memory; executive = control and conflict resolution."),
+mk("Bottom-up reorienting to unexpected but relevant events is attributed to:","Ventral network",["Dorsal network","Ascending arousal systems","Memory and context","Executive network"],4,"Ventral network = bottom-up reorienting to unexpected, relevant events. Dorsal is top-down."),
+mk("Global impairment of attention, as in delirium or sleep deprivation, occurs mainly at the level of:","Ascending arousal systems",["Dorsal network","Ventral network","Memory and context","Executive network"],2,"Ascending arousal systems regulate wakefulness and baseline signal flow; their impairment causes global attention failure."),
+mk("Which statement about the 'Memory and Context' component is correct?","It supplies episodic memory and learned context and is not a primary attention center",["It is the primary attention center","It regulates wakefulness","It resolves response conflict","It drives bottom-up reorienting"],4,"Slide 8 explicitly says it is not a primary attention center."),
+mk("Which neurotransmitter regulates arousal and alerting and optimizes the signal-to-noise ratio?","Noradrenaline",["Dopamine","Acetylcholine","None; a single chemical causes attention","Episodic memory transmitters"],2,"Noradrenaline: arousal, alerting, signal-to-noise. Dopamine: motivation/reward/WM control. Acetylcholine: sensory processing and bottom-up capture."),
+mk("Which neurotransmitter modulates sensory processing and bottom-up attentional capture?","Acetylcholine",["Noradrenaline","Dopamine","Both noradrenaline and dopamine, exclusively","None of the neurotransmitters"],1,"Acetylcholine is linked to sensory processing and bottom-up capture. Noradrenaline = arousal/alerting; dopamine = motivation/reward/WM control."),
+mk("Which statement matches the clinical caution about neurotransmitters?","Dopamine ≠ attention; no single chemical causes attention in isolation",["Dopamine is the attention neurotransmitter","Noradrenaline alone explains alerting and orienting","Acetylcholine alone causes distractibility","Neurotransmitters act in isolated, unconnected circuits"],3,"Slide 9: avoid simplistic claims; neurotransmitters act across interacting circuits."),
+mk("In Stroop interference, the conflict is between:","Automatic reading of the word and the goal of naming the color",["Two spoken tasks sharing a resource pathway","Hunger and fatigue","Dorsal and ventral networks","Alerting and orienting"],0,"Stroop: automatic reading vs the task goal of naming the color, giving slower responses and higher error rates. Two tasks sharing a pathway describes divided attention."),
+mk("Why does writing a sentence while doing spoken math cause severe time and error costs?","Both use a shared resource pathway",["They use independent pathways with no cost","Habituation reduces performance","Bottom-up capture by threat","Low arousal"],1,"Divided attention tasks compete for a shared resource pathway (Stream B, slide 11)."),
+mk("At the high-arousal end of the performance curve, the panicking examinee shows:","Impaired complex working memory",["Sluggish responding","Optimal alerting and orienting","Improved executive control","Habituation to stress"],4,"Too low arousal = sluggish responding (sleep-deprived student); optimal = focused surgeon; too high = impaired complex working memory."),
+mk("The terms 'hyperprosexia' or 'hyperattention' are:","Merely descriptive; not inherently pathological without distress and functional impairment",["Diagnoses of ADHD","Diagnoses of OCD","Specific signs of delirium","Proof of attentional narrowing"],0,"Slide 13 warning: these terms are descriptive only."),
+mk("The core takeaway about inattention is that it is:","A symptom, not a diagnosis by itself; evaluate the physiological baseline first",["Diagnostic of ADHD until proven otherwise","Always psychiatric","Always indicates dementia","Explained by a single brain center"],1,"Slide 14 and maxim 3: investigate baseline physiology, sleep and environment before assuming pathology."),
+mk("A student has poor concentration for 3 exam weeks (4 hours sleep, high caffeine, extreme worry). According to the lecture:","This does not establish ADHD; diagnosis demands a comprehensive developmental history",["This confirms ADHD","This confirms delirium","This indicates right-hemisphere injury","This indicates dementia"],2,"The acute stress mimic is brief; true ADHD is pervasive and developmental (childhood, home, school, social)."),
+mk("A patient shows acute, fluctuating inattention with an altered level of awareness. What does the lecture direct?","Urgent medical evaluation for hypoxia, metabolic crisis, infection or anticholinergic toxicity",["Default to a psychiatric diagnosis","Reassure and wait","Diagnose ADHD","Repeat neutral stimuli to improve detection"],3,"This is delirium, a medical emergency; do not default to a psychiatric diagnosis."),
+mk("Right-hemisphere injury classically results in:","Left-sided neglect",["Right-sided neglect","Lifelong inattention beginning in childhood","Fluctuating awareness (delirium)","Intrusive obsessions"],1,"Slide 15: often right-hemisphere injury resulting in left-sided neglect (dementia/injury row)."),
+mk("Which routine is recommended during medication administration?","Strict interruption-management routines",["Multitasking to save time","Relying on memory instead of checklists","Informal verbal handovers without read-backs","Answering all calls immediately"],4,"Slide 19 (ward protocols): externalized memory, read-backs, strict interruption-management, protect the bottleneck at handovers.")
+];
+var answered=0,score=0;
+function updBar(){$("mscore").textContent="Answered "+answered+" / "+Q.length+" · Score "+score;}
+function buildMcq(){
+ var box=$("mcq");
+ Q.forEach(function(it,qi){
+  var card=el("div","card qcard c-purple");
+  card.appendChild(el("h4","",(qi+1)+". "+it.q));
+  var wrap=el("div","opts");
+  it.btns=[];
+  it.o.forEach(function(t,oi){
+   var b=el("button","opt");b.type="button";
+   b.appendChild(el("span","lt",L[oi]));b.appendChild(el("span","tx",t));
+   b.onclick=function(){
+    if(it.done){return;}
+    it.done=true;answered++;
+    if(oi===it.a){score++;b.classList.add("ok");}else{b.classList.add("no");it.btns[it.a].classList.add("ok");}
+    it.btns.forEach(function(x){x.disabled=true;});
+    card.classList.add("done");updBar();
+   };
+   it.btns.push(b);wrap.appendChild(b);
+  });
+  card.appendChild(wrap);
+  var ex=el("div","box exp extra");
+  var bt=el("b","bt","Explanation — correct answer: "+L[it.a]);ex.appendChild(bt);
+  ex.appendChild(el("p","",it.e));
+  card.appendChild(ex);
+  it.card=card;box.appendChild(card);
+ });
+ updBar();
+}
+function showResult(){
+ var r=$("res"),pc=Q.length?Math.round(score/Q.length*100):0,msg;
+ if(pc>=90){msg="Excellent! You've mastered this lecture. 🌟";}
+ else if(pc>=75){msg="Very good. A quick review of the missed points and you're there. 💪";}
+ else if(pc>=50){msg="Good start. Re-read the explanations and try again. 📚";}
+ else{msg="Don't worry. Go back through the tabs and use the flashcards, then retry. 🔁";}
+ r.textContent="Score: "+score+" / "+Q.length+" ("+pc+"%) — Answered "+answered+" · "+msg;
+ r.className=r.className.replace(/\s*show/g,"")+" show";
+}
+function resetMcq(){
+ answered=0;score=0;
+ Q.forEach(function(it){
+  it.done=false;
+  it.btns.forEach(function(b){b.disabled=false;b.classList.remove("ok");b.classList.remove("no");});
+  it.card.classList.remove("done");
+ });
+ $("res").className=$("res").className.replace(/\s*show/g,"");
+ updBar();
+}
+try{buildMcq();$("mshow").onclick=showResult;$("mreset").onclick=resetMcq;}catch(e){}
+
+/* flashcards */
+var FC=[
+["Attention","Selective allocation of limited processing resources to goal-relevant information; no guarantee of perfect perception or total awareness."],
+["Arousal","Level of wakefulness and baseline physiological readiness."],
+["Perception","Cognitive interpretation and integration of sensory input."],
+["Working memory","Temporary maintenance and active manipulation of data."],
+["Exogenous attention","Involuntary; captured automatically by salient events."],
+["Endogenous attention","Voluntary; directed intentionally by current goals."],
+["Habitual attention","Guided by learned routines and familiar cues."],
+["Alerting / Orienting / Executive","Readiness / selecting information from a location / resolving conflict and regulating responses."],
+["Selective / Sustained / Divided","One sensory stream / performance over time / coordinating multiple tasks."],
+["Bottom-up vs Top-down","Salience-driven (alarms, threat, novelty) vs goal-driven. Attention is the winner of the competition."],
+["Habituation","Repeated neutral stimuli get tuned out; repeated meaningful cues improve detection."],
+["Dorsal vs Ventral network","Dorsal: top-down goal-directed orienting. Ventral: bottom-up reorienting to unexpected relevant events."],
+["Ascending arousal systems","Regulate wakefulness and baseline signal flow; global impairment (delirium, sleep deprivation) occurs here."],
+["Noradrenaline","Arousal, alerting, signal-to-noise ratio."],
+["Acetylcholine","Sensory processing and bottom-up attentional capture."],
+["Dopamine","Motivation, reward learning, cognitive control in working memory. Dopamine ≠ attention."],
+["Neural bottleneck","Arousal (brainstem) + internal goals (frontal) + external salience (parietal/thalamus) squeeze inputs into perceived reality and working memory."],
+["Stroop interference","Automatic word reading conflicts with naming the color → slower responses, more errors."],
+["Delirium","Acute/fluctuating inattention + altered level of awareness → urgent medical evaluation; don't default to psychiatric."],
+["ADHD","Lifelong/childhood onset, persistent across settings, significant pervasive impairment; needs developmental history."],
+["Neglect","Right-hemisphere injury → left-sided neglect."],
+["Digit span","Working-memory proxy in the assessment toolkit."]
+];
+try{
+ var g=$("fcg");
+ FC.forEach(function(c){
+  var d=el("div","fc");d.tabIndex=0;
+  var f=el("div","f",c[0]),b=el("div","b",c[1]);
+  d.appendChild(f);d.appendChild(b);
+  function flip(){if(d.classList.contains("flip")){d.classList.remove("flip");}else{d.classList.add("flip");}}
+  d.onclick=flip;
+  d.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}};
+  g.appendChild(d);
+ });
+}catch(e){}
+
+/* checklist */
+var CK=[
+"I can define attention and say what it does not guarantee",
+"I can separate arousal, attention, perception and working memory",
+"I know the 3 forms and 6 functions of attention",
+"I understand bottom-up vs top-down and what overrides goals",
+"I know the external and internal modulators and the repetition myth-buster",
+"I know dorsal, ventral, executive, memory/context and arousal systems",
+"I know noradrenaline, acetylcholine, dopamine and the dopamine caution",
+"I can explain the neural bottleneck and its three forces",
+"I can explain Stroop, divided attention and the clinical link",
+"I can describe the arousal-performance curve and its limits",
+"I can list failure patterns and stressors; inattention = symptom",
+"I can differentiate ADHD, delirium, anxiety/OCD, dementia/injury",
+"I know the assessment toolkit and the confounders",
+"I know the study and ward protocols",
+"I solved all MCQs and reviewed the written questions"
+];
+try{
+ var CKEY="em_attention_check",st=[];
+ try{st=JSON.parse(localStorage.getItem(CKEY)||"[]");}catch(e){st=[];}
+ var cb=$("chk");
+ CK.forEach(function(t,i){
+  var lb=el("label"),inp=el("input");inp.type="checkbox";inp.checked=(st.indexOf(i)>-1);
+  inp.onchange=function(){
+   var arr=[];qa("input",cb).forEach(function(x,k){if(x.checked){arr.push(k);}});
+   try{localStorage.setItem(CKEY,JSON.stringify(arr));}catch(e){}
+  };
+  lb.appendChild(inp);lb.appendChild(el("span","",t));cb.appendChild(lb);
+ });
+}catch(e){}
+})();
+</script>
+<script src="../askai.js?v=20261212e1" defer></script>
+</body>
+    </html>

@@ -1,0 +1,353 @@
+{
+ "site": {
+  "name": "Easy Medicine",
+  "tagline": "Your medical study library"
+ },
+ "modules": [
+  {
+   "id": "psychology",
+   "title": "Psychology",
+   "icon": "bulb",
+   "accent": "#5eead4",
+   "subjects": [
+    {
+     "id": "psychology",
+     "title": "Psychology",
+     "icon": "bulb",
+     "accent": "#5eead4",
+     "items": [
+      {
+       "file": "lectures/Biological_Bases_of_Behavior_Interactive.html",
+       "title": "Biological Bases of Behavior",
+       "desc": "Nervous system and glands, and their effect on behaviour",
+       "icon": "dna",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#2e6f66",
+       "inside": [
+        "Explanation",
+        "Flashcards",
+        "MCQ",
+        "Mind map"
+       ]
+      },
+      {
+       "file": "lectures/Developmental_Psychology_Interactive.html",
+       "title": "Developmental Psychology",
+       "desc": "Development from conception to adolescence",
+       "icon": "sprout",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#3d7a63",
+       "inside": [
+        "Explanation",
+        "Flashcards",
+        "MCQ"
+       ]
+      },
+      {
+       "file": "lectures/Emotion_Module_Interactive.html",
+       "title": "Emotion",
+       "desc": "Components and theories of emotion, with practice questions",
+       "icon": "heart",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#5a8250",
+       "inside": [
+        "Explanation",
+        "MCQ",
+        "Written",
+        "Mind map"
+       ]
+      },
+      {
+       "file": "lectures/Psychology_of_Motivation_Interactive.html",
+       "title": "Motivation",
+       "desc": "Theories of motivation, incentives and behaviour",
+       "icon": "target",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#78893f",
+       "inside": [
+        "Explanation"
+       ]
+      },
+      {
+       "file": "lectures/Personality_Psychology_Interactive.html",
+       "title": "Personality",
+       "desc": "Theories of personality and their dimensions",
+       "icon": "user",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#96892f",
+       "inside": [
+        "Explanation",
+        "MCQ",
+        "Written",
+        "Mind map"
+       ]
+      },
+      {
+       "file": "lectures/Psychology_of_Stress_Interactive.html",
+       "title": "Stress",
+       "desc": "Sources of stress and how body and mind respond",
+       "icon": "bolt",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#b08a26",
+       "inside": [
+        "Explanation",
+        "Flashcards",
+        "Mind map"
+       ]
+      },
+      {
+       "file": "lectures/Psychology_of_Attention_Interactive.html",
+       "title": "Attention",
+       "desc": "Types and properties of attention, with interactive tests",
+       "icon": "search",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#bb7d33",
+       "inside": [
+        "Explanation",
+        "Mind map"
+       ]
+      },
+      {
+       "file": "lectures/Constructing_Reality_Interactive.html",
+       "title": "Constructing Reality",
+       "desc": "How the brain builds our perception of the world",
+       "icon": "layers",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#b8703f",
+       "inside": [
+        "Explanation"
+       ]
+      },
+      {
+       "file": "lectures/Sensory_Deprivation_Interactive.html",
+       "title": "Sensory Deprivation",
+       "desc": "What losing the senses does to perception and behaviour",
+       "icon": "eyeoff",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#ae6449",
+       "inside": [
+        "Explanation",
+        "Flashcards"
+       ]
+      },
+      {
+       "file": "lectures/Doctor_Patient_Relationship_Interactive.html",
+       "title": "Doctor-Patient Relationship",
+       "desc": "Communication skills and building trust with patients",
+       "icon": "chat",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#a35b52",
+       "inside": [
+        "Explanation",
+        "Flashcards",
+        "MCQ",
+        "Mind map"
+       ]
+      },
+      {
+       "file": "lectures/Frustration_Defense_Mechanisms_Interactive.html",
+       "title": "Frustration & Defense Mechanisms",
+       "desc": "Patients' psychological reactions and how to handle them",
+       "icon": "shield",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#97575e",
+       "inside": [
+        "Explanation"
+       ]
+      },
+      {
+       "file": "lectures/Thinking_Interactive.html",
+       "title": "Thinking",
+       "desc": "Types of thinking, problem solving and creativity",
+       "icon": "bulb",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#8a5768",
+       "inside": [
+        "Explanation",
+        "Flashcards",
+        "MCQ"
+       ]
+      },
+      {
+       "file": "lectures/Aggression_Interactive.html",
+       "title": "Aggression",
+       "desc": "Nature of aggression, theories, brain and social factors, and management",
+       "icon": "flame",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#b4534b",
+       "inside": [
+        "Explanation",
+        "Flashcards",
+        "MCQ",
+        "Written",
+        "Mind map"
+       ]
+      },
+      {
+       "file": "lectures/SocialPsych_Interactive.html",
+       "title": "Social Psychology",
+       "desc": "Social psychology lecture with explanation, MCQs, flashcards and mind map",
+       "icon": "users",
+       "dept": "Psychology",
+       "type": "html",
+       "color": "#2e6f66",
+       "inside": [
+        "Explanation",
+        "MCQ",
+        "Flashcards",
+        "Mind map"
+       ]
+      }
+     ],
+     "sub": "Personality, emotion, stress, attention and more"
+    }
+   ],
+   "sub": "12 lectures · personality, emotion, thinking and more"
+  },
+  {
+   "id": "cvs",
+   "title": "CVS",
+   "icon": "pulse",
+   "accent": "#a3e635",
+   "subjects": [
+    {
+     "id": "physiology",
+     "title": "Physiology",
+     "icon": "pulse",
+     "accent": "#a3e635",
+     "items": [
+      {
+       "file": "lectures/Physiology_CVS_QA_Interactive.html",
+       "title": "Physiology CVS Q&A",
+       "desc": "Interactive question bank on cardiovascular physiology, with answers",
+       "icon": "pulse",
+       "dept": "Physiology",
+       "type": "html",
+       "color": "#2e6f66",
+       "inside": [
+        "Explanation",
+        "MCQ"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "biochemistry",
+     "title": "Biochemistry",
+     "icon": "flask",
+     "accent": "#fbbf24",
+     "items": [
+      {
+       "file": "lectures/Biochemistry_CVS_Interactive.html",
+       "title": "All biochemistry with explanation and Questions",
+       "desc": "Lipids, lipoproteins and atherosclerosis for the CVS module",
+       "icon": "hex",
+       "dept": "Biochemistry",
+       "type": "html",
+       "color": "#2e6f66",
+       "inside": [
+        "Explanation",
+        "Flashcards",
+        "MCQ",
+        "Written",
+        "Mind map"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "micro",
+     "title": "Microbiology",
+     "icon": "dna",
+     "accent": "#2e6f66",
+     "items": [
+      {
+       "file": "lectures/CVS_Microbiology_Interactive.html",
+       "title": "شرح وحل أسئلة الميكرو والمرشدي والسنين السابقة",
+       "desc": "Written and MCQ, with worked answers",
+       "icon": "dna",
+       "dept": "Microbiology",
+       "type": "html",
+       "color": "#2e6f66",
+       "inside": [
+        "Explanation",
+        "Flashcards",
+        "MCQ",
+        "Written",
+        "Mind map"
+       ]
+      }
+     ]
+    }
+   ],
+   "sub": "Physiology, Biochemistry and Microbiology"
+  },
+  {
+   "id": "renal",
+   "title": "Renal",
+   "icon": "drop",
+   "accent": "#a78bfa",
+   "subjects": [
+    {
+     "id": "physiology",
+     "title": "Physiology",
+     "icon": "drop",
+     "accent": "#a78bfa",
+     "items": [
+      {
+       "file": "lectures/Renal_Physiology_MCQs_Interactive.html",
+       "title": "Renal Physiology MCQs",
+       "desc": "Interactive question bank on renal physiology, with answers",
+       "icon": "drop",
+       "dept": "Physiology",
+       "type": "html",
+       "color": "#2e6f66",
+       "inside": [
+        "Explanation",
+        "MCQ"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pathology",
+     "title": "Pathology",
+     "icon": "drop",
+     "accent": "#fb7185",
+     "items": [
+      {
+       "file": "lectures/Renal_Pathology_Interactive.html",
+       "title": "ملخص باثو Renal كاملة",
+       "desc": "The whole renal pathology curriculum, in full detail",
+       "icon": "drop",
+       "dept": "Pathology",
+       "type": "html",
+       "color": "#2e6f66",
+       "inside": [
+        "Explanation",
+        "Flashcards",
+        "MCQ",
+        "Written",
+        "Mind map"
+       ]
+      }
+     ]
+    }
+   ],
+   "sub": "Physiology question bank and a full pathology summary"
+  }
+ ]
+}

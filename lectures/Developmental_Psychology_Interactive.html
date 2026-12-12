@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Developmental Psychology · Easy Medicine</title>
+<style>
+:root{--bg:#f6f3ee;--tx:#1d1d22;--cd:#fff;--bd:#d9d3c8}
+:root[data-t=dark]{--bg:#15161a;--tx:#ecebe6;--cd:#1f2128;--bd:#3a3d48}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.6 Georgia,"Segoe UI",Tahoma,serif;padding-bottom:80px;overflow-x:hidden}
+#pg{position:fixed;top:0;left:0;height:3px;background:#e0a100;z-index:50;width:0;transition:width .3s}
+.hero{padding:40px 16px;color:#fff;background:linear-gradient(135deg,#7b2d4e,#2a6f97 55%,#3d7a5a);text-align:center}
+.hero h1{margin:0 0 8px;font-size:clamp(26px,6vw,44px)}.chip{display:inline-block;background:#ffffff30;border-radius:20px;padding:2px 12px;margin:3px;font-size:14px}
+.by{display:inline-block;background:#ffd84a;color:#222;font-weight:700;font-size:20px;padding:6px 18px;border-radius:8px;margin:14px 0}
+button{font:inherit;cursor:pointer}.go{background:#fff;color:#222;border:0;border-radius:8px;padding:8px 20px;font-weight:700}
+nav{position:sticky;top:3px;z-index:40;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px;border-bottom:1px solid var(--bd)}
+nav button{flex:none;border:2px solid var(--c);background:var(--cd);color:var(--tx);border-radius:8px;padding:5px 12px;font-size:14px}
+nav button.on{background:var(--c);color:#fff;transform:translateY(-2px);box-shadow:0 3px 8px #0004}
+.bar{display:flex;gap:6px;padding:8px;flex-wrap:wrap}.bar input{flex:1;min-width:140px;padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--tx)}
+.bar button{border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:8px;padding:5px 10px}
+main{max-width:980px;margin:auto;padding:0 10px}
+.js .sec{display:none}.js .sec.on{display:block}
+.sec>h2{background:var(--c);color:#fff;padding:10px 14px;border-radius:8px;margin:14px 0}
+.card{border:2px solid var(--c);border-radius:8px;margin:12px 0;background:color-mix(in srgb,var(--c) 8%,var(--cd));break-inside:avoid}
+.card h3{margin:0;background:var(--c);color:#fff;padding:5px 12px;font-size:16px}.card .b{padding:8px 14px}
+.card li::marker{color:var(--c)}
+.bx{border-radius:8px;padding:8px 12px;margin:10px 0;border-inline-start:6px solid}
+.en{background:#2a6f9722;border-color:#2a6f97}.eg{background:#3d7a5a22;border-color:#3d7a5a;direction:rtl;text-align:right}
+.sm{background:#1e88e522;border-color:#1e88e5}.fn{background:#f57c0022;border-color:#f57c00}.im{background:#fbc02d33;border-color:#fbc02d}.cl{background:#e5393522;border-color:#e53935}.ex{background:#8e24aa22;border-color:#8e24aa}
+.bx b:first-child{display:block}
+.mm{overflow-x:auto;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--cd)}
+.mm .r{text-align:center}.mm .r span{display:inline-block;background:var(--c);color:#fff;padding:8px 16px;border-radius:8px;font-weight:700}
+.mm .ln{width:2px;height:18px;background:var(--c);margin:0 auto}
+.mm .br{display:flex;gap:10px;justify-content:center;border-top:2px solid var(--c);padding-top:10px;width:max-content;min-width:100%}
+.mm .col{width:150px}.mm .h{background:var(--bc);color:#fff;border-radius:6px;padding:5px;text-align:center;font-weight:700;font-size:14px}
+.mm .p{border:1.5px solid var(--bc);background:color-mix(in srgb,var(--bc) 12%,var(--cd));border-radius:6px;padding:3px 6px;margin-top:5px;font-size:13px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--bd);padding:5px 8px;text-align:start}
+th{background:var(--c);color:#fff}tr:nth-child(even) td{background:color-mix(in srgb,var(--c) 10%,var(--cd))}
+.ar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ar span{border:2px solid var(--c);border-radius:8px;padding:3px 10px;background:var(--cd)}
+.q{border:2px solid var(--c);border-radius:8px;padding:10px;margin:10px 0;background:var(--cd)}
+.q .o{display:block;width:100%;text-align:start;border:1.5px solid var(--c);background:transparent;color:var(--tx);border-radius:6px;padding:6px 10px;margin:4px 0}
+.q .o.ok{background:#2e9e5b;color:#fff;border-color:#2e9e5b}.q .o.no{background:#d33;color:#fff;border-color:#d33}
+.q .e{display:none;margin-top:6px}.q.d .e{display:block}
+#sc{position:fixed;bottom:0;left:0;right:0;background:#222;color:#fff;padding:6px 10px;z-index:45;display:none;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap}
+#sc button{border-radius:6px;border:0;padding:3px 10px}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.fc{min-height:100px;border:2px solid var(--c);border-radius:10px;padding:10px;background:var(--cd);color:var(--tx);text-align:center}
+.fc.f{background:var(--c);color:#fff}
+.fx{position:fixed;bottom:12px;z-index:46;width:42px;height:42px;border-radius:50%;border:0;background:#222c;color:#fff;font-size:20px}
+#pv{left:10px}#nx{right:10px}
+.mk{position:fixed;top:48px;right:8px;z-index:30;font-size:11px;background:#ffd84a;color:#222;border-radius:6px;padding:1px 6px;opacity:.85}
+footer{text-align:center;padding:20px;border-top:1px solid var(--bd);margin-top:24px}
+#lb{display:none;position:fixed;inset:0;background:#000d;z-index:99;align-items:center;justify-content:center}
+@media(max-width:600px){.hero{padding:28px 10px}}
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .o{padding:13px 15px;font-size:1.02rem;margin:8px 0}
+  .ex{font-size:1rem;line-height:1.65;padding:12px 14px}
+}
+@media print{.js .sec{display:block!important}nav,.bar,.fx,#sc,.go{display:none!important}.q .e{display:block}.mk{display:block}}
+</style><style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Easy Medicine">
+<meta property="og:title" content="Developmental Psychology">
+<meta property="og:description" content="Development from conception to adolescence">
+<meta property="og:url" content="https://mostafaelshazly052.github.io/easy-medicine/lectures/Developmental_Psychology_Interactive.html">
+<meta property="og:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Easy Medicine - interactive medical study files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Developmental Psychology">
+<meta name="twitter:description" content="Development from conception to adolescence">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+</head><body>
+<div id="pg"></div><span class="mk">Mostafa Elshazly</span>
+<div class="hero"><h1>The Lifespan Tapestry: Theories of Developmental Psychology</h1>
+<div>Dr. Mohamed Elmahdi · Professor of Psychiatry · Al-Azhar University</div>
+<span class="chip">Freud</span><span class="chip">Erikson</span><span class="chip">Biopsychosocial</span><span class="chip">MCQs</span><br>
+<div class="by">by Mostafa Elshazly</div><br><button class="go" id="st">Start learning</button></div>
+<nav id="nav"></nav>
+<div class="bar"><input id="se" placeholder="Search / بحث"><button id="th">🌓</button><button id="pr">🖨 Print</button></div>
+<main id="m"></main>
+<footer>by <b>Mostafa Elshazly</b> · Works offline — open it in your mobile browser, not inside a chat app.</footer>
+<button class="fx" id="pv">‹</button><button class="fx" id="nx">›</button>
+<div id="sc"><span id="st2"></span><button id="rs">Show result</button><button id="rt">Reset</button></div>
+<script>
+(function(){
+var C=["#7b2d4e","#2a6f97","#b5541c","#3d7a5a","#8e3a9c","#a8790a","#444"];
+var S=[
+{t:"Overview",c:C[6],mm:["Developmental Psychology",[["Foundations",["Definition","Biopsychosocial","Five Pillars"]],["Lenses",["Seven Lenses"]],["Freud",["Structural Model","Psychosexual Stages"]],["Erikson",["8 Stages","Psychosocial"]],["Synthesis",["Freud vs Erikson","Clinical Perspective"]]]],
+ en:"This file covers: Definition of development, The Biopsychosocial Web, The Five Pillars, The Seven Lenses, The Psychoanalytic Approach, Freud's Structural Model and Psychosexual Stages, Erikson's Psychosocial Stages, Master Synthesis, Clinical Perspective.",
+ cards:[["Contents",["1 Defining Human Development","2 Seven Lenses","3 Freud – Psychoanalytic","4 Erikson – Psychosocial","5 Synthesis & Clinical","Quiz · Written · Flashcards"]]],terms:[],fun:[]},
+{t:"1 Defining Development",c:C[0],mm:["Human Development",[["Definition",["Change","Physical","Cognitive","Emotional","Social","Personality"]],["Biopsychosocial",["Genes","Brain","Family","Culture","Body","Society","Experience"]],["Five Pillars",["Lifelong","Multidimensional","Sequential","Continuity & Change","Nature & Nurture"]]]],
+ en:"Development is a pattern of change that happens in every area of a person's life, from the beginning to old age. Many factors (biology, family, society) work together. Risk is not destiny.",
+ eg:"التطور زي شجرة: الجينات هي البذرة، والأسرة والمجتمع هما التربة والمية. البذرة لوحدها مش كفاية، والتربة الصعبة مش بتحكم على الشجرة بالفشل.",
+ cards:[["Definition",["The systematic pattern of change in physical, cognitive, emotional, social, and personality functioning from continuity to to old age."]],
+ ["The Biopsychosocial Web",["Genes, Brain, Family, Culture, Body, Society, Experience → Human Behavior","Genetic vulnerability + difficult temperament + family conflict + chronic stress = increased developmental and psychiatric risk.","Risk is not destiny.","A child's behavior is never adequately explained by biology alone. Protective relationships, education, social support, and positive experiences powerfully modiffy developmental trajectories."]],
+ ["The Five Pillars of Human Development",["1. Lifelong: Development does not stop when childhood ends; crucial tasks continue through later life.","2. Multidimensional: Spans physical, cognitive, emotional, social, moral, and personality domains.","3. Sequential: Later abilities build upon earlier developmental achievements.","4. Continuity & Change: Core characteristics remain stable, while others change dramatically.","5. Nature & Nurture: The interaction between biology and the environment, not a competition between them."]]],
+ terms:[["Trajectory","ترادجكتوري","مسار"],["Vulnerability","فالنرابيليتي","قابلية للتأثر"],["Temperament","تمبرمنت","طبع أساسي"]],
+ fun:["😂 الجينات قالت: أنا السبب! والبيئة قالت: لا أنا! والدكتور قال: الاتنين مع بعض.","🧠😂 5 Pillars: LMS-CN = Lifelong, Multidimensional, Sequential, Continuity, Nurture&nature."]},
+{t:"2 Seven Lenses",c:C[1],mm:["Seven Lenses",[["Psychoanalytic",["Freud"]],["Psychosocial",["Erikson"]],["Behavioral",["Skinner, Pavlov"]],["Cognitive",["Piaget"]],["Social Learning",["Bandura"]],["Attachment",["Bowlby"]],["Humanistic",["Maslow, Rogers"]]]],
+ en:"Each lens explains a different part of the person. No single theory explains everything.",
+ eg:"زي ما بتصوّر نفس الشارع بسبع كاميرات: كل كاميرا بتورّيك زاوية.",
+ cards:[["Seven Lenses",["Psychoanalytic – Freud: Unconscious processes, instincts, early childhood.","Psychosocial – Erikson: Relationships, identity, the entire lifespan.","Behavioral – Skinner, Pavlov: Conditioning, reinforcement, punishment.","Cognitive – Piaget: Thinking, reasoning, memory, problem-solving.","Social Learning – Bandura: Observation, imitation, internalization.","Attachment – Bowlby: Emotional bonds, security, stress response.","Humanistic – Maslow, Rogers: Meaning, autonomy, self-actualization.","There is no single theory that explains the whole human being. We need all lenses to see clearly."]]],
+ terms:[["Conditioning","كونديشنينج","تشريط"],["Reinforcement","ريإنفورسمنت","تعزيز"],["Internalization","إنترنالايزيشن","استيعاب داخلي"]],
+ fun:["🧠😂 Freud=غرائز، Erikson=علاقات، Skinner=مكافآت، Piaget=تفكير، Bandura=تقليد، Bowlby=حضن، Maslow=تحقيق الذات."]},
+{t:"3 Freud",c:C[2],mm:["Psychoanalytic Approach",[["Structural Model",["Superego","Ego","Id"]],["Oral",["Birth–18 m","Mouth"]],["Anal",["18 m–3 y","Anus"]],["Phallic",["3–6 y","Oedipus"]],["Latency",["6 y–Puberty"]],["Genital",["Puberty–Adulthood"]]]],
+ en:"Freud focused on the unconscious and early childhood. The Ego balances Id and Superego.",
+ eg:"الـ Id طفل بيقول عايز دلوقتي، الـ Superego ضمير بيقول عيب، والـ Ego هو العاقل اللي بيحل الخناقة.",
+ cards:[["The Psychoanalytic Approach",["Primary Focus: Unconscious processes, early childhood experiences, instincts, and internal psychic conflicts.","How do early experiences shape the adult personality?"]],
+ ["Structural Model: A Psychological Balancing Act",["SUPEREGO – What is right? Driven by internalized parental standards, social rules, and moral values. Creates conscience and guilt.","EGO – What is realistically possible? Driven by the Reality Principle. Attempts to balance the raw drives of the Id with the moral constraints of the Superego and external reality.","ID – I want it—and I want it now. Driven by basic needs, impulses, and the Pleasure Principle."]],
+ ["Oral Stage (Birth to 18 months)",["Primary Zone: Mouth.","Focus: Pleasure through sucking, feeding, and biting.","Historical Concept: Fixation here was believed to cause excessive eating, smoking, dependency, or excessive talking."]],
+ ["Anal Stage (18 months to 3 years)",["Primary Zone: Anus.","Focus: Toilet training, control, autonomy, and conflict with parental demands.","Historical Concept: Fixation was associated with extreme orderliness, rigidity, and stubbornness."]],
+ ["Phallic Stage (3 to 6 years)",["Primary Zone: Genital area.","Focus: Awareness of sex differences, family relationships, the Oedipus complex, and identification with the same-sex parent. Critical for Superego development."]],
+ ["Latency Stage (6 years to Puberty)",["Energy Shift: Sexual impulses become less prominent.","Focus: Energy is heavily redirected toward school, friendships, hobbies, and socialization. A period of vital ego development."]],
+ ["Genital Stage (Puberty to Adulthood)",["Focus: Sexual interests become reorganized around mature genital sexuality.","The capacity to love and to work.","The psychologically mature individual develops the capacity for intimate relationships, productive work, and responsibility."]]],
+ steps:["Oral","Anal","Phallic","Latency","Genital"],
+ terms:[["Fixation","فيكسيشن","التعلق بمرحلة"],["Latency","ليتنسي","مرحلة كمون"],["Oedipus complex","إيدبس كومبلكس","عقدة أوديب"]],
+ fun:["😂 الـ Ego زي مدرب الأهلي: بين ضغط الجمهور (Id) وقوانين الاتحاد (Superego).","🧠😂 OAPLG = Oral Anal Phallic Latency Genital: 'أوا بلج'."]},
+{t:"4 Erikson",c:C[3],mm:["Erikson Psychosocial",[["Infancy",["1 Trust vs Mistrust","2 Autonomy vs Shame & Doubt"]],["Childhood",["3 Initiative vs Guilt","4 Industry vs Inferiority"]],["Adolescence",["5 Identity vs Role Confusion"]],["Adulthood",["6 Intimacy vs Isolation","7 Generativity vs Stagnation"]],["Late",["8 Integrity vs Despair"]]]],
+ en:"Erikson says each stage has a social crisis. Resolving it builds strength for the next stage.",
+ eg:"كل مرحلة امتحان اجتماعي، لو نجحت فيه بتدخل اللي بعده بثقة.",
+ cards:[["Stage 1: Trust vs. Mistrust (Birth to 1 year)",["Can I trust the world?","Consistent, responsive caregiving promotes Trust. Neglect or frightening caregiving contributes to Mistrust."]],
+ ["Stage 2: Autonomy vs. Shame and Doubt (1 to 3 years)",["I can do it myself.","Achievements in walking, feeding, and choosing. Excessive criticism or overcontrol produces Shame and Doubt."]],
+ ["Stage 3: Initiative vs. Guilt (3 to 6 years)",["Exploring, initiating activities, asking questions, and imaginative play. Healthy development yields Initiative; excessive restriction yields Guilt."]],
+ ["Stage 4: Industry vs. Inferiority (6 to 12 years)",["Can I become competent?","School achievement, skill development, competition, cooperation, and peer relationships. Success yields Industry; repeated failure yields Inferiority."]],
+ ["Stage 5: Identity vs. Role Confusion",["Who am I?","Deep exploration of values, beliefs, career goals, relationships, sexuality, and social roles.","Failure to establish a coherent identity results in Role Confusion."]],
+ ["Stage 6: Intimacy vs. Isolation (Young Adulthood)",["Can I form a deep relationship with another person without losing myself?","Commitment, mutuality, and love. Failure produces Isolation."]],
+ ["Stage 7: Generativity vs. Stagnation (Middle Adulthood)",["What am I giving to the next generation?","Raising children, teaching, mentoring, creativity, and professional contribution. Failure produces Stagnation."]],
+ ["Stage 8: Integrity vs. Despair (Late Adulthood)",["Was my life meaningful?","Integrity: Accepting one's life with all its achievements, failures, relationships, and limitations.","Despair: Arises when a person feels life was wasted, opportunities were lost, or that there is no meaning in their life as death approaches."]],
+ ["Erikson's Lifespan Map",["Trust → Autonomy → Initiative → Industry → Identity → Intimacy → Generativity → Integrity","Each successful resolution builds the psychological strength required to face the next stage's crisis."]]],
+ steps:["Trust","Autonomy","Initiative","Industry","Identity","Intimacy","Generativity","Integrity"],
+ clin:"Psychiatric Note: A critical vulnerability period. Adolescence is the stage when several major psychiatric disorders commonly emerge due to the intense pressure of identity formation.",
+ terms:[["Autonomy","أوتونومي","استقلالية"],["Generativity","جنريتيفيتي","العطاء للجيل الجاي"],["Despair","ديسبير","يأس"]],
+ fun:["😂 مرحلة 5: 'أنا مين؟' — وتلاقيه غيّر البروفايل 3 مرات.","🧠😂 TA-II-IIG-I: Trust, Autonomy, Initiative, Industry, Identity, Intimacy, Generativity, Integrity."]},
+{t:"5 Synthesis",c:C[4],mm:["Synthesis",[["Freud",["Instincts","Stops at puberty/adulthood"]],["Erikson",["Relationships & culture","Through old age"]],["Clinical",["Normal behavior","Delays","Origins of psychopathology"]]]],
+ en:"Freud looks inside (drives); Erikson looks outside (relationships) across the whole lifespan.",
+ eg:"فرويد بيبص جوه الراجل، إريكسون بيبص على علاقاته طول عمره.",
+ cards:[["Master Synthesis: Two Lenses of Development",["__T__"]],
+ ["The Clinical Perspective",["Why do we apply developmental concepts in practice?","1. To recognize normal, age-appropriate behavior.","2. To identify developmental difficulties and delays.","3. To understand the origins of psychopathology.","There is no single master theory. Practitioners must layer these frameworks to understand the whole patient.","Risk is not destiny. The capacity for growth is lifelong."]]],
+ table:[["","Sigmund Freud","Erik Erikson"],["Primary Drive","Internal Instincts & Drives","External Relationships & Culture"],["Timeline Focus","Stops at Puberty/Adulthood","Extends through Old Age"],["Core Conflict","Id vs. Superego / Internal vs. Reality","The Individual vs. Society's Demands"],["Ultimate Goal","Capacity to Love and Work","Lifelong Psychological Strength and Integrity"]],
+ terms:[["Psychopathology","سيكوباثولوجي","علم أصل الأمراض النفسية"],["Practitioner","براكتيشنر","ممارس"]],
+ fun:["🧠😂 فرويد = Inside، إريكسون = Society."]}
+];
+var Q=[
+["Which lens is associated with Bowlby?",["Cognitive","Attachment","Behavioral","Humanistic","Psychosocial"],1,"Attachment – Bowlby.",2],
+["Which principle drives the Id?",["Reality","Moral","Pleasure","Social","Identity"],2,"Id: basic needs, impulses, Pleasure Principle.",3],
+["The Ego is driven by the:",["Pleasure Principle","Reality Principle","Conscience","Guilt","Instinct only"],1,"Ego balances Id and Superego.",3],
+["Oral stage age:",["18 m–3 y","3–6 y","Birth–18 months","6 y–puberty","Puberty–adult"],2,"Oral: Birth to 18 months.",3],
+["Anal stage primary zone:",["Mouth","Genital","Skin","Anus","Eyes"],3,"Anal: 18 months to 3 years.",3],
+["Oedipus complex belongs to the:",["Oral","Anal","Phallic","Latency","Genital"],2,"Phallic 3–6 years; critical for Superego.",3],
+["Latency stage energy is redirected toward:",["Sex","School, friendships, hobbies","Feeding","Toilet training","Career only"],1,"Vital ego development.",3],
+["Stage 1 of Erikson:",["Autonomy vs Shame","Trust vs Mistrust","Initiative vs Guilt","Industry vs Inferiority","Identity vs Confusion"],1,"Birth to 1 year.",4],
+["Excessive criticism or overcontrol produces:",["Guilt","Isolation","Shame and Doubt","Stagnation","Despair"],2,"Stage 2.",4],
+["Initiative vs Guilt age:",["Birth–1","1–3","6–12","3–6 years","Adolescence"],3,"Stage 3.",4],
+["Industry vs Inferiority age:",["3–6","6 to 12 years","1–3","Young adult","Late adult"],1,"Stage 4.",4],
+["Who am I? is Stage:",["3","4","6","7","5"],4,"Identity vs Role Confusion.",4],
+["Which stage is a critical vulnerability period for psychiatric disorders?",["Infancy","Adolescence","Latency","Late adulthood","Toddler"],1,"Identity pressure.",4],
+["Generativity vs Stagnation occurs in:",["Young adulthood","Late adulthood","Middle adulthood","Adolescence","Childhood"],2,"Stage 7.",4],
+["Freud's ultimate goal:",["Integrity","Capacity to love and work","Identity","Trust","Autonomy"],1,"Erikson: lifelong strength and integrity.",5],
+["Which is NOT one of the Five Pillars?",["Lifelong","Sequential","Multidimensional","Nature & Nurture","Fixation"],4,"Fixation is Freud.",1],
+["Risk is not destiny means:",["Genes decide all","Protective factors modify trajectories","No risk exists","Only biology matters","Development stops"],1,"Protective relationships modify outcomes.",1],
+["Stage 8 asks:",["Who am I?","Can I trust?","Was my life meaningful?","Am I competent?","What am I giving?"],2,"Integrity vs Despair.",4]
+];
+var W=[["Compare Freud and Erikson.","Primary drive: internal instincts vs external relationships & culture. Timeline: stops at puberty/adulthood vs through old age. Conflict: Id vs Superego vs individual vs society. Goal: love and work vs lifelong strength and integrity."],["List the Five Pillars of Human Development.","Lifelong, Multidimensional, Sequential, Continuity & Change, Nature & Nurture."],["Describe Freud's structural model.","Superego (what is right), Ego (what is realistically possible), Id (I want it now)."],["Why do we apply developmental concepts clinically?","Recognize normal behavior, identify difficulties and delays, understand origins of psychopathology."]];
+var F=[["Trust vs Mistrust","Birth–1 y: Can I trust the world?"],["Autonomy vs Shame and Doubt","1–3 y: I can do it myself."],["Initiative vs Guilt","3–6 y"],["Industry vs Inferiority","6–12 y: Can I become competent?"],["Identity vs Role Confusion","Who am I?"],["Intimacy vs Isolation","Young adulthood"],["Generativity vs Stagnation","Middle adulthood"],["Integrity vs Despair","Late adulthood"],["Id","Pleasure Principle"],["Ego","Reality Principle"],["Superego","Conscience and guilt"],["Latency","6 y–puberty: energy to school and friends"]];
+function $(i){return document.getElementById(i)}function E(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function mm(d){var h='<div class="mm"><div class="r"><span>'+E(d[0])+'</span></div><div class="ln"></div><div class="br">';
+ for(var i=0;i<d[1].length;i++){var b=d[1][i],col="hsl("+(i*47+10)+",55%,40%)";h+='<div class="col" style="--bc:'+col+'"><div class="h">'+E(b[0])+'</div>';for(var j=0;j<b[1].length;j++)h+='<div class="p">'+E(b[1][j])+'</div>';h+='</div>'}return h+'</div></div>'}
+function tbl(r,hd){var h='<div class="tw"><table>';for(var i=0;i<r.length;i++){h+='<tr>';for(var j=0;j<r[i].length;j++)h+=(i==0&&hd?'<th>':'<td>')+E(r[i][j])+(i==0&&hd?'</th>':'</td>');h+='</tr>'}return h+'</table></div>'}
+var m=$("m"),nav=$("nav"),cur=0,secs=[];
+function build(){
+ for(var i=0;i<S.length;i++){(function(i){try{var s=S[i],h='<section class="sec" style="--c:'+s.c+'"><h2>'+s.t+'</h2>'+mm(s.mm);
+ h+='<div class="bx en"><b>Simple English</b>'+E(s.en)+'</div>';if(s.eg)h+='<div class="bx eg"><b>شرح بالمصري</b>'+E(s.eg)+'</div>';
+ if(s.steps){h+='<div class="card"><h3>Mechanism / Sequence</h3><div class="b ar">';for(var k=0;k<s.steps.length;k++)h+=(k?'<b>→</b>':'')+'<span>'+E(s.steps[k])+'</span>';h+='</div></div>'}
+ if(s.terms&&s.terms.length){var r=[["#","English","النطق","المعنى"]];for(k=0;k<s.terms.length;k++)r.push([k+1].concat(s.terms[k]));h+='<h3>ترجمة الكلمات الصعبة</h3>'+tbl(r,1)}
+ for(k=0;k<s.cards.length;k++){var c=s.cards[k];h+='<div class="card"><h3>'+E(c[0])+'</h3><div class="b">';if(c[1][0]=="__T__")h+=tbl(s.table,1);else{h+='<ul>';for(var j=0;j<c[1].length;j++)h+='<li>'+E(c[1][j])+'</li>';h+='</ul>'}h+='</div></div>'}
+ if(s.clin)h+='<div class="bx cl"><b>Clinical correlation</b>'+E(s.clin)+'</div>';
+ for(k=0;k<s.fun.length;k++)h+='<div class="bx fn">'+E(s.fun[k])+'</div>';
+ if(i==0)h+='<div class="bx ex"><b>Extra Information</b>Use the tabs above, then test yourself in Quiz.</div>';
+ h+='</section>';m.insertAdjacentHTML("beforeend",h)}catch(e){}})(i)}
+ var q='<section class="sec" style="--c:#c2185b"><h2>Quiz</h2>';
+ for(i=0;i<Q.length;i++){var x=Q[i];q+='<div class="q" style="--c:'+C[x[4]]+'" data-a="'+x[2]+'"><b>'+(i+1)+'. '+E(x[0])+'</b>';for(var k=0;k<5;k++)q+='<button class="o" data-i="'+k+'">'+"ABCDE".charAt(k)+") "+E(x[1][k])+'</button>';q+='<div class="e bx im">'+E(x[3])+'</div></div>'}
+ q+='<h2>Written Questions</h2>';for(i=0;i<W.length;i++)q+='<div class="card" style="--c:#c2185b"><h3>'+E(W[i][0])+'</h3><div class="b"><button class="wa">Show model answer</button><div class="bx sm" style="display:none">'+E(W[i][1])+'</div></div></div>';
+ q+='<h2>Flashcards</h2><div class="fl">';for(i=0;i<F.length;i++)q+='<button class="fc" style="--c:#c2185b" data-f="'+i+'">'+E(F[i][0])+'</button>';
+ q+='</div></section>';m.insertAdjacentHTML("beforeend",q);
+ secs=m.querySelectorAll(".sec");
+ for(i=0;i<secs.length;i++){var b=document.createElement("button"),cc=i<S.length?S[i].c:"#c2185b";b.style.setProperty("--c",cc);b.textContent=i<S.length?S[i].t:"Quiz";b.setAttribute("data-n",i);nav.appendChild(b)}
+}
+var ans=0,sc=0;
+function show(n){if(n<0||n>=secs.length)return;cur=n;for(var i=0;i<secs.length;i++){secs[i].className="sec"+(i==n?" on":"");nav.children[i].className=i==n?"on":""}
+ $("pg").style.width=((n+1)/secs.length*100)+"%";$("sc").style.display=n==secs.length-1?"flex":"none";document.documentElement.className="js";window.scrollTo(0,0)}
+function upd(){$("st2").textContent="Answered "+ans+" / "+Q.length+" · Score "+sc}
+try{build();show(0)}catch(e){}
+upd();
+nav.addEventListener("click",function(e){var n=e.target.getAttribute("data-n");if(n!==null)show(+n)});
+$("st").onclick=function(){show(1)};$("pv").onclick=function(){show(cur-1)};$("nx").onclick=function(){show(cur+1)};
+document.addEventListener("keydown",function(e){if(e.target.tagName=="INPUT")return;if(e.key=="ArrowRight")show(cur+1);if(e.key=="ArrowLeft")show(cur-1)});
+m.addEventListener("click",function(e){var t=e.target,q=t.closest?t.closest(".q"):null;
+ if(t.className=="o"&&q&&!q.classList.contains("d")){q.classList.add("d");var a=+q.getAttribute("data-a"),i=+t.getAttribute("data-i"),o=q.querySelectorAll(".o");o[a].classList.add("ok");if(i!=a)t.classList.add("no");else sc++;ans++;upd()}
+ if(t.className=="wa"){var d=t.nextSibling;d.style.display=d.style.display=="none"?"block":"none"}
+ if(t.getAttribute&&t.getAttribute("data-f")!==null){var f=+t.getAttribute("data-f"),fl=t.classList.toggle("f");t.textContent=fl?F[f][1]:F[f][0]}});
+$("rs").onclick=function(){var p=Math.round(sc/Q.length*100);alert("Score "+sc+"/"+Q.length+" ("+p+"%) — "+(p>=80?"ممتاز!":p>=50?"كويس، كمّل مراجعة":"راجع وحاول تاني"))};
+$("rt").onclick=function(){var q=m.querySelectorAll(".q"),i;for(i=0;i<q.length;i++){q[i].classList.remove("d");var o=q[i].querySelectorAll(".o");for(var k=0;k<o.length;k++)o[k].className="o"}ans=0;sc=0;upd()};
+$("th").onclick=function(){var d=document.documentElement,v=d.getAttribute("data-t")=="dark"?"light":"dark";d.setAttribute("data-t",v);try{localStorage.setItem("t",v)}catch(e){}};
+try{var sv=localStorage.getItem("t");if(sv)document.documentElement.setAttribute("data-t",sv)}catch(e){}
+$("pr").onclick=function(){window.print()};
+$("se").oninput=function(){var v=this.value.toLowerCase(),c=m.querySelectorAll(".card,.q,.bx");for(var i=0;i<c.length;i++)c[i].style.display=!v||c[i].textContent.toLowerCase().indexOf(v)>-1?"":"none"};
+})();
+</script><script src="../askai.js?v=20261212e1" defer></script>
+</body></html>

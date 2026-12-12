@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Constructing Reality · Easy Medicine</title>
+<style>
+:root{--bg:#f6f4ee;--cd:#fff;--tx:#1d2733;--mu:#5b6877;--bd:#d9d6cc;--c:#2b6cb0}
+html.dark{--bg:#10161d;--cd:#1a232d;--tx:#e8edf2;--mu:#9aa8b6;--bd:#2c3945}
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,Segoe UI,Arial,sans-serif;padding-bottom:70px}
+#pb{position:fixed;top:0;left:0;height:3px;background:#f6c90e;width:0;z-index:30;transition:width .3s}
+#nav{position:sticky;top:3px;z-index:20;background:var(--cd);border-bottom:1px solid var(--bd);display:flex;gap:6px;overflow-x:auto;padding:8px;-webkit-overflow-scrolling:touch}
+#nav button,.btn{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:18px;padding:6px 12px;white-space:nowrap;cursor:pointer;font:inherit;font-size:14px}
+#nav button.on{background:var(--c);color:#fff;border-color:var(--c)}
+#tools{display:flex;gap:6px;padding:8px;flex-wrap:wrap}#tools input{flex:1;min-width:140px;padding:7px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--cd);color:var(--tx)}
+.hero{background:linear-gradient(135deg,#2b6cb0,#805ad5 55%,#e53e3e);color:#fff;padding:28px 16px;border-radius:0 0 22px 22px;animation:f .6s}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,6vw,40px)}.chip{display:inline-block;background:#ffffff30;border-radius:14px;padding:2px 10px;margin:3px 3px 0 0;font-size:13px}
+.badge{display:inline-block;background:#f6c90e;color:#222;font-weight:800;font-size:18px;border-radius:10px;padding:6px 14px;margin:12px 0}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.sec{padding:10px 12px;max-width:980px;margin:0 auto;animation:f .35s}
+.js .sec{display:none}.js .sec.on{display:block}
+.sec>h2{background:var(--c);color:#fff;margin:6px 0 10px;padding:10px 14px;border-radius:10px;font-size:20px}
+.card{background:var(--cd);border:1px solid var(--bd);border-top:4px solid var(--c);border-radius:10px;padding:10px 14px;margin:10px 0;break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--c)}.card ul{margin:4px 0;padding-left:20px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);padding:5px 8px;text-align:left}tr:nth-child(even){background:#8881}
+.sx{overflow-x:auto;max-width:100%}.ar{direction:rtl;text-align:right;background:#f6c90e22;border-right:5px solid #f6c90e;border-radius:8px;padding:10px 14px;margin:10px 0}
+.box{border-radius:8px;padding:9px 12px;margin:10px 0;border-left:5px solid}.imp{background:#3182ce22;border-color:#3182ce}.ex{background:#38a16922;border-color:#38a169}.wr{background:#e53e3e22;border-color:#e53e3e}.jk{background:#ed893622;border-color:#ed8936;direction:rtl;text-align:right}
+.steps{display:flex;flex-direction:column;gap:2px}.st{background:var(--cd);border:1px solid var(--c);border-radius:8px;padding:6px 10px}.ar2{text-align:center;color:var(--c)}
+.q{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:10px 0}.o{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;cursor:pointer}
+.o.ok{background:#38a169;color:#fff}.o.no{background:#e53e3e;color:#fff}.e{display:none;margin-top:6px}.q.d .e{display:block}
+#sc{position:sticky;bottom:60px;background:var(--cd);border:2px solid var(--c);border-radius:10px;padding:8px;margin:8px 0;z-index:5}
+.fc{perspective:700px;margin:8px 0;cursor:pointer}.fc div{background:var(--cd);border:2px solid var(--c);border-radius:12px;padding:20px 14px;min-height:80px;text-align:center}.fc div+div{display:none;background:var(--c);color:#fff}.fc.f div{display:none}.fc.f div+div{display:block}
+.fl{position:fixed;bottom:14px;z-index:25;width:46px;height:46px;border-radius:50%;border:0;background:var(--c);color:#fff;font-size:20px;box-shadow:0 2px 8px #0005}#pv{left:14px}#nx{right:14px}
+#me{position:fixed;bottom:4px;left:50%;transform:translateX(-50%);font-size:11px;background:#f6c90e;color:#222;padding:1px 8px;border-radius:8px;z-index:24;font-weight:700}
+footer{text-align:center;color:var(--mu);padding:20px}.hide{display:none!important}svg text{fill:var(--tx);font:12px system-ui}
+
+/* tablet-scale */
+@media (min-width:760px){
+  .sec{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .o{padding:13px 15px;font-size:1.02rem;margin:8px 0}
+  .ex{font-size:1rem;line-height:1.65;padding:12px 14px}
+}
+@media print{#nav,#tools,.fl,#pb,.btn,.o{display:none!important}.o.ok,.o.no{display:block}.sec{display:block!important}.e{display:block!important}.fc div{display:block!important;background:none;color:#000}#me{display:block}}
+</style><style id="tabcap">@media (min-width:700px){
+  html{background:#eceae2}
+  body{max-width:560px;margin-left:auto;margin-right:auto;
+    box-shadow:0 0 0 1px rgba(15,40,50,.05),0 0 60px rgba(15,40,50,.07)}
+  #prog{max-width:560px}
+
+}</style>
+<style id="tabfix">
+/* tabfix: full-width tablet layout, section tabs scroll in one row */
+@media (min-width:560px){
+  body{max-width:none!important;margin-left:0!important;margin-right:0!important;box-shadow:none!important}
+  #prog{max-width:none!important;left:0!important;right:0!important}
+  #prev{left:12px!important}
+  #next{right:12px!important}
+  .tabs,#tabs{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;row-gap:0!important}
+  .tab,#tabs>*{flex:0 0 auto!important}
+}
+</style>
+<style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Easy Medicine">
+<meta property="og:title" content="Constructing Reality">
+<meta property="og:description" content="How the brain builds our perception of the world">
+<meta property="og:url" content="https://mostafaelshazly052.github.io/easy-medicine/lectures/Constructing_Reality_Interactive.html">
+<meta property="og:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Easy Medicine - interactive medical study files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Constructing Reality">
+<meta name="twitter:description" content="How the brain builds our perception of the world">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+</head><body><div id="pb"></div>
+<div class="hero"><h1>Constructing Reality</h1><div>The Mechanics of Human Perception</div><span class="chip">Perception</span><span class="chip">Gestalt</span><span class="chip">Depth</span><span class="chip">Illusion vs Hallucination</span><br><span class="badge">by Mostafa Elshazly</span><br><button class="btn" id="go">Start learning ▶</button></div>
+<div id="nav"></div><div id="tools"><input id="s" placeholder="🔍 Search..."><button class="btn" id="th">🌓</button><button class="btn" onclick="window.print()">🖨️</button></div>
+<div id="app"></div><button class="fl" id="pv">‹</button><button class="fl" id="nx">›</button><div id="me">Mostafa Elshazly</div><footer>by Mostafa Elshazly · Works offline</footer>
+<script>
+(function(){
+var S=[
+{n:"Basics",c:"#2b6cb0",mm:["Perception",[["Definition",["Raw sensation → meaning","No concentration"]],["Attention",["Same + concentration","Needs effort"]],["Pipeline",["Receptor→Action","Thalamus→Cortex"]],["10 Dimensions",["External","Spatiotemporal","Abstract","Internal"]]]],
+en:"Perception translates raw sensations into meaning automatically, without concentration (e.g. instantly reading letters as a unified word). Attention does the same with active concentration and conscious effort.",
+ar:"الإدراك زي إنك تقرا كلمة 'مستشفى' فوراً من غير ما تركز في كل حرف. الانتباه إنك تقعد تركز وتحلل. الأول أوتوماتيك والتاني محتاج مجهود.",
+st:["Receptor Potential: sense organs convert external physical energy into electrical signals","Action Potential: receptors generate and transmit the neural impulse","Pathway Transmission: signals travel via sensory pathways toward the brain","Sub-cortical Analysis: the Thalamus performs a rapid, crude analysis","Cortical Integration: Cerebral Cortex performs precise, final analysis. Visual Area 17 'sees' the object; Areas 18 & 19 'understand' its meaning"],
+cd:[["Perception vs Attention","<b>Perception:</b> translating raw sensations into meaning without concentration; automatic, background process.<br><b>Attention:</b> translating raw sensations into meaning with active concentration; requires conscious effort to analyze and hold focus."],
+["The Paradox of Perception","<b>The Illusion:</b> conscious perception feels instantaneous, effortless, and entirely passive. We simply open our eyes and the world exists.<br><b>The Reality:</b> perception is a massively complex, active computational process. The brain constantly filters, calculates, and reconstructs incomplete data into a coherent narrative before our conscious mind ever registers it."],
+["The Perception Equation (3 steps)","<ol><li><b>Sensation (Raw Data):</b> biological reception of scattered environmental stimuli (e.g. seeing individual letters)</li><li><b>Perception (Automatic Meaning):</b> automatic, subconscious interpretation of raw data to form meaning (e.g. instantly reading a whole word)</li><li><b>Attention (Concentrated Focus):</b> conscious application of concentration to a specific perception</li></ol>Perception happens automatically; Attention requires effort."],
+["The Ten Dimensions of Perception","<table><tr><th>Group</th><th>Dimensions</th></tr><tr><td>External Sensory</td><td>1. Visuals (Sights) 2. Auditory (Sounds)</td></tr><tr><td>Spatiotemporal</td><td>3. Space/Distance (Right/left, near/far) 4. Time (Durations and sequences)</td></tr><tr><td>Abstract &amp; Logic</td><td>5. Ideas 6. Conclusions (Inferences) 7. Concepts (Visions/Abstract thinking)</td></tr><tr><td>Internal State</td><td>8. Body Image (Spatial awareness of physical self) 9. Mood (Emotional lens) 10. Somatic Functions (Hunger, thirst, physiological needs)</td></tr></table>"]],
+j:"😂 المخ بيقرا الكلمة في ثانية، بس بيقرا رسالة 'تم خصم المبلغ' بتركيز 100%… ده الانتباه."},
+{n:"Development",c:"#0d9488",mm:["Development",[["Birth",["Innate","Focus 20cm"]],["2-4 months",["Depth emerges","Visual Cliff"]],["4-6 months",["Accommodation","Colour, 6/6"]]]],
+en:"Some visual processes are innate; others are learnt over the first months of life.",ar:"الطفل بيتولد ببعض المهارات جاهزة (يتابع بعينه)، وباقي المهارات بيتعلمها مع الشهور زي العمق والألوان.",
+st:["Birth: innate processes","2-4 months: depth perception emerges","4-6 months: accommodation, colour vision, 6/6 acuity; size and shape constancies fully learned"],
+cd:[["The Developmental Timeline","<b>Birth (Innate Processes):</b> visual scanning, eye tracking, fixation, brightness discrimination, and basic figure-ground separation are hardwired from day one. Acuity is impaired; focus is fixed at 20cm.<br><b>2-4 Months (Learnt Depth):</b> depth perception emerges. Proven by the Visual Cliff apparatus.<br><b>4-6 Months:</b> accommodation, color vision, and 6/6 visual acuity are achieved. Size and shape constancies are fully learned."],
+["Is Depth Perception Innate?","The Visual Cliff Experiment (Gibson &amp; Walk, 1960). An apparatus featuring a thick pane of glass covering both a 'shallow' checkered drop and a 'deep' checkered drop. Children as young as six months will refuse to venture over the 'deep side,' proving that critical depth perception mechanisms are hard-wired from birth to ensure survival."]],
+w:"⚠️ تنبيه: الملف بيقول إن العمق 'Learnt' ويظهر في 2-4 شهور، وفي نفس الوقت بيقول إن تجربة Visual Cliff بتثبت إنه 'hard-wired from birth'. اتكتبوا زي ما هم من غير تصحيح.",
+x:"Extra Information: the Visual Cliff tests children who can already crawl, so by itself it cannot separate innate from early-learnt depth."},
+{n:"Theories & Set",c:"#dd6b20",mm:["Theories & Sets",[["Bottom-Up",["Gestalt","Data-driven"]],["Top-Down",["Gregory","Hypothesis"]],["6 Filters",["Mood","Habit","Aesthetic","Interest","Need","Mental set"]],["Reaction",["Simple","Choice","Associative"]]]],
+en:"Perception is built from sensory data (bottom-up) and from past knowledge and expectation (top-down). Personal filters and mental sets bias what we perceive.",ar:"المخ بيبني الصورة من اللي بتشوفه ومن خبرتك. لو مستني مكالمة وجرس الباب رن، هتمسك الموبايل!",
+st:["Raw sensory data × Gestalt logic","+ Personal bias × Mental set","= Perceived Reality"],
+cd:[["Two Theories of Construction","<b>Bottom-Up Theory (Gestalt) – Data-Driven:</b> starts directly with the raw optic array. We piece together basic elements to build complex 'emergent' systems.<br><b>Top-Down Theory (Gregory's Constructivist) – Hypothesis-Driven:</b> retinal images are too sketchy to explain reality. The brain uses past information from higher cortical areas to formulate and test hypotheses."],
+["The Perception Equation","[Raw Sensory Data × Gestalt Logic] + [Personal Bias × Mental Set] = Perceived Reality. Human reality is not a passive recording of the environment. It is an active hallucination constrained by sensory data and shaped by evolutionary rules and personal history."],
+["The Six Personal Filters","<ol><li><b>Mood &amp; Emotion:</b> flowers interpreted as a funeral wreath vs. a wedding bouquet</li><li><b>Habit &amp; Familiarity:</b> the brain auto-corrects typos; we read 'anatomi' as 'anatomy'</li><li><b>Aesthetic:</b> innate attraction to beauty commands selective visual priority</li><li><b>Interest:</b> tech enthusiasts spot electronics; fashion enthusiasts spot clothing</li><li><b>Need:</b> a hungry person only sees restaurants</li><li><b>Mental Set:</b> expecting a call makes you answer a phone when the doorbell rings</li></ol>"],
+["Mental Sets","A Mental Set is the cognitive preparation for a specific stimulus and a specific response.<ul><li><b>Preparatory Set:</b> long-term conditioning and training (athlete preparing for the Olympics for years)</li><li><b>Start Set:</b> high-alert anticipation for a single trigger (runner waiting for the pistol shot)</li><li><b>Continuous Set:</b> locked-in focus to maintain an ongoing behavior until completion (running the race, ignoring the crowd)</li><li><b>Situational Set:</b> context-dependent behavioral rules (singer formal on stage vs. casual in the shower)</li></ul>"],
+["Typology of Reaction Time","<table><tr><th>Type</th><th>Rule</th><th>Example</th></tr><tr><td>Simple</td><td>1 known stimulus → 1 known response</td><td>Waiting for a traffic light to turn green to hit the gas</td></tr><tr><td>Choice</td><td>Multiple possible stimuli → multiple specific responses</td><td>Tennis: ball from the left needs a backhand; from the right a forehand. The brain must map the correct choice, increasing processing time</td></tr><tr><td>Associative</td><td>Nature of the stimulus is known, specific details are a surprise</td><td>Solving a random math equation on the spot</td></tr></table>"],
+["Framing Associative Reactions","The brain relies on pre-loaded algorithms to handle unknown variables rapidly. Example: the 'Multiply by 11' trick: 14 × 11 → 1 and 4, 1 + 4 = 5 → 154. Takeaway: by pre-setting the mental algorithm, the brain radically reduces processing time for complex, unexpected inputs."],
+["The Sensory Processing Race","Speed of light (300,000 km/s) dwarfs the speed of sound (343 m/s) physically, yet the human brain processes sound faster than sight.<br>Visual reaction time <b>0.18 s</b>; Auditory reaction time <b>0.14 s</b>. This is why an athlete responds faster to a starting pistol than to a flashing green light. The auditory neural pathways execute the mental preparation faster."]],
+j:"😂 جرس الباب رن وإنت مستني مكالمة… مسكت الموبايل وقلت 'ألو'. ده Mental Set يا باشا مش جنان."},
+{n:"Gestalt",c:"#805ad5",mm:["Gestalt",[["Figure-Ground",["Reversal","Cocktail party"]],["Part I",["Proximity","Similarity","Closure","Continuation"]],["Part II",["Common Region","Connectedness","Common Fate","Synchrony"]]]],
+en:"The brain separates Figure from Ground first, then groups elements by Gestalt laws.",ar:"في الحفلة الزحمة بتسمع صاحبك بس وبتتجاهل الدوشة. صاحبك هو الـ Figure والدوشة هي الـ Ground.",
+st:["Separate Figure from Ground (contours, size, orientation, symmetry)","Group elements using Gestalt laws","Perceive an organised whole"],
+cd:[["Figure vs. Ground","The brain's first task is separating a primary object (Figure) from its surroundings (Ground) using contours, size, orientation, and symmetry.<br><b>Reversal:</b> in Rubin's Vase, the white space can be a vase (figure) or two faces (figure) depending on focus.<br><b>Auditory Application: The Cocktail Party Phenomenon.</b> We can isolate a single friend's voice (figure) while suppressing a noisy room of chatter (ground). Shadowing tests prove this filtering ability."],
+["Figure-Ground Organization","The brain cannot process everything equally. It automatically elevates one element to Figure (focus) and relegates the rest to Ground (background noise). The brain can swap these assignments instantly, but it can never see both simultaneously."],
+["Gestalt Drive for Order (Part I)","<ul><li><b>Proximity:</b> objects close to each other are grouped as one figure</li><li><b>Similarity:</b> items grouped by shared physical traits, like color or shape</li><li><b>Closure:</b> the brain fills in missing gaps to perceive incompletely closed figures as whole</li><li><b>Good Continuation:</b> we perceive continuous, flowing paths rather than disconnected or jagged angles</li></ul>"],
+["Gestalt Drive for Order (Part II)","<ul><li><b>Common Region:</b> elements within the same clearly defined boundary are grouped together</li><li><b>Connectedness:</b> elements connected by visual physical links are perceived as a single unit</li><li><b>Common Fate:</b> things moving together at the same speed/direction are perceived as one object (flock of birds)</li><li><b>Synchrony:</b> events that occur simultaneously are perceived as causally linked</li></ul>"]],
+j:"😂 الـ Figure-Ground: كل ما تفتح الموبايل تذاكر، الـ Ground هو الإشعارات… والـ Figure بقى ريلز."},
+{n:"Depth & Motion",c:"#38a169",mm:["Depth & Motion",[["Binocular",["Convergence","Retinal Disparity","Stereopsis"]],["Monocular",["Linear persp.","Texture","Aerial","Height","Occlusion","Shadow"]],["Motion",["Autokinesis","Phi"]],["Constancy",["Size","Shape","Location","Hue"]]]],
+en:"The retina gets a flat 2D image; the brain constructs the Z-axis using binocular and monocular cues.",ar:"عينك بتشوف صورة مسطحة، والمخ هو اللي بيحسب البعد. السكة الحديد بتتقابل في الآخر وانت عارف إنها مش بتتقابل.",
+st:["Flat 2D retinal projection","Brain combines binocular + monocular cues","3D depth is constructed"],
+cd:[["The Problem of Depth","The biological eye only receives a flat, two-dimensional projection of light on the retina. The brain must mathematically construct the Z-axis (depth) using a combination of binocular and monocular cues."],
+["Binocular Cues (Two Eyes)","<b>Convergence:</b> depth is calculated from the physical muscle strain required to turn the eyes inward for close objects.<br><b>Retinal Disparity:</b> because the eyes are spaced apart, each receives a slightly different 2D image. The brain overlays them to calculate 3D volume (Stereopsis)."],
+["Monocular Cues (The Artist's Tools)","<ol><li><b>Linear Perspective:</b> parallel lines appear to converge in the distance</li><li><b>Texture Gradient:</b> texture details and roughness diminish with distance (fading cobblestones)</li><li><b>Aerial Perspective:</b> distant objects appear blurrier and hazier due to atmospheric interference</li><li><b>Height in Field:</b> objects higher in our visual field are perceived as further away</li></ol><b>Motion Parallax:</b> when moving, closer objects zip past; distant objects barely move."],
+["Light, Shadow, and Occlusion","<b>Superimposition (Occlusion):</b> when one object physically blocks another, the brain automatically assigns depth, placing the blocked object further back.<br><b>Shadow &amp; Brightness:</b> the brain uses the angle of cast shadows and core highlights to assign volume and spatial orientation to flat shapes (form shadow, core shadow, cast shadow, highlight, reflected light)."],
+["Illusions of Motion","<b>Autokinesis:</b> a small, dim, fixed light in a totally dark room; the brain lacks spatial reference points and eventually perceives the stationary light as moving (often explaining UFO sightings).<br><b>The Phi Phenomenon:</b> described by Wertheimer. False perception of continuous motion produced by a rapid succession of stationary, still images. The biological foundation of all cinema."],
+["Perceptual Constancy","The retinal image is in constant chaos, yet reality feels stable.<table><tr><th>Size</th><th>Shape</th><th>Location</th><th>Brightness/Hue</th></tr><tr><td>Retinal images shrink as objects move away, but the brain scales them up</td><td>A door opening becomes a trapezoid on the retina, but we perceive a rectangle</td><td>Our head moves, but the world doesn't spin</td><td>Colors remain stable regardless of lighting</td></tr></table>"]],
+w:"⚠️ تنبيه: في الملف خانة 'Binocular Cues / Non-Pictorial (two eyes)' جنبها قايمة فيها Linear Perspective وAerial وTexture وOcclusion وMotion Parallax، وفي سلايد تاني نفس الأمثلة تحت Monocular. اتكتبت زي ما هي.",
+x:"Extra Information: motion parallax and occlusion are generally classed as monocular cues; Convergence and Retinal Disparity are the binocular ones."},
+{n:"Abnormal",c:"#e53e3e",mm:["Abnormal Perception",[["Camouflage",["Signal hidden","Stimulus masked"]],["Illusion",["Signal warped","Stimulus misread"]],["Hallucination",["Signal fabricated","No stimulus"]]]],
+en:"Camouflage hides the signal, illusion warps it, hallucination fabricates it.",ar:"الشبح في الضلمة: لو مفيش حاجة واتشوف حاجة = هلوسة. لو حبل واتشوفته تعبان = وهم.",
+st:["Camouflage: figure/ground boundary destroyed","Illusion: real stimulus misinterpreted","Hallucination: perception with no external stimulus"],
+cd:[["Glitches in the System","<table><tr><th></th><th>Camouflage</th><th>Illusion</th><th>Hallucination</th></tr><tr><td>Mechanism</td><td>Signal is hidden</td><td>Signal is warped</td><td>Signal is fabricated</td></tr><tr><td>Definition</td><td>Inability to differentiate Figure from Ground</td><td>False or distorted perception of a genuine physical object</td><td>Vivid perceptual experience entirely without an external trigger</td></tr><tr><td>Stimulus</td><td>Present, but masked</td><td>Present, but misinterpreted</td><td>Completely absent</td></tr></table>"],
+["Camouflage: Elimination of Contrast","Camouflage weaponizes the Gestalt laws against the observer by destroying the boundaries between Figure and Ground. Reptiles and insects survive by mimicking the exact visual frequency of their environment. Militaries disguise tanks with netting to break continuous lines. A hidden object 'embedded' amongst a cluttered environment reduces contrast to zero."],
+["Illusion: 5 Causes","<ol><li><b>Physical:</b> reflection moving opposite to you in a mirror</li><li><b>Habit:</b> filling in the blanks (knock-off brand read as 'Panasonic')</li><li><b>Expectation:</b> hearing the phone ring when the doorbell chimes</li><li><b>Unanalyzed Impressions:</b> failing to isolate variables, taking in the whole scene erroneously</li><li><b>Déjà Vu:</b> temporal lobe misfire where a novel scene is misfiled into long-term memory</li></ol>Physical causes also: mirrors making images appear behind the glass; a sweet taste making subsequent coffee taste bitter."],
+["Müller-Lyer &amp; Duck/Rabbit","<b>Müller-Lyer:</b> both lines are identical in length. The brain takes a general, unanalyzed mental impression of outward vs. inward arrows, miscalculating total mass. Perspective trap: both figures are the same size, but the background suggests the top one is further away so the brain scales it up. If you measure them you use Attention; if you just look, you experience Perception.<br><b>Duck/Rabbit:</b> top-down processing forces the brain to choose a hypothesis based on expectation; it cannot process both animals simultaneously.<br><b>Déjà vu:</b> a biological illusion of memory linked to the temporal lobe."],
+["Anatomy of Hallucinations","<b>Normal &amp; Physiological:</b> dreams &amp; hypnosis (hypnagogic/hypnopompic states); severe emotion (grief: hearing a deceased loved one's footsteps; runner hearing the starting gun early); sensory deprivation.<br><b>Pathological &amp; Clinical:</b> psychosis (line between neurosis and severe mental illness like schizophrenia); organic lesions (brain tumors stimulating visual/auditory cortex); epilepsy (temporal lobe seizures → false memories or sounds); hallucinogens (LSD altering serotonin)."],
+["Diagnostic Matrix","<table><tr><th></th><th>Illusion</th><th>Hallucination</th></tr><tr><td>Stimulus</td><td>PRESENT</td><td>ABSENT</td></tr><tr><td>Senses</td><td>Primarily visual/auditory</td><td>All 5 (visual, auditory, olfactory, gustatory, tactile)</td></tr><tr><td>Normal causes</td><td>Physical anomalies, habit, expectation</td><td>Dreams, grief (up to 6 months), extreme emotion, sensory deprivation</td></tr><tr><td>Pathological</td><td>None</td><td>Psychosis, brain tumors, temporal lobe epilepsy, LSD, hashish</td></tr></table>"]],
+w:"⚠️ تنبيه: الملف بيكتب 'Panasonc' في سلايد و'Bansonic' في سلايد تاني للمثال بتاع العلامة التجارية المقلدة. وكمان بيقول 5 أسباب للوهم في سلايد و4 في سلايد تاني (من غير Expectation). اتكتبوا زي ما هم.",
+j:"😂 الوهم: شفت حبل قلت تعبان. الهلوسة: مفيش حبل أصلاً وبرضه شفت تعبان. الاتنين بيخلوك تجري."}];
+var M=[["Perception differs from attention because perception…",["needs effort","is automatic, without concentration","only involves hearing","happens only in the thalamus","requires cortical damage"],1,"Perception is automatic; attention requires concentration."],
+["Visual Area 17 is described as the area that…",["understands meaning","'sees' the object","stores memory","produces action potentials","performs crude analysis"],1,"Areas 18 & 19 understand meaning."],
+["Which structure performs rapid, crude analysis?",["Cerebral cortex","Retina","Thalamus","Area 19","Receptor"],2,"Sub-cortical analysis = Thalamus."],
+["Focus of a newborn is fixed at…",["10 cm","20 cm","50 cm","1 m","infinity"],1,"Acuity impaired, focus fixed at 20cm."],
+["Depth perception emerges at about…",["Birth","2-4 months","8 months","12 months","2 years"],1,"2-4 months (learnt depth)."],
+["Who performed the Visual Cliff experiment?",["Gregory & Wertheimer","Gibson & Walk","Rubin & Müller","Pavlov & Skinner","Gestalt group"],1,"Gibson & Walk, 1960."],
+["6/6 visual acuity and colour vision are achieved at…",["Birth","2 months","4-6 months","1 year","3 years"],2,"4-6 months."],
+["Gregory's theory is…",["Bottom-up","Top-down, hypothesis-driven","Data-driven","Emergent","Innate only"],1,"Gregory's Constructivist theory is top-down."],
+["Expecting a call and answering the phone when the doorbell rings reflects…",["Aesthetic filter","Need","Mental set","Interest","Closure"],2,"Mental set."],
+["A runner waiting for the pistol shot has which set?",["Preparatory","Start","Continuous","Situational","Associative"],1,"Start Set."],
+["Solving a random math equation on the spot is…",["Simple reaction","Choice reaction","Associative reaction","Start set","Closure"],2,"Nature known, details a surprise."],
+["Auditory reaction time in the notes is…",["0.18 s","0.14 s","0.28 s","1.4 s","0.04 s"],1,"Visual is 0.18 s."],
+["Cocktail Party Phenomenon illustrates…",["Closure","Figure-ground in hearing","Phi","Autokinesis","Constancy"],1,"Friend's voice = figure; chatter = ground."],
+["Grouping by closeness is…",["Similarity","Proximity","Closure","Common fate","Synchrony"],1,"Proximity."],
+["A flock of birds is explained by…",["Common Fate","Connectedness","Closure","Common Region","Good continuation"],0,"Moving together at same speed/direction."],
+["Events happening simultaneously seem causally linked: ",["Synchrony","Proximity","Similarity","Closure","Convergence"],0,"Synchrony."],
+["Convergence depends on…",["Image difference","Muscle strain turning eyes inward","Haze","Texture","Shadow"],1,"Binocular cue."],
+["Overlaying two slightly different images gives…",["Stereopsis","Autokinesis","Phi","Closure","Constancy"],0,"Retinal disparity → stereopsis."],
+["Distant mountains look hazy: ",["Aerial perspective","Texture gradient","Occlusion","Height in field","Convergence"],0,"Atmospheric interference."],
+["Autokinesis occurs with…",["Moving film","Dim fixed light in dark room","Two eyes","Hallucinogens","Mirror"],1,"Often explains UFO sightings."],
+["Phi phenomenon was described by…",["Gibson","Gregory","Wertheimer","Rubin","Müller"],2,"Foundation of cinema."],
+["A door seen as a rectangle though trapezoid on retina shows…",["Size constancy","Shape constancy","Location constancy","Hue constancy","Closure"],1,"Shape constancy."],
+["Camouflage mechanism is…",["Signal hidden","Signal warped","Signal fabricated","No signal","Signal doubled"],0,"Illusion warps; hallucination fabricates."],
+["Müller-Lyer lines are…",["Different lengths","Identical in length","Moving","Hallucinated","Colour-based"],1,"Identical; unanalyzed general impression."],
+["Which has NO external stimulus?",["Illusion","Camouflage","Hallucination","Constancy","Closure"],2,"Hallucination."],
+["Grief hallucination in the notes can last up to…",["1 week","1 month","6 months","5 years","never"],2,"Up to 6 months."],
+["Hallucinations can involve…",["Visual only","Auditory only","All 5 senses","Taste only","None"],2,"Visual, auditory, olfactory, gustatory, tactile."],
+["Déjà vu is linked to the…",["Occipital lobe","Temporal lobe","Cerebellum","Thalamus only","Spinal cord"],1,"Temporal lobe."]];
+var W=[["Differentiate perception from attention.","Perception: automatic meaning without concentration. Attention: same with active concentration/effort."],["List the pipeline of a signal.","Receptor potential → action potential → pathway transmission → thalamus (crude) → cortex (Area 17 sees; 18 & 19 understand)."],["List the ten dimensions.","Visuals, auditory, space, time, ideas, conclusions, concepts, body image, mood, somatic functions."],["Describe the Visual Cliff experiment.","Gibson & Walk 1960: glass over shallow and deep checkered drops; infants refuse the deep side."],["Compare bottom-up and top-down theories.","Bottom-up (Gestalt) is data-driven; top-down (Gregory) is hypothesis-driven using past information."],["Name the six personal filters.","Mood & emotion, habit & familiarity, aesthetic, interest, need, mental set."],["Name the four mental sets.","Preparatory, start, continuous, situational."],["Types of reaction time?","Simple, choice, associative."],["State the Gestalt laws.","Proximity, similarity, closure, good continuation, common region, connectedness, common fate, synchrony."],["Binocular vs monocular cues?","Binocular: convergence, retinal disparity/stereopsis. Monocular: linear perspective, texture gradient, aerial perspective, height in field (+ occlusion, shadow, motion parallax)."],["Define perceptual constancy.","Stable perception of size, shape, location, brightness/hue despite changing retinal images."],["Compare illusion and hallucination.","Illusion: stimulus present but misinterpreted. Hallucination: no external stimulus, all 5 senses, normal or pathological causes."]];
+var F=[["Perception","Automatic meaning from raw sensation"],["Attention","Perception + concentration/effort"],["Thalamus","Rapid crude analysis"],["Area 17","'Sees' the object"],["Areas 18 & 19","'Understand' meaning"],["Visual Cliff","Gibson & Walk 1960"],["Top-down","Gregory – hypothesis-driven"],["Start set","Runner waiting for pistol"],["Associative reaction","Known nature, surprise details"],["Closure","Brain fills gaps"],["Retinal disparity","Two slightly different images → stereopsis"],["Autokinesis","Fixed dim light seems to move"],["Phi phenomenon","Motion from still images (Wertheimer)"],["Camouflage","Signal hidden"],["Hallucination","No external stimulus"]];
+var $=function(i){return document.getElementById(i)},app=$("app"),nav=$("nav"),cur=0,P=[],sc=0,an=0;
+function mm(t,br){var w=Math.max(br.length*130,300),h=110+Math.max.apply(null,br.map(function(b){return b[1].length}))*18,s='<svg width="'+w+'" height="'+h+'"><rect x="'+(w/2-70)+'" y="6" width="140" height="28" rx="8" fill="var(--c)"/><text x="'+w/2+'" y="25" text-anchor="middle" style="fill:#fff;font-weight:700">'+t+'</text>';
+br.forEach(function(b,i){var x=65+i*130;s+='<path d="M'+w/2+' 34V50H'+x+'V62" stroke="var(--c)" fill="none"/><rect x="'+(x-58)+'" y="62" width="116" height="24" rx="6" fill="none" stroke="var(--c)"/><text x="'+x+'" y="78" text-anchor="middle" style="font-weight:700">'+b[0]+'</text>';b[1].forEach(function(l,j){s+='<text x="'+x+'" y="'+(106+j*18)+'" text-anchor="middle">• '+l+'</text>'})});return s+'</svg>'}
+function sec(h,c){var d=document.createElement("div");d.className="sec";d.style.setProperty("--c",c);d.innerHTML=h;app.appendChild(d);P.push(d);return d}
+var h='<h2>Overview</h2><div class="sx">'+mm("Constructing Reality",S.map(function(s){return[s.n,s.mm[1].slice(0,1).map(function(x){return x[0]})]}))+'</div><div class="card"><h4>Agenda</h4>Definition · Basics · What do we perceive · The development of perception · How does it work · Factors and Phenomena related · Abnormal perception</div>';
+sec(h,"#2b6cb0");
+S.forEach(function(s,i){var h='<h2>'+(i+1)+'. '+s.n+'</h2><div class="sx">'+mm(s.mm[0],s.mm[1])+'</div><div class="card"><h4>Simple English</h4>'+s.en+'</div><div class="ar">'+s.ar+'</div><div class="card"><h4>Mechanism / Sequence</h4><div class="steps">'+s.st.map(function(x,k){return(k?'<div class="ar2">▼</div>':'')+'<div class="st">'+x+'</div>'}).join("")+'</div></div>';
+s.cd.forEach(function(c){h+='<div class="card"><h4>'+c[0]+'</h4><div class="sx">'+c[1]+'</div></div>'});
+if(s.w)h+='<div class="box wr">'+s.w+'</div>';if(s.x)h+='<div class="box ex">'+s.x+'</div>';if(s.j)h+='<div class="box jk">'+s.j+'</div>';sec(h,s.c)});
+sec('<h2>High-Yield Summary</h2><div class="card"><ul><li>Perception = automatic; Attention = effortful</li><li>Pipeline: receptor → action potential → pathway → thalamus → cortex (17 sees; 18 & 19 understand)</li><li>Visual Cliff: Gibson & Walk 1960</li><li>Bottom-up (Gestalt) vs Top-down (Gregory)</li><li>6 filters · 4 mental sets · 3 reaction types</li><li>Auditory RT 0.14 s &lt; Visual RT 0.18 s</li><li>Gestalt: proximity, similarity, closure, continuation, common region, connectedness, common fate, synchrony</li><li>Camouflage hides · Illusion warps · Hallucination fabricates</li></ul></div>',"#d69e2e");
+var q='<h2>MCQs ('+M.length+')</h2><div id="sc">Answered <b id="an">0</b> / '+M.length+' · Score <b id="ss">0</b> <button class="btn" id="sr">Show result</button> <button class="btn" id="rs">Reset</button><div id="rr"></div></div><div id="ql">';
+M.forEach(function(m,i){q+='<div class="q" data-i="'+i+'"><b>'+(i+1)+'. '+m[0]+'</b>'+m[1].map(function(o,k){return'<button class="o" data-k="'+k+'">'+"ABCDE".charAt(k)+'. '+o+'</button>'}).join("")+'<div class="e box ex"><b>Correct: '+"ABCDE".charAt(m[2])+'</b> — '+m[3]+'</div></div>'});
+sec(q+'</div>',"#2b6cb0");
+sec('<h2>Written Questions</h2>'+W.map(function(w,i){return'<div class="card"><b>'+(i+1)+'. '+w[0]+'</b><br><button class="btn" onclick="this.nextSibling.style.display=\'block\'">Show model answer</button><div class="box ex" style="display:none">'+w[1]+'</div></div>'}).join(""),"#dd6b20");
+sec('<h2>Flashcards &amp; Checklist</h2>'+F.map(function(f){return'<div class="fc" onclick="this.classList.toggle(\'f\')"><div><b>'+f[0]+'</b></div><div>'+f[1]+'</div></div>'}).join("")+'<div class="card"><h4>Final checklist</h4>'+["Pipeline","Gestalt laws","Depth cues","Illusion vs hallucination"].map(function(x){return'<label><input type="checkbox"> '+x+'</label><br>'}).join("")+'</div>',"#805ad5");
+var names=["Overview"].concat(S.map(function(s){return s.n}),["Summary","MCQ","Written","Cards"]);
+names.forEach(function(n,i){var b=document.createElement("button");b.textContent=n;b.onclick=function(){show(i)};nav.appendChild(b)});
+function show(i){if(i<0||i>=P.length)return;cur=i;P.forEach(function(p,k){p.className="sec"+(k==i?" on":"")});[].forEach.call(nav.children,function(b,k){b.className=k==i?"on":""});document.body.style.setProperty("--c",P[i].style.getPropertyValue("--c"));$("pb").style.width=((i+1)/P.length*100)+"%";window.scrollTo(0,0);nav.children[i].scrollIntoView&&0}
+show(0);document.documentElement.className+=" js";
+$("pv").onclick=function(){show(cur-1)};$("nx").onclick=function(){show(cur+1)};$("go").onclick=function(){show(1)};
+document.onkeydown=function(e){if(e.target.tagName=="INPUT")return;if(e.keyCode==39)show(cur+1);if(e.keyCode==37)show(cur-1)};
+$("ql").onclick=function(e){var b=e.target;if(b.className!="o")return;var qd=b.parentNode;if(qd.className.indexOf("d")>-1)return;var m=M[qd.getAttribute("data-i")],k=+b.getAttribute("data-k");qd.className+=" d";qd.querySelectorAll(".o")[m[2]].className="o ok";if(k!=m[2])b.className="o no";else sc++;an++;$("an").textContent=an;$("ss").textContent=sc};
+$("sr").onclick=function(){var p=Math.round(sc/M.length*100);$("rr").textContent="Score "+sc+"/"+M.length+" ("+p+"%) — "+(p>=80?"Excellent! 🔥":p>=50?"Good, keep revising 💪":"Review the sections again 📚")};
+$("rs").onclick=function(){sc=0;an=0;$("an").textContent=0;$("ss").textContent=0;$("rr").textContent="";[].forEach.call(document.querySelectorAll(".q"),function(x){x.className="q"});[].forEach.call(document.querySelectorAll(".o"),function(x){x.className="o"})};
+$("s").oninput=function(){var v=this.value.toLowerCase();P.forEach(function(p,k){p.className="sec"+(v?" on":k==cur?" on":"")});[].forEach.call(document.querySelectorAll(".card,.q,.box"),function(c){c.className=c.className.replace(" hide","");if(v&&c.textContent.toLowerCase().indexOf(v)<0)c.className+=" hide"})};
+$("th").onclick=function(){var d=document.documentElement.className.indexOf("dark")>-1;document.documentElement.className=(d?"":"dark ")+"js";try{localStorage.setItem("th",d?"l":"d")}catch(e){}};
+try{if(localStorage.getItem("th")=="d")document.documentElement.className="dark js"}catch(e){}
+})();
+</script><script src="../askai.js?v=20261212e1" defer></script>
+</body></html>

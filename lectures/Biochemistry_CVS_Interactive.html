@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All biochemistry with explanation and Questions · Easy Medicine</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--card2:#f1f4fa;--tx:#1b2236;--mut:#55607a;--bd:#dde2ee;--ok:#2b8a3e;--okbg:#d3f9d8;--no:#c92a2a;--nobg:#ffe3e3;--sh:0 2px 10px rgba(20,30,60,.08);--c:#364fc7}
+[data-theme=dark]{--bg:#0f1420;--card:#192031;--card2:#222b40;--tx:#e8ecf6;--mut:#a3adc6;--bd:#2d3750;--ok:#69db7c;--okbg:#14391f;--no:#ff8787;--nobg:#4a1a1a;--sh:none}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+#pg{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#f59f00,#e03131,#9c36b5,#1971c2);z-index:60;transition:width .35s}
+.stick{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--bd);box-shadow:var(--sh)}
+.tools{display:flex;gap:6px;padding:6px 8px;align-items:center}
+.tools input{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:15px}
+.btn,.tools button{border:1px solid var(--bd);background:var(--card2);color:var(--tx);border-radius:10px;padding:7px 11px;font-size:15px;cursor:pointer}
+.tabs{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tab{flex:0 0 auto;white-space:nowrap;border:0;background:none;color:var(--mut);padding:9px 13px;font-size:14px;font-weight:600;border-bottom:3px solid transparent;cursor:pointer}
+.tab.active{color:var(--tx);border-bottom-color:var(--c)}
+main{max-width:1100px;margin:0 auto;padding:12px 12px 90px}
+.panel{animation:fi .35s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.js .panel{display:none}
+.js .panel.active{display:block}
+.js.searching .panel{display:block}
+.js.searching .panel.nomatch{display:none}
+.hid{display:none!important}
+.hero{background:linear-gradient(135deg,#364fc7,#9c36b5 55%,#e8590c);color:#fff;border-radius:18px;padding:26px 20px;text-align:center;margin-bottom:14px}
+.hero h1{margin:0 0 6px;font-size:clamp(22px,5vw,36px);line-height:1.25}
+.hero p{margin:4px 0 12px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.chip{background:rgba(255,255,255,.2);border-radius:20px;padding:3px 11px;font-size:13px}
+.badge{display:inline-block;background:#ffd43b;color:#3b2f00;font-weight:800;font-size:clamp(17px,4.5vw,24px);border-radius:14px;padding:8px 20px;margin:8px 0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.go{display:block;margin:12px auto 0;background:#fff;color:#364fc7;border:0;border-radius:12px;padding:10px 24px;font-size:17px;font-weight:700;cursor:pointer}
+.sh{background:var(--c);color:#fff;border-radius:14px;padding:13px 16px;margin:4px 0 14px}
+.sh h2{margin:0;font-size:clamp(19px,4.5vw,26px)}
+h3{margin:18px 0 8px;color:var(--c);font-size:18px}
+.sc{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.mmbox{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;box-shadow:var(--sh)}
+.mmbox svg{display:block}
+.ln{stroke:var(--c);stroke-width:2;fill:none}
+.rt{fill:var(--c)}
+.rtx,.bt{fill:#fff;font-weight:700;font-size:13px}
+.br{fill:var(--c);opacity:.92}
+.it{fill:var(--card2);stroke:var(--c);stroke-width:1.5}
+.tx{fill:var(--tx);font-size:12px}
+.box{border-radius:12px;padding:11px 14px;margin:12px 0;border-left:5px solid var(--c);background:var(--card);box-shadow:var(--sh)}
+.box>b:first-child{display:block;margin-bottom:3px}
+.box p{margin:4px 0}
+.en{background:rgba(25,113,194,.1);border-color:#1971c2}
+.eg{background:rgba(47,158,68,.12);border-color:#2f9e44;border-left:0;border-right:5px solid #2f9e44;text-align:right;line-height:1.9}
+.imp{background:rgba(245,159,0,.14);border-color:#f59f00}
+.cc{background:rgba(224,49,49,.1);border-color:#e03131}
+.ex{background:rgba(156,54,181,.12);border-color:#9c36b5}
+.warn{background:rgba(255,107,107,.15);border-color:#fa5252}
+.ez{background:rgba(25,113,194,.1);border-left:0;border-right:5px solid #1971c2;text-align:right;line-height:1.9}
+.mn{background:rgba(232,89,12,.12);border-left:0;border-right:5px solid #e8590c;text-align:right;line-height:1.9}
+.joke{background:rgba(232,89,12,.12);border-color:#e8590c;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.grid>*{min-width:0}
+.card{background:var(--card);border:1px solid var(--bd);border-top:4px solid var(--c);border-radius:12px;padding:10px 14px;box-shadow:var(--sh);break-inside:avoid;page-break-inside:avoid}
+.card h4{margin:0 0 6px;color:var(--c);font-size:15.5px;line-height:1.4}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:3px 0}
+.fl{font-weight:700;color:var(--c);margin:10px 0 4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow span{background:var(--card2);border:1px solid var(--c);border-radius:8px;padding:3px 9px;font-size:14px}
+.flow i{color:var(--c);font-style:normal;font-weight:800}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th{background:var(--c);color:#fff;text-align:left;padding:7px 9px}
+td{padding:7px 9px;border-bottom:1px solid var(--bd)}
+tr:nth-child(even) td{background:var(--card2)}
+.scorebar{position:sticky;top:92px;z-index:30;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:var(--sh);margin-bottom:10px}
+.scorebar b{flex:1;min-width:150px}
+.res{display:none;background:var(--okbg);border:1px solid var(--ok);border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:700}
+.qs{margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:var(--c);color:#fff;font-weight:700}
+.q{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--c);border-radius:12px;padding:10px 12px;margin:10px 0;box-shadow:var(--sh)}
+.qn{font-size:12.5px;color:var(--mut)}
+.qt{margin:3px 0 8px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 11px;border:1px solid var(--bd);border-radius:10px;background:var(--card2);color:var(--tx);font-size:15px;cursor:pointer;transition:background .2s}
+.opt b{display:inline-block;width:22px;color:var(--c)}
+.q.done .opt{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no)}
+.exp{display:none;margin-top:8px;padding:8px 11px;border-radius:10px;background:rgba(25,113,194,.1);font-size:14.5px}
+.q.done .exp{display:block}
+.model{display:none;margin-top:8px;padding:8px 11px;border-radius:10px;background:rgba(47,158,68,.12)}
+.model.on{display:block}
+.fcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.fc{min-height:120px;border:2px solid var(--c);border-radius:14px;background:var(--card);color:var(--tx);padding:12px;font-size:15px;cursor:pointer;text-align:center;box-shadow:var(--sh);transition:transform .2s}
+.fc:active{transform:scale(.97)}
+.fc .bk{display:none;color:var(--ok);font-weight:600}
+.fc.on .fr{display:none}
+.fc.on .bk{display:block}
+.ck{display:block;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:6px 0}
+.ck input{margin-right:8px;transform:scale(1.2)}
+.fab{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));z-index:45;width:46px;height:46px;border-radius:50%;border:0;background:var(--c);color:#fff;font-size:20px;box-shadow:0 3px 12px rgba(0,0,0,.3);cursor:pointer}
+#nx{right:14px}
+#pv{right:68px}
+.mark{position:fixed;left:8px;bottom:8px;z-index:40;background:#ffd43b;color:#3b2f00;font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;opacity:.9}
+footer{text-align:center;padding:18px 10px 70px;color:var(--mut);font-size:14px}
+footer b{background:#ffd43b;color:#3b2f00;border-radius:8px;padding:2px 10px}
+@media print{
+ .stick,.fab,#pg,.scorebar,.btn,.go,.res{display:none!important}
+ .js .panel,.panel{display:block!important;animation:none}
+ .hid{display:block!important}
+ body{background:#fff;color:#000}
+ .exp,.model{display:block!important}
+ .fc .bk{display:block}
+ .opt[data-ok="1"]{background:#d3f9d8!important}
+ .sc{overflow:visible}
+ .mmbox svg{max-width:100%;height:auto}
+ .mark{display:block}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ---- stronger colors ---- */
+.card{background:rgba(128,128,128,.06);background:color-mix(in srgb,var(--c) 9%,var(--card));border:2px solid var(--c);border-top-width:6px;overflow:hidden}
+.card h4{background:var(--c);color:#fff;margin:-10px -14px 8px;padding:8px 14px;font-size:15px}
+.card li::marker{color:var(--c);font-weight:700}
+.card li b,.card b{color:var(--c)}
+.box{border-left-width:8px;border-top:1px solid var(--bd)}
+.box>b:first-child{font-size:15.5px}
+.en{background:rgba(25,113,194,.2);border-color:#1971c2}
+.eg{background:rgba(47,158,68,.22);border-right-width:8px}
+.ez{background:rgba(25,113,194,.2);border-right-width:8px}
+.mn{background:rgba(245,159,0,.26);border-right:8px solid #f59f00;border-color:#f59f00}
+.imp{background:rgba(245,159,0,.28);border-color:#f59f00}
+.cc{background:rgba(224,49,49,.2);border-color:#e03131}
+.ex{background:rgba(156,54,181,.22);border-color:#9c36b5}
+.joke{background:rgba(232,89,12,.24);border-color:#e8590c}
+.en>b:first-child{color:#1971c2}.eg>b:first-child{color:#2b8a3e}.ez>b:first-child{color:#1971c2}
+.mn>b:first-child{color:#e67700}.imp>b:first-child{color:#e67700}.cc>b:first-child{color:#e03131}.ex>b:first-child{color:#9c36b5}.joke{color:inherit}
+[data-theme=dark] .en>b:first-child,[data-theme=dark] .ez>b:first-child{color:#74c0fc}
+[data-theme=dark] .eg>b:first-child{color:#8ce99a}
+[data-theme=dark] .mn>b:first-child,[data-theme=dark] .imp>b:first-child{color:#ffd43b}
+[data-theme=dark] .cc>b:first-child{color:#ff8787}
+[data-theme=dark] .ex>b:first-child{color:#da77f2}
+th{background:var(--c)}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--c) 14%,var(--card))}
+tr:nth-child(odd) td{background:color-mix(in srgb,var(--c) 4%,var(--card))}
+.flow span{background:color-mix(in srgb,var(--c) 14%,var(--card));border-width:2px}
+.q{background:color-mix(in srgb,var(--c) 7%,var(--card));border:2px solid var(--c);border-left-width:8px}
+.qn{color:var(--c);font-weight:700}
+.opt{background:color-mix(in srgb,var(--c) 10%,var(--card));border-width:2px}
+.opt:hover{background:color-mix(in srgb,var(--c) 24%,var(--card))}
+.q.done .opt{background:var(--card2)}
+.q.done .opt.ok{background:var(--okbg);border-color:var(--ok)}
+.q.done .opt.no{background:var(--nobg);border-color:var(--no)}
+.exp{background:rgba(25,113,194,.18)}
+.fc{background:color-mix(in srgb,var(--c) 14%,var(--card));border-width:3px;font-weight:600}
+.fc.on{background:color-mix(in srgb,var(--c) 30%,var(--card))}
+.ck{border:2px solid var(--c)}
+.mmbox{border:2px solid var(--c)}
+.scorebar{border:2px solid var(--c)}
+@media print{.card h4{background:var(--c)!important;color:#fff!important}}
+
+/* ---- colored tabs ---- */
+.tabs{gap:6px;padding:6px 8px 8px}
+.tab{background:rgba(128,128,128,.15);background:color-mix(in srgb,var(--c) 18%,var(--card));color:var(--tx);border:2px solid var(--c);border-radius:12px;padding:7px 13px;font-weight:700;transition:background .2s,transform .2s}
+.tab:hover{background:color-mix(in srgb,var(--c) 34%,var(--card))}
+.tab.active{background:var(--c);color:#fff;border-color:var(--c);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.stick{border-bottom:3px solid var(--bd)}
+.tools button{background:linear-gradient(135deg,#364fc7,#9c36b5);color:#fff;border:0}
+.tools input{border:2px solid #364fc7}
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .opt{padding:13px 15px;font-size:1.02rem;margin:8px 0}
+  .ex{font-size:1rem;line-height:1.65;padding:12px 14px}
+}
+</style>
+<style id="tabfix">
+/* tabfix: full-width tablet layout, section tabs scroll in one row */
+@media (min-width:560px){
+  body{max-width:none!important;margin-left:0!important;margin-right:0!important;box-shadow:none!important}
+  #prog{max-width:none!important;left:0!important;right:0!important}
+  #prev{left:12px!important}
+  #next{right:12px!important}
+  .tabs,#tabs{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;row-gap:0!important}
+  .tab,#tabs>*{flex:0 0 auto!important}
+}
+</style>
+<style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Easy Medicine">
+<meta property="og:title" content="All biochemistry with explanation and Questions">
+<meta property="og:description" content="Lipids, lipoproteins and atherosclerosis for the CVS module">
+<meta property="og:url" content="https://mostafaelshazly052.github.io/easy-medicine/lectures/Biochemistry_CVS_Interactive.html">
+<meta property="og:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Easy Medicine - interactive medical study files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="All biochemistry with explanation and Questions">
+<meta name="twitter:description" content="Lipids, lipoproteins and atherosclerosis for the CVS module">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+</head>
+<body>
+<div id="pg"></div>
+<div class="stick">
+ <div class="tools"><input id="srch" type="search" placeholder="🔍 Search all sections..."><button id="th" title="Light / Dark">🌓</button><button id="pr" title="Print">🖨️</button></div>
+ <nav class="tabs" id="tabs">
+  <button class="tab" style="--c:#364fc7">Overview</button>
+  <button class="tab" style="--c:#e8590c">1 · TAG</button>
+  <button class="tab" style="--c:#1971c2">2 · Cholesterol</button>
+  <button class="tab" style="--c:#2f9e44">3 · Bile acids</button>
+  <button class="tab" style="--c:#9c36b5">4 · Lipoproteins</button>
+  <button class="tab" style="--c:#e03131">5 · Athero &amp; MI</button>
+  <button class="tab" style="--c:#c2255c">6 · Biomarkers</button>
+  <button class="tab" style="--c:#0c8599">7 · Quick recall</button>
+  <button class="tab" style="--c:#f59f00">High-Yield</button>
+  <button class="tab" style="--c:#1098ad">MCQs</button>
+  <button class="tab" style="--c:#7048e8">Written</button>
+  <button class="tab" style="--c:#d6336c">Flashcards</button>
+ </nav>
+</div>
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="panel" id="p0" style="--c:#364fc7">
+ <div class="hero">
+  <h1>Lipid, Cholesterol &amp; Lipoprotein Metabolism</h1>
+  <p>Atherosclerosis and myocardial infarction · CVS module · high-yield</p>
+  <div class="chips"><span class="chip">TAG</span><span class="chip">Cholesterol</span><span class="chip">Bile acids</span><span class="chip">Lipoproteins</span><span class="chip">Atherosclerosis</span><span class="chip">MI markers</span></div>
+  <div class="badge">by Mostafa Elshazly</div>
+  <button class="go" id="start">Start learning ▶</button>
+ </div>
+ <h3>🧠 Overview Mind Map</h3>
+ <div class="mmbox"><div class="sc"><div class="mmh" data-mm="0"></div></div></div>
+ <div class="box sr"><b>What this file covers</b>
+  <ul>
+   <li><b>1 · TAG metabolism</b> — synthesis, lipolysis, glycerol, blood triglycerides</li>
+   <li><b>2 · Cholesterol</b> — structure, biosynthesis, regulation, statins</li>
+   <li><b>3 · Bile acids</b> — primary, secondary, conjugated; the rate-limiting step</li>
+   <li><b>4 · The five lipoproteins</b> — composition, apolipoproteins, the numbers to know</li>
+   <li><b>5 · Atherosclerosis and MI</b> — four stages, cardiac markers, complications</li>
+   <li><b>7 · Quick recall</b> — enzymes and switches</li>
+  </ul></div>
+ <div class="box imp sr"><b>Important note</b>Each section = Mind Map → Simple English → شرح بالمصري → Mechanism → الملاحظات الأصلية كاملة → تحشيشة. After that: High-Yield, MCQs, Written questions and Flashcards.</div>
+</section>
+
+<!-- ============ 1 TAG ============ -->
+<section class="panel" id="p1" style="--c:#e8590c">
+ <div class="sh"><h2>1 · TAG metabolism</h2></div>
+ <h3>🧠 Mind Map</h3>
+ <div class="mmbox"><div class="sc"><div class="mmh" data-mm="1"></div></div></div>
+ <div class="box en sr"><b>Simple English</b><p>Triacylglycerol (TAG) is glycerol joined to three fatty acids. It is stored in fat cells as the body's long-term fuel. After a meal, insulin builds TAG. In fasting, glucagon and adrenaline break it down through hormone-sensitive lipase, releasing fatty acids and one glycerol. The glycerol goes to the liver or kidney, becomes DHAP, and enters glycolysis or gluconeogenesis.</p></div>
+ <div class="box eg sr" dir="rtl"><b>🇪🇬 بالمصري</b><p>تخيّل الـ TAG ده زي "الحصّالة" اللي بتخزّن فيها الفلوس لوقت الشدة. بعد الأكل (insulin عالي) بتزوّد في الحصّالة، ولما تصوم (glucagon وadrenaline) بتكسر الحصّالة وتصرف منها. والـ glycerol اللي بيطلع ده زي "الفكّة" اللي الكبد والكلى بس معاهم المفتاح (glycerol kinase) يستخدموها. أما العضلة والدهون فمعندهمش المفتاح، فلازم ياخدوا الـ glycerol-3-P من الجلوكوز.</p></div>
+ <div class="box sr"><b>⛓ Mechanism step by step</b>
+  <div class="fl">Fasting</div><div class="flow"><span>Glucagon / Adrenaline / Noradrenaline</span><i>→</i><span>Adenyl cyclase</span><i>→</i><span>↑ cAMP</span><i>→</i><span>Protein kinase</span><i>→</i><span>Phosphorylate TAG lipase</span><i>→</i><span>Active</span><i>→</i><span>↑ Lipolysis</span></div>
+  <div class="fl">After a meal</div><div class="flow"><span>Insulin</span><i>→</i><span>Phosphodiesterase + lipase phosphatase</span><i>→</i><span>Dephosphorylate lipase</span><i>→</i><span>Inactive</span><i>→</i><span>↓ Lipolysis</span></div>
+  <div class="fl">TAG synthesis</div><div class="flow"><span>Glycerol-3-P</span><i>→</i><span>Lysophosphatidic acid</span><i>→</i><span>Phosphatidic acid</span><i>→</i><span>DAG</span><i>→</i><span>TAG</span></div>
+  <div class="fl">Glycerol to DHAP</div><div class="flow"><span>Glycerol (blood)</span><i>→</i><span>Liver / kidney</span><i>→</i><span>Glycerol kinase (ATP→ADP)</span><i>→</i><span>Glycerol-3-P</span><i>→</i><span>G3P dehydrogenase (NAD+→NADH)</span><i>→</i><span>DHAP</span><i>→</i><span>Glycolysis / Gluconeogenesis</span></div>
+ </div>
+ <h3>📝 الملاحظات الأصلية</h3>
+ <div class="grid">
+  <div class="card sr"><h4>1 · How is TAG built, and where is it stored?</h4><ul><li>1 glycerol esterified with 3 fatty acids</li><li>Fat = saturated fatty acids, animal, solid; oil = unsaturated, plant, liquid</li><li>Stored as TAG inside adipocytes: abdominal cavity and subcutaneous</li><li>Long-term energy store, thermal insulation, shock absorption</li></ul></div>
+  <div class="card sr"><h4>2 · Which tissues can make glycerol-3-phosphate from glycerol, and which cannot?</h4><ul><li>Liver, kidney, intestine, lactating breast: from glucose (glycolysis) OR from glycerol by glycerol kinase</li><li>Muscle and adipose tissue: from glucose only</li><li>Fatty acid activation first: fatty acid → acyl-CoA by acyl-CoA synthetase</li></ul></div>
+  <div class="card sr"><h4>3 · Give the pathway from glycerol-3-phosphate to TAG.</h4><ul><li>Glycerol-3-P → lysophosphatidic acid → phosphatidic acid → DAG → TAG (acyltransferases, then phosphatase)</li></ul></div>
+  <div class="card sr"><h4>4 · How do fasting and feeding change TAG synthesis?</h4><ul><li>Fasting → synthesis falls (glucagon, adrenaline)</li><li>After a meal → synthesis rises (insulin)</li></ul></div>
+  <div class="card sr"><h4>5 · Walk through the hormonal control of lipolysis in the fasting state.</h4><ul><li>Fasting — glucagon, adrenaline, noradrenaline → activate adenyl cyclase → ↑ cAMP → protein kinase → phosphorylate TAG lipase → active → ↑ lipolysis</li></ul></div>
+  <div class="card sr"><h4>6 · What does a meal do to lipolysis, and where does caffeine fit in?</h4><ul><li>After a meal — insulin → activates phosphodiesterase and lipase phosphatase → dephosphorylates lipase → inactive → ↓ lipolysis</li><li>Caffeine — inhibits phosphodiesterase → cAMP stays high → lipase stays active → ↑ lipolysis</li></ul></div>
+  <div class="card sr"><h4>7 · Which enzyme is the key regulatory enzyme of lipolysis, and when is it active?</h4><ul><li>Hormone-sensitive lipase: active phosphorylated, inactive dephosphorylated</li><li>The only hormone-sensitive lipase and the key regulatory enzyme of lipolysis</li><li>Three lipases act in sequence in the adipocyte cytosol: TAG lipase → DAG lipase → MAG lipase</li></ul></div>
+  <div class="card sr"><h4>8 · List the causes of increased lipolysis.</h4><ul><li>Starvation or prolonged fasting; diabetes mellitus; low-carbohydrate diet</li><li>Hypercatabolic states: fever, hyperthyroidism</li><li>All of them: high energy need, low insulin, high glucagon</li></ul></div>
+  <div class="card sr"><h4>9 · How does glycerol reach DHAP, and where does that happen?</h4><ul><li>One glycerol released per TAG, carried in blood to liver or kidney (where glycerol kinase exists)</li><li>Glycerol kinase: glycerol → glycerol-3-phosphate (ATP → ADP)</li><li>Glycerol-3-P dehydrogenase: → DHAP (NAD+ → NADH)</li></ul></div>
+  <div class="card sr"><h4>10 · Give the blood triglyceride ranges and what each one means.</h4><ul><li>Normal — &lt; 150</li><li>Borderline high — 150 – 199</li><li>High — 200 – 499</li><li>Very high — ≥ 500: prevent acute pancreatitis</li><li>Critical risk — &gt; 1000: high likelihood of pancreatitis</li></ul></div>
+  <div class="card sr"><h4>11 · Why is DHAP the link between lipids and carbohydrates, and what raises blood TAG?</h4><ul><li>DHAP enters glycolysis or gluconeogenesis</li><li>Causes of high TAG: obesity, inactivity, smoking, alcohol, carbohydrate &gt; 60% of energy, diabetes, renal failure, nephrotic syndrome, steroids, protease inhibitors, estrogen, genetics</li></ul></div>
+ </div>
+ <h3>📚 زيادات من المحاضرة والأسئلة المهمة</h3>
+<div class="grid">
+<div class="card sr"><h4>Fat vs oil: definition and sources</h4><ul><li>TAG is produced by esterification of glycerol (a trihydroxyl alcohol)</li><li>Fat: solid at room temperature, made of more saturated fatty acids (saturated triacylglycerols); meat, milk, butter and cheese (animal sources)</li><li>Oil: liquid at room temperature, made of more unsaturated fatty acids (unsaturated triacylglycerols); corn, cotton seed, safflower and sunflower (plant sources)</li><li>Both are colorless, odorless and tasteless</li></ul></div>
+<div class="card sr"><h4>Define lipogenesis and mention its steps.</h4><ul><li>Definition: synthesis of triacylglycerols from fatty acids (acyl-CoA) and glycerol (glycerol-3-phosphate)</li><li>1. Activation of fatty acids into fatty acyl-CoA</li><li>2. Synthesis of glycerol phosphate</li><li>3. Synthesis of triacylglycerol: reaction between acyl-CoA and glycerol phosphate</li></ul></div>
+<div class="card sr"><h4>Regulation of lipogenesis</h4><ul><li>After a meal, lipogenesis is stimulated: insulin is secreted and stimulates glycolysis; glycolysis supplies dihydroxyacetone phosphate (DHAP) that is converted into glycerol phosphate in adipose tissue</li><li>During fasting, lipogenesis is inhibited: anti-insulin hormones (e.g. glucagon) are secreted; they inhibit lipogenesis and stimulate lipolysis</li><li>Muscle and adipose (glycerokinase deficient): Glucose → DHAP → glycerol phosphate (through glycolysis)</li></ul></div>
+<div class="card sr"><h4>Lipolysis: definition, site and enzymes</h4><ul><li>Hydrolysis of triacylglycerols into glycerol and fatty acids</li><li>Site: cytosol of adipose tissue cells</li><li>Enzymes: hormone-sensitive triacylglycerol lipase, diacylglycerol lipase, monoacylglycerol lipase</li><li>TAG is hydrolyzed 3 times to form fatty acids ("third time is a charm")</li><li>Only triacylglycerol lipase is activated by epinephrine</li></ul></div>
+<div class="card sr"><h4>Storage and mobilization of TAG</h4><ul><li>Fatty acids are stored primarily as triacylglycerol in adipocytes; TAG is hydrolyzed to release fatty acids when needed</li><li>Adipocytes are found mostly in the abdominal cavity and subcutaneous tissue: store energy, insulation against heat loss, shock absorber for organs</li><li>Adipocytes are metabolically very active: TAG is constantly hydrolyzed and re-synthesized</li><li>Hormones: epinephrine and glucagon promote breakdown of fat (lipolysis); insulin inhibits lipolysis</li></ul></div>
+<div class="card sr"><h4>Glycerol metabolism in detail</h4><ul><li>One glycerol is formed for each TAG hydrolyzed; it enters the blood stream and goes to the liver or kidneys</li><li>Converted in 2 steps to dihydroxyacetone phosphate (DHAP)</li><li>Step 1: uses up one ATP; the primary hydroxyl group is phosphorylated</li><li>Step 2: reduces one NAD+ to NADH; oxidized to form a ketone</li><li>DHAP in glycolysis: pyruvate, then acetyl-CoA, and eventually CO2, releasing its energy</li><li>DHAP in gluconeogenesis: creates glucose from a non-carbohydrate source</li><li>So lipid metabolism and carbohydrate metabolism are connected</li></ul></div>
+<div class="card sr"><h4>Regulation of lipolysis (lecture wording)</h4><ul><li>The key enzyme controlling lipolysis is hormone-sensitive triacylglycerol lipase; it exists in 2 forms: active (phosphorylated) and inactive (dephosphorylated)</li><li>Fasting: epinephrine, norepinephrine, glucagon → adenylyl cyclase → cAMP → protein kinase → phosphorylation of the lipase → lipolysis</li><li>After a meal: insulin → phosphodiesterase and lipase phosphatase → dephosphorylation and inactivation → inhibition of lipolysis</li><li>Caffeine (in coffee) inhibits phosphodiesterase → stimulation of lipolysis</li></ul></div>
+<div class="card sr"><h4>High triglycerides: why it matters (mg/dL)</h4><ul><li>The body converts excess calories, sugar and alcohol into triglycerides, carried in the blood and stored in fat cells</li><li>Overweight, inactive people, smokers, heavy drinkers and those on a very high carbohydrate diet tend to have high triglycerides</li><li>150 mg/dL or higher puts you at risk for metabolic syndrome, linked to heart disease and diabetes</li><li>Elevated triglycerides are an independent risk factor for coronary heart disease (CHD); some triglyceride-rich lipoproteins (TGRLP) are atherogenic</li><li>≥ 500 mg/dL: attention turns first to prevention of acute pancreatitis, more likely when &gt; 1000 mg/dL</li></ul></div>
+</div>
+<div class="box imp sr"><b>Glycerol kinase: the most examined point</b>Muscle and adipose lack glycerol kinase, so they make glycerol-3-phosphate from glucose only.</div>
+  <div class="box ex sr"><b>Extra Information</b>Fatty acids released by lipolysis go to the blood bound to albumin, while the glycerol part can be used by the liver for gluconeogenesis through DHAP.</div>
+ <div class="box ez sr" dir="rtl"><b>💡 شرح مبسط: ليه العضلة والدهون مش بيستخدموا الـ glycerol؟</b><p>الـ glycerol اللي بيطلع من الـ TAG لازم يتحط عليه فوسفات عشان يبقى glycerol-3-P. اللي بيحط الفوسفات إنزيم اسمه glycerol kinase. الكبد والكلى والأمعاء والثدي المرضع معاهم الإنزيم، أما العضلة والدهون لأ، فبيعملوا الـ glycerol-3-P من الجلوكوز (glycolysis ← DHAP ← glycerol-3-P).</p></div>
+<div class="box ez sr" dir="rtl"><b>💡 شرح مبسط: الـ cAMP cascade</b><p>الصيام: glucagon وadrenaline "بيدوسوا زرار" على الخلية، فتعمل cAMP (رسول)، والرسول يشغّل protein kinase، اللي بيحط فوسفات على الـ lipase فتشتغل وتكسّر الدهون. بعد الأكل: insulin بيشيل الفوسفات (phosphatase) ويكسّر الـ cAMP (phosphodiesterase) فالـ lipase تنام.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: ساندوتش الـ TAG 🥪</b><p>الـ glycerol هو الشريحة، وكل خطوة بتحط طبقة (حمض دهني): G3P ← LPA (طبقة 1) ← PA (طبقة 2) ← شيل الفوسفات = DAG ← طبقة 3 = TAG. تلات طبقات = Tri-acyl-glycerol.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: P = Power ولا Pause؟</b><p>الـ lipase لما تتفسفر (Phosphorylated) تتشغّل "Power"، أما الـ HMG-CoA reductase فبالعكس: لما تتفسفر تنام "Pause" 😴. وInsulin = I = Inhibits lipolysis.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: أرقام الـ TG</b><p>150 ← 200 ← 500 ← 1000: تحت 150 عادي، 150-199 مش عادي، 200-499 عالي، ≥500 البنكرياس يتوتر، وفوق 1000 البنكرياس يصرخ.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: القهوة ☕</b><p>القهوة بتمنع الـ phosphodiesterase، فالـ cAMP يفضل عالي والـ lipase صاحية. (بس الكيك اللي جنبها مش هيتحرق 😅)</p></div>
+<div class="box joke sr">😂 العضلة والدهون من غير glycerol kinase زي واحد معاه الفلوس بس نسي كارت الفيزا في البيت!</div>
+ <div class="box joke sr">😂 الكافيين بيمنع الـ phosphodiesterase... بس للأسف مش هيحرق الكيك اللي جنب القهوة.</div>
+ <div class="box joke sr">😂 TG فوق 1000؟ البنكرياس بيبعتلك رسالة: "أرجوك كفاية بسبوسة".</div>
+</section>
+
+<!-- ============ 2 CHOLESTEROL ============ -->
+<section class="panel" id="p2" style="--c:#1971c2">
+ <div class="sh"><h2>2 · Cholesterol</h2></div>
+ <h3>🧠 Mind Map</h3>
+ <div class="mmbox"><div class="sc"><div class="mmh" data-mm="2"></div></div></div>
+ <div class="box en sr"><b>Simple English</b><p>Cholesterol is a 27-carbon steroid made from acetyl-CoA in every nucleated cell, mainly the liver. The rate-limiting enzyme is HMG-CoA reductase. When cell cholesterol is low, SREBP-2 turns on the reductase and LDL receptors. When it is high, SREBP stays trapped in the ER. Statins block HMG-CoA reductase, so the liver makes more LDL receptors and clears more LDL.</p></div>
+ <div class="box eg sr" dir="rtl"><b>🇪🇬 بالمصري</b><p>الخلية زي مصنع ليه "ترموستات". لما الكوليسترول يقل، الـ SCAP بيشيل الـ SREBP-2 للـ Golgi ويشغّل المصنع (↑ reductase و↑ LDL receptors). ولما الكوليسترول يكتر، بيمسك الـ SCAP والـ SREBP يفضل محبوس في الـ ER والمصنع يقفل. والستاتين زي واحد قفل خط الإنتاج، فالكبد يفتح "شبابيك" أكتر (LDL receptors) تسحب الـ LDL من الدم.</p></div>
+ <div class="box sr"><b>⛓ Mechanism step by step</b>
+  <div class="fl">Cholesterol synthesis</div><div class="flow"><span>Acetyl-CoA</span><i>→</i><span>Acetoacetyl-CoA</span><i>→</i><span>HMG-CoA (HMG-CoA synthase)</span><i>→</i><span>HMG-CoA reductase + 2 NADPH ⭐</span><i>→</i><span>Mevalonate</span><i>→</i><span>Farnesyl PP</span><i>→</i><span>Squalene</span><i>→</i><span>Lanosterol</span><i>→</i><span>Cholesterol (27C)</span></div>
+  <div class="fl">Low cell cholesterol</div><div class="flow"><span>SCAP escorts SREBP-2 to Golgi</span><i>→</i><span>Proteolytic cleavage</span><i>→</i><span>Nucleus</span><i>→</i><span>Sterol response element</span><i>→</i><span>↑ HMG-CoA reductase + ↑ LDL receptors</span></div>
+  <div class="fl">High cell cholesterol</div><div class="flow"><span>Cholesterol binds SCAP</span><i>→</i><span>SREBP trapped in ER</span><i>→</i><span>Transcription stops</span><i>→</i><span>↓ LDL receptors, ↑ ACAT</span></div>
+ </div>
+ <h3>📝 الملاحظات الأصلية</h3>
+ <div class="grid">
+  <div class="card sr"><h4>1 · Compare free cholesterol and cholesteryl ester.</h4><ul><li>Free cholesterol: amphipathic, polar OH at C3</li><li>In cell and organelle membranes: regulates fluidity</li><li>Sits on the polar surface of lipoproteins</li><li>Cholesteryl ester: completely nonpolar, esterified to a long-chain fatty acid</li><li>Storage form in tissues and the hydrophobic core of lipoproteins</li><li>Totally excluded from biological membranes</li></ul></div>
+  <div class="card sr"><h4>2 · Describe the cholesterol molecule in one line.</h4><ul><li>27 carbons · polar OH at C3 · one double bond C5=C6 · branched 8-carbon side chain at C17 · 4 fused rings (cyclopentanoperhydrophenanthrene)</li><li>Obligatory precursor of bile acids, steroid hormones and vitamin D3</li></ul></div>
+  <div class="card sr"><h4>3 · What is cholesterol for, and how much do we make and eat?</h4><ul><li>Membrane integrity: regulates fluidity, stability and permeability of the bilayer</li><li>Obligatory precursor of bile acids and salts, steroid hormones (cortisol, aldosterone, testosterone, estrogens) and vitamin D3</li><li>Synthesis ~700 mg/day in every nucleated cell (mainly liver), plus diet ~400 mg/day</li><li>Animal origin only: absent in plants</li></ul></div>
+  <div class="card sr"><h4>4 · Write the pathway of cholesterol synthesis and mark the rate-limiting step.</h4><ul><li>Acetyl-CoA → acetoacetyl-CoA</li><li>→ HMG-CoA synthase → HMG-CoA</li><li>→ HMG-CoA reductase + 2 NADPH: RATE-LIMITING STEP</li><li>→ Mevalonate → farnesyl PP → squalene</li><li>→ Lanosterol → cholesterol (27C)</li></ul></div>
+  <div class="card sr"><h4>5 · What are the two pools of HMG-CoA used for?</h4><ul><li>Cytosolic HMG-CoA: used exclusively for cholesterol synthesis</li><li>Mitochondrial HMG-CoA: used exclusively for ketone body formation</li></ul></div>
+  <div class="card sr"><h4>6 · What does cholesterol synthesis need, and where else does farnesyl pyrophosphate go?</h4><ul><li>Requirements: acetyl-CoA (carbon), NADPH (reducing power), ATP (energy)</li><li>Farnesyl pyrophosphate also branches to coenzyme Q, dolichol (N-linked glycosylation) and protein prenylation (Ras, p21)</li></ul></div>
+  <div class="card sr"><h4>7 · How do statins lower LDL, and why do they cause myopathy?</h4><ul><li>Reversible competitive inhibitors of HMG-CoA reductase (a smooth-ER glycoprotein)</li><li>Fall in intracellular cholesterol activates SREBP → ↑ hepatic LDL receptors → more LDL cleared from blood</li><li>Myopathy and rhabdomyolysis come from losing farnesyl pyrophosphate → coenzyme Q depletion → less ATP in the electron transport chain</li></ul></div>
+  <div class="card sr"><h4>8 · What happens in the cell when cholesterol is low?</h4><ul><li>SCAP senses cholesterol in the ER and escorts SREBP-2 to the Golgi</li><li>Proteolytic cleavage → nucleus → sterol response element</li><li>↑ HMG-CoA reductase and ↑ LDL receptors</li></ul></div>
+  <div class="card sr"><h4>9 · And what happens when cell cholesterol is high?</h4><ul><li>Cholesterol binds SCAP, SREBP stays trapped in the ER</li><li>Enzyme transcription stops</li><li>↓ LDL receptors, ↑ ACAT for esterified storage</li></ul></div>
+  <div class="card sr"><h4>10 · Which signals turn cholesterol synthesis up or down?</h4><ul><li>Insulin (fed) — activates phosphatase → dephosphorylated enzyme → ↑ synthesis and gene expression</li><li>Glucagon (fasting) — ↑ cAMP and protein kinase → phosphorylated enzyme → ↓ synthesis</li><li>AMP-activated protein kinase — phosphorylates the enzyme → inactive</li><li>Thyroxine (T4) — ↑ enzyme gene expression and conversion of cholesterol to bile</li></ul></div>
+ </div>
+ <h3>📚 زيادات من المحاضرة</h3>
+<div class="grid">
+<div class="card sr"><h4>Chemical structure and classification</h4><ul><li>Solid alcohol (sterol) with an essential hydroxyl (-OH) group at carbon-3</li><li>Steroid nucleus: cyclopentanoperhydrophenanthrene, four fused rings A, B, C, D</li><li>8-carbon branched hydrocarbon tail at carbon-17</li><li>Double bond between carbon-5 and carbon-6</li></ul></div>
+<div class="card sr"><h4>Biomedical importance (1)</h4><ul><li>Cell membrane integrity: modulates lipid bilayer fluidity, stability and permeability</li><li>Lipoprotein transport vehicles: indispensable structural component for packaging chylomicrons, VLDL, LDL and HDL</li><li>Transport of fatty acids: assists peripheral transport and hepatic delivery of polyunsaturated fatty acids as cholesteryl esters</li></ul></div>
+<div class="card sr"><h4>Biomedical importance (2): precursor</h4><ul><li>Bile acids and bile salts: cholic and chenodeoxycholic acids (lipid digestion)</li><li>Steroid hormones: glucocorticoids (cortisol), mineralocorticoids (aldosterone), sex steroids (testosterone, estrogens)</li><li>Vitamin D3 (calcitriol): 7-dehydrocholesterol (skin) → vitamin D3 → 25-OH D3 (liver) → 1,25-(OH)2 D3 (kidney)</li></ul></div>
+<div class="card sr"><h4>Sources and tissue sites</h4><ul><li>Endogenous synthesis (~700 mg/day): de novo in all nucleated human cells from acetyl-CoA</li><li>Major organ: liver; extrahepatic: intestine, adrenal cortex, gonads (testes and ovaries) and skin</li><li>Exogenous dietary source (~400 mg/day): exclusively animal food: egg yolk, red meat, liver, butter and animal brain (absent in plants)</li><li>Occurs in the cytoplasm and smooth endoplasmic reticulum (microsomal)</li></ul></div>
+<div class="card sr"><h4>Biosynthesis steps (lecture wording)</h4><ul><li>Requires acetyl-CoA (carbon donor), NADPH (reducing power) and ATP</li><li>Step 1: 2 acetyl-CoA → acetoacetyl-CoA (4C), catalyzed by cytoplasmic thiolase</li><li>Step 2: a third acetyl-CoA condenses with acetoacetyl-CoA via HMG-CoA synthase → HMG-CoA (6C)</li><li>Step 3: HMG-CoA is irreversibly reduced to mevalonate (6C) by HMG-CoA reductase: committed step, primary rate-limiting step, integral glycoprotein of the smooth ER, consumes 2 NADPH</li><li>Step 4: mevalonate → farnesyl-PP (15C) → squalene (30C) → lanosterol → cholesterol (27C)</li></ul></div>
+<div class="card sr"><h4>Farnesyl-PP: branch point for non-sterol isoprenoids</h4><ul><li>Coenzyme Q (ubiquinone): the lipid component of the mitochondrial electron transport chain for ATP production</li><li>Dolichol pyrophosphate: obligate lipid carrier required for N-linked glycosylation of proteins in the ER</li><li>Protein prenylation: post-translational lipid-tail attachment anchoring regulatory proteins (e.g. p21 ras G-protein)</li></ul></div>
+<div class="card sr"><h4>Regulation and statins (lecture wording)</h4><ul><li>Long-term: SREBP-2 transcription factor; active SREBP binds the sterol regulatory element (SRE), up-regulating HMG-CoA reductase mRNA; high cholesterol binds SCAP, retaining SREBP in the ER</li><li>Short-term: reversible phosphorylation; dephosphorylated enzyme is active, phosphorylated (via AMP-activated kinase) is inactive</li><li>Statins (atorvastatin, simvastatin) are structural analogs of HMG-CoA and reversible competitive inhibitors; depleted intracellular cholesterol activates SREBP → ↑ LDL receptors</li><li>Myopathy and rhabdomyolysis (most common adverse effect): block of farnesyl-PP → coenzyme Q depletion → impaired mitochondrial ATP generation → muscle pain and breakdown</li></ul></div>
+</div>
+<div class="box imp sr"><b>Short-term switch</b>Active = dephosphorylated. Inactive = phosphorylated.</div>
+ <div class="box cc sr"><b>Clinical correlation</b>Statin muscle pain / rhabdomyolysis: loss of farnesyl PP → CoQ depletion → less ATP in the electron transport chain.</div>
+ <div class="box ex sr"><b>Extra Information</b>Cholesterol synthesis is generally higher at night, which is why many statins are taken in the evening.</div>
+ <div class="box ez sr" dir="rtl"><b>💡 شرح مبسط: SCAP وSREBP</b><p>SCAP = حارس بيحس بالكوليسترول جوه الـ ER، وSREBP = مفتاح تشغيل المصنع. كوليسترول قليل: الحارس يوصّل المفتاح للـ Golgi، يتقص، ويروح النواة يفتح الجينات (reductase وLDL receptors). كوليسترول كتير: الحارس يمسك المفتاح ويحبسه في الـ ER فالمصنع يقفل.</p></div>
+<div class="box ez sr" dir="rtl"><b>💡 شرح مبسط: الستاتين وألم العضلات</b><p>الـ reductase بيعمل mevalonate ← farnesyl-PP ← CoQ. الستاتين بيقفل الطريق من الأول، فالـ CoQ يقل، والميتوكوندريا تنتج ATP أقل، فالعضلة تتعب وتوجع.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: مسار الكوليسترول</b><p>Acetyl ← Acetoacetyl ← HMG ← Mevalonate ← Farnesyl ← Squalene ← Lanosterol ← Cholesterol = "أحمد أكل هبرة مع فتة وسلطة ولبن وكشري" 😋 (A-A-H-M-F-S-L-C). والـ rate-limiting بين الـ HMG والـ Mevalonate (الهبرة مع الفتة).</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: Cytosol ولا Mito؟</b><p>Cytosol = Cholesterol (C مع C). Mitochondria = Ketones (الميتو بتكتّ 😄).</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: الستاتين</b><p>الستاتين زي "ستّ البيت" قفلت المصنع (HMG-CoA reductase)، فالكبد فتح شبابيك أكتر (LDL receptors) تسحب الـ LDL من الدم. بس العضلة تتعب لأن الـ CoQ قلّ.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: Free ولا Ester؟</b><p>Free cholesterol = بره في الغشاء (عنده OH). Ester = جوه في المخزن والـ core، ومالوش مكان في الغشاء.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: فيتامين D</b><p>جلد ← كبد ← كلى: الشمس تعمل D3 في الجلد، الكبد يحط OH الأولى (25)، والكلى تحط التانية (1,25) فيبقى calcitriol.</p></div>
+<div class="box joke sr">😂 الستاتين بتقفل الـ HMG-CoA reductase زي ما ماما بتقفل التلاجة بالليل!</div>
+ <div class="box joke sr">😂 الكوليسترول فيه 27 كربون... وده أكتر من عدد الناس اللي بتسأل عليك قبل الامتحان.</div>
+</section>
+
+<!-- ============ 3 BILE ACIDS ============ -->
+<section class="panel" id="p3" style="--c:#2f9e44">
+ <div class="sh"><h2>3 · Bile acids</h2></div>
+ <h3>🧠 Mind Map</h3>
+ <div class="mmbox"><div class="sc"><div class="mmh" data-mm="3"></div></div></div>
+ <div class="box en sr"><b>Simple English</b><p>The liver converts cholesterol into primary bile acids (cholic and chenodeoxycholic) using 7α-hydroxylase, the rate-limiting enzyme. They are conjugated with glycine or taurine to form bile salts, strong detergents that digest fat. Gut bacteria turn primary into secondary bile acids. About 95% of bile salts are reabsorbed in the terminal ileum and return to the liver, where they inhibit 7α-hydroxylase. Cholestyramine breaks this cycle, so the liver pulls more LDL from the blood.</p></div>
+ <div class="box eg sr" dir="rtl"><b>🇪🇬 بالمصري</b><p>الصفرا زي "سائل غسيل الأطباق": الكبد بيصنّعه من الكوليسترول (primary)، وبيلبّسه glycine أو taurine عشان يبقى شغّال (bile salts). البكتيريا اللي في الأمعاء بتعدّل عليه (secondary). وأغلبه (95%) بيرجع تاني للكبد يتعاد استخدامه. والـ cholestyramine بيمسكه ويطلّعه مع البراز، فالكبد يحتاج كوليسترول أكتر ويسحبه من الـ LDL في الدم.</p></div>
+ <div class="box sr"><b>⛓ Mechanism step by step</b>
+  <div class="flow"><span>Cholesterol</span><i>→</i><span>7α-hydroxylase ⭐ (O₂, NADPH, vit C)</span><i>→</i><span>Cholic + Chenodeoxycholic (primary)</span><i>→</i><span>Conjugation with glycine / taurine</span><i>→</i><span>Bile salts</span><i>→</i><span>Gut bacteria 7α-dehydroxylase</span><i>→</i><span>Deoxycholic + Lithocholic (secondary)</span><i>→</i><span>~95% reabsorbed in terminal ileum</span><i>→</i><span>Portal circulation: inhibits 7α-hydroxylase</span></div>
+ </div>
+ <h3>📝 الملاحظات الأصلية</h3>
+ <div class="grid">
+  <div class="card sr"><h4>1 · Where are primary bile acids made, by which enzyme, and what are they?</h4><ul><li>Site: hepatocytes, from cholesterol</li><li>Enzyme: 7α-hydroxylase (rate-limiting)</li><li>Compounds: cholic acid (3α,7α,12α) and chenodeoxycholic acid (3α,7α), both 24C</li><li>Role: emulsification precursors</li></ul></div>
+  <div class="card sr"><h4>2 · How do secondary bile acids differ from primary ones?</h4><ul><li>Site: intestinal lumen, by gut bacteria</li><li>Enzyme: bacterial 7α-dehydroxylase</li><li>Compounds: deoxycholic acid, lithocholic acid</li><li>Role: bacterial products; part is excreted</li></ul></div>
+  <div class="card sr"><h4>3 · What are bile salts, and where are they formed?</h4><ul><li>Site: liver, before secretion into bile</li><li>Enzyme: hepatic conjugating enzymes</li><li>Compounds: acids conjugated with glycine or taurine</li><li>Role: strong amphipathic detergents for fat digestion</li></ul></div>
+  <div class="card sr"><h4>4 · What does 7α-hydroxylase need, what inhibits it, and how does cholestyramine lower LDL?</h4><ul><li>Rate-limiting step of bile acid synthesis; needs molecular oxygen, NADPH and vitamin C</li><li>Feedback-inhibited by bile salts returning through the portal circulation</li><li>Cholestyramine binds bile salts, breaks the enterohepatic circulation → ↑ LDL receptors → ↓ blood LDL</li></ul></div>
+  <div class="card sr"><h4>5 · What is bile made of, and what happens to cholesterol in the end?</h4><ul><li>Bile: ~97% water; organic part = bile salts (main), phospholipids (lecithin), free cholesterol, conjugated bilirubin</li><li>Excretion ~1 g/day, ~50% as bile acids and salts</li><li>~95% of bile salts reabsorbed in the terminal ileum</li><li>Human enzymes cannot break the steroid ring, so cholesterol is never respired to CO2</li></ul></div>
+ </div>
+ <h3>📚 زيادات من المحاضرة</h3>
+<div class="grid">
+<div class="card sr"><h4>Components and secretion of normal bile</h4><ul><li>Synthesized in liver parenchyma and secreted into the biliary tree; water is ~97% of total bile volume</li><li>Organic: bile salts (major organic constituent, derived from cholesterol oxidation); phospholipids, mainly phosphatidylcholine (lecithin), solubilizing cholesterol; free cholesterol and conjugated bilirubin</li><li>Inorganic salts: sodium, potassium and bicarbonate (HCO3-), creating an alkaline pH</li></ul></div>
+<div class="card sr"><h4>Synthesis of primary bile acids (7α-hydroxylase)</h4><ul><li>Rate-limiting reaction: cholesterol → 7α-hydroxycholesterol, by cholesterol 7α-hydroxylase (microsomal ER enzyme)</li><li>Requires molecular oxygen, NADPH and vitamin C</li><li>Feedback repression: inhibited by end-product bile salts returned via the portal circulation</li><li>Oxidative cleavage of the hydrocarbon side chain gives the primary bile acids</li><li>Cholic acid (24C): trihydroxy bile acid (3α, 7α, 12α-trihydroxycoprostanoic acid)</li><li>Chenodeoxycholic acid (24C): dihydroxy bile acid (3α, 7α-dihydroxycoprostanoic acid)</li></ul></div>
+<div class="card sr"><h4>Classification: bile acids vs bile salts</h4><div class="sc"><table><tr><th>Feature</th><th>Primary</th><th>Secondary</th><th>Bile salts</th></tr>
+<tr><td>Site</td><td>Liver hepatocytes from cholesterol</td><td>Intestinal lumen by bacterial flora</td><td>Liver before excretion into bile</td></tr>
+<tr><td>Enzyme</td><td>7α-Hydroxylase (rate-limiting)</td><td>Bacterial 7α-dehydroxylase</td><td>Hepatic conjugating enzymes</td></tr>
+<tr><td>Compounds</td><td>Cholic and chenodeoxycholic</td><td>Deoxycholic and lithocholic</td><td>Glyco- and tauro-conjugated acids</td></tr>
+<tr><td>Conjugating group</td><td>Free unconjugated -COOH</td><td>Free unconjugated -COOH</td><td>Glycine or taurine</td></tr>
+<tr><td>Role</td><td>Emulsification precursors</td><td>Bacterial products (partly excreted)</td><td>Potent amphipathic detergents</td></tr>
+<tr><td>Bacterial action</td><td>Subjected to bacterial dehydroxylation</td><td>End-products of flora metabolism</td><td>Bacteria remove glycine and taurine</td></tr></table></div></div>
+<div class="card sr"><h4>Degradation, fate and excretion of cholesterol</h4><ul><li>Human enzymes cannot break the steroid ring into CO2 and H2O</li><li>Daily elimination ~1.0 g/day through two fecal routes</li><li>As bile acids (~50%): bile acids and salts in feces (approx. 0.5 g/day)</li><li>As neutral sterols (~50%): secreted in bile; reduced by bacteria to coprostanol and cholestanol</li><li>Enterohepatic circulation: ~95% of excreted bile salts are reabsorbed in the terminal ileum and recycled to the liver</li></ul></div>
+<div class="card sr"><h4>Pharmacology of bile acid sequestrants</h4><ul><li>Cholestyramine: non-absorbable anion-exchange resin acting locally in the gut</li><li>Binds negatively charged bile salts, preventing intestinal reabsorption; forces fecal excretion of bile, preventing return to the liver</li><li>Liver cholesterol is depleted to make new bile → up-regulates LDL receptors → lowers plasma LDL</li><li>High-fiber diet: fibers form colloidal gels that increase bowel motility and entrap bile acids, lowering cholesterol naturally</li></ul></div>
+</div>
+<div class="box cc sr"><b>Clinical correlation</b>Cholestyramine (binds bile salts) → interrupts enterohepatic circulation → ↑ hepatic LDL receptors → ↓ blood LDL.</div>
+ <div class="box ex sr"><b>Extra Information</b>Cholestyramine is a bile acid sequestrant resin that is not absorbed from the gut.</div>
+ <div class="box ez sr" dir="rtl"><b>💡 شرح مبسط: الـ enterohepatic circulation</b><p>الصفرا زي زجاجات بيعاد تدويرها: الكبد يصنعها، تنزل الأمعاء تهضم الدهون، و95% منها يرجع للكبد من الـ ileum ويتعاد استخدامه. الـ cholestyramine بيخطف الزجاجات قبل ما ترجع، فالكبد يضطر يصنّع صفرا جديدة من الكوليسترول (يسحبه من الدم بالـ LDL receptors) فالـ LDL يقل.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: Primary ولا Secondary؟</b><p>Primary = "الأصلي" اتعمل في الكبد. Secondary = "المعدّل" البكتيريا في الأمعاء عدّلت عليه (dehydroxylation). وbile salts = bile acid لابس جاكيت (glycine أو taurine) عشان يشتغل كمنظّف.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: عدد الـ OH</b><p>Cholic = 3 هيدروكسيل (3,7,12). Chenodeoxy = 2 (3,7) لأن "deoxy" يعني ناقص واحد.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: 97 و95</b><p>الصفرا 97% مياه، و95% من الـ bile salts بيرجعوا للكبد. 5% بس بيطلعوا مع البراز.</p></div>
+<div class="box joke sr">😂 الـ bile salts زي سائل غسيل الأطباق: مش بتتشرب، بس بتخلي الدهون تختفي!</div>
+ <div class="box joke sr">😂 الـ cholestyramine بيقطع الـ enterohepatic circulation زي ما الواي فاي بيقطع وقت المذاكرة.</div>
+</section>
+
+<!-- ============ 4 LIPOPROTEINS ============ -->
+<section class="panel" id="p4" style="--c:#9c36b5">
+ <div class="sh"><h2>4 · The five lipoproteins</h2></div>
+ <h3>🧠 Mind Map</h3>
+ <div class="mmbox"><div class="sc"><div class="mmh" data-mm="4"></div></div></div>
+ <div class="box en sr"><b>Simple English</b><p>Lipoproteins carry fats in blood. The more lipid, the lower the density and the larger the size. Chylomicrons (intestine, apo B-48) carry dietary TAG; VLDL (liver, apo B-100) carries endogenous TAG and becomes IDL then LDL. LDL carries cholesterol from liver to cells and promotes atherosclerosis. HDL (50% protein) does reverse cholesterol transport. Lipoprotein lipase (apo C-2) clears TAG, LCAT (apo A-1) esterifies cholesterol.</p></div>
+ <div class="box eg sr" dir="rtl"><b>🇪🇬 بالمصري</b><p>الـ lipoproteins زي "عربيات توصيل" في الدم. الـ chylomicron هو الشاحنة الكبيرة اللي بتجيب الدهون من الأكل، والـ VLDL عربية الكبد، وبتفرّغ حمولتها (بالـ lipoprotein lipase) وتتحول لـ IDL ثم LDL. الـ LDL هو "الولد الشقي" اللي بيوزّع الكوليسترول على الخلايا، والـ HDL هو "عامل النظافة" اللي بيجمع الكوليسترول الزيادة ويرجعه للكبد. والقاعدة: كل ما الدهون أكتر، الكثافة أقل والحجم أكبر.</p></div>
+ <div class="box sr"><b>⛓ Mechanism step by step</b>
+  <div class="fl">Chylomicron</div><div class="flow"><span>Intestinal mucosa (apo B-48)</span><i>→</i><span>Gets C-2 and E from HDL</span><i>→</i><span>Lipoprotein lipase hydrolyses TAG</span><i>→</i><span>Remnant</span><i>→</i><span>Liver (apo E receptors)</span></div>
+  <div class="fl">VLDL → IDL → LDL</div><div class="flow"><span>Liver VLDL (apo B-100)</span><i>→</i><span>Lipoprotein lipase, loses C</span><i>→</i><span>IDL</span><i>→</i><span>Liver uptake OR lose C and E</span><i>→</i><span>LDL (apo B-100 only)</span><i>→</i><span>Cells (LDL receptor)</span></div>
+ </div>
+ <h3>📝 الملاحظات الأصلية</h3>
+ <div class="grid">
+  <div class="card sr"><h4>1 · Chylomicron: size, origin, apolipoproteins and fate?</h4><ul><li>~1000 nm — origin: intestinal mucosa · protein 1-2%, apo B-48 essential, then C-2 and E from HDL</li><li>Main lipid: dietary TAG (exogenous); carries dietary fat</li><li>Lipoprotein lipase hydrolyses it; remnant taken up by liver via apo E receptors</li></ul></div>
+  <div class="card sr"><h4>2 · VLDL: size, origin, apolipoproteins and fate?</h4><ul><li>~70 nm — origin: liver · protein 7-10%, apo B-100 essential, then C-2 and E from HDL</li><li>Main lipid: endogenous TAG; delivers endogenous lipid</li><li>Lipoprotein lipase acts, loses C → IDL</li></ul></div>
+  <div class="card sr"><h4>3 · IDL: size, origin, apolipoproteins and fate?</h4><ul><li>~40 nm — origin: blood, from VLDL · protein 15%, apo B-100, C, E</li><li>Main lipid: cholesteryl esters</li><li>Taken up by liver, or converted to LDL after losing C and E</li></ul></div>
+  <div class="card sr"><h4>4 · LDL: size, origin, apolipoproteins and fate?</h4><ul><li>~20 nm — origin: blood, from IDL · protein 21%, apo B-100 only (binds its receptor)</li><li>Main lipid: cholesterol and esters</li><li>Carries cholesterol from liver to cells; high levels increase atherosclerosis risk</li></ul></div>
+  <div class="card sr"><h4>5 · HDL: size, origin, apolipoproteins and fate?</h4><ul><li>~10 nm — origin: liver and small intestine · protein 50%, apo A-1, A-2, C, E</li><li>Main lipid: phospholipids, then cholesteryl esters</li><li>Reservoir of apolipoproteins; reverse cholesterol transport to liver and steroidogenic glands</li></ul></div>
+  <div class="card sr"><h4>6 · What is the density rule?</h4><ul><li>More lipid = lower density and larger size</li><li>More protein = higher density and smaller size</li><li>Chylomicrons and VLDL acquire C-2 and E from HDL; remnants are cleared by the liver through apo E receptors</li></ul></div>
+  <div class="card sr"><h4>7 · Which enzyme clears TAG from the blood, and which apolipoproteins switch the others on?</h4><ul><li>Lipoprotein lipase (clearing factor): bound to heparan sulfate on capillary endothelium, activated by apo C-2, hydrolyses TAG of chylomicrons and VLDL</li><li>LCAT is activated by apo A-1; apo D is CETP</li></ul></div>
+  <div class="card sr"><h4>8 · Give the numbers to know for total cholesterol, LDL and HDL.</h4><ul><li>Total cholesterol — &lt; 200 normal (best &lt; 180); 200-240 moderate; &gt; 240 high</li><li>LDL — &lt; 130 normal; 130-160 borderline; &gt; 160 high risk</li><li>HDL — &gt; 60 protective; 30-60 borderline; &lt; 30 high risk</li></ul></div>
+  <div class="card sr"><h4>9 · Which ratios matter, and what is lipoprotein (a)?</h4><ul><li>Ratios — total cholesterol / HDL 4.4 normal; LDL / HDL 3.2 normal; apo B / A-1 &lt; 0.4 very good, &gt; 1.4 high risk</li><li>Lipoprotein (a) — 1 LDL + 1 apo(a); mimics plasminogen so it blocks clot lysis; familial elevation → early coronary disease</li></ul></div>
+  <div class="card sr"><h4>10 · How do you prevent it, and what is the goal?</h4><ul><li>Cut dietary cholesterol, saturated and trans fats</li><li>Fibre, leafy vegetables and plant sterols ↓ absorption; vegetable oils and omega-3 ↓ LDL; exercise ↑ HDL; statins ↓ synthesis</li><li>Goal: total cholesterol &lt; 180, LDL &lt; 130, HDL &gt; 40</li></ul></div>
+  <div class="card sr"><h4>11 · Which other risk factors matter?</h4><ul><li>Homocysteine (lowered by B6, B12, folate), high-sensitivity CRP</li><li>Apple-shaped obesity, smoking (nicotine activates lipolysis and forms oxidized LDL)</li><li>Systolic pressure &gt; 160, diabetes (no insulin → lipolysis → more acetyl-CoA)</li></ul></div>
+ </div>
+  <h3>📚 زيادات من المحاضرة</h3>
+<div class="grid">
+<div class="card sr"><h4>Lipoprotein structure, apoproteins and lipids</h4><ul><li>Structure: core of TAG and CE; surface of phospholipids and some cholesterol; apoproteins (apo B, C, E)</li><li>Lipid is transported by lipoproteins and by albumin-FFA</li><li>Lipoproteins: lipids associated with proteins that serve as transporters in blood; plasma lipids and apolipoproteins exist in a dynamic state</li><li>Distinguished from each other by size, density and composition; the more lipid, the lower the density; the more protein, the higher the density</li><li>Apoproteins: globulins synthesized by the liver (mainly) and intestine</li><li>Functions: transport lipids in blood, provide recognition sites for cell-surface receptors, act as activators or coenzymes for enzymes of lipoprotein metabolism</li><li>Five major classes A, B, C, D, E; most have subclasses (apo A-I, apo C-II)</li><li>Lipid fraction: TAG, cholesterol (CE), phospholipids (PL), free fatty acids (FFA)</li></ul></div>
+<div class="card sr"><h4>Chylomicrons (lecture details)</h4><ul><li>Made by intestinal mucosal cells; lipid: mostly dietary (exogenous) TAG, plus PL, CE, FFA</li><li>Protein: little (1-2%): apo B-48; receives apo E and apo C (mainly C-II) from HDL</li><li>By lipoprotein lipase with apo C-II, TAG gives FFA (to muscles for energy or stored in adipose tissue) and glycerol (to liver for lipogenesis, gluconeogenesis or glycolysis)</li><li>Chylomicron remnants: particle left after loss of more than 90% of its TAG; taken up by the liver; contents reused or recycled</li></ul></div>
+<div class="card sr"><h4>Metabolism of chylomicrons (4 steps)</h4><ul><li>1. Nascent chylomicrons: made in intestinal cells to carry absorbed dietary lipids to liver and other tissues; lipid synthesized in the smooth ER; apolipoproteins in ribosomes on the rough ER</li><li>ApoB-100 = 100% expression of the apoB gene; apo B-48 = 48% expression (48% of apoB-100)</li><li>Lipids and proteins are assembled, packaged in secretory vesicles, released by exocytosis, drained by intestinal lacteals to the thoracic duct then the blood stream</li><li>2. Mature chylomicrons: receive apo C-II and apo E from HDL</li><li>3. Degradation by plasma lipoprotein lipase: attached to heparan sulfate proteoglycan on the capillary endothelium (e.g. adipose tissue); the "clearing factor" that clears the turbidity produced by chylomicrons; hydrolyzes TAG into glycerol and FFA; activated by apo C-II; glycerol is taken up mainly by the liver; FFA enter tissues or are carried bound to albumin to the liver</li><li>4. Remnants: after TAG hydrolysis and transfer of apo C-II to HDL; less TAG and more cholesterol, CE and PL; TAG is transferred to HDL in exchange with CE by CETP (apo D)</li><li>Remnants are endocytosed by liver cells through specific apo E receptors; components are hydrolyzed and metabolized or reused to make lipoproteins</li></ul></div>
+<div class="card sr"><h4>VLDL (lecture details and 5 steps)</h4><ul><li>Made by the liver; lipid: mostly endogenous TAG, little PL and CE; protein 7-10%: apo B-100; receives apo E and apo C (mainly C-II) from HDL</li><li>More dense than chylomicrons; delivers endogenous lipids (mainly TAG) to cells; transfers TG and PL to HDL in exchange with CE by CETP</li><li>1. Nascent VLDL made by liver cells, containing apo B-100</li><li>2. Mature VLDL: released into blood and receives apo C and apo E from HDL</li><li>3. Degradation by plasma lipoprotein lipase: hydrolyzes TAG into glycerol and FFA</li><li>4. VLDL remnants (IDL): formed after lipoprotein lipase action and removal of apo C, which returns to HDL</li><li>5. IDL to LDL: further TAG hydrolysis and removal of apo E (returns to HDL); TAG is transferred to HDL in exchange with CE by CETP (apo D)</li></ul></div>
+<div class="card sr"><h4>IDL and LDL (lecture details)</h4><ul><li>IDL: results from loss of TAG and PL from VLDL; major lipid is cholesterol esters; protein 15% (apo B-100, C, E); taken up by the liver or remains in circulation; converted to LDL after giving its apo C and apo E to HDL</li><li>LDL: made in the circulation from VLDL; lipid mainly cholesterol and PL; protein 21% apo B-100; binds the specific LDL receptor</li><li>LDL receptors: membrane-bound proteins that bind LDL, causing it to be taken up and dismantled</li><li>LDL delivers cholesterol from the liver to cells</li></ul></div>
+<div class="card sr"><h4>HDL (lecture details)</h4><ul><li>Made by the liver and intestine; protein 50% (apo A-I, A-II, C, E); lipid mainly PL, then CE, then TAG; lowest lipid-to-protein ratio</li><li>Reservoir of apoproteins C, E and A (important for chylomicron and VLDL metabolism)</li><li>Reverse cholesterol transport: collects excess cholesterol from cells and esterifies it by LCAT (activated by apo A-I); returns it to the liver for excretion, to the circulation again, or to steroidogenic cells for hormone synthesis</li><li>HDL provides CE to chylomicron remnants and LDL in exchange with TAG by CETP (apo D)</li><li>In the liver the CE are hydrolyzed; free cholesterol is repacked into lipoproteins, converted to bile acids, or secreted in bile</li></ul></div>
+<div class="card sr"><h4>Lipoproteins and CVD risk: Lp(a)</h4><ul><li>High HDL-cholesterol decreases the risk of atherosclerosis; high LDL-cholesterol increases it</li><li>Lipoprotein (a): 1 mol LDL + 1 mol apoprotein (a)</li><li>Apo(a) is highly homologous to plasminogen (precursor of the blood protease producing fibrinolysis), so it competes with it and prevents fibrinolysis</li><li>Diet containing trans-fatty acids increases LDL and Lp(a); estrogen decreases LDL and Lp(a)</li><li>Familial Lp(a) excess: premature coronary heart disease, atherosclerosis and thrombosis</li></ul></div>
+<div class="card sr"><h4>Recommended blood lipids (lecture)</h4><ul><li>Total cholesterol: &lt; 200 mg/dL</li><li>Triglycerides: &lt; 200 mg/dL</li><li>LDL-cholesterol: &lt; 130 mg/dL</li><li>HDL-cholesterol: &gt; 35 mg/dL</li></ul></div>
+</div>
+<div class="box ez sr" dir="rtl"><b>💡 شرح مبسط: رحلة الـ lipoproteins</b><p>عندك شاحنتين: (1) Chylomicron من الأمعاء بتشيل دهون الأكل، الـ LPL (بمساعدة apo C-II) يفرّغ الـ TAG للعضلة والدهون، ويفضل remnant يروح الكبد (apo E). (2) VLDL من الكبد بتشيل دهون الجسم، تفرّغ بالـ LPL ← IDL ← تفقد apo E ← LDL، والـ LDL يوزّع الكوليسترول على الخلايا بالـ LDL receptor. وبين الاتنين الـ HDL "مخزن" بيدّي apo C وE وبيجمع الكوليسترول الزيادة ويرجّعه للكبد.</p></div>
+<div class="box ez sr" dir="rtl"><b>💡 شرح مبسط: LCAT وCETP</b><p>LCAT (بيشتغل بـ apo A-I) بيلبّس الكوليسترول حمض دهني (ester) جوه الـ HDL. CETP (apo D) هو "المبادل": بيدّي HDL الـ TAG ويخد منه CE ويديه للـ remnants وLDL.</p></div>
+<div class="box ez sr" dir="rtl"><b>💡 شرح مبسط: Lp(a)</b><p>الـ apo(a) شبه الـ plasminogen (اللي بيدوّب الجلطة)، فبيزاحمه ويمنع تدويب الجلطة، فالجلطات تبقى أسهل.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: الأحجام والبروتين</b><p>1000 ← 70 ← 40 ← 20 ← 10 (Chylo، VLDL، IDL، LDL، HDL) "ألف، سبعين، أربعين، عشرين، عشرة". كل ما يصغر البروتين يزيد: 1-2% ← 7-10% ← 15% ← 21% ← 50%.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: LDL وHDL</b><p>LDL = Lousy 😒 (يوزّع الكوليسترول للأنسجة). HDL = Healthy 😇 (يلمّه ويرجّعه للكبد).</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: B-100 وB-48</b><p>B-100 كامل (100%) في الكبد. B-48 نسخة مختصرة (48%) في الأمعاء.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: الأبوات</b><p>C-II = "Clear TAG" (منشّط LPL). A-I = LCAT. D = CETP. E = "Eaten by liver" (الكبد ياخد الـ remnants بالـ apo E receptors).</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: LPL</b><p>الـ LPL متعلّق على heparan sulfate في الشعيرات زي كشاف على عمود، واسمه Clearing factor لأنه بينضّف التعكير اللي بعد الأكل الدسم 🍔.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: Lp(a)</b><p>Lp(a) = LDL + "حرامي" اسمه apo(a) لابس زي الـ plasminogen (الشرطي)، فيمنع تدويب الجلطة.</p></div>
+<div class="box ex sr"><b>Extra Information</b>Lipid values like these are usually reported in mg/dL. The file itself does not state the unit.</div>
+ <div class="box joke sr">😂 الـ LDL هو الولد الشقي، والـ HDL هو الولد المؤدب اللي بيلمّ وراه.</div>
+ <div class="box joke sr">😂 الـ chylomicron حجمه 1000 nm... أكبر lipoprotein في الدم، زي ما الشنطة بتبقى تقيلة يوم الامتحان.</div>
+</section>
+
+<!-- ============ 5 ATHERO & MI ============ -->
+<section class="panel" id="p5" style="--c:#e03131">
+ <div class="sh"><h2>5 · Atherosclerosis and MI</h2></div>
+ <h3>🧠 Mind Map</h3>
+ <div class="mmbox"><div class="sc"><div class="mmh" data-mm="5"></div></div></div>
+ <div class="box en sr"><b>Simple English</b><p>Atherosclerosis starts when long-term high LDL is oxidized by free radicals. Oxidized LDL enters the artery wall; monocytes become macrophages and swallow it through scavenger receptors that are never down-regulated, so they turn into foam cells. Foam cells release growth factors, smooth muscle cells proliferate, the plaque grows and the lumen narrows. A thrombus in a coronary artery causes MI, shown by rising cardiac markers; tPA is the emergency treatment.</p></div>
+ <div class="box eg sr" dir="rtl"><b>🇪🇬 بالمصري</b><p>الـ LDL الطبيعي ليه "فرامل": الخلية لما تشبع بتقفل الـ receptors. لكن الـ oxidized LDL بيدخل من scavenger receptors من غير فرامل، فالـ macrophage زي واحد في بوفيه مفتوح بياكل ومش بيشبع لحد ما يبقى foam cell. بعد كده الـ plaque يكبر والشريان يضيق، وفجأة جلطة (thrombus) تسد الشريان وتبقى MI. والتحاليل (myoglobin أول واحد، troponin الأدق) بتقولك إيه اللي حصل.</p></div>
+ <div class="box sr"><b>⛓ Mechanism step by step</b>
+  <div class="flow"><span>High LDL + free radicals</span><i>→</i><span>Oxidized LDL under endothelium</span><i>→</i><span>Monocytes → macrophages</span><i>→</i><span>Scavenger receptors (never regulated)</span><i>→</i><span>Foam cells</span><i>→</i><span>Growth factors + cytokines</span><i>→</i><span>Smooth muscle migrate / proliferate</span><i>→</i><span>Plaque, narrow lumen</span><i>→</i><span>Thrombus → MI</span></div>
+ </div>
+ <h3>📝 الملاحظات الأصلية</h3>
+ <div class="grid">
+  <div class="card sr"><h4>1 · How does stage 1 start, and why do foam cells form?</h4><ul><li>Long-term high LDL is oxidized by free radicals (superoxide, nitric oxide, hydrogen peroxide); vitamin E, C and beta-carotene oppose it</li><li>Oxidized LDL deposits under the endothelium → monocytes adhere and become macrophages</li><li>Native LDL: high-affinity receptors, down-regulated when the cell is full</li><li>Oxidized LDL: non-specific scavenger receptors that are never regulated → foam cells</li></ul></div>
+  <div class="card sr"><h4>2 · What happens in stages 2 to 4?</h4><ul><li>Stage 2 progression: early reversible, later irreversible</li><li>Stage 3 fibrous proliferation</li><li>Stage 4 advancing plaque, narrow lumen, thrombosis risk</li></ul></div>
+  <div class="card sr"><h4>3 · What do foam cells do next, and what is in the plaque?</h4><ul><li>Foam cells secrete growth factors and cytokines → smooth muscle cells migrate and proliferate</li><li>Plaque = platelets, lipoproteins, glycosaminoglycans and collagen; high-sensitivity CRP rises</li><li>Stage 4: lumen narrows, flow is disturbed, thrombosis becomes likely</li></ul></div>
+  <div class="card sr"><h4>4 · Define atherosclerosis, and when is it still reversible?</h4><ul><li>Hardening of the vessel wall with loss of elasticity from fatty plaque, mainly aorta, coronary and cerebral vessels</li><li>Stage 2 is reversible early by lowering LDL</li></ul></div>
+  <div class="card sr"><h4>5 · Compare the four cardiac markers.</h4><ul><li>Troponin I — onset 4-8 hours · peak at 12 hours, normal in 7-10 days · cardiac-specific marker</li><li>Myoglobin — onset 1-2 hours (earliest) · high early sensitivity to detect MI in the first hours</li><li>LDH — onset 12-24 hours (very late) · non-specific; lacks sensitivity for early diagnosis</li><li>Markedly raised total LDH with predominance of isoenzyme 5 → liver disease (acute viral hepatitis), not MI</li><li>CK-MB — CK-MB / total CK index &gt; 6% means cardiac, not skeletal, muscle injury</li></ul></div>
+  <div class="card sr"><h4>6 · What is Lp-PLA2 and why does it matter?</h4><ul><li>From macrophages, hydrolyses phosphatidylcholine and oxidizes LDL</li><li>Linked to plaque rupture and future stroke</li></ul></div>
+ </div>
+ <h3>📚 زيادات من المحاضرة</h3>
+<div class="grid">
+<div class="card sr"><h4>Atherosclerosis: definition and importance</h4><ul><li>Greek: sclerosis means hardening; atherosclerosis = hardening of the vessel wall (loss of elasticity) which develops from fatty plaques</li><li>Aorta, coronary arteries and cerebral vessels are predominantly affected</li><li>Coronary artery obstruction and myocardial infarction are the number one cause of death in the world</li></ul></div>
+<div class="card sr"><h4>Stage I: formation of foam cells (lecture)</h4><ul><li>Increased LDL-C for prolonged periods; free-radical-induced oxidative damage of LDL (oxidized LDL)</li><li>Oxidized LDL is deposited in subintimal regions of arteries</li><li>Monocytes adhere to endothelial cells, squeeze through, become tissue macrophages and move into the subendothelium</li><li>Macrophages overloaded with cholesterol transform into foam cells</li><li>LDL is mainly catabolized via the LDL receptor pathway; oxidized LDL is degraded by non-specific uptake of macrophages</li><li>Macrophages have high-affinity LDL receptors that are down-regulated when the cell has enough cholesterol, and low-affinity, non-specific, non-regulated scavenger receptors that take up OxLDL-C</li></ul></div>
+<div class="card sr"><h4>Stages II, III and IV (lecture)</h4><ul><li>Stage II progression: early stages are reversible if plasma lipids, especially LDL-C, are lowered; when lipid accumulates the lesion progresses and the changes become irreversible</li><li>Stage III fibrous proliferation: foam cells accumulate and release growth factors that stimulate smooth muscle proliferation; plaques formed by platelets, lipoproteins, glycosaminoglycans and collagen; increased plasma hs-CRP</li><li>Stage IV advancing fibrous plaque: blood flow through the narrow lumen is more turbulent with a tendency for clot formation; thrombosis leads to infarction of the area supplied by the artery</li></ul></div>
+<div class="card sr"><h4>Myocardial infarction (lecture)</h4><ul><li>Thrombosis in a major coronary artery → ischemia of the cardiac tissue it supplies (oxygen supply) → infarction (tissue death)</li><li>Diagnosis: clinical history, electrocardiogram and cardiac markers (troponin T, CK-MB, etc.)</li><li>Infarct size may be reduced by immediate tissue plasminogen activator (t-PA)</li></ul></div>
+<div class="card sr"><h4>Risk factors 1: cholesterol, TG, LDL, HDL (mg/dL)</h4><ul><li>Cholesterol: 150-200 normal, best below 180; 200-240 moderate risk; &gt; 240 high risk, needs active treatment; levels slowly rise after the 4th decade in men and post-menopausal women</li><li>Triglyceride: 50-150; 150-200 borderline; &gt; 200 high risk</li><li>LDL-C: &lt; 130 normal; 130-160 borderline; &gt; 160 high risk</li><li>HDL-C: &gt; 60 protects; 30-60 borderline</li></ul></div>
+<div class="card sr"><h4>Risk factors 2: ratios and apoproteins</h4><ul><li>Total cholesterol/HDL: 4.4 normal; LDL/HDL: 3.2 normal</li><li>Apo A-1 is a measure of HDL-C; apo B is a measure of LDL-C, so apo B/A-1 is the most reliable index</li><li>Ratio 0.4 very good; 0.4-1.4 borderline; &gt; 1.4 high risk</li><li>Lp(a): high levels increase risk and inhibit fibrinolysis</li><li>Homocysteine: high levels increase CAD and stroke risk at a young age; pyridoxine, vitamin B12 and folic acid may lower it</li><li>High-sensitivity CRP: predictor of future coronary events in apparently healthy persons</li></ul></div>
+<div class="card sr"><h4>Risk factors 3: lifestyle and disease</h4><ul><li>Obesity and sedentary lifestyle: apple-type (truncal) obesity is high risk for MI</li><li>Cigarette smoke: nicotine causes lipolysis, so acetyl-CoA and cholesterol synthesis increase; transient constriction of coronary and carotid arteries; formation of oxidized LDL</li><li>Hypertension: systolic pressure &gt; 160 increases CAD risk</li><li>Diabetes mellitus: without insulin lipolysis is activated, acetyl-CoA pool rises and cholesterol synthesis increases</li></ul></div>
+<div class="card sr"><h4>Prevention of atherosclerosis</h4><ul><li>Aim: total cholesterol &lt; 180, LDL-C &lt; 130 and HDL-C &gt; 40 mg/dL</li><li>Avoid dietary cholesterol (eggs and meat); avoid a high carbohydrate diet (increases cholesterol synthesis); avoid trans fatty acids (formed during partial hydrogenation of vegetable oils)</li><li>Vegetable oils (e.g. sunflower) and fish oils contain PUFA, required for esterification and final excretion of cholesterol; omega-3 from fish oils reduces LDL and the risk of CAD</li><li>Green leafy vegetables: fiber increases bowel motility and reduces re-absorption of bile salts; plant sterols decrease cholesterol absorption</li><li>Avoid smoking: decreases lipolysis and cholesterol synthesis and prevents oxidized LDL</li><li>Regular moderate exercise: reduces obesity, lowers LDL and raises HDL</li><li>Statins (HMG-CoA reductase inhibitors, e.g. atorvastatin): decrease cholesterol synthesis</li></ul></div>
+</div>
+<div class="box ez sr" dir="rtl"><b>💡 شرح مبسط: ليه الـ macrophage بيتحوّل foam cell؟</b><p>الـ LDL العادي بيدخل من باب ليه "حارس" (LDL receptor) وبيقفل لما الخلية تشبع. الـ oxidized LDL بيدخل من باب تاني (scavenger receptor) من غير حارس ومبيقفلش، فالـ macrophage يفضل ياكل لحد ما ينفخ ويبقى foam cell.</p></div>
+<div class="box ez sr" dir="rtl"><b>💡 شرح مبسط: ليه الدخان والسكر بيزودوا الكوليسترول؟</b><p>النيكوتين والسكر (من غير insulin) بيحفّزوا lipolysis، فيطلع أحماض دهنية كتير تتحوّل لـ acetyl-CoA، وده الخامة اللي الكبد بيعمل منها كوليسترول.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: مراحل التصلب</b><p>1 Foam (رغوة) ← 2 Reversible (لسه ينفع ترجع) ← 3 Fibrous (ألياف وعضلات) ← 4 Advancing (ضيق وجلطة). "فوم، رجوع، ألياف، جلطة".</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: أرقام الخطر</b><p>الكوليسترول 180 ← 200 ← 240، الـ LDL 130 ← 160، الـ HDL 30 ← 60 (الـ HDL بالعكس: كل ما زاد كان أحسن). وApo B/A-1: 0.4 ممتاز، فوق 1.4 خطر.</p></div>
+<div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: ما تنساش الفيتامينات</b><p>الـ homocysteine بيقل بـ B6 وB12 وفوليك أسيد: "ب6 وب12 وفوليك يطفّوا الهوموسستين".</p></div>
+<div class="box cc sr"><b>MI in one box</b>Thrombus in a major coronary artery → ischaemia and hypoxia → tissue death and release of troponins.<br>Diagnosis: history, ECG, cardiac markers. Emergency treatment: immediate tissue plasminogen activator (tPA) to reduce infarct size.</div>
+ <div class="box ex sr"><b>Extra Information</b>tPA works by converting plasminogen to plasmin, which dissolves the clot. This is why lipoprotein (a), which mimics plasminogen, blocks clot lysis.</div>
+ <div class="box joke sr">😂 الـ macrophage مع oxidized LDL زي واحد في بوفيه مفتوح من غير فرامل... النتيجة foam cell!</div>
+ <div class="box joke sr">😂 الـ myoglobin أسرع واحد بيظهر، زي أول واحد بيسلّم الورقة ويقعد في الكافيتيريا.</div>
+</section>
+
+<section class="panel" id="pB" style="--c:#c2255c">
+ <div class="sh"><h2>6 · Cardiac biomarkers</h2></div>
+ <h3>🧠 Mind Map</h3>
+ <div class="mmbox"><div class="sc"><div class="mmh" data-mm="7"></div></div></div>
+ <div class="box en sr"><b>Simple English</b><p>A cardiac biomarker is a substance released into the blood from heart tissue when it is diseased. After an MI, markers appear in a fixed order: myoglobin first (1-2 h), then CK-MB (3-6 h), troponin I (4-8 h, peak 12 h, back to normal in 7-10 days) and last LDH (12-24 h). Troponin is the most specific. Other markers (CRP, Lp-PLA2, ceramides) show long-term risk, and BNP and AVP show pressure and fluid stress.</p></div>
+ <div class="box eg sr" dir="rtl"><b>🇪🇬 بالمصري</b><p>لما عضلة القلب تموت، بتسرّب مواد في الدم زي "ناس بتجري من حريقة" بالترتيب: الـ myoglobin أسرع واحد (1-2 ساعة)، بعده الـ CK-MB، بعده الـ troponin I (الأدق والأكتر تخصصاً للقلب)، وآخر واحد الـ LDH متأخر ومش مخصوص للقلب. والباقي (CRP وLp-PLA2 وceramides) بيقولوا الخطر على المدى الطويل.</p></div>
+ <div class="box ez sr" dir="rtl"><b>💡 شرح مبسط: ليه الـ CK-MB index؟</b><p>الـ CK-MB ممكن يعلى من إصابة عضلة عادية (حادثة مثلاً). فبنقسمه على الـ total CK: لو النسبة أكبر من 6% يبقى المصدر القلب، ولو أقل يبقى عضلة هيكلية.</p></div>
+ <div class="box sr"><b>⛓ Mechanism step by step</b>
+  <div class="flow"><span>Atherosclerosis / embolus</span><i>→</i><span>Narrowed / occluded artery</span><i>→</i><span>Reduced blood flow</span><i>→</i><span>Prolonged ischemia and hypoxia</span><i>→</i><span>Tissue death and biomarker release</span></div>
+ </div>
+ <h3>📝 الملاحظات الأصلية</h3>
+ <div class="grid">
+  <div class="card sr"><h4>1 · ILOs of the lecture</h4><ul><li>Define biomarker; list the ideal criteria for cardiac biomarkers</li><li>Recognize types of cardiac biomarkers; describe the time course of the different markers</li><li>Explain the clinical significance of cardiac markers; interpret a laboratory report for a cardiac patient</li></ul></div>
+  <div class="card sr"><h4>2 · What is a cardiac biomarker?</h4><ul><li>A biochemical substance released into circulation from cardiac tissue in response to a disease condition</li><li>Trigger: disease condition / ischemia · Origin: cardiac tissue · Release: into systemic circulation · Detection: measured biochemical substance</li></ul></div>
+  <div class="card sr"><h4>3 · Six benchmarks of an ideal diagnostic marker</h4><ul><li>Tissue specific: high concentration in myocardium, absent elsewhere</li><li>Rapid release: immediate blood entry upon injury</li><li>Damage correlation: levels directly reflect the extent of damage</li><li>Sufficient persistence: remains detectable for a viable diagnostic window</li><li>Rapid measurement: easily and quickly quantified</li><li>Cost-effective: inexpensive for routine screening</li></ul></div>
+  <div class="card sr"><h4>4 · Cardiovascular disease spectrum</h4><ul><li>Coronary artery disease (CAD), myocardial infarction (MI, the primary biomarker focus), stroke, heart failure, arrhythmia</li></ul></div>
+  <div class="card sr"><h4>5 · Pathology of infarction</h4><ul><li>MI (heart attack) is the irreversible damage of myocardial tissue</li><li>Atherosclerosis / embolus → narrowed or occluded artery → reduced blood flow → prolonged ischemia and hypoxia → tissue death and biomarker release</li></ul></div>
+  <div class="card sr"><h4>6 · Clinical presentation</h4><ul><li>Chest pain (primary indicator)</li><li>Upper back pain, difficulty breathing, sweating</li><li>Nausea and vomiting, indigestion / stomach pain, headache</li></ul></div>
+  <div class="card sr"><h4>7 · The diagnostic triad of MI</h4><ul><li>Clinical symptoms (patient history and physical presentation)</li><li>ECG / electrocardiography (electrical conduction abnormalities)</li><li>Laboratory investigations (detection of biochemical markers in the systemic circulation)</li></ul></div>
+  <div class="card sr"><h4>8 · Myoglobin and CK-MB (first responders)</h4><ul><li>Myoglobin: onset 1-2 hours (earliest); value: high early sensitivity for detecting MI in the first few hours</li><li>CK-MB: onset 3-6 hours; limitation: not entirely unique to myocardium, it elevates with muscle trauma</li><li>Diagnostic rule (CK-MB index): if CK-MB is elevated and its ratio to total CK is &gt; 6%, heart damage is likely (versus skeletal muscle)</li></ul></div>
+  <div class="card sr"><h4>9 · Troponin I: the diagnostic gold standard</h4><ul><li>Mechanism: located on cardiac actin filaments; modulates calcium-mediated interaction; inhibits actomyosin ATPase activity</li><li>Release: secreted directly into the blood stream following heart muscle necrosis</li><li>Time course: rises at 4-8 hours, peak at 12 hours, normal level in 7-10 days</li><li>Clinical value: unmatched specificity for cardiac tissue death</li></ul></div>
+  <div class="card sr"><h4>10 · LDH: the late indicator</h4><ul><li>Function: catalyzes conversion of pyruvate to lactate</li><li>LD1: elevated in heart disease (MI); LD5: elevated in liver disease (acute viral hepatitis)</li><li>Limitation: non-specific and lacks sensitivity for MI diagnosis; starts rising very late (12-24 h)</li></ul></div>
+  <div class="card sr"><h4>11 · Chronic risk: markers of inflammation and atherosclerosis</h4><ul><li>C-reactive protein (CRP): made in the liver; predictor of CVD</li><li>pCRP (pentamer): binds oxidized LDL, promotes foam cells in plaques; mCRP (monomer): promotes coagulation and thrombosis upon dissociation</li><li>LP-PLA2: produced in macrophages; hydrolyzes phosphatidylcholines to oxidize LDL; highly correlated with ruptured lesions and future strokes</li><li>Cholesterol: the foundational baseline driver of atherosclerosis</li></ul></div>
+  <div class="card sr"><h4>12 · Ceramides: the emerging metabolic link</h4><ul><li>Synthesis: saturated fats + sphingosine, synthesized in all tissues</li><li>Elevated levels indicate atherosclerosis, hypertension, heart failure and insulin resistance (type 2 diabetes hallmark)</li><li>Clinical interventions: exercise, caloric restriction, statin therapy (cholesterol-reducing)</li></ul></div>
+  <div class="card sr"><h4>13 · Regulators of hemodynamic stress and pressure</h4><ul><li>BNP (brain natriuretic peptide): reduces blood pressure; eliminates sodium, excretes fluids, relaxes blood vessels; crucial for ruling out heart failure</li><li>AVP (arginine vasopressin): increases blood pressure; antidiuretic (increases fluid reabsorption in kidney tubules); origin hypothalamus / pituitary; associated with hypertension</li></ul></div>
+ </div>
+ <div class="card sr"><h4>Master dashboard: cardiovascular biomarkers</h4><div class="sc"><table><tr><th>Marker</th><th>Focus area</th><th>Key trait</th></tr>
+ <tr><td>Myoglobin</td><td>Acute MI</td><td>Earliest detector (1-2 h)</td></tr>
+ <tr><td>CK-MB</td><td>Acute MI</td><td>Elevated index &gt; 6% indicates damage</td></tr>
+ <tr><td>Troponin I</td><td>Acute MI</td><td>Gold standard specificity (peaks 12 h)</td></tr>
+ <tr><td>LDH</td><td>Acute MI</td><td>Late non-specific indicator</td></tr>
+ <tr><td>Cholesterol</td><td>Atherosclerosis</td><td>Baseline driver of plaques</td></tr>
+ <tr><td>CRP</td><td>Inflammation</td><td>Systemic predictor of CVD</td></tr>
+ <tr><td>LP-PLA2</td><td>Atherosclerosis</td><td>Correlates with ruptured lesions</td></tr>
+ <tr><td>Ceramides</td><td>Metabolic risk</td><td>Flags insulin resistance</td></tr>
+ <tr><td>BNP</td><td>Heart failure</td><td>Reduces BP; rules out HF</td></tr>
+ <tr><td>AVP</td><td>Hypertension</td><td>Increases BP; fluid reabsorption</td></tr></table></div></div>
+ <div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: ترتيب الـ markers</b><p>"ميّ، كيك، تروّح، ليل": Myoglobin ← CK-MB ← Troponin ← LDH (من الأبكر للأخير: 1-2 ← 3-6 ← 4-8 ← 12-24 ساعة).</p></div>
+ <div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: LD1 وLD5</b><p>LD1 = رقم 1 في قلبي ❤️ (heart). LD5 = Liver خمسة نجوم (كبد).</p></div>
+ <div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: Troponin</b><p>الـ Troponin زي "بصمة القلب": مفيش حد غير القلب بيسيبها. وبتفضل 7-10 أيام، يعني لو جيت متأخر لسه تقدر تعرف.</p></div>
+ <div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: BNP وAVP</b><p>BNP = "بيبرّد" الضغط (Bye pressure). AVP = "بيشدّ" المياه في الكلى فالضغط يعلى.</p></div>
+ <div class="box mn sr" dir="rtl"><b>🧠😂 تحشيشة للحفظ: CK-MB index</b><p>ست في المية (6%): فوقها يبقى القلب، تحتها العضلة.</p></div>
+</section>
+
+<!-- ============ 6 QUICK RECALL ============ -->
+<section class="panel" id="p6" style="--c:#0c8599">
+ <div class="sh"><h2>7 · Quick recall</h2></div>
+ <h3>🧠 Mind Map</h3>
+ <div class="mmbox"><div class="sc"><div class="mmh" data-mm="6"></div></div></div>
+ <div class="box en sr"><b>Simple English</b><p>Every enzyme has one job to remember. Fed state (insulin) means dephosphorylation: less lipolysis, more lipogenesis, more cholesterol synthesis. Fasting (glucagon, adrenaline, noradrenaline) raises cAMP and phosphorylation, which does the opposite. Caffeine inhibits phosphodiesterase and so raises lipolysis.</p></div>
+ <div class="box eg sr" dir="rtl"><b>🇪🇬 بالمصري</b><p>اللعبة كلها "سويتشين": بعد الأكل insulin يعمل dephosphorylation (يخزّن)، وفي الصيام glucagon وadrenaline يعملوا phosphorylation (يصرف). وكل إنزيم ليه سطر واحد تحفظه: HSL للـ lipolysis، HMG-CoA reductase للكوليسترول، 7α-hydroxylase للصفرا، LPL تشيل الـ TAG، LCAT تأستر الكوليسترول.</p></div>
+ <div class="box sr"><b>⛓ Switches</b>
+  <div class="fl">Fed</div><div class="flow"><span>Insulin</span><i>→</i><span>Dephosphorylation</span><i>→</i><span>↓ lipolysis · ↑ lipogenesis · ↑ cholesterol synthesis</span></div>
+  <div class="fl">Fasting</div><div class="flow"><span>Glucagon / adrenaline / noradrenaline</span><i>→</i><span>↑ cAMP</span><i>→</i><span>Phosphorylation</span><i>→</i><span>The opposite</span></div>
+ </div>
+ <h3>📝 الملاحظات الأصلية</h3>
+ <div class="grid">
+  <div class="card sr"><h4>1 · Name the enzyme behind each step.</h4><ul><li>Hormone-sensitive TAG lipase — key regulatory enzyme of lipolysis; active when phosphorylated</li><li>Glycerol kinase — absent in muscle and adipose tissue; present in liver, kidney, intestine, lactating breast</li><li>HMG-CoA reductase — rate-limiting step of cholesterol synthesis; target of statins</li><li>7α-hydroxylase — rate-limiting step of bile acid synthesis; inhibited by returning bile salts</li><li>Lipoprotein lipase (apo C-2) — hydrolyses TAG in chylomicrons and VLDL</li><li>LCAT (apo A-1) — esterifies cholesterol on HDL (reverse cholesterol transport)</li><li>CETP (apo D) — exchanges TAG and cholesteryl esters between HDL and VLDL or remnants</li><li>Lp-PLA2 — from macrophages; oxidizes LDL; linked to plaque rupture and stroke</li><li>tPA — emergency treatment of MI to reduce infarct size</li></ul></div>
+  <div class="card sr"><h4>2 · Fed versus fasting: which way do the switches go?</h4><ul><li>Insulin (fed): dephosphorylation → ↓ lipolysis, ↑ lipogenesis, ↑ cholesterol synthesis</li><li>Glucagon, adrenaline, noradrenaline (fasting): ↑ cAMP → phosphorylation → the opposite</li><li>Caffeine: inhibits phosphodiesterase → ↑ lipolysis</li></ul></div>
+ </div>
+ <div class="box imp sr"><b>Three facts that answer most of this paper</b><ul><li>Muscle and adipose lack glycerol kinase.</li><li>Cytosolic HMG-CoA makes cholesterol, mitochondrial HMG-CoA makes ketone bodies.</li><li>Oxidized LDL enters through scavenger receptors that are never down-regulated, which is why foam cells form.</li></ul></div>
+ <div class="box joke sr">😂 لو فاكر 3 جمل بس من الملف... فاكر دول وتمشي مرتاح!</div>
+</section>
+
+<!-- ============ HIGH-YIELD ============ -->
+<section class="panel" id="p7" style="--c:#f59f00">
+ <div class="sh"><h2>⭐ High-Yield Summary</h2></div>
+ <div class="box imp sr"><b>Top 3 facts</b><ul><li>Muscle and adipose lack glycerol kinase.</li><li>Cytosolic HMG-CoA → cholesterol; mitochondrial HMG-CoA → ketone bodies.</li><li>Oxidized LDL → scavenger receptors never down-regulated → foam cells.</li></ul></div>
+ <h3>The five lipoproteins</h3>
+ <div class="card sr"><div class="sc"><table><tr><th>Lipoprotein</th><th>Size</th><th>Origin</th><th>Protein</th><th>Apolipoproteins</th><th>Main lipid</th></tr>
+ <tr><td>Chylomicron</td><td>~1000 nm</td><td>Intestinal mucosa</td><td>1-2%</td><td>B-48 (essential), C-2 and E from HDL</td><td>Dietary TAG</td></tr>
+ <tr><td>VLDL</td><td>~70 nm</td><td>Liver</td><td>7-10%</td><td>B-100 (essential), C-2 and E from HDL</td><td>Endogenous TAG</td></tr>
+ <tr><td>IDL</td><td>~40 nm</td><td>Blood, from VLDL</td><td>15%</td><td>B-100, C, E</td><td>Cholesteryl esters</td></tr>
+ <tr><td>LDL</td><td>~20 nm</td><td>Blood, from IDL</td><td>21%</td><td>B-100 only</td><td>Cholesterol and esters</td></tr>
+ <tr><td>HDL</td><td>~10 nm</td><td>Liver and small intestine</td><td>50%</td><td>A-1, A-2, C, E</td><td>Phospholipids, then CE</td></tr></table></div></div>
+ <h3>Numbers to know</h3>
+ <div class="card sr"><div class="sc"><table><tr><th>Test</th><th>Good</th><th>Borderline / moderate</th><th>Bad</th></tr>
+ <tr><td>Blood TAG</td><td>&lt; 150</td><td>150-199 (borderline); 200-499 (high)</td><td>≥ 500 very high; &gt; 1000 critical</td></tr>
+ <tr><td>Total cholesterol</td><td>&lt; 200 (best &lt; 180)</td><td>200-240</td><td>&gt; 240</td></tr>
+ <tr><td>LDL</td><td>&lt; 130</td><td>130-160</td><td>&gt; 160</td></tr>
+ <tr><td>HDL</td><td>&gt; 60 protective</td><td>30-60</td><td>&lt; 30</td></tr>
+ <tr><td>Ratios</td><td>TC/HDL 4.4 · LDL/HDL 3.2 · apo B/A-1 &lt; 0.4</td><td></td><td>apo B/A-1 &gt; 1.4</td></tr></table></div></div>
+ <h3>Cardiac markers</h3>
+ <div class="card sr"><div class="sc"><table><tr><th>Marker</th><th>Onset</th><th>Key point</th></tr>
+ <tr><td>Myoglobin</td><td>1-2 h (earliest)</td><td>High early sensitivity in the first hours</td></tr>
+ <tr><td>Troponin I</td><td>4-8 h; peak 12 h; normal in 7-10 days</td><td>Cardiac-specific</td></tr>
+ <tr><td>CK-MB</td><td>—</td><td>CK-MB / total CK &gt; 6% = cardiac, not skeletal</td></tr>
+ <tr><td>LDH</td><td>12-24 h (very late)</td><td>Non-specific; isoenzyme 5 → liver disease</td></tr></table></div></div>
+ <h3>Enzymes and switches</h3>
+ <div class="grid">
+  <div class="card sr"><h4>Rate-limiting / key enzymes</h4><ul><li>HSL → lipolysis (active phosphorylated)</li><li>HMG-CoA reductase → cholesterol (statins)</li><li>7α-hydroxylase → bile acids (feedback by bile salts)</li></ul></div>
+  <div class="card sr"><h4>Lipoprotein enzymes</h4><ul><li>LPL (apo C-2) → TAG of chylomicrons and VLDL</li><li>LCAT (apo A-1) → esterifies cholesterol on HDL</li><li>CETP (apo D) → exchanges TAG and CE</li></ul></div>
+  <div class="card sr"><h4>Drugs</h4><ul><li>Statins: ↑ LDL receptors; myopathy via CoQ loss</li><li>Cholestyramine: breaks enterohepatic circulation → ↓ LDL</li><li>tPA: emergency MI treatment</li></ul></div>
+  <div class="card sr"><h4>Switches</h4><ul><li>Insulin (fed) → dephosphorylation</li><li>Glucagon, adrenaline, noradrenaline → ↑ cAMP → phosphorylation</li><li>Caffeine → inhibits phosphodiesterase → ↑ lipolysis</li></ul></div>
+ </div>
+</section>
+
+<!-- ============ MCQs ============ -->
+<section class="panel" id="p8" style="--c:#1098ad">
+ <div class="sh"><h2>📝 MCQs</h2></div>
+ <div class="scorebar"><b id="sb">Answered 0 / 0 · Score 0</b><button class="btn" id="sr">Show result</button><button class="btn" id="rs">Reset</button></div>
+ <div class="res" id="res"></div>
+ <div id="mcq"></div>
+</section>
+
+<!-- ============ WRITTEN ============ -->
+<section class="panel" id="p9" style="--c:#7048e8">
+ <div class="sh"><h2>✍️ Written Questions</h2></div>
+ <div id="wq"></div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section class="panel" id="p10" style="--c:#d6336c">
+ <div class="sh"><h2>🃏 Flashcards</h2></div>
+ <p class="sr">اضغط على الكارت عشان يتقلب.</p>
+ <div class="fcg" id="fcs"></div>
+ <h3>✅ Final review checklist</h3>
+ <div id="ckl"></div>
+</section>
+
+</main>
+<button class="fab" id="pv" aria-label="Previous">◀</button>
+<button class="fab" id="nx" aria-label="Next">▶</button>
+<div class="mark">Mostafa Elshazly</div>
+<footer>Lipid, Cholesterol &amp; Lipoprotein Metabolism · by <b>Mostafa Elshazly</b><br>Works fully offline · open it from your phone browser, not inside a chat app.</footer>
+
+<script>
+(function(){
+"use strict";
+var D=document,H=D.documentElement;
+function $(s,r){return (r||D).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||D).querySelectorAll(s))}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function ac(e,c){if((" "+e.className+" ").indexOf(" "+c+" ")<0)e.className+=(e.className?" ":"")+c}
+function rc(e,c){e.className=(" "+e.className+" ").split(" "+c+" ").join(" ").replace(/^\s+|\s+$/g,"")}
+function tg(e,c,on){if(on)ac(e,c);else rc(e,c)}
+
+/* ---------- Mind maps ---------- */
+var MM=[
+{r:"Lipid, Cholesterol & Lipoprotein Metabolism",b:[
+ {t:"1 TAG metabolism",i:["Synthesis (insulin)","Lipolysis (HSL)","Glycerol to DHAP","Blood TAG ranges"]},
+ {t:"2 Cholesterol",i:["27C steroid","HMG-CoA reductase","SREBP regulation","Statins"]},
+ {t:"3 Bile acids",i:["Primary and secondary","Bile salts","7a-hydroxylase","Cholestyramine"]},
+ {t:"4 Five lipoproteins",i:["Chylomicron, VLDL","IDL, LDL, HDL","LPL, LCAT, CETP","Numbers to know"]},
+ {t:"5 Atherosclerosis and MI",i:["Oxidized LDL","Foam cells","4 stages","Cardiac markers, tPA"]},
+ {t:"6 Cardiac biomarkers",i:["Myoglobin, CK-MB","Troponin I, LDH","CRP, Lp-PLA2","BNP, AVP"]},
+ {t:"7 Quick recall",i:["Enzymes","Fed vs fasting","Three key facts"]}]},
+{r:"TAG metabolism",b:[
+ {t:"Structure and storage",i:["1 glycerol + 3 fatty acids","Fat vs oil","Adipocytes"]},
+ {t:"Synthesis",i:["G3P from glucose or glycerol","G3P > LPA > PA > DAG > TAG","Insulin raises"]},
+ {t:"Lipolysis",i:["Hormone-sensitive lipase","cAMP cascade","Insulin and caffeine"]},
+ {t:"Glycerol fate",i:["Glycerol kinase","DHAP","Glycolysis or gluconeogenesis"]},
+ {t:"Blood TAG",i:["< 150 normal",">= 500 pancreatitis","Causes of high TAG"]}]},
+{r:"Cholesterol",b:[
+ {t:"Structure",i:["27 carbons","OH at C3","C5=C6","4 fused rings"]},
+ {t:"Free vs ester",i:["Free: membranes","Ester: storage and core"]},
+ {t:"Synthesis",i:["Acetyl-CoA","HMG-CoA reductase","Squalene, lanosterol"]},
+ {t:"Regulation",i:["SCAP and SREBP-2","Insulin / glucagon","AMPK","Thyroxine"]},
+ {t:"Statins",i:["Competitive inhibitors","More LDL receptors","Myopathy (CoQ loss)"]}]},
+{r:"Bile acids",b:[
+ {t:"Primary",i:["Hepatocytes","7a-hydroxylase","Cholic, chenodeoxycholic"]},
+ {t:"Secondary",i:["Gut bacteria","7a-dehydroxylase","Deoxycholic, lithocholic"]},
+ {t:"Bile salts",i:["Glycine or taurine","Strong detergents"]},
+ {t:"Control",i:["Feedback by bile salts","Cholestyramine lowers LDL"]},
+ {t:"Bile and excretion",i:["97% water","~1 g/day","95% reabsorbed in ileum"]}]},
+{r:"The five lipoproteins",b:[
+ {t:"Chylomicron",i:["~1000 nm","Intestine, apo B-48","Dietary TAG"]},
+ {t:"VLDL",i:["~70 nm","Liver, apo B-100","Endogenous TAG"]},
+ {t:"IDL",i:["~40 nm","From VLDL","To liver or LDL"]},
+ {t:"LDL",i:["~20 nm","Apo B-100 only","Cholesterol to cells"]},
+ {t:"HDL",i:["~10 nm","Apo A-1, A-2","Reverse cholesterol transport"]},
+ {t:"Enzymes and Lp(a)",i:["LPL (C-2)","LCAT (A-1)","CETP (apo D)","Lp(a) blocks lysis"]}]},
+{r:"Atherosclerosis and MI",b:[
+ {t:"Stages",i:["Oxidized LDL","Foam cells","Fibrous proliferation","Narrow lumen"]},
+ {t:"Plaque",i:["Platelets, lipoproteins","GAGs and collagen","hs-CRP rises"]},
+ {t:"Cardiac markers",i:["Myoglobin 1-2 h","Troponin I 4-8 h","CK-MB index > 6%","LDH 12-24 h"]},
+ {t:"MI",i:["Thrombus","ECG","tPA"]},
+ {t:"Lp-PLA2",i:["From macrophages","Plaque rupture, stroke"]}]},
+{r:"Quick recall",b:[
+ {t:"Key enzymes",i:["HSL","Glycerol kinase","HMG-CoA reductase","7a-hydroxylase"]},
+ {t:"Lipoprotein enzymes",i:["LPL (C-2)","LCAT (A-1)","CETP"]},
+ {t:"Switches",i:["Insulin: dephosphorylation","Glucagon: phosphorylation","Caffeine"]},
+ {t:"Three facts",i:["No glycerol kinase in muscle","Cytosolic vs mito HMG-CoA","Scavenger receptors"]}]}
+,
+{r:"Cardiac biomarkers",b:[
+ {t:"Definition",i:["Released from cardiac tissue","Ideal: 6 benchmarks"]},
+ {t:"MI diagnosis",i:["Symptoms","ECG","Lab markers"]},
+ {t:"Early markers",i:["Myoglobin 1-2 h","CK-MB 3-6 h","Index > 6%"]},
+ {t:"Troponin I",i:["4-8 h, peak 12 h","Normal in 7-10 d","Most specific"]},
+ {t:"LDH",i:["12-24 h","LD1 heart","LD5 liver"]},
+ {t:"Chronic risk",i:["CRP: pCRP, mCRP","Lp-PLA2","Ceramides"]},
+ {t:"Pressure",i:["BNP lowers, rules out HF","AVP raises, antidiuretic"]}]}
+];
+function wrap(s,n){var w=s.split(" "),l=[],c="",i;for(i=0;i<w.length;i++){if(c&&(c+" "+w[i]).length>n){l.push(c);c=w[i]}else c=c?c+" "+w[i]:w[i]}if(c)l.push(c);return l}
+function mmSvg(d){
+ var BW=164,G=14,LH=15,n=d.b.length,W=n*(BW+G)+G,i,j,k,bx,bl,bh,y,il,ih,body="",lines="";
+ var rl=wrap(d.r,34),rh=rl.length*LH+18,rw=Math.min(W-20,300),rx=(W-rw)/2,by=rh+46,maxH=0;
+ for(i=0;i<n;i++){
+  bx=G+i*(BW+G);bl=wrap(d.b[i].t,20);bh=bl.length*LH+14;
+  lines+='<path d="M'+(W/2)+' '+(rh+2)+'V'+(rh+22)+'H'+(bx+BW/2)+'V'+by+'" class="ln"/>';
+  body+='<rect x="'+bx+'" y="'+by+'" width="'+BW+'" height="'+bh+'" rx="9" class="br"/>';
+  for(k=0;k<bl.length;k++)body+='<text x="'+(bx+BW/2)+'" y="'+(by+17+k*LH)+'" class="bt" text-anchor="middle">'+esc(bl[k])+'</text>';
+  y=by+bh;
+  for(j=0;j<d.b[i].i.length;j++){
+   il=wrap(d.b[i].i[j],24);ih=il.length*LH+10;
+   lines+='<path d="M'+(bx+BW/2)+' '+y+'V'+(y+10)+'" class="ln"/>';
+   y+=10;
+   body+='<rect x="'+(bx+8)+'" y="'+y+'" width="'+(BW-16)+'" height="'+ih+'" rx="7" class="it"/>';
+   for(k=0;k<il.length;k++)body+='<text x="'+(bx+BW/2)+'" y="'+(y+15+k*LH-1)+'" class="tx" text-anchor="middle">'+esc(il[k])+'</text>';
+   y+=ih;
+  }
+  if(y>maxH)maxH=y;
+ }
+ var h2=maxH+14,out='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+h2+'" viewBox="0 0 '+W+' '+h2+'" role="img">'+lines+'<rect x="'+rx+'" y="2" width="'+rw+'" height="'+rh+'" rx="12" class="rt"/>';
+ for(k=0;k<rl.length;k++)out+='<text x="'+(W/2)+'" y="'+(22+k*LH)+'" class="rtx" text-anchor="middle">'+esc(rl[k])+'</text>';
+ return out+body+'</svg>';
+}
+function buildMM(){$$(".mmh").forEach(function(e){e.innerHTML=mmSvg(MM[+e.getAttribute("data-mm")])})}
+
+/* ---------- MCQs: sec|question|correct|d1|d2|d3|d4|explanation ---------- */
+var SEC=["1 · TAG metabolism","2 · Cholesterol","3 · Bile acids","4 · Lipoproteins and risk numbers","5 · Atherosclerosis and MI","6 · Cardiac biomarkers","7 · Quick recall"];
+var COL=["#e8590c","#1971c2","#2f9e44","#9c36b5","#e03131","#c2255c","#0c8599"];
+var MQ=[
+"0|How many fatty acids are esterified to the glycerol backbone in a triacylglycerol?|3|1|2|4|5|TAG = 1 glycerol esterified with 3 fatty acids.",
+"0|Which description fits an OIL?|Unsaturated fatty acids, plant origin, liquid|Saturated fatty acids, animal origin, solid|Saturated fatty acids, plant origin, liquid|Unsaturated fatty acids, animal origin, solid|Saturated fatty acids, animal origin, liquid|Fat = saturated, animal, solid; oil = unsaturated, plant, liquid.",
+"0|Where is TAG stored in the body?|Inside adipocytes (abdominal cavity and subcutaneous)|Inside hepatocyte nuclei|On the surface of erythrocytes|In bone matrix|Free in the intestinal lumen only|TAG is stored inside adipocytes: abdominal cavity and subcutaneous.",
+"0|Which is a listed function of stored TAG?|Shock absorption|Oxygen transport|Synthesis of clotting factors|Collagen production|Antibody production|Stored TAG: long-term energy store, thermal insulation, shock absorption.",
+"0|A fatty acid is first activated to acyl-CoA by:|Acyl-CoA synthetase|HMG-CoA synthase|Glycerol kinase|LCAT|Hormone-sensitive lipase|Fatty acid activation: fatty acid → acyl-CoA by acyl-CoA synthetase.",
+"0|Which tissue can make glycerol-3-phosphate from free glycerol?|Intestine|Skeletal muscle|Adipose tissue|Both skeletal muscle and adipose tissue|Skeletal muscle during fasting|Liver, kidney, intestine and lactating breast have glycerol kinase; muscle and adipose do not.",
+"0|In adipose tissue, glycerol-3-phosphate is made from:|Glucose only|Glycerol only|Glucose or glycerol equally|Acetyl-CoA|Ketone bodies|Adipose lacks glycerol kinase, so it uses glucose only (glycolysis).",
+"0|Which tissues lack glycerol kinase (the most examined point)?|Muscle and adipose tissue|Liver and kidney|Intestine and lactating breast|Liver only|Kidney only|Muscle and adipose lack glycerol kinase.",
+"0|Correct order of TAG synthesis from glycerol-3-P:|G3P → lysophosphatidic acid → phosphatidic acid → DAG → TAG|G3P → phosphatidic acid → lysophosphatidic acid → DAG → TAG|G3P → DAG → phosphatidic acid → lysophosphatidic acid → TAG|G3P → lysophosphatidic acid → DAG → phosphatidic acid → TAG|G3P → TAG → DAG → phosphatidic acid → lysophosphatidic acid|Acyltransferases, then phosphatase.",
+"0|TAG synthesis during fasting:|Falls (glucagon, adrenaline)|Rises (insulin)|Rises (glucagon)|Is unchanged|Rises (adrenaline)|Fasting → synthesis falls; after a meal → rises.",
+"0|Which hormone raises TAG synthesis after a meal?|Insulin|Glucagon|Adrenaline|Noradrenaline|Caffeine|After a meal → synthesis rises (insulin).",
+"0|The key regulatory enzyme of lipolysis is:|Hormone-sensitive lipase|Lipoprotein lipase|HMG-CoA reductase|LCAT|7α-hydroxylase|Hormone-sensitive lipase is the key regulatory enzyme of lipolysis.",
+"0|Hormone-sensitive lipase is active when it is:|Phosphorylated|Dephosphorylated|Esterified|Bound to apo C-2|Bound to SCAP|Active phosphorylated, inactive dephosphorylated.",
+"0|In fasting, glucagon / adrenaline / noradrenaline first activate:|Adenyl cyclase|Phosphodiesterase|Lipase phosphatase|Glycerol kinase|HMG-CoA reductase|They activate adenyl cyclase → ↑ cAMP.",
+"0|Correct fasting cascade for lipolysis:|↑ cAMP → protein kinase → phosphorylate TAG lipase → active lipase|↑ cAMP → phosphatase → dephosphorylate lipase → active lipase|↓ cAMP → protein kinase → phosphorylate lipase|↑ cAMP → phosphodiesterase → active lipase|↑ cAMP → lipase phosphatase → ↓ lipolysis|cAMP → protein kinase → phosphorylation of TAG lipase → ↑ lipolysis.",
+"0|After a meal, insulin lowers lipolysis by activating:|Phosphodiesterase and lipase phosphatase|Adenyl cyclase and protein kinase|Glycerol kinase and DAG lipase|LCAT and CETP|AMP-activated protein kinase|Insulin → phosphodiesterase + lipase phosphatase → dephosphorylated lipase → inactive.",
+"0|Caffeine increases lipolysis because it:|Inhibits phosphodiesterase so cAMP stays high|Activates phosphodiesterase|Inhibits adenyl cyclase|Activates lipase phosphatase|Inhibits protein kinase|Caffeine inhibits phosphodiesterase → cAMP high → lipase stays active.",
+"0|The sequence of the three adipocyte lipases is:|TAG lipase → DAG lipase → MAG lipase|MAG lipase → DAG lipase → TAG lipase|DAG lipase → TAG lipase → MAG lipase|LPL → HSL → LCAT|TAG lipase → MAG lipase → DAG lipase|Three lipases act in sequence in the adipocyte cytosol: TAG → DAG → MAG lipase.",
+"0|Which condition increases lipolysis?|Hyperthyroidism|High insulin after a meal|A high-carbohydrate meal|Low glucagon|Phosphodiesterase activation|Causes: starvation, diabetes, low-carb diet, fever, hyperthyroidism.",
+"0|What do all causes of increased lipolysis have in common?|High energy need, low insulin, high glucagon|Low energy need, high insulin, low glucagon|High insulin and high glucagon|Low energy need and high glucagon|High energy need and high insulin|All of them: high energy need, low insulin, high glucagon.",
+"0|How many glycerol molecules are released per TAG hydrolysed?|One|Two|Three|Zero|Four|One glycerol is released per TAG.",
+"0|Glycerol released from TAG is carried in blood to:|Liver or kidney|Skeletal muscle|Adipose tissue|Muscle and adipose together|Only the brain|Liver or kidney, where glycerol kinase exists.",
+"0|Glycerol kinase converts glycerol to glycerol-3-P using:|ATP → ADP|NAD+ → NADH|NADPH → NADP+|GTP → GDP|Acetyl-CoA → CoA|Glycerol kinase: glycerol → G3P (ATP → ADP).",
+"0|Glycerol-3-P dehydrogenase converts G3P into:|DHAP (NAD+ → NADH)|Phosphatidic acid|DAG|Pyruvate|Acetyl-CoA|G3P dehydrogenase: → DHAP (NAD+ → NADH).",
+"0|Normal blood triglyceride level is:|< 150|150 – 199|200 – 499|≥ 500|> 1000|Normal TAG is < 150.",
+"0|A blood TAG of 150 – 199 is classified as:|Borderline high|Normal|High|Very high|Critical risk|150 – 199 = borderline high.",
+"0|Blood TAG ≥ 500 is classified as:|Very high – prevent acute pancreatitis|Normal|Borderline high|High|Protective|≥ 500 = very high: prevent acute pancreatitis.",
+"0|Blood TAG > 1000 means:|Critical risk – high likelihood of pancreatitis|Normal|Borderline high|High but safe|Protective|> 1000 = critical risk, high likelihood of pancreatitis.",
+"0|DHAP links lipids and carbohydrates because it enters:|Glycolysis or gluconeogenesis|The urea cycle|Ketogenesis only|Bile acid synthesis|Cholesterol synthesis only|DHAP enters glycolysis or gluconeogenesis.",
+"0|Which of these raises blood TAG?|Nephrotic syndrome|Regular exercise|Weight loss|Carbohydrate < 30% of energy|Increased dietary fibre|Causes: obesity, inactivity, smoking, alcohol, high carbohydrate, diabetes, renal failure, nephrotic syndrome, steroids, protease inhibitors, estrogen, genetics.",
+"1|The polar OH group of cholesterol is on carbon:|C3|C5|C6|C17|C27|Polar OH at C3.",
+"1|Which form of cholesterol is amphipathic and regulates membrane fluidity?|Free cholesterol|Cholesteryl ester|Triacylglycerol|Acyl-CoA|Lanosterol|Free cholesterol is amphipathic and sits in membranes.",
+"1|Which form is totally excluded from biological membranes?|Cholesteryl ester|Free cholesterol|Membrane phospholipid|Cholesterol on the lipoprotein surface|Cholesterol bound to SCAP|Cholesteryl ester is completely nonpolar and excluded from membranes.",
+"1|The storage form of cholesterol and the core of lipoproteins is:|Cholesteryl ester|Free cholesterol|Lanosterol|Squalene|Mevalonate|Cholesteryl ester: storage form and hydrophobic core of lipoproteins.",
+"1|How many carbons does cholesterol have?|27|24|21|30|8|Cholesterol has 27 carbons.",
+"1|Where is the double bond in cholesterol?|C5=C6|C3=C4|C7=C8|C17=C20|C24=C25|One double bond C5=C6.",
+"1|The side chain at C17 of cholesterol is:|Branched, 8 carbons|Straight, 4 carbons|A hydroxyl group|A carboxyl group|A single methyl|Branched 8-carbon side chain at C17.",
+"1|The cholesterol ring system consists of:|4 fused rings|3 fused rings|2 fused rings|5 fused rings|A single ring|4 fused rings (cyclopentanoperhydrophenanthrene).",
+"1|Which vitamin is made from cholesterol?|Vitamin D3|Vitamin A|Vitamin C|Vitamin E|Vitamin K|Cholesterol is the obligatory precursor of vitamin D3.",
+"1|Which hormone is derived from cholesterol?|Cortisol|Insulin|Glucagon|Adrenaline|Thyroxine|Steroid hormones (cortisol, aldosterone, testosterone, estrogens) come from cholesterol.",
+"1|Daily cholesterol synthesis in the body is about:|700 mg|400 mg|100 mg|1 g|50 mg|Synthesis ~700 mg/day in every nucleated cell, mainly liver.",
+"1|Daily dietary cholesterol intake is about:|400 mg|700 mg|1000 mg|100 mg|2000 mg|Diet ~400 mg/day.",
+"1|Dietary cholesterol comes from:|Animal sources only|Plant sources only|Plants and animals equally|Vegetable oils|Dietary fibre|Animal origin only: absent in plants.",
+"1|Cholesterol synthesis starts from:|Acetyl-CoA|Direct glucose|Palmitate|Mevalonate|Squalene|Acetyl-CoA → acetoacetyl-CoA → HMG-CoA.",
+"1|HMG-CoA synthase converts:|Acetoacetyl-CoA → HMG-CoA|HMG-CoA → mevalonate|Mevalonate → farnesyl PP|Squalene → lanosterol|Lanosterol → cholesterol|Acetoacetyl-CoA → HMG-CoA by HMG-CoA synthase.",
+"1|The rate-limiting enzyme of cholesterol synthesis is:|HMG-CoA reductase|HMG-CoA synthase|7α-hydroxylase|Glycerol kinase|LCAT|HMG-CoA reductase is the rate-limiting step.",
+"1|HMG-CoA reductase uses which cofactor?|2 NADPH|2 NADH|2 FADH2|ATP only|GTP|HMG-CoA reductase + 2 NADPH.",
+"1|The product of HMG-CoA reductase is:|Mevalonate|Squalene|Lanosterol|Farnesyl PP|Acetoacetyl-CoA|HMG-CoA → mevalonate.",
+"1|Order of intermediates after mevalonate:|Farnesyl PP → squalene → lanosterol → cholesterol|Squalene → farnesyl PP → lanosterol → cholesterol|Lanosterol → squalene → farnesyl PP → cholesterol|Farnesyl PP → lanosterol → squalene → cholesterol|Squalene → lanosterol → farnesyl PP → cholesterol|Mevalonate → farnesyl PP → squalene → lanosterol → cholesterol.",
+"1|Cytosolic HMG-CoA is used exclusively for:|Cholesterol synthesis|Ketone body formation|Bile acid synthesis|Fatty acid oxidation|Gluconeogenesis|Cytosolic pool = cholesterol.",
+"1|Mitochondrial HMG-CoA is used exclusively for:|Ketone body formation|Cholesterol synthesis|Dolichol synthesis|Coenzyme Q synthesis|TAG synthesis|Mitochondrial pool = ketone bodies.",
+"1|Cholesterol synthesis requires:|Acetyl-CoA, NADPH, ATP|Glucose, NAD+, GTP|Acetyl-CoA, NAD+, GTP|Palmitate, FADH2, ATP|Pyruvate, NADH, UTP|Carbon (acetyl-CoA), reducing power (NADPH), energy (ATP).",
+"1|Farnesyl pyrophosphate also branches to:|Coenzyme Q, dolichol and protein prenylation|Bile salts and chylomicrons|Ketone bodies|Apolipoproteins|Phospholipids only|FPP → CoQ, dolichol, prenylation.",
+"1|Dolichol is needed for:|N-linked glycosylation|Fatty acid activation|Reverse cholesterol transport|Lipolysis|Ketogenesis|Dolichol (N-linked glycosylation).",
+"1|Which protein is modified by prenylation?|Ras (p21)|LDL receptor|Apo B-100|LCAT|Albumin|Protein prenylation: Ras, p21.",
+"1|Statins are:|Reversible competitive inhibitors of HMG-CoA reductase|Irreversible inhibitors of HMG-CoA synthase|Activators of 7α-hydroxylase|Inhibitors of lipoprotein lipase|Bile acid binders|Statins are reversible competitive inhibitors of HMG-CoA reductase.",
+"1|HMG-CoA reductase is a glycoprotein of the:|Smooth ER|Rough ER|Golgi|Mitochondria|Nucleus|A smooth-ER glycoprotein.",
+"1|Statins lower blood LDL by:|Increasing hepatic LDL receptors through SREBP|Decreasing LDL receptors|Increasing ACAT|Blocking apo B-100|Activating hormone-sensitive lipase|Low intracellular cholesterol → SREBP → ↑ LDL receptors.",
+"1|Statin myopathy results from loss of:|Farnesyl pyrophosphate, causing CoQ depletion|Excess squalene|Excess acetyl-CoA|Excess LDL receptors|Excess ATP|Loss of FPP → CoQ depletion.",
+"1|Coenzyme Q depletion leads to:|Less ATP in the electron transport chain|More ATP|More lipolysis|More LDL receptors|Less bile acid|CoQ depletion → less ATP in the ETC.",
+"1|When cell cholesterol is LOW, SCAP:|Escorts SREBP-2 from the ER to the Golgi|Traps SREBP in the ER|Activates ACAT|Degrades LDL receptors|Binds statins|Low cholesterol: SCAP escorts SREBP-2 to the Golgi.",
+"1|After cleavage in the Golgi, SREBP binds to:|Sterol response element|The ribosome|The lysosome|The poly-A tail|Heparan sulfate|Cleavage → nucleus → sterol response element.",
+"1|Low cell cholesterol produces which gene changes?|↑ HMG-CoA reductase and ↑ LDL receptors|↓ HMG-CoA reductase and ↓ LDL receptors|↑ ACAT only|↓ reductase and ↑ LDL receptors|↑ reductase and ↓ LDL receptors|↑ HMG-CoA reductase and ↑ LDL receptors.",
+"1|When cell cholesterol is HIGH:|Cholesterol binds SCAP and SREBP stays trapped in the ER|SREBP moves to the Golgi|Transcription increases|LDL receptors increase|ACAT decreases|High cholesterol traps SREBP in the ER; transcription stops.",
+"1|High cell cholesterol changes ACAT activity how?|↑ ACAT for esterified storage|↓ ACAT|No change|↑ HMG-CoA reductase|↑ LDL receptors|↓ LDL receptors, ↑ ACAT.",
+"1|Insulin acts on HMG-CoA reductase by:|Activating phosphatase → dephosphorylated enzyme → ↑ synthesis|Activating kinase → phosphorylated enzyme → ↓ synthesis|↓ gene expression|Inhibiting the phosphatase|Having no effect|Insulin (fed): ↑ synthesis and gene expression.",
+"1|Glucagon acts on HMG-CoA reductase by:|↑ cAMP and protein kinase → phosphorylated enzyme → ↓ synthesis|Dephosphorylation → ↑ synthesis|↑ gene expression|Activating the phosphatase|Having no effect|Glucagon (fasting) → phosphorylated enzyme → ↓ synthesis.",
+"1|AMP-activated protein kinase makes the enzyme:|Phosphorylated and inactive|Dephosphorylated and active|Overexpressed|Esterified|Prenylated|AMPK phosphorylates the enzyme → inactive.",
+"1|Thyroxine (T4) effect on cholesterol metabolism:|↑ enzyme gene expression and conversion of cholesterol to bile|↓ enzyme gene expression|↓ conversion to bile|Inhibits SREBP|No effect|T4 ↑ enzyme gene expression and conversion to bile.",
+"1|In its short-term switch, the active HMG-CoA reductase is:|Dephosphorylated|Phosphorylated|Esterified|Acetylated|Prenylated|Active = dephosphorylated; inactive = phosphorylated.",
+"2|Primary bile acids are made in:|Hepatocytes|The intestinal lumen|The gallbladder wall|Adipocytes|The pancreas|Primary bile acids: hepatocytes, from cholesterol.",
+"2|The rate-limiting enzyme of bile acid synthesis is:|7α-hydroxylase|7α-dehydroxylase|HMG-CoA reductase|Glycerol kinase|LCAT|7α-hydroxylase is rate-limiting.",
+"2|The primary bile acids are:|Cholic acid and chenodeoxycholic acid|Deoxycholic acid and lithocholic acid|Taurocholic acid and glycocholic acid only|Lecithin and bilirubin|Cholic and lithocholic acid|Cholic and chenodeoxycholic acids.",
+"2|Cholic acid has hydroxyl groups at:|3α, 7α, 12α|3α, 7α|3α, 12α|7α, 12α|3α, 7α, 12β|Cholic acid (3α,7α,12α).",
+"2|Chenodeoxycholic acid has hydroxyl groups at:|3α, 7α|3α, 7α, 12α|3α, 12α|7α only|12α only|Chenodeoxycholic acid (3α,7α).",
+"2|Primary bile acids have how many carbons?|24|27|21|18|30|Both primary bile acids are 24C.",
+"2|Secondary bile acids are formed in the:|Intestinal lumen by gut bacteria|Hepatocytes|Gallbladder|Kidney|Pancreas|Secondary: intestinal lumen, gut bacteria.",
+"2|The enzyme forming secondary bile acids is:|Bacterial 7α-dehydroxylase|7α-hydroxylase|Hepatic conjugating enzyme|HMG-CoA reductase|LCAT|Bacterial 7α-dehydroxylase.",
+"2|The secondary bile acids are:|Deoxycholic acid and lithocholic acid|Cholic acid and chenodeoxycholic acid|Glycocholic acid and taurocholic acid|Lecithin and bilirubin|Cholic and deoxycholic acid|Deoxycholic and lithocholic acid.",
+"2|Bile salts are bile acids conjugated with:|Glycine or taurine|Glucuronic acid|Acetate|Coenzyme A|Phosphate|Conjugated with glycine or taurine.",
+"2|Where are bile salts formed?|In the liver, before secretion into bile|In the intestinal lumen|In the colon|In the gallbladder only|In adipocytes|Liver, before secretion into bile.",
+"2|The main role of bile salts is:|Strong amphipathic detergents for fat digestion|Cholesterol synthesis|Lipolysis in adipocytes|Clearing chylomicron TAG|Activating LCAT|Strong amphipathic detergents for fat digestion.",
+"2|7α-hydroxylase requires:|Molecular oxygen, NADPH and vitamin C|NAD+, ATP and vitamin E|Acetyl-CoA, GTP and biotin|FAD, ATP and vitamin K|CoQ, NADH and vitamin A|It needs molecular oxygen, NADPH and vitamin C.",
+"2|7α-hydroxylase is feedback-inhibited by:|Bile salts returning through the portal circulation|Cholesterol esters|Insulin|Statins|Secondary bile acids in the colon|Feedback inhibition by returning bile salts.",
+"2|Cholestyramine lowers LDL by:|Binding bile salts and breaking the enterohepatic circulation|Inhibiting HMG-CoA reductase|Activating lipoprotein lipase|Increasing 7α-hydroxylase inhibition|Blocking the LDL receptor|It breaks the enterohepatic circulation → ↑ LDL receptors → ↓ LDL.",
+"2|Bile is about what percentage water?|97%|50%|70%|85%|10%|Bile ~97% water.",
+"2|The main organic component of bile is:|Bile salts|Lecithin|Free cholesterol|Conjugated bilirubin|Triacylglycerol|Bile salts are the main organic part.",
+"2|Which phospholipid is in bile?|Lecithin|Cardiolipin|Sphingomyelin|Phosphatidic acid|Lysophosphatidic acid|Phospholipids (lecithin).",
+"2|Cholesterol excretion is about:|~1 g/day, ~50% as bile acids and salts|~100 mg/day, all as CO2|~1 g/day, all as CO2|~400 mg/day as steroids only|~5 g/day as bile acids|Excretion ~1 g/day, ~50% as bile acids and salts.",
+"2|What fraction of bile salts is reabsorbed in the terminal ileum?|~95%|~5%|~50%|~25%|~100%|~95% reabsorbed.",
+"2|Cholesterol is never respired to CO2 because:|Human enzymes cannot break the steroid ring|It is too hydrophobic|It lacks carbon atoms|It is stored only as ester|It is always excreted unchanged in urine|Human enzymes cannot break the steroid ring.",
+"3|Which lipoprotein is the largest (~1000 nm)?|Chylomicron|VLDL|IDL|LDL|HDL|Chylomicron ~1000 nm.",
+"3|Chylomicrons are made in the:|Intestinal mucosa|Liver|Blood from VLDL|Adipose tissue|Kidney|Origin: intestinal mucosa.",
+"3|The essential apolipoprotein of chylomicrons is:|Apo B-48|Apo B-100|Apo A-1|Apo E only|Apo D|Chylomicrons: apo B-48 essential.",
+"3|Chylomicrons and VLDL acquire which apolipoproteins from HDL?|C-2 and E|A-1 and A-2|B-48 and B-100|D and A-1|C-2 and B-100|They acquire C-2 and E from HDL.",
+"3|The main lipid of chylomicrons is:|Dietary TAG (exogenous)|Endogenous TAG|Cholesteryl esters|Phospholipids|Free cholesterol|Chylomicrons carry dietary fat.",
+"3|A chylomicron remnant is taken up by the liver through:|Apo E receptors|LDL receptors via apo B-100 only|Scavenger receptors|Apo A-1 receptors|Apo C-2 receptors|Remnant taken up via apo E receptors.",
+"3|VLDL is about what size?|~70 nm|~1000 nm|~40 nm|~20 nm|~10 nm|VLDL ~70 nm.",
+"3|VLDL is made in the:|Liver|Intestinal mucosa|Blood from IDL|Adipocytes|Kidney|Origin: liver.",
+"3|The essential apolipoprotein of VLDL is:|Apo B-100|Apo B-48|Apo A-1|Apo D|Apo A-2|VLDL: apo B-100 essential.",
+"3|The main lipid of VLDL is:|Endogenous TAG|Dietary TAG|Cholesteryl esters only|Phospholipids|Free cholesterol|VLDL delivers endogenous lipid.",
+"3|The VLDL protein content is about:|7-10%|1-2%|15%|21%|50%|VLDL protein 7-10%.",
+"3|VLDL becomes IDL after:|Lipoprotein lipase acts and it loses apo C|Gaining apo A-1|Losing apo B-100|LCAT esterification|Binding heparan sulfate|Lipoprotein lipase acts, loses C → IDL.",
+"3|IDL is about what size?|~40 nm|~1000 nm|~70 nm|~20 nm|~10 nm|IDL ~40 nm.",
+"3|IDL originates from:|Blood, from VLDL|Liver|Intestinal mucosa|Blood, from LDL|Small intestine|IDL: blood, from VLDL.",
+"3|The IDL protein content is about:|15%|1-2%|7-10%|21%|50%|IDL protein 15%.",
+"3|IDL is converted to LDL after losing:|Apo C and E|Apo B-100|Apo A-1|Apo D|Apo A-2|Converted to LDL after losing C and E.",
+"3|The main lipid of IDL in these notes is:|Cholesteryl esters|Endogenous TAG|Dietary TAG|Phospholipids|Free cholesterol|The notes list cholesteryl esters .",
+"3|LDL is about what size?|~20 nm|~70 nm|~40 nm|~10 nm|~1000 nm|LDL ~20 nm.",
+"3|LDL protein content is about:|21%|1-2%|7-10%|15%|50%|LDL protein 21%.",
+"3|The only apolipoprotein of LDL, which binds its receptor, is:|Apo B-100|Apo B-48|Apo A-1|Apo C-2|Apo E|LDL: apo B-100 only.",
+"3|LDL carries cholesterol from:|Liver to cells|Cells to liver|Intestine to liver|Adipose to muscle|Liver to bile|LDL carries cholesterol from the liver to cells.",
+"3|Which lipoprotein is about 10 nm and has 50% protein?|HDL|LDL|IDL|VLDL|Chylomicron|HDL ~10 nm, protein 50%.",
+"3|HDL apolipoproteins are:|A-1, A-2, C, E|B-48 only|B-100 only|B-100 and E|D only|HDL: apo A-1, A-2, C, E.",
+"3|HDL is made in the:|Liver and small intestine|Blood from LDL|Adipose tissue|Kidney|Blood from IDL|HDL origin: liver and small intestine.",
+"3|The main lipid of HDL is:|Phospholipids, then cholesteryl esters|Dietary TAG|Endogenous TAG|Cholesterol only|Free fatty acids|HDL: phospholipids, then cholesteryl esters.",
+"3|HDL function in the notes is:|Reverse cholesterol transport and apolipoprotein reservoir|Delivering dietary fat|Delivering endogenous TAG|Converting IDL to LDL|Hydrolysing TAG|HDL is a reservoir of apolipoproteins and does reverse cholesterol transport.",
+"3|Which lipoprotein has the highest density and smallest size?|HDL|LDL|VLDL|Chylomicron|IDL|More protein = higher density and smaller size.",
+"3|The density rule says that more lipid means:|Lower density and larger size|Higher density and larger size|Lower density and smaller size|Higher density and smaller size|No change in density|More lipid = lower density and larger size.",
+"3|Lipoprotein lipase is bound to:|Heparan sulfate on capillary endothelium|Albumin in plasma|LDL receptors|Chylomicron remnants|HDL surface|LPL is bound to heparan sulfate on capillary endothelium.",
+"3|Lipoprotein lipase is activated by:|Apo C-2|Apo A-1|Apo E|Apo B-100|Apo D|LPL is activated by apo C-2.",
+"3|Which lipoproteins' TAG does lipoprotein lipase hydrolyse?|Chylomicrons and VLDL|LDL and HDL|IDL and LDL|HDL only|LDL only|Hydrolyses TAG of chylomicrons and VLDL.",
+"3|LCAT is activated by:|Apo A-1|Apo C-2|Apo E|Apo B-100|Apo B-48|LCAT is activated by apo A-1.",
+"3|Apo D is:|CETP|LCAT|LPL|HMG-CoA reductase|Hormone-sensitive lipase|Apo D is CETP.",
+"3|A normal total cholesterol is:|< 200 (best < 180)|200-240|> 240|< 300|< 250|Total cholesterol < 200 normal (best < 180).",
+"3|Total cholesterol of 200-240 is considered:|Moderate|Normal|High|Very high|Protective|200-240 = moderate.",
+"3|Total cholesterol above what value is high?|> 240|> 200|> 180|> 160|> 300|> 240 is high.",
+"3|A normal LDL is:|< 130|130-160|> 160|< 200|< 100 only|LDL < 130 normal.",
+"3|LDL of 130-160 is considered:|Borderline|Normal|High risk|Protective|Very good|130-160 borderline.",
+"3|LDL above what value is high risk?|> 160|> 130|> 200|> 240|> 100|LDL > 160 high risk.",
+"3|HDL above what value is protective?|> 60|> 40|> 30|> 100|> 20|HDL > 60 protective.",
+"3|HDL below what value is high risk?|< 30|< 60|< 40|< 20|< 50|HDL < 30 high risk.",
+"3|The normal total cholesterol / HDL ratio is:|4.4|3.2|0.4|1.4|6|TC/HDL 4.4 normal.",
+"3|The normal LDL / HDL ratio is:|3.2|4.4|0.4|1.4|6|LDL/HDL 3.2 normal.",
+"3|An apo B / A-1 ratio indicating very good status is:|< 0.4|> 1.4|3.2|4.4|1.0|< 0.4 very good; > 1.4 high risk.",
+"3|An apo B / A-1 ratio indicating high risk is:|> 1.4|< 0.4|3.2|4.4|< 1.0|> 1.4 high risk.",
+"3|Lipoprotein (a) consists of:|1 LDL + 1 apo(a)|1 HDL + 1 apo(a)|1 VLDL + 1 apo A-1|2 LDL|1 IDL + 1 apo E|Lp(a) = 1 LDL + 1 apo(a).",
+"3|Lipoprotein (a) is harmful because it mimics:|Plasminogen, so it blocks clot lysis|Insulin|Apo C-2|LCAT|Thrombin|It mimics plasminogen, blocking clot lysis; familial elevation → early coronary disease.",
+"3|Which of these lowers cholesterol absorption?|Fibre, leafy vegetables, plant sterols|Trans fats|Saturated fats|Dietary cholesterol|Alcohol|Fibre, leafy vegetables and plant sterols ↓ absorption.",
+"3|Exercise has what effect on lipoproteins?|↑ HDL|↑ LDL|↓ HDL|↑ VLDL|↑ chylomicrons|Exercise ↑ HDL.",
+"3|Vegetable oils and omega-3:|↓ LDL|↑ LDL|↓ HDL|↑ TAG|No effect|Vegetable oils and omega-3 ↓ LDL.",
+"3|The prevention goal in the notes is:|Total cholesterol < 180, LDL < 130, HDL > 40|Total cholesterol < 200, LDL < 160, HDL > 60|Total cholesterol < 240, LDL < 130, HDL > 30|Total cholesterol < 180, LDL < 160, HDL > 30|Total cholesterol < 150, LDL < 100, HDL > 60|Goal: TC < 180, LDL < 130, HDL > 40.",
+"3|Homocysteine is lowered by:|B6, B12 and folate|Vitamin A and K|Vitamin D and E|Vitamin C only|Iron and zinc|Homocysteine is lowered by B6, B12, folate.",
+"3|How does nicotine contribute to atherosclerosis?|Activates lipolysis and forms oxidized LDL|Lowers LDL|Raises HDL|Inhibits lipolysis|Activates LCAT|Nicotine activates lipolysis and forms oxidized LDL.",
+"3|A systolic blood pressure above what value is a risk factor?|> 160|> 120|> 140|> 100|> 200|Systolic pressure > 160.",
+"3|Why does diabetes increase risk in the notes?|No insulin → lipolysis → more acetyl-CoA|High insulin → lipogenesis|↑ HDL|↓ acetyl-CoA|↓ lipolysis|Diabetes: no insulin → lipolysis → more acetyl-CoA.",
+"4|Atherosclerosis stage 1 begins with:|Oxidation of long-term high LDL by free radicals|Plaque rupture|Fibrous proliferation|Thrombosis|Foam cell apoptosis|Long-term high LDL is oxidized by free radicals.",
+"4|Which is a free radical involved in LDL oxidation?|Superoxide|Vitamin E|Beta-carotene|Vitamin C|Plant sterol|Superoxide, nitric oxide and hydrogen peroxide.",
+"4|Which of these oppose LDL oxidation?|Vitamin E, vitamin C and beta-carotene|Superoxide|Hydrogen peroxide|Nitric oxide|Homocysteine|Vitamins E, C and beta-carotene oppose oxidation.",
+"4|Where does oxidized LDL deposit?|Under the endothelium|In the media only|In the lumen only|In the adventitia only|In the heart valves|Oxidized LDL deposits under the endothelium.",
+"4|Monocytes that adhere under the endothelium become:|Macrophages|Neutrophils|Platelets|Smooth muscle cells|Hepatocytes|Monocytes adhere and become macrophages.",
+"4|Native LDL enters cells through receptors that are:|High-affinity and down-regulated when the cell is full|Non-specific and never regulated|Scavenger receptors|Apo E receptors|LCAT-linked|Native LDL: high-affinity receptors, down-regulated when full.",
+"4|Oxidized LDL enters macrophages through:|Non-specific scavenger receptors that are never regulated|High-affinity regulated receptors|Apo E receptors|LDL receptors|Heparan sulfate|Scavenger receptors that are never regulated.",
+"4|Why do foam cells form?|Scavenger receptors are never down-regulated|LDL receptors are down-regulated|HDL is too high|LPL is absent|SREBP is trapped|Unregulated uptake of oxidized LDL → foam cells.",
+"4|Stage 2 of atherosclerosis is:|Early reversible, later irreversible|Always reversible|Always irreversible|Thrombosis|Fibrous proliferation|Stage 2: early reversible, later irreversible.",
+"4|Stage 3 of atherosclerosis is:|Fibrous proliferation|Foam cell formation|Thrombosis|Oxidation|Plaque rupture|Stage 3: fibrous proliferation.",
+"4|Stage 4 is characterised by:|Advancing plaque, narrow lumen and thrombosis risk|Fatty streak only|Reversible change|Oxidation of LDL|Monocyte adhesion|Stage 4: advancing plaque, narrow lumen, thrombosis risk.",
+"4|Foam cells secrete:|Growth factors and cytokines|Insulin|Bile salts|Troponin|Apo B-48|Growth factors and cytokines → smooth muscle migration and proliferation.",
+"4|What do the growth factors from foam cells cause?|Smooth muscle cells migrate and proliferate|Monocytes disappear|LDL falls|HDL rises|Bile acid synthesis|Smooth muscle cells migrate and proliferate.",
+"4|Which is NOT listed as a plaque component?|Chylomicrons|Platelets|Lipoproteins|Glycosaminoglycans|Collagen|Plaque = platelets, lipoproteins, glycosaminoglycans, collagen.",
+"4|Which marker rises with the plaque?|High-sensitivity CRP|Troponin I only|Myoglobin only|LDH isoenzyme 5|Apo A-1|High-sensitivity CRP rises.",
+"4|Atherosclerosis is defined as:|Hardening of the vessel wall with loss of elasticity from fatty plaque|Dilation of vessels|Vein thrombosis only|Vessel infection|Lymphatic obstruction|Hardening with loss of elasticity from fatty plaque.",
+"4|Atherosclerosis mainly affects:|Aorta, coronary and cerebral vessels|Veins only|Capillaries only|Lymph vessels|Portal vein|Mainly aorta, coronary and cerebral vessels.",
+"4|Which stage is reversible early by lowering LDL?|Stage 2|Stage 3|Stage 4|None|All of them|Stage 2 is reversible early by lowering LDL.",
+"4|Troponin I rises after how long?|4-8 hours|1-2 hours|12-24 hours|7-10 days|48 hours|Troponin I onset 4-8 hours.",
+"4|Troponin I peaks at:|12 hours|2 hours|24 hours|7 days|1 hour|Peak at 12 hours.",
+"4|Troponin I returns to normal in:|7-10 days|12 hours|1-2 days|3 hours|24 hours|Normal in 7-10 days.",
+"4|The cardiac-specific marker is:|Troponin I|Myoglobin|LDH|Total CK|AST|Troponin I is cardiac-specific.",
+"4|The earliest marker to rise after MI is:|Myoglobin|Troponin I|LDH|CK-MB index|Apo A-1|Myoglobin onset 1-2 hours.",
+"4|Myoglobin is useful because it has:|High early sensitivity in the first hours|Cardiac specificity|Late onset|A 7-10 day window|Liver specificity|High early sensitivity to detect MI in the first hours.",
+"4|LDH rises after MI at:|12-24 hours|1-2 hours|4-8 hours|7-10 days|Immediately|LDH onset 12-24 hours (very late).",
+"4|LDH is a poor early marker because it is:|Non-specific and lacks early sensitivity|Cardiac-specific|Too early|Too small|Rapidly cleared|LDH is non-specific, not sensitive early.",
+"4|Markedly raised total LDH with isoenzyme 5 predominance suggests:|Liver disease (acute viral hepatitis), not MI|MI|Skeletal muscle injury|Pancreatitis|Renal failure|LDH isoenzyme 5 → liver disease.",
+"4|A CK-MB / total CK index > 6% means:|Cardiac, not skeletal, muscle injury|Skeletal muscle injury|Liver injury|Normal|Kidney injury|Index > 6% = cardiac.",
+"4|MI is caused by:|Thrombus in a major coronary artery|Venous thrombosis|Cerebral embolism|Hypertension only|Pulmonary embolism|Thrombus in a major coronary artery → ischaemia and hypoxia → tissue death.",
+"4|Diagnosis of MI depends on:|History, ECG and cardiac markers|LDL level only|Biopsy|Bile acids|Urine analysis|Diagnosis: history, ECG, cardiac markers.",
+"4|The emergency treatment of MI is:|Immediate tissue plasminogen activator (tPA)|Cholestyramine|Statin only|Vitamin E|Bile salts|Immediate tPA to reduce infarct size.",
+"4|Lp-PLA2 comes from:|Macrophages|Hepatocytes|Adipocytes|Platelets|Enterocytes|Lp-PLA2 is from macrophages.",
+"4|Lp-PLA2 is linked to:|Plaque rupture and future stroke|Bile acid synthesis|Lipolysis|Cholesterol absorption|Chylomicron formation|Linked to plaque rupture and future stroke.",
+"6|Which is the key regulatory enzyme of lipolysis (quick recall)?|Hormone-sensitive TAG lipase|Lipoprotein lipase|LCAT|CETP|Glycerol kinase|HSL; active when phosphorylated.",
+"6|Which enzyme is absent in muscle and adipose tissue?|Glycerol kinase|HMG-CoA reductase|Hormone-sensitive lipase|LCAT|CETP|Glycerol kinase.",
+"6|Which enzyme is the target of statins?|HMG-CoA reductase|7α-hydroxylase|Glycerol kinase|LPL|LCAT|HMG-CoA reductase.",
+"6|Which enzyme is inhibited by returning bile salts?|7α-hydroxylase|HMG-CoA reductase|Lipoprotein lipase|LCAT|CETP|7α-hydroxylase.",
+"6|Which enzyme hydrolyses TAG in chylomicrons and VLDL?|Lipoprotein lipase (apo C-2)|LCAT (apo A-1)|CETP|HMG-CoA reductase|Glycerol kinase|LPL activated by apo C-2.",
+"6|Which enzyme esterifies cholesterol on HDL?|LCAT (apo A-1)|CETP|Lipoprotein lipase|HMG-CoA reductase|ACAT only|LCAT, in reverse cholesterol transport.",
+"6|Which enzyme exchanges TAG and cholesteryl esters between HDL and VLDL?|CETP (apo D)|LCAT|LPL|HSL|Glycerol kinase|CETP exchanges TAG and CE.",
+"6|Insulin (fed) leads to:|Dephosphorylation → ↓ lipolysis, ↑ lipogenesis, ↑ cholesterol synthesis|Phosphorylation → ↑ lipolysis|Dephosphorylation → ↑ lipolysis|Phosphorylation → ↑ lipogenesis|↑ cAMP → ↓ cholesterol synthesis|Insulin: dephosphorylation.",
+"6|Glucagon / adrenaline / noradrenaline (fasting) lead to:|↑ cAMP → phosphorylation → the opposite of the fed state|↓ cAMP → dephosphorylation|↑ lipogenesis|↑ cholesterol synthesis|Activation of phosphodiesterase|Fasting: ↑ cAMP → phosphorylation.",
+"6|Caffeine:|Inhibits phosphodiesterase → ↑ lipolysis|Activates phosphodiesterase → ↓ lipolysis|Inhibits lipase|Activates insulin|Inhibits adenyl cyclase|Caffeine inhibits phosphodiesterase.",
+"6|Which statement about HMG-CoA pools is correct?|Cytosolic makes cholesterol, mitochondrial makes ketone bodies|Both make cholesterol|Both make ketone bodies|Cytosolic makes ketone bodies, mitochondrial makes cholesterol|Mitochondrial makes bile acids|Cytosolic → cholesterol; mitochondrial → ketone bodies.",
+"6|Foam cells form mainly because oxidized LDL enters through:|Scavenger receptors that are never down-regulated|Regulated LDL receptors|Apo E receptors|Heparan sulfate|LCAT|Scavenger receptors never down-regulated.",
+"6|Which is the emergency treatment of MI?|tPA|Cholestyramine|Fibre|Omega-3|Vitamin B12|tPA reduces infarct size.",
+"6|Lp-PLA2 (quick recall) is:|From macrophages, oxidizes LDL, linked to plaque rupture and stroke|From liver, makes bile acids|From adipose, activates lipolysis|From intestine, makes chylomicrons|From platelets, clots blood|Lp-PLA2 from macrophages; oxidizes LDL.",
+"0|Lipogenesis is the synthesis of TAG from:|Fatty acids (acyl-CoA) and glycerol-3-phosphate|Acetyl-CoA and cholesterol|Glucose and amino acids only|Glycerol and ketone bodies|Fatty acids and bile salts|Lipogenesis = synthesis of TAG from acyl-CoA and glycerol-3-phosphate.",
+"0|Which is the first step of lipogenesis?|Activation of fatty acids into fatty acyl-CoA|Synthesis of DHAP|Hydrolysis of DAG|Formation of mevalonate|Phosphorylation of lipase|Steps: activation of fatty acids, synthesis of glycerol phosphate, synthesis of TAG.",
+"0|After a meal, insulin stimulates lipogenesis by stimulating:|Glycolysis, which supplies DHAP for glycerol phosphate|Gluconeogenesis only|Ketogenesis|Lipolysis|Phosphorylation of lipase|Insulin → glycolysis → DHAP → glycerol phosphate in adipose tissue.",
+"0|Which hormone inhibits lipogenesis during fasting?|Glucagon|Insulin|Estrogen|Thyroid binding globulin|Aldosterone|Anti-insulin hormones such as glucagon inhibit lipogenesis and stimulate lipolysis.",
+"0|In muscle and adipose tissue glycerol phosphate is formed from:|Glucose → DHAP → glycerol phosphate|Glycerol by glycerokinase|Acetyl-CoA|Ketone bodies|Cholesterol|They are glycerokinase deficient, so they use glucose through glycolysis.",
+"0|Lipolysis takes place in the:|Cytosol of adipose tissue cells|Mitochondria of hepatocytes|Nucleus of adipocytes|Smooth ER of the liver|Lysosomes of muscle|Site: cytosol of adipose tissue cells.",
+"0|Which lipase is activated by epinephrine?|Only triacylglycerol lipase|Only diacylglycerol lipase|Only monoacylglycerol lipase|All three lipases|Lipoprotein lipase|Only triacylglycerol lipase is activated by epinephrine.",
+"0|TAG is hydrolyzed how many times to release all its fatty acids?|3 times|1 time|2 times|4 times|5 times|Three lipases act in turn: TAG, DAG and MAG lipase.",
+"0|Which statement about the second step of glycerol metabolism is correct?|It reduces one NAD+ to NADH and forms a ketone|It uses one ATP|It phosphorylates the primary hydroxyl group|It occurs in muscle|It forms glycerol-3-P|Step 1 uses ATP (phosphorylation); step 2 reduces NAD+ to NADH and gives DHAP, a ketone.",
+"0|A serum triglyceride of 150 mg/dL or higher puts the person at risk for:|Metabolic syndrome|Hypothyroidism|Anemia|Gout only|Osteoporosis|It is linked to metabolic syndrome, heart disease and diabetes.",
+"0|Elevated triglycerides are an independent risk factor for:|Coronary heart disease|Cirrhosis only|Peptic ulcer|Asthma|Rickets|Elevated TG is an independent risk factor for CHD.",
+"0|Which excess intake is converted by the body into triglycerides?|Calories, sugar and alcohol|Fiber only|Vitamin C|Water|Minerals|Excess calories, sugar and alcohol are converted into triglycerides.",
+"1|Cholesterol is chemically classified as:|A solid alcohol (sterol)|A fatty acid|A phospholipid|A glycolipid|A triacylglycerol|Cholesterol is a sterol (solid alcohol) with an OH at C3.",
+"1|The cholesterol side chain at C17 is:|An 8-carbon branched hydrocarbon tail|A 4-carbon straight chain|A carboxyl group|A phosphate group|A glycine|8-carbon branched tail at C17.",
+"1|Which is NOT a precursor role of cholesterol?|Insulin|Cortisol|Aldosterone|Testosterone|Vitamin D3|Insulin is a peptide hormone; the others derive from cholesterol.",
+"1|In vitamin D3 formation, which step happens in the kidney?|25-OH D3 → 1,25-(OH)2 D3|7-dehydrocholesterol → D3|D3 → 25-OH D3|Acetyl-CoA → mevalonate|Cholesterol → pregnenolone|Skin: D3 formation; liver: 25-OH; kidney: 1,25-(OH)2 D3 (calcitriol).",
+"1|Which extrahepatic tissue synthesizes cholesterol?|Adrenal cortex|Mature erythrocyte|Platelet|Lens fibers|Bone matrix only|Intestine, adrenal cortex, gonads and skin synthesize cholesterol.",
+"1|Dietary cholesterol is rich in:|Egg yolk, red meat, liver, butter and brain|Fruits and vegetables|Cereals|Vegetable oils|Legumes|Animal sources only; plants have none.",
+"1|Step 1 of cholesterol synthesis (2 acetyl-CoA → acetoacetyl-CoA) is catalyzed by:|Cytoplasmic thiolase|HMG-CoA reductase|HMG-CoA synthase|7α-hydroxylase|LCAT|Cytoplasmic thiolase.",
+"1|HMG-CoA reductase is described as:|An irreversible committed step|A reversible step|A mitochondrial enzyme|An enzyme not regulated|An enzyme using NADH|Irreversible reduction to mevalonate, the committed rate-limiting step.",
+"1|What is the carbon number of farnesyl-PP?|15|6|30|27|4|Mevalonate (6C) → farnesyl-PP (15C) → squalene (30C) → lanosterol → cholesterol (27C).",
+"1|What is the carbon number of squalene?|30|15|27|6|4|Squalene is 30C.",
+"1|Which compound is the lipid component of the mitochondrial electron transport chain made from farnesyl-PP?|Coenzyme Q (ubiquinone)|Dolichol|Ras|Lanosterol|Mevalonate|Coenzyme Q is made from farnesyl-PP.",
+"1|Statins are structural analogs of:|HMG-CoA|Mevalonate|Squalene|Lanosterol|Acetyl-CoA|Atorvastatin and simvastatin are structural analogs of HMG-CoA.",
+"1|Which drug is a statin?|Atorvastatin|Cholestyramine|Heparin|Warfarin|Aspirin|Atorvastatin and simvastatin are statins.",
+"2|The major organic constituent of bile is:|Bile salts|Lecithin|Free cholesterol|Bilirubin|Sodium|Bile salts are the major organic constituent.",
+"2|Which inorganic component makes bile alkaline?|Bicarbonate (HCO3-)|Chloride only|Calcium only|Phosphate only|Iron|Sodium, potassium and bicarbonate create an alkaline pH.",
+"2|Phosphatidylcholine in bile functions to:|Solubilize cholesterol|Emulsify proteins|Activate LPL|Synthesize bile acids|Inhibit 7α-hydroxylase|Lecithin solubilizes cholesterol.",
+"2|7α-hydroxylase converts cholesterol into:|7α-hydroxycholesterol|Mevalonate|Lanosterol|Squalene|Deoxycholic acid|Rate-limiting reaction: cholesterol → 7α-hydroxycholesterol.",
+"2|Where is 7α-hydroxylase located?|Microsomal ER|Mitochondria|Nucleus|Lysosome|Cytosol|It is a microsomal ER enzyme.",
+"2|Which of these is a conjugated bile salt?|Glycocholate|Cholic acid|Lithocholic acid|Deoxycholic acid|Chenodeoxycholic acid|Glyco- and tauro-conjugated acids are bile salts.",
+"2|Which bile acids are the end-products of bacterial flora metabolism and partly excreted?|Secondary bile acids|Primary bile acids|Bile salts only|Lecithin|Free cholesterol|Secondary bile acids are bacterial products, partly excreted.",
+"2|Bacteria act on bile salts by:|Removing glycine and taurine|Adding glycine|Adding taurine|Adding sulfate|Synthesizing cholesterol|Bacteria remove glycine and taurine from bile salts.",
+"2|Neutral sterols in feces are reduced by bacteria to:|Coprostanol and cholestanol|Lithocholic acid|Cholic acid|Taurocholate|Squalene|About 50% of cholesterol is excreted as neutral sterols (coprostanol, cholestanol).",
+"2|Cholestyramine is:|A non-absorbable anion-exchange resin|An HMG-CoA reductase inhibitor|A lipase|An absorbed bile acid|A fibrate|It acts locally in the gut and binds negatively charged bile salts.",
+"2|How does a high-fiber diet lower cholesterol?|Forms colloidal gels that entrap bile acids|Inhibits HMG-CoA reductase|Activates LPL|Raises 7α-hydroxylase inhibition|Increases cholesterol absorption|Fibers form gels, increase bowel motility and entrap bile acids.",
+"3|Which apoprotein classes exist?|A, B, C, D, E|A, B, C only|F, G, H, I, J|A and E only|B and D only|Five major classes A, B, C, D, E.",
+"3|Apoproteins are synthesized mainly by:|Liver and intestine|Kidney|Spleen|Adipocytes|Muscle|Globulins synthesized by the liver (mainly) and intestine.",
+"3|Which is a function of apoproteins?|Providing recognition sites for cell-surface receptors|Synthesizing cholesterol|Hydrolyzing TAG directly|Oxidizing LDL|Forming bile|They transport lipids, give receptor recognition sites and activate enzymes.",
+"3|Free fatty acids in blood are transported by:|Albumin|LDL|HDL|VLDL|Chylomicrons only|Lipid is transported by lipoproteins and albumin-FFA.",
+"3|The core of a lipoprotein contains:|TAG and cholesteryl esters|Phospholipids and free cholesterol|Apoproteins only|Albumin|Glycogen|Core: TAG and CE; surface: PL and some cholesterol.",
+"3|A chylomicron remnant has lost more than what percent of its TAG?|90%|10%|50%|25%|5%|Remnants lost more than 90% of their TAG.",
+"3|Apo B-48 represents what fraction of the apoB gene expression?|48%|100%|24%|12%|96%|Apo B-100 is 100% expression; apo B-48 is 48%.",
+"3|Where are the lipids and apolipoproteins of nascent chylomicrons made?|Lipids in smooth ER, proteins on rough ER|Lipids in rough ER, proteins in smooth ER|Both in mitochondria|Both in the nucleus|Both in lysosomes|Lipid synthesized in SER; apolipoproteins on ribosomes of RER.",
+"3|Nascent chylomicrons reach the blood through the:|Lacteals then the thoracic duct|Portal vein directly|Hepatic artery|Renal vein|Coronary sinus|Released by exocytosis, drained by lacteals to the thoracic duct.",
+"3|Which is the clearing factor?|Lipoprotein lipase|LCAT|CETP|Hormone-sensitive lipase|HMG-CoA reductase|LPL clears the turbidity produced by chylomicrons.",
+"3|Mature VLDL is formed after nascent VLDL receives:|Apo C and apo E from HDL|Apo A-I from LDL|Apo B-48 from chylomicrons|Apo D from IDL|Apo A-II from the liver|Nascent VLDL receives apo C and E from HDL.",
+"3|During conversion of VLDL to IDL, apo C:|Returns to HDL|Is added from HDL|Is converted to apo B|Remains|Is destroyed in the liver|Apo C is removed and returns to HDL.",
+"3|During conversion of IDL to LDL, which apoprotein returns to HDL?|Apo E (and C)|Apo B-100|Apo A-I|Apo B-48|Apo D|IDL gives apo C and apo E to HDL.",
+"3|Which lipoprotein has the lowest lipid-to-protein ratio?|HDL|LDL|VLDL|Chylomicron|IDL|HDL has 50% protein.",
+"3|HDL lipids in order of amount are:|PL, then CE, then TAG|TAG, then PL, then CE|CE, then TAG, then PL|TAG only|PL only|Lipid mainly PL then CE then TAG.",
+"3|LCAT esterifies cholesterol in which lipoprotein?|HDL|Chylomicron|VLDL|LDL only|IDL only|LCAT acts in HDL (activated by apo A-I).",
+"3|Where does HDL send cholesterol in reverse transport?|Liver or steroidogenic cells|Adipose|Muscle|Skin|Brain|Back to the liver, again to circulation, or to steroidogenic cells.",
+"3|In the liver, free cholesterol released from HDL CE can be:|Repacked into lipoproteins, converted to bile acids or secreted in bile|Converted to CO2|Converted to glucose|Stored as glycogen|Converted to ketones|Three fates: repack, bile acids, bile secretion.",
+"3|Which diet component increases LDL and Lp(a)?|Trans-fatty acids|Estrogen|Omega-3|Fiber|Plant sterols|Trans-fatty acids raise LDL and Lp(a); estrogen lowers them.",
+"3|Which hormone decreases LDL and Lp(a)?|Estrogen|Insulin|Glucagon|Thyroxine|Cortisol|Estrogen decreases LDL and Lp(a).",
+"3|Recommended HDL-cholesterol in the lipoprotein lecture is:|> 35 mg/dL|> 60 mg/dL|< 35 mg/dL|> 100 mg/dL|< 130 mg/dL|Recommended: total cholesterol < 200, TG < 200, LDL < 130, HDL > 35.",
+"3|Recommended triglycerides in the lipoprotein lecture are:|< 200 mg/dL|< 150 mg/dL|< 500 mg/dL|< 100 mg/dL|< 1000 mg/dL|Lecture: TG < 200 mg/dL.",
+"4|Which statement about atherosclerosis is NOT true?|It is less important in age more than 45 years|Omega-3 decreases LDL|Smoking is an independent risk factor for MI|CRP is an independent risk factor for MI|It affects the aorta and coronary arteries|It becomes more, not less, important with age.",
+"4|Atheromatous changes of blood vessels affect early:|The heart|Kidney|Liver|Spleen|Skin|Heart (coronary) vessels are affected early.",
+"4|Atherosclerosis and arteriosclerosis are diseases of the:|Arteries|Bones|Liver|Kidneys|Lungs|They are classified as diseases of arteries.",
+"4|The disease in which cholesterol and fatty materials accumulate in the artery wall is:|Atherosclerosis|Diabetic syndrome|Tuberculosis|Hepatitis|Gout|Atherosclerosis.",
+"4|The word sclerosis means:|Hardening|Softening|Dilation|Inflammation|Infection|Greek: sclerosis = hardening.",
+"4|Monocytes become what once they pass into the subendothelium?|Tissue macrophages|Platelets|Smooth muscle cells|Hepatocytes|Neutrophils|They squeeze through endothelium and become tissue macrophages.",
+"4|Which statement about scavenger receptors is correct?|They are low-affinity, non-specific and non-regulated|They are high-affinity and down-regulated|They bind native LDL only|They bind HDL|They are found only in the liver|Scavenger receptors take up OxLDL without regulation.",
+"4|Which marker predicts future coronary events in apparently healthy persons?|High-sensitivity CRP|LDH|Myoglobin|CK-MB|Troponin I|hs-CRP predicts future coronary events.",
+"4|Which index is the most reliable for lipoprotein risk?|Apo B / A-1 ratio|Total TG alone|Blood glucose|HDL alone|Bile acid level|Apo A-1 measures HDL-C, apo B measures LDL-C; the ratio is the most reliable index.",
+"4|The apo B / A-1 ratio of 0.4 to 1.4 is considered:|Borderline|Very good|High risk|Protective|Normal HDL|0.4 very good; 0.4-1.4 borderline; > 1.4 high risk.",
+"4|Plasma cholesterol tends to rise slowly after:|The 4th decade in men and post-menopausal women|Birth|Puberty|The 2nd decade|The 7th decade only|After the 4th decade in men and post-menopausal women.",
+"4|Serum TG of 50-150 mg/dL is:|Normal|Borderline|High risk|Very high|Critical|50-150 normal; 150-200 borderline; > 200 high risk.",
+"4|Which type of obesity carries high risk for MI?|Apple type (truncal)|Pear type|Gluteal|Peripheral|Subcutaneous limb fat|Truncal obesity is high risk.",
+"4|Nicotine increases cholesterol synthesis by:|Causing lipolysis, which increases acetyl-CoA|Inhibiting lipolysis|Increasing HDL|Activating LPL|Lowering insulin resistance|Nicotine → lipolysis → more acetyl-CoA and cholesterol synthesis.",
+"4|In diabetes mellitus cholesterol synthesis increases because:|Without insulin lipolysis is activated, so the acetyl-CoA pool rises|Insulin is high|Lipolysis stops|HDL rises|LDL receptors rise|No insulin → lipolysis → more acetyl-CoA.",
+"4|Trans fatty acids are formed during:|Partial hydrogenation of vegetable oils|Fermentation of milk|Digestion of fiber|Lipolysis|Cooking meat only|Trans fatty acids arise from partial hydrogenation of vegetable oils.",
+"4|Why are PUFA from vegetable and fish oils helpful?|Required for esterification and final excretion of cholesterol|They raise LDL|They raise Lp(a)|They inhibit HDL|They are precursors of bile|PUFA are required for esterification and excretion of cholesterol.",
+"4|Which vitamin combination may lower homocysteine?|Pyridoxine, vitamin B12 and folic acid|Vitamins A, D and E|Vitamin C and K|Iron and zinc|Niacin and biotin|Pyridoxine (B6), B12 and folic acid.",
+"4|Which factors reduce re-absorption of bile salts?|Green leafy vegetables (fiber)|Trans fats|Eggs|Red meat|Alcohol|Fiber increases bowel motility and reduces bile salt re-absorption.",
+"4|Which statement about exercise is correct?|Regular moderate exercise lowers LDL and raises HDL|It lowers HDL|It raises LDL|It increases obesity|It has no effect|Regular moderate exercise reduces obesity, lowers LDL and raises HDL.",
+"5|A cardiac biomarker is:|A substance released into circulation from cardiac tissue in disease|A drug for MI|A heart sound|An ECG wave|A vitamin|Definition from the lecture.",
+"5|Which is NOT one of the six benchmarks of an ideal diagnostic marker?|Excreted in urine|Tissue specific|Rapid release|Damage correlation|Cost-effective|Benchmarks: tissue specific, rapid release, damage correlation, sufficient persistence, rapid measurement, cost-effective.",
+"5|An ideal marker's levels should:|Directly reflect the extent of damage|Be the same in all tissues|Appear after 1 week|Not change with damage|Be expensive|Damage correlation.",
+"5|The primary indicator of the acute MI clinical presentation is:|Chest pain|Headache|Indigestion|Sweating|Upper back pain|Chest pain is the primary indicator.",
+"5|The diagnostic triad of MI includes:|Clinical symptoms, ECG and laboratory markers|X-ray, MRI and biopsy|History only|ECG only|Urine, stool and blood|Symptoms + ECG + lab investigations.",
+"5|MI is defined as:|Irreversible damage of myocardial tissue|Reversible chest pain|Inflammation of the pericardium|Heart valve disease|Arrhythmia only|MI is the irreversible damage of myocardial tissue.",
+"5|CK-MB onset after MI is:|3-6 hours|1-2 hours|4-8 hours|12-24 hours|7-10 days|CK-MB: onset 3-6 hours.",
+"5|The limitation of CK-MB is that it:|Elevates with muscle trauma|Is cardiac-specific|Appears after 24 h|Is not measurable|Is very expensive|Not entirely unique to myocardium.",
+"5|Troponin I is located on:|Cardiac actin filaments|Myosin heads|Mitochondria|Sarcolemma|The nucleus|Located on cardiac actin filaments.",
+"5|The function of troponin I is to:|Inhibit actomyosin ATPase activity|Activate actomyosin ATPase|Synthesize ATP|Bind oxygen|Hydrolyze lactate|It inhibits actomyosin ATPase activity.",
+"5|Troponin I is called the diagnostic gold standard because of its:|Unmatched specificity for cardiac tissue death|Earliest onset|Very late onset|Presence in all tissues|Low cost only|Unmatched specificity.",
+"5|Which marker is the earliest detector of MI?|Myoglobin|CK-MB|Troponin I|LDH|CRP|Myoglobin: 1-2 hours.",
+"5|LDH catalyzes the conversion of:|Pyruvate to lactate|Lactate to glucose|Glucose to pyruvate|Acetyl-CoA to cholesterol|Glycerol to DHAP|LDH converts pyruvate to lactate.",
+"5|Which isoenzyme of LDH rises in heart disease (MI)?|LD1|LD5|LD3|LD4|LD2 only|LD1 in MI; LD5 in liver disease.",
+"5|pCRP (pentamer) promotes:|Foam cells in plaques by binding oxidized LDL|Coagulation upon dissociation|Natriuresis|Antidiuresis|Insulin secretion|pCRP binds oxidized LDL and promotes foam cells.",
+"5|mCRP (monomer) promotes:|Coagulation and thrombosis upon dissociation|Foam cells|Fluid loss|Cholesterol synthesis|Bile secretion|mCRP promotes coagulation and thrombosis.",
+"5|CRP is made in the:|Liver|Heart|Kidney|Macrophages|Pituitary|CRP is made in the liver.",
+"5|Ceramides are synthesized from:|Saturated fats and sphingosine|Glucose and acetyl-CoA|Cholesterol and bile|Amino acids|Glycerol only|Saturated fats + sphingosine in all tissues.",
+"5|Elevated ceramides indicate:|Atherosclerosis, hypertension, heart failure and insulin resistance|Anemia|Liver cirrhosis only|Hypothyroidism|Osteoporosis|Ceramides are a metabolic risk marker.",
+"5|Which intervention lowers ceramides according to the lecture?|Exercise, caloric restriction and statin therapy|High saturated fat intake|Smoking|Sedentary life|Alcohol|Exercise, caloric restriction, statins.",
+"5|BNP is crucial for ruling out:|Heart failure|MI|Stroke only|Arrhythmia|Hepatitis|BNP: reduces BP, rules out heart failure.",
+"5|BNP lowers blood pressure by:|Eliminating sodium, excreting fluid and relaxing vessels|Increasing fluid reabsorption|Constricting vessels|Raising sodium|Releasing aldosterone|BNP eliminates sodium, excretes fluid and relaxes blood vessels.",
+"5|Arginine vasopressin (AVP) originates from:|Hypothalamus and pituitary|Heart|Liver|Kidney|Adrenal|AVP: hypothalamus/pituitary.",
+"5|AVP raises blood pressure by:|Antidiuretic action: increasing fluid reabsorption in kidney tubules|Natriuresis|Vasodilation|Inhibiting ADH|Lowering sodium|AVP is antidiuretic.",
+"5|A patient with chest pain and skeletal muscle trauma has elevated total CK and CK-MB. Which finding strongly indicates myocardial damage?|CK-MB to total CK ratio greater than 6%|Ratio less than 3%|CK-MB onset within 1 hour|Normal total CK and falling myoglobin|Ratio of 1%|CK-MB index > 6% suggests cardiac injury.",
+"5|Which enzyme is made in macrophages, hydrolyzes phosphatidylcholines to oxidize LDL and correlates with ruptured lesions and future stroke?|Lp-PLA2|CK-MB|LDH|Pentameric CRP|Troponin I|Lp-PLA2.",
+"5|Compared with myoglobin, LDH:|Rises very late and is non-specific|Rises earlier|Is cardiac-specific|Is more sensitive early|Is released within 1 hour|LDH: 12-24 h, limited specificity.",
+"5|Troponin I returns to normal in:|7-10 days|12 hours|24 hours|3 days only|1 hour|Normal level in 7-10 days."
+];
+var Q=[];
+function parseQ(){MQ.forEach(function(s,ix){var p=s.split("|");Q.push({s:+p[0],q:p[1],c:p[2],d:[p[3],p[4],p[5],p[6]],e:p[7],x:ix})});Q.sort(function(a,b){return a.s-b.s||a.x-b.x})}
+var answered=0,score=0,LET=["A","B","C","D","E"];
+function buildQuiz(){
+ parseQ();
+ var h="",last=-1,i,k,o,pos,q;
+ for(i=0;i<Q.length;i++){
+  q=Q[i];
+  if(q.s!==last){last=q.s;h+='<div class="qs" style="background:'+COL[q.s]+'">'+esc(SEC[q.s])+'</div>'}
+  pos=(i*3+Math.floor(i/5))%5;
+  o=q.d.slice();o.splice(pos,0,q.c);
+  h+='<div class="q sr" data-c="'+pos+'" style="--c:'+COL[q.s]+'"><div class="qn">Q'+(i+1)+' · '+esc(SEC[q.s])+'</div><p class="qt">'+esc(q.q)+'</p><div class="opts">';
+  for(k=0;k<5;k++)h+='<button type="button" class="opt" data-k="'+k+'" data-ok="'+(k===pos?1:0)+'"><b>'+LET[k]+'</b>'+esc(o[k])+'</button>';
+  h+='</div><div class="exp"><b>✔ Correct answer: '+LET[pos]+'.</b> '+esc(q.e)+'</div></div>';
+ }
+ $("#mcq").innerHTML=h;
+ updBar();
+}
+function updBar(){$("#sb").textContent="Answered "+answered+" / "+Q.length+" · Score "+score}
+function onMcq(ev){
+ var t=ev.target,q,k,pos,opts,i;
+ while(t&&t!==this&&(" "+t.className+" ").indexOf(" opt ")<0)t=t.parentNode;
+ if(!t||t===this)return;
+ q=t.parentNode.parentNode;
+ if((" "+q.className+" ").indexOf(" done ")>=0)return;
+ k=+t.getAttribute("data-k");pos=+q.getAttribute("data-c");
+ opts=$$(".opt",q);
+ ac(q,"done");
+ ac(opts[pos],"ok");
+ if(k!==pos)ac(t,"no");else score++;
+ answered++;
+ updBar();
+}
+function showResult(){
+ var r=$("#res"),pct=answered?Math.round(score*100/Q.length):0,m;
+ if(pct>=90)m="🏆 ممتاز جداً! أنت جاهز للامتحان.";
+ else if(pct>=75)m="👏 شغل حلو! راجع الأخطاء وهتبقى تمام.";
+ else if(pct>=50)m="💪 كويس، كمّل مراجعة وهتتحسن.";
+ else m="📚 ولا يهمك، ارجع للشرح وحاول تاني.";
+ r.textContent="Score "+score+" / "+Q.length+" ("+pct+"%) · answered "+answered+" — "+m;
+ r.style.display="block";
+}
+function resetQuiz(){
+ $$(".q").forEach(function(q){rc(q,"done");$$(".opt",q).forEach(function(b){rc(b,"ok");rc(b,"no")})});
+ answered=0;score=0;updBar();$("#res").style.display="none";
+}
+
+/* ---------- Written questions ---------- */
+var WQ=[
+["Why can't muscle and adipose tissue use glycerol, and where does their glycerol-3-P come from?","They lack glycerol kinase, so they cannot convert glycerol to glycerol-3-phosphate. They make glycerol-3-P from glucose only (glycolysis). Liver, kidney, intestine and lactating breast have glycerol kinase and can use glucose OR glycerol."],
+["Explain the hormonal control of lipolysis in the fasting state.","Glucagon, adrenaline and noradrenaline activate adenyl cyclase → ↑ cAMP → protein kinase → phosphorylation of TAG (hormone-sensitive) lipase → active lipase → ↑ lipolysis."],
+["What does a meal do to lipolysis, and what does caffeine do?","After a meal insulin activates phosphodiesterase and lipase phosphatase → lipase is dephosphorylated → inactive → ↓ lipolysis. Caffeine inhibits phosphodiesterase, so cAMP stays high, lipase stays active and lipolysis increases."],
+["List the causes of increased lipolysis.","Starvation or prolonged fasting, diabetes mellitus, low-carbohydrate diet, hypercatabolic states (fever, hyperthyroidism). Common feature: high energy need, low insulin, high glucagon."],
+["How does glycerol reach DHAP?","One glycerol is released per TAG and carried in blood to liver or kidney. Glycerol kinase: glycerol → glycerol-3-P (ATP → ADP). Glycerol-3-P dehydrogenase: → DHAP (NAD+ → NADH). DHAP enters glycolysis or gluconeogenesis."],
+["Give the blood triglyceride ranges and their meaning.","Normal < 150; borderline high 150-199; high 200-499; very high ≥ 500 (prevent acute pancreatitis); critical risk > 1000 (high likelihood of pancreatitis)."],
+["Compare free cholesterol and cholesteryl ester.","Free cholesterol: amphipathic, polar OH at C3, in membranes (regulates fluidity) and on the lipoprotein surface. Cholesteryl ester: completely nonpolar, esterified to a long-chain fatty acid, the storage form and lipoprotein core, excluded from membranes."],
+["Write the pathway of cholesterol synthesis and mark the rate-limiting step. What are the two HMG-CoA pools?","Acetyl-CoA → acetoacetyl-CoA → (HMG-CoA synthase) HMG-CoA → (HMG-CoA reductase + 2 NADPH, rate-limiting) mevalonate → farnesyl PP → squalene → lanosterol → cholesterol (27C). Cytosolic HMG-CoA: cholesterol only; mitochondrial HMG-CoA: ketone bodies only."],
+["How do statins lower LDL and why do they cause myopathy?","They are reversible competitive inhibitors of HMG-CoA reductase. Lower intracellular cholesterol activates SREBP → ↑ hepatic LDL receptors → more LDL cleared. Myopathy and rhabdomyolysis come from losing farnesyl PP → coenzyme Q depletion → less ATP in the electron transport chain."],
+["Describe the regulation of cholesterol synthesis by SREBP and the hormonal switches.","Low cholesterol: SCAP escorts SREBP-2 to the Golgi → cleavage → nucleus → sterol response element → ↑ HMG-CoA reductase and LDL receptors. High cholesterol: binds SCAP, SREBP trapped in the ER, ↓ LDL receptors, ↑ ACAT. Insulin → dephosphorylated active enzyme; glucagon and AMPK → phosphorylated inactive; thyroxine ↑ gene expression and conversion to bile."],
+["Compare primary bile acids, secondary bile acids and bile salts. How does cholestyramine lower LDL?","Primary: hepatocytes, 7α-hydroxylase (rate-limiting), cholic and chenodeoxycholic acid (24C). Secondary: gut bacteria, 7α-dehydroxylase, deoxycholic and lithocholic acid. Bile salts: conjugated with glycine or taurine in liver, strong detergents. 7α-hydroxylase needs O2, NADPH, vitamin C and is inhibited by returning bile salts. Cholestyramine binds bile salts, breaks the enterohepatic circulation → ↑ LDL receptors → ↓ blood LDL."],
+["Compare the five lipoproteins (size, origin, apolipoproteins, main lipid).","Chylomicron: ~1000 nm, intestinal mucosa, B-48 (+C-2, E from HDL), dietary TAG. VLDL: ~70 nm, liver, B-100, endogenous TAG. IDL: ~40 nm, from VLDL, B-100, C, E. LDL: ~20 nm, from IDL, B-100 only, cholesterol and esters. HDL: ~10 nm, liver and small intestine, A-1, A-2, C, E, phospholipids then cholesteryl esters."],
+["Name the lipoprotein enzymes and their activators.","Lipoprotein lipase (clearing factor): on heparan sulfate of capillary endothelium, activated by apo C-2, hydrolyses TAG of chylomicrons and VLDL. LCAT: activated by apo A-1, esterifies cholesterol on HDL. CETP (apo D): exchanges TAG and cholesteryl esters between HDL and VLDL or remnants."],
+["Describe the four stages of atherosclerosis and why foam cells form.","Stage 1: long-term high LDL oxidized by free radicals, deposited under the endothelium, monocytes become macrophages and take up oxidized LDL through scavenger receptors that are never down-regulated → foam cells. Stage 2: early reversible, later irreversible. Stage 3: fibrous proliferation. Stage 4: advancing plaque, narrow lumen, thrombosis risk."],
+["Compare the cardiac markers and outline MI.","Myoglobin: 1-2 h, earliest. Troponin I: 4-8 h, peak 12 h, normal in 7-10 days, cardiac-specific. CK-MB index > 6% = cardiac. LDH: 12-24 h, non-specific; isoenzyme 5 → liver disease. MI: thrombus in a major coronary artery → ischaemia, hypoxia, tissue death, troponin release. Diagnosis: history, ECG, markers; treatment: tPA."],
+["Define lipogenesis, mention its steps and its regulation.","Lipogenesis is the synthesis of TAG from fatty acids (acyl-CoA) and glycerol-3-phosphate. Steps: activation of fatty acids into fatty acyl-CoA, synthesis of glycerol phosphate, synthesis of TAG. After a meal insulin stimulates glycolysis, which supplies DHAP for glycerol phosphate in adipose tissue (lipogenesis up). In fasting, glucagon and other anti-insulin hormones inhibit lipogenesis and stimulate lipolysis."],
+["Define lipolysis and mention its site and enzymes.","Hydrolysis of TAG into glycerol and fatty acids in the cytosol of adipose tissue cells, by hormone-sensitive triacylglycerol lipase, diacylglycerol lipase and monoacylglycerol lipase. Only triacylglycerol lipase is activated by epinephrine."],
+["Explain the connection between lipid and carbohydrate metabolism through glycerol.","Glycerol is converted (liver or kidney, 2 steps) to DHAP. DHAP is an intermediate of glycolysis (→ pyruvate → acetyl-CoA → CO2) and can also be used in gluconeogenesis to make glucose. So lipid and carbohydrate metabolism are connected."],
+["Mention the causes of high triglycerides and their significance.","Overweight and obesity, physical inactivity, cigarette smoking, excess alcohol, very high carbohydrate diet (> 60% of energy), diabetes, renal failure, nephrosis, drugs (steroids, protease inhibitors, estrogen) and genetic factors. TG >= 150 mg/dL raises the risk of metabolic syndrome and CHD; at >= 500 attention turns to preventing acute pancreatitis, which is more likely above 1000 mg/dL."],
+["Mention the biomedical importance of cholesterol.","Cell membrane integrity (fluidity, stability, permeability); structural component of chylomicrons, VLDL, LDL and HDL; transport of polyunsaturated fatty acids as cholesteryl esters; precursor of bile acids and salts, steroid hormones (cortisol, aldosterone, testosterone, estrogens) and vitamin D3."],
+["Describe the sources and sites of cholesterol synthesis.","Endogenous ~700 mg/day from acetyl-CoA in all nucleated cells (liver is the major site; also intestine, adrenal cortex, gonads and skin) in the cytoplasm and smooth ER. Exogenous ~400 mg/day from animal foods only (egg yolk, red meat, liver, butter, brain)."],
+["What is the importance of farnesyl pyrophosphate?","Branch point for non-sterol isoprenoids: coenzyme Q (electron transport chain, ATP), dolichol pyrophosphate (N-linked glycosylation) and protein prenylation (e.g. p21 ras)."],
+["Describe the composition of normal bile.","About 97% water. Organic: bile salts (major), phospholipids (mainly lecithin), free cholesterol and conjugated bilirubin. Inorganic: sodium, potassium and bicarbonate (alkaline pH)."],
+["Describe the fate and excretion of cholesterol.","Human enzymes cannot break the steroid ring into CO2 and H2O. About 1 g/day is eliminated in feces: ~50% as bile acids and salts, ~50% as neutral sterols (coprostanol, cholestanol). About 95% of bile salts are reabsorbed in the terminal ileum (enterohepatic circulation)."],
+["Describe the metabolism of chylomicrons.","1) Nascent chylomicrons made in intestinal cells (lipids in SER, apo B-48 on RER), released by exocytosis, drained by lacteals and thoracic duct. 2) Mature after receiving apo C-II and apo E from HDL. 3) Lipoprotein lipase (activated by apo C-II) hydrolyzes TAG to glycerol and FFA. 4) Remnants (less TAG, more cholesterol) are taken up by liver apo E receptors."],
+["Describe the metabolism of VLDL.","Nascent VLDL (apo B-100) made in the liver → mature VLDL after receiving apo C and E from HDL → lipoprotein lipase hydrolyzes TAG → IDL after apo C returns to HDL → LDL after further TAG hydrolysis and return of apo E to HDL; CETP exchanges TAG for cholesteryl esters with HDL."],
+["Explain the importance of HDL.","Reservoir of apo C, E and A; reverse cholesterol transport (collects free cholesterol from cells, esterified by LCAT activated by apo A-I); gives CE to chylomicron remnants and LDL in exchange for TAG by CETP; liver then repacks the cholesterol, converts it to bile acids or secretes it in bile."],
+["Explain the role of Lp(a) in heart disease.","Lp(a) = 1 LDL + 1 apo(a). Apo(a) is homologous to plasminogen so it competes with it and prevents fibrinolysis. Trans fatty acids increase LDL and Lp(a); estrogen decreases them. Familial excess leads to premature CHD, atherosclerosis and thrombosis."],
+["List the risk factors of atherosclerosis.","High cholesterol, TG and LDL; low HDL; high cholesterol/HDL and LDL/HDL ratios; apo B/A-1 ratio; Lp(a); homocysteine; hs-CRP; obesity and sedentary life (apple type); cigarette smoking; hypertension (systolic > 160); diabetes mellitus."],
+["How can atherosclerosis be prevented?","Aim: cholesterol < 180, LDL < 130, HDL > 40 mg/dL. Avoid dietary cholesterol, high carbohydrate diet and trans fatty acids; take vegetable and fish oils (PUFA, omega-3); eat green leafy vegetables (fiber, plant sterols); avoid smoking; regular moderate exercise; statins."],
+["What are the six features of an ideal cardiac biomarker?","Tissue specific, rapid release, damage correlation, sufficient persistence, rapid measurement and cost-effective."],
+["Describe the time course of cardiac markers after MI.","Myoglobin 1-2 h (earliest); CK-MB 3-6 h; troponin I 4-8 h, peak 12 h, normal in 7-10 days; LDH 12-24 h (very late)."],
+["Compare myoglobin and LDH, and explain the CK-MB index.","Myoglobin: earliest (1-2 h), high early sensitivity in the first hours. LDH: very late (12-24 h), non-specific and not sensitive for early MI (LD1 in heart, LD5 in liver). CK-MB index: CK-MB elevated with CK-MB/total CK > 6% indicates cardiac rather than skeletal muscle damage."],
+["Explain the markers of chronic risk (CRP, Lp-PLA2, ceramides) and of hemodynamic stress (BNP, AVP).","CRP (liver): pCRP binds oxidized LDL and promotes foam cells, mCRP promotes coagulation and thrombosis. Lp-PLA2 (macrophages): oxidizes LDL, linked to ruptured lesions and stroke. Ceramides (saturated fat + sphingosine): atherosclerosis, hypertension, heart failure, insulin resistance. BNP lowers BP and rules out heart failure; AVP is antidiuretic and raises BP."]
+];
+function buildWQ(){
+ var h="",i;
+ for(i=0;i<WQ.length;i++)h+='<div class="card sr" style="margin:10px 0"><h4>Q'+(i+1)+' · '+esc(WQ[i][0])+'</h4><button type="button" class="btn mb">Show model answer</button><div class="model">'+esc(WQ[i][1])+'</div></div>';
+ $("#wq").innerHTML=h;
+ $("#wq").addEventListener("click",function(ev){
+  var t=ev.target;
+  if((" "+t.className+" ").indexOf(" mb ")<0)return;
+  var m=t.nextSibling,on=(" "+m.className+" ").indexOf(" on ")>=0;
+  tg(m,"on",!on);t.textContent=on?"Show model answer":"Hide model answer";
+ });
+}
+
+/* ---------- Flashcards + checklist ---------- */
+var FC=[
+["Key regulatory enzyme of lipolysis?","Hormone-sensitive lipase (active phosphorylated)"],
+["Which tissues lack glycerol kinase?","Muscle and adipose tissue"],
+["Blood TAG ≥ 500 / > 1000 means?","Very high: prevent acute pancreatitis / critical risk"],
+["Rate-limiting enzyme of cholesterol synthesis?","HMG-CoA reductase (+ 2 NADPH)"],
+["Cytosolic vs mitochondrial HMG-CoA?","Cholesterol vs ketone bodies"],
+["Why do statins cause myopathy?","Loss of farnesyl PP → CoQ depletion → less ATP in ETC"],
+["Low cell cholesterol: what happens?","SCAP escorts SREBP-2 to Golgi → ↑ HMG-CoA reductase and LDL receptors"],
+["Rate-limiting enzyme of bile acid synthesis?","7α-hydroxylase (O2, NADPH, vitamin C)"],
+["How does cholestyramine lower LDL?","Binds bile salts, breaks enterohepatic circulation → ↑ LDL receptors"],
+["Primary vs secondary bile acids?","Cholic + chenodeoxycholic (liver) vs deoxycholic + lithocholic (gut bacteria)"],
+["Chylomicron: size, apo, lipid?","~1000 nm · B-48 · dietary TAG"],
+["VLDL: size, apo, lipid?","~70 nm · B-100 · endogenous TAG"],
+["LDL: size, apo, protein?","~20 nm · B-100 only · 21% protein"],
+["HDL: size, apo, protein?","~10 nm · A-1, A-2, C, E · 50% protein"],
+["Lipoprotein lipase is activated by?","Apo C-2 (hydrolyses TAG of chylomicrons and VLDL)"],
+["LCAT is activated by?","Apo A-1 (esterifies cholesterol on HDL); apo D = CETP"],
+["Why do foam cells form?","Oxidized LDL enters through scavenger receptors that are never down-regulated"],
+["Cardiac markers timing?","Myoglobin 1-2 h · Troponin I 4-8 h (peak 12 h) · LDH 12-24 h · CK-MB index > 6%"],
+["Cardiac biomarker: definition?","A biochemical substance released into circulation from cardiac tissue in response to disease"],
+["CK-MB index rule?","CK-MB / total CK > 6% = cardiac, not skeletal, muscle damage"],
+["Why is troponin I the gold standard?","Unmatched specificity for cardiac tissue death; rises 4-8 h, peaks 12 h, normal in 7-10 days"],
+["LD1 vs LD5?","LD1 = heart (MI); LD5 = liver (acute viral hepatitis)"],
+["pCRP vs mCRP?","pCRP binds oxidized LDL and promotes foam cells; mCRP promotes coagulation and thrombosis"],
+["BNP vs AVP?","BNP lowers BP and rules out heart failure; AVP is antidiuretic and raises BP"],
+["Lipoprotein lipase activator and location?","Apo C-II; heparan sulfate on capillary endothelium (clearing factor)"],
+["Why does Lp(a) block clot lysis?","Apo(a) is homologous to plasminogen and competes with it"]
+];
+var CK=["TAG structure, storage and functions","Glycerol-3-P sources and the glycerol kinase point","Fasting vs fed control of lipolysis and caffeine","Glycerol → DHAP and TAG ranges","Cholesterol structure and free vs ester","Cholesterol synthesis pathway and the two HMG-CoA pools","Statins and myopathy","SREBP / SCAP regulation and hormonal switches","Primary, secondary bile acids, bile salts, cholestyramine","Five lipoproteins and the density rule","LPL, LCAT, CETP and their apolipoproteins","Lipid numbers, ratios, Lp(a), risk factors","Four stages of atherosclerosis and foam cells","Cardiac markers, MI and tPA","Six benchmarks of an ideal biomarker and the MI diagnostic triad","CRP, Lp-PLA2, ceramides, BNP and AVP"];
+function buildFC(){
+ var h="",i;
+ for(i=0;i<FC.length;i++)h+='<button type="button" class="fc sr" style="--c:'+COL[i%7]+'"><span class="fr">'+esc(FC[i][0])+'</span><span class="bk">'+esc(FC[i][1])+'</span></button>';
+ $("#fcs").innerHTML=h;
+ $("#fcs").addEventListener("click",function(ev){
+  var t=ev.target;
+  while(t&&t!==this&&(" "+t.className+" ").indexOf(" fc ")<0)t=t.parentNode;
+  if(!t||t===this)return;
+  tg(t,"on",(" "+t.className+" ").indexOf(" on ")<0);
+ });
+ h="";
+ for(i=0;i<CK.length;i++)h+='<label class="ck sr"><input type="checkbox"> '+esc(CK[i])+'</label>';
+ $("#ckl").innerHTML=h;
+}
+
+/* ---------- Navigation ---------- */
+var tabs=$$(".tab"),panels=$$(".panel"),cur=0;
+function show(i){
+ var t,tb;
+ if(i<0||i>=panels.length)return;
+ cur=i;
+ panels.forEach(function(p,k){tg(p,"active",k===i)});
+ tabs.forEach(function(b,k){tg(b,"active",k===i)});
+ $("#pg").style.width=((i+1)/panels.length*100)+"%";
+ t=tabs[i];tb=$("#tabs");
+ tb.scrollLeft=t.offsetLeft-(tb.clientWidth-t.offsetWidth)/2;
+ window.scrollTo(0,0);
+ $("#pv").style.visibility=i===0?"hidden":"visible";
+ $("#nx").style.visibility=i===panels.length-1?"hidden":"visible";
+ $("#nx").style.background=getComputedStyle(panels[i]).getPropertyValue("--c")||"#364fc7";
+ $("#pv").style.background=$("#nx").style.background;
+}
+tabs.forEach(function(b,k){b.addEventListener("click",function(){show(k)})});
+
+/* ---------- Search ---------- */
+function doSearch(){
+ var q=$("#srch").value.toLowerCase().replace(/^\s+|\s+$/g,"");
+ var all=$$(".sr");
+ all.forEach(function(e){tg(e,"hid",!!q&&e.textContent.toLowerCase().indexOf(q)<0)});
+ tg(H,"searching",!!q);
+ panels.forEach(function(p){tg(p,"nomatch",!!q&&$$(".sr",p).filter(function(e){return(" "+e.className+" ").indexOf(" hid ")<0}).length===0)});
+}
+
+/* ---------- Theme ---------- */
+function setTheme(t){H.setAttribute("data-theme",t);try{localStorage.setItem("lipid-theme",t)}catch(e){}}
+
+/* ---------- Init ---------- */
+try{var st=localStorage.getItem("lipid-theme");if(st)H.setAttribute("data-theme",st)}catch(e){}
+try{buildMM()}catch(e){}
+try{buildQuiz();$("#mcq").addEventListener("click",onMcq);$("#sr").addEventListener("click",showResult);$("#rs").addEventListener("click",resetQuiz)}catch(e){}
+try{buildWQ()}catch(e){}
+try{buildFC()}catch(e){}
+$("#th").addEventListener("click",function(){setTheme(H.getAttribute("data-theme")==="dark"?"light":"dark")});
+$("#pr").addEventListener("click",function(){window.print()});
+$("#pv").addEventListener("click",function(){show(cur-1)});
+$("#nx").addEventListener("click",function(){show(cur+1)});
+$("#start").addEventListener("click",function(){show(1)});
+$("#srch").addEventListener("input",doSearch);
+D.addEventListener("keydown",function(ev){
+ var tn=ev.target&&ev.target.tagName;
+ if(tn==="INPUT"||tn==="TEXTAREA")return;
+ if(ev.key==="ArrowRight")show(cur+1);
+ else if(ev.key==="ArrowLeft")show(cur-1);
+});
+show(0);
+H.className+=(H.className?" ":"")+"js";
+})();
+</script>
+<script src="../askai.js?v=20261212e1" defer></script>
+</body>
+ </html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frustration & Defense Mechanisms · Easy Medicine</title>
+<style>
+:root{--bg:#f2f5fa;--card:#fff;--tx:#14213d;--mu:#5a6578;--bd:#d9e0ec;--alt:#eaf0f9;--ac:#f4a640}
+html.dk{--bg:#0f1729;--card:#18233b;--tx:#e8edf7;--mu:#9aa7bf;--bd:#2c3a58;--alt:#1d2b47}
+*{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;padding-bottom:70px}
+#pg{position:fixed;top:0;left:0;height:3px;background:var(--ac);width:0;z-index:50;transition:width .3s}
+#bar{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--bd);padding:calc(6px + env(safe-area-inset-top,0px)) 8px 6px}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+#tabs button{flex:none;border:2px solid var(--tc,#1e5aa0);background:color-mix(in srgb,var(--tc,#1e5aa0) 28%,var(--card));color:var(--tx);border-radius:18px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+#tabs button.on{background:var(--tc,#1e5aa0);color:#fff;font-weight:700}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tools button,.tools input,.b{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:5px 10px;font:inherit;font-size:14px;cursor:pointer}
+.tools input{flex:1;min-width:120px;cursor:text}
+.wrap{max-width:900px;margin:0 auto;padding:12px}
+.sec{display:block}.js .sec{display:none}.js .sec.on{display:block}
+.hero{background:linear-gradient(135deg,#12204a,#1e5aa0 55%,#14a098);color:#fff;border-radius:16px;padding:26px 18px}
+.hero h1{margin:0 0 6px;font-size:28px;line-height:1.2}.hero p{margin:4px 0 14px;opacity:.9}
+.chip{display:inline-block;background:rgba(255,255,255,.18);border-radius:14px;padding:2px 10px;margin:0 4px 4px 0;font-size:13px}
+.by{display:inline-block;background:#ffd23f;color:#222;font-weight:700;border-radius:10px;padding:8px 16px;font-size:18px;margin:6px 0 12px}
+.hero .b{background:#fff;color:#12204a;font-weight:700}
+h2{margin:14px 0 8px;padding:10px 14px;border-radius:10px;background:var(--c);color:#fff;font-size:21px}
+h3{margin:0 0 6px;font-size:17px}
+.card{background:color-mix(in srgb,var(--c) 7%,var(--card));border:1px solid var(--bd);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px;margin:10px 0;break-inside:avoid}
+.card ul{margin:0;padding-left:20px}.pt{cursor:pointer}
+.rc .pt{filter:blur(6px)}.rc .pt.open{filter:none}
+.ar{direction:rtl;text-align:right;font-size:18px;line-height:2;background:var(--alt);border-right:5px solid var(--c);border-radius:10px;padding:10px 14px;margin:10px 0;break-inside:avoid}
+.ar b.l{display:block;color:var(--c)}.ar .en{direction:ltr;text-align:left;display:block;font-weight:700}
+.warn{border-right-color:#e0a000}.joke{border-right-color:#e0607e}
+.mech{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.mech span{background:var(--c);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px}.mech i{font-style:normal;color:var(--mu)}
+table{border-collapse:collapse;min-width:100%}th,td{border:1px solid var(--bd);padding:6px 10px;text-align:left;font-size:15px}
+th{background:var(--c);color:#fff}td{background:color-mix(in srgb,var(--c) 10%,var(--card))}td:first-child{background:color-mix(in srgb,var(--c) 24%,var(--card))}tr:nth-child(even) td{background:color-mix(in srgb,var(--c) 18%,var(--card))}tr:nth-child(even) td:first-child{background:color-mix(in srgb,var(--c) 32%,var(--card))}
+.sc{overflow-x:auto}.mmw{overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px;margin:10px 0}
+.zc{display:flex;gap:6px;justify-content:center;margin-bottom:4px}
+.mmw svg{display:block;margin:0 auto;max-width:none}
+svg text{fill:var(--tx);font:12px system-ui,sans-serif}svg .h{font-weight:700}svg .w text{fill:#fff}
+.done{display:block;margin:14px 0;padding:10px;border:2px dashed var(--c);border-radius:10px;cursor:pointer}
+.done input{width:20px;height:20px;vertical-align:middle;margin-left:8px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin:10px 0;break-inside:avoid}
+.o{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--alt);color:var(--tx);font:inherit;cursor:pointer}
+.o.ok{background:#1f9d55;color:#fff}.o.no{background:#d64545;color:#fff}.ex{display:none;margin-top:6px;color:var(--mu)}.q.a .ex{display:block}
+#sc{position:sticky;top:96px;z-index:30;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fc:nth-child(3n+1){border-top:4px solid #1e5aa0}.fc:nth-child(3n+2){border-top:4px solid #14a098}.fc:nth-child(3n){border-top:4px solid #e08a1e}.fc{display:inline-block;width:calc(50% - 8px);min-height:80px;margin:4px;padding:10px;border-radius:10px;background:var(--alt);border:1px solid var(--bd);cursor:pointer;vertical-align:top}
+.fc .bk{display:none;color:var(--mu)}.fc.f .bk{display:block}.fc.f .fr{display:none}
+details{margin:6px 0}#nm{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:11px;background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:2px 8px;z-index:45;opacity:.85}
+#nv{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;z-index:45}
+#nv button{width:44px;height:44px;border-radius:50%;border:0;background:#1e5aa0;color:#fff;font-size:20px;cursor:pointer}
+footer{text-align:center;color:var(--mu);padding:16px;font-size:14px}
+@media(max-width:520px){.fc{width:calc(100% - 8px)}.hero h1{font-size:23px}}
+
+/* tablet-scale */
+@media (min-width:760px){
+  .wrap{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .o{padding:13px 15px;font-size:1.02rem;margin:8px 0}
+  .ex{font-size:1rem;line-height:1.65;padding:12px 14px}
+}
+@media print{#bar,#nv,.zc,.tools,#sc,.done input,#pg{display:none!important}.sec{display:block!important;page-break-after:always}.rc .pt{filter:none}.q .ex{display:block}.mmw{overflow:visible}.fc .bk{display:block}#nm{position:fixed}}
+</style><style id="tabfix">
+/* tabfix: full-width tablet layout, section tabs scroll in one row */
+@media (min-width:560px){
+  body{max-width:none!important;margin-left:0!important;margin-right:0!important;box-shadow:none!important}
+  #prog{max-width:none!important;left:0!important;right:0!important}
+  #prev{left:12px!important}
+  #next{right:12px!important}
+  .tabs,#tabs{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;row-gap:0!important}
+  .tab,#tabs>*{flex:0 0 auto!important}
+}
+</style>
+<style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Easy Medicine">
+<meta property="og:title" content="Frustration & Defense Mechanisms">
+<meta property="og:description" content="Patients' psychological reactions and how to handle them">
+<meta property="og:url" content="https://mostafaelshazly052.github.io/easy-medicine/lectures/Frustration_Defense_Mechanisms_Interactive.html">
+<meta property="og:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Easy Medicine - interactive medical study files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Frustration & Defense Mechanisms">
+<meta name="twitter:description" content="Patients' psychological reactions and how to handle them">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+</head><body>
+<div id="pg"></div>
+<div id="bar"><div id="tabs"></div><div class="tools"><button id="tm">🌙 Mode</button><button id="rc">🙈 Recall mode</button><button id="pr">🖨 Print</button><input id="sq" placeholder="Search… بحث"></div></div>
+<div class="wrap" id="app"></div>
+<footer>by <b>Mostafa Elshazly</b> · Source: Dr. Mohammad Abo Alabbass, Al-Azhar University</footer>
+<div id="nm">Mostafa Elshazly</div>
+<div id="nv"><button id="pv" aria-label="Previous">‹</button><button id="nx" aria-label="Next">›</button></div>
+<script>
+(function(){
+function B(s){return s.replace(/\{\{(.+?)\}\}/g,'<bdi dir="ltr">$1</bdi>')}
+var C=['#1e5aa0','#d9534f','#14a098','#7a5ab8','#e08a1e','#3a9a5c'];
+function T(rows,h){var s='<div class="sc"><table><tr><th>'+h[0]+'</th><th>'+h[1]+'</th></tr>';for(var i=0;i<rows.length;i++)s+='<tr><td><b>'+rows[i][0]+'</b></td><td>'+rows[i][1]+'</td></tr>';return s+'</table></div>'}
+var NAR=[['Denial','Avoiding awareness of painful aspects of reality'],['Distortion','Reshaping external reality to fit inner needs'],['Primitive idealization','Viewing external objects as entirely good or ideal'],['Projection','Experiencing unacceptable inner impulses as if they came from outside the self'],['Projective identification','Unwanted aspects of the self are deposited into another person'],['Splitting','Viewing objects as all-good or all-bad, with shifts between extremes']];
+var IMM=[['Acting out','Direct expression of an unconscious wish or impulse to avoid the accompanying affect'],['Blocking','Temporary inhibition accompanied by tension; contrasted with repression'],['Hypochondriasis','Tension expressed through bodily complaints; may reduce guilt or avoid responsibility'],['Identification','Behaving as if one were another person; may involve a loved object or an aggressor']];
+var ADD=[['Introjection','Internalizing characteristics of a loved object to maintain closeness and presence'],['Passive-aggressive behavior','Indirect expression of aggression through passivity or self-directed behavior'],['Schizoid fantasy','Using fantasy or autistic retreat for conflict resolution and gratification'],['Somatization','Psychic distress expressed through bodily symptoms'],['Turning against the self','Redirecting an unacceptable impulse aimed at others toward oneself']];
+var NEU=[['Controlling','Excessive management of events or objects to minimize anxiety and internal conflict'],['Displacement','Unconscious shifting from one object to another'],['Dissociation','Temporary, drastic change in character or identity to avoid emotional distress'],['Externalization','Perceiving parts of one’s own personality or conflicts in the external world'],['Inhibition','Limitation of specific ego functions to avoid anxiety arising from conflict'],['Intellectualization','Thinking about an affect or impulse instead of experiencing it'],['Isolation','Separation of affect from a repressed idea'],['Rationalization','Inventing a convincing but false explanation for behavior or feelings'],['Reaction formation','Expressing the opposite of the underlying impulse'],['Repression','Keeping an idea or feeling outside conscious awareness'],['Sexualization','Giving an object or function sexual significance to reduce anxiety'],['Undoing','Symbolically reversing something unacceptable that has already been done']];
+var MAT=[['Altruism','Constructive, gratifying service to others'],['Anticipation','Planning and anticipating possible outcomes'],['Humor','Expressing feelings without personal discomfort or harmful effects on others'],['Sublimation','Redirecting an unacceptable aim toward a socially valued one']];
+var S=[
+{t:'Frustration',root:'Frustration',br:[['Definition',['Unpleasant emotional state','Satisfaction of a motive or achievement of a goal is blocked']],['Think',['“I have a goal, but something is preventing me from reaching it.”']],['Possible sources',['Environmental obstacles','Personal limitations','Conflict']]],
+simple:'Frustration is the bad feeling you get when something stops you from reaching a goal you want.',
+masri:'تخيل إنك رايح امتحان وعربيتك عطلت في نص الطريق. هدفك ({{goal}}) اتقفل قدامك، والضيق اللي حسيته ده هو الـ {{frustration}}. السبب ممكن يكون عقبة من البيئة، أو حدود فيك، أو {{conflict}} جواك.',
+mech:['Goal / Need','Block / Obstacle','Frustration','Possible response'],
+cards:[['Definition',['An unpleasant emotional state that results when the satisfaction of a motive or the achievement of a goal is blocked.','Think: “I have a goal, but something is preventing me from reaching it.”']],['Possible sources',['Environmental obstacles','Personal limitations','Conflict']],['From blocked goal to emotional response',['GOAL / NEED → BLOCK / OBSTACLE → FRUSTRATION → POSSIBLE RESPONSE','The response is not identical in everyone; learning and individual circumstances may influence how a person reacts.']]],
+mem:['الهدف يتقفل فيطلع ضيق، وبعدين رد فعل','GOAL → BLOCK → FRUSTRATION → RESPONSE'],joke:'😂 الـ {{frustration}} هو إنك تفتح الفريزر الساعة 3 الفجر وتلاقي الأيس كريم خلص.'},
+{t:'Reactions',root:'Reactions to frustration',br:[['Aggression',['Direct: toward the source','Displaced: innocent person (scapegoating)']],['Apathy',['Indifference','Withdrawal','Reduced engagement']],['Fantasy',['Escape into a dream world']],['Stereotyped behavior',['Repeat aimless behaviors']],['Regression',['Return to more primitive behavior']],['Anxiety',['Worry, apprehension, dread']]],
+simple:'When blocked, people may attack (directly or on someone else), shut down, daydream, repeat pointless actions, act childish, or feel anxious.',
+masri:'المدير زعقلك، وإنت مقدرتش ترد، فرجعت البيت وزعقت لأخوك الصغير. ده {{displaced aggression}} (الهدف البديل بيتسمى {{scapegoat}}). لو زعقت للمدير نفسه يبقى {{direct aggression}}. واللي ساكت ومش مهتم؟ ده {{apathy}}.',
+cards:[['Reactions table',T([['Aggression','Active expression of anger toward a target'],['Apathy','Indifference, withdrawal, or reduced engagement'],['Fantasy','Escaping into an imagined solution rather than reality'],['Stereotyped behavior','Repetitive, aimless actions'],['Regression','Return to more primitive patterns of behavior'],['Anxiety','Worry, apprehension, and dread']],['Reaction','What it may look like'])],['Direct aggression',['Aggression is expressed toward the individual or object that is the source of frustration.']],['Displaced aggression',['Aggression is redirected toward an innocent person or another subject (scapegoating).','Key distinction: Direct = original target | Displaced = substitute target']],['Apathy · Fantasy · Stereotyped behavior',['Apathy: the opposite pole to active aggression (indifference, withdrawal, reduced engagement).','Fantasy: seeking escape into a dream world; the imagined solution replaces a reality-based one.','Stereotyped behavior: a tendency to repeat aimless behaviors.','Reactions to frustration may be learned, much like other behaviors.']],['Regression and anxiety',['Regression: a return to more primitive modes of behavior.','Anxiety: an unpleasant emotion characterized by worry, apprehension, and dread; experienced in varying degrees.','Clinical reminder: frustration may be followed by different reactions; avoid assuming that every person will respond in the same way.']]],
+mem:['ست ردود فعل، أول حرف منها','Aggression · Apathy · Fantasy · Stereotyped · Regression · Anxiety'],joke:'😂 تزعق للمدير؟ لأ. تزعق للمكوجي؟ أيوه. ده اسمه {{displaced aggression}}.'},
+{t:'Coping',root:'Coping with anxiety',br:[['Direct coping',['Address the situation itself','Evaluate it','Change it or avoid it']],['Defensive coping',['Change perception of the situation','Reduce anxious feelings','Source not directly solved']]],
+simple:'Direct coping deals with the problem. Defensive coping deals with how scary the problem feels.',
+masri:'عندك امتحان صعب. {{direct coping}}: تذاكر وتحل. {{defensive coping}}: تقنع نفسك إن الامتحان مش مهم، فالقلق يقل لكن المشكلة لسه موجودة.',
+mech:['Frustration','Tension & anxiety','Direct or defensive coping'],
+cards:[['Coping with anxiety',['When a motive or need does not reach its goal, frustration may create tension and anxiety. Coping attempts to reduce this discomfort.','DIRECT COPING: address the anxiety-producing situation itself: evaluate it, then take action to change it or avoid it.','DEFENSIVE COPING: reduce anxious feelings by changing one’s perception of the situation, without directly solving the source.']],['Direct vs defensive coping',T([['Main focus','Direct: the anxiety-producing situation | Defensive: the feelings / perception of threat'],['Typical approach','Direct: evaluate, change, or avoid the situation | Defensive: modify perception to make it less threatening'],['Relationship to problem','Direct: attempts to deal with the source | Defensive: may reduce tension without changing the source']],['Feature','Direct vs Defensive']),'Both are described as ways of responding to anxiety; they differ in what they target.']],
+mem:['Direct = الموقف نفسه، Defensive = إحساسي بالموقف','DIRECT → situation | DEFENSIVE → perception'],joke:'😂 {{Defensive coping}}: تطفي النور عشان ما تشوفش الفوضى. الأوضة لسه مش مترتبة!'},
+{t:'Defense mechanisms',root:'Defense mechanisms',br:[['Core idea',['Unconscious mental mechanisms','Manage frustration, reduce anxiety']],['Used by',['Healthy individuals','People with mental disorders']],['Outcomes',['Healthy adjustment','Symptom formation','Maladaptation']],['Classification',['Narcissistic','Immature','Neurotic','Mature']]],
+simple:'Defense mechanisms are automatic, unconscious tricks the mind uses to feel less anxious. They can help or harm.',
+masri:'الـ {{defense mechanisms}} زي الدرع بتشتغل لوحدها من غير ما تاخد بالك. بيستخدموها الأصحاء والمرضى، وممكن تنتهي بـ {{healthy adjustment}} أو {{symptom formation}} أو {{maladaptation}}.',
+cards:[['Defense mechanisms: what are they?',['Unconscious mental mechanisms used by people to manage frustration and reduce anxiety.','Used by healthy individuals and people with mental disorders','Help preserve inner balance and harmony','May reduce the impact of emotional difficulties']],['Why do we use them?',T([['Possible outcomes','Healthy adjustment; Symptom formation; Maladaptation'],['Functions','Alleviate anxiety; Help deal with frustration; Preserve inner balance and harmony; Help manage emotional difficulties']],['Item','Content']),'The outcome may be adaptive or maladaptive; the presence of a defense alone does not tell the whole story.'],['Classification',T([['Narcissistic','Children; psychotic individuals'],['Immature','Adolescents; depression; obsessions and compulsions'],['Neurotic','Adults under stress; obsessive-compulsive and hysterical persons'],['Mature','Normal adult adaptive mechanisms']],['Category','Associations listed in the source lecture']),'These are associations presented in the lecture; not exclusive diagnostic rules.']],
+warn:'السلايدات بتحط {{Projection}} في فئتين: {{Narcissistic}} و{{Immature}}. ومتكتوبة زي ما هي في الملف.',
+mem:['من الأبدائي للناضج','Narcissistic → Immature → Neurotic → Mature'],joke:'😂 الدرع النفسي ببطارية ذاتية، بس ساعات بيشتغل في الوقت الغلط.'},
+{t:'Defense types',root:'Types of defenses',br:[['Narcissistic',['Denial','Distortion','Primitive idealization','Projection','Projective identification','Splitting']],['Neurotic',['Controlling','Displacement','Dissociation','Externalization','Inhibition','Intellectualization','Isolation','Rationalization','Reaction formation','Repression','Sexualization','Undoing']],['Mature',['Altruism','Anticipation','Asceticism','Humor','Sublimation']],['Immature',['Acting out','Blocking','Hypochondriasis','Identification','Introjection','Passive aggression','Projection','Regression','Schizoid fantasy','Somatization','Turning against self']]],
+simple:'Each defense has a different way of protecting you from anxious feelings. Mature ones are healthy and useful, such as humor and sublimation.',
+masri:'مثال: اللي بيقول {{“مفيش مشكلة أصلاً”}} ده {{denial}}. اللي بيزعق لمراته بعد خناقة الشغل ده {{displacement}}. واللي بيحول غضبه لرياضة أو شغل مفيد ده {{sublimation}}.',
+cards:[['Narcissistic defenses',T(NAR,['Defense','Meaning in the lecture'])],['Immature defenses',T(IMM,['Defense','Meaning in the lecture']),'The source gives several forms of identification, including identification with a loved object and with the aggressor.'],['Neurotic defenses',T(NEU,['Defense','Meaning in the lecture'])],['Mature defenses',T(MAT,['Defense','Meaning in the lecture'])],['Additional mechanisms listed in the source',T(ADD,['Entry','Description from the source']),'Teaching note: these entries are reproduced as they appear in the source deck; classification may vary across reference systems.']],
+warn:'الملف حط {{Introjection}} و{{Passive aggression}} و{{Schizoid fantasy}} و{{Somatization}} و{{Turning against self}} تحت {{Immature}} في الملخص، لكن عنوان السلايد بتاعها “Mature defenses – cont.”. كمان {{Asceticism}} مكتوب في {{Mature}} من غير تعريف في الملف.',
+mem:['خمس ناضجين، اختصارهم','Altruism · Anticipation · Asceticism · Humor · Sublimation'],joke:'😂 الـ {{humor}} دفاع ناضج، يعني النكتة قبل الامتحان محسوبة علمياً!'},
+{t:'Recap',root:'Recap',br:[['Frustration',['Goal is blocked']],['Aggression',['Direct: actual obstacle','Displaced: another person']],['Apathy',['Withdraws or indifferent']],['Denial',['Acts as if problem is not real']],['Sublimation',['Channels drive into useful work']]],
+simple:'Frustration happens when a goal is blocked. Direct coping targets the situation; defensive coping targets the anxiety.',
+masri:'الخلاصة: الهدف يتقفل فيحصل {{frustration}}، ردود الفعل كتير، والـ {{coping}} يا {{direct}} يا {{defensive}}، والـ {{defense mechanisms}} لا شعورية وأربع فئات.',
+cards:[['Putting the concepts together',T([['Frustration','A goal is blocked'],['Direct aggression','Anger is directed at the actual obstacle'],['Displaced aggression','Anger is redirected to another person'],['Apathy','A person withdraws or becomes indifferent'],['Denial (defensive coping)','A person acts as if the problem is not real'],['Sublimation','A person channels an unacceptable drive into useful work']],['Possible response / concept','Situation']),'Examples are illustrative teaching prompts, not diagnostic criteria.'],['Key takeaways',['Frustration occurs when a motive or goal is blocked.','Reactions may be behavioral, cognitive, or emotional.','Direct coping targets the situation; defensive coping targets the experience of anxiety.','Defense mechanisms are unconscious strategies that can support adjustment or contribute to maladaptation.','The lecture groups defenses into narcissistic, immature, neurotic, and mature categories.']]],
+mem:['كله بيبدأ بهدف متقفل','Block → Frustration → Coping → Defense'],joke:'😂 خلصت المحاضرة؟ يبقى {{sublimation}}: حوّل التوتر لمذاكرة.'}];
+var Q=[['Frustration results when…','satisfaction of a motive or goal is blocked',['a goal is reached easily','anxiety is absent','defenses are not needed','a reward is given'],'Definition.'],
+['Aggression redirected to an innocent person is…','Displaced aggression',['Direct aggression','Apathy','Fantasy','Regression'],'Scapegoating = substitute target.'],
+['Apathy is the opposite pole of…','active aggression',['fantasy','regression','anxiety','splitting'],'Indifference, withdrawal, reduced engagement.'],
+['A return to more primitive modes of behavior is…','Regression',['Apathy','Fantasy','Isolation','Humor'],'Regression.'],
+['Direct coping targets…','the anxiety-producing situation itself',['perception only','unconscious impulses only','the past','bodily symptoms'],'Evaluate, then change or avoid it.'],
+['Defensive coping works by…','changing perception without solving the source',['solving the source','avoiding all stress','planning outcomes','seeking help only'],'Perception modified.'],
+['Defense mechanisms are…','unconscious mental mechanisms',['conscious plans','only pathological','only in children','only in psychosis'],'Used by healthy and mentally ill people.'],
+['A possible outcome of defenses per the lecture is…','Symptom formation',['guaranteed adaptation','removal of all anxiety','permanent cure','no outcome'],'Healthy adjustment, symptom formation, maladaptation.'],
+['Viewing objects as all-good or all-bad is…','Splitting',['Denial','Distortion','Isolation','Undoing'],'Narcissistic defense.'],
+['Expressing the opposite of the underlying impulse is…','Reaction formation',['Repression','Rationalization','Inhibition','Altruism'],'Neurotic defense.'],
+['Sublimation belongs to which category?','Mature',['Narcissistic','Immature','Neurotic','None'],'Redirecting an unacceptable aim toward a socially valued one.'],
+['Denial belongs to which category?','Narcissistic',['Mature','Neurotic','Immature','None'],'Avoiding awareness of painful reality.'],
+['Separation of affect from a repressed idea is…','Isolation',['Undoing','Repression','Sexualization','Blocking'],'Neurotic defense.'],
+['Symbolically reversing something already done is…','Undoing',['Isolation','Denial','Anticipation','Splitting'],'Neurotic defense.'],
+['Inventing a convincing but false explanation is…','Rationalization',['Intellectualization','Distortion','Humor','Controlling'],'Neurotic defense.'],
+['Unwanted aspects of the self deposited into another person is…','Projective identification',['Projection','Introjection','Identification','Externalization'],'Narcissistic defense.'],
+['Primitive idealization means viewing external objects as…','entirely good or ideal',['entirely bad','neutral','unreal','unimportant'],'Narcissistic defense.'],
+['Reshaping external reality to fit inner needs is…','Distortion',['Denial','Splitting','Undoing','Humor'],'Narcissistic defense.'],
+['Experiencing unacceptable inner impulses as coming from outside is…','Projection',['Introjection','Identification','Isolation','Sublimation'],'Narcissistic defense.'],
+['Direct expression of an unconscious wish to avoid affect is…','Acting out',['Blocking','Somatization','Repression','Controlling'],'Immature defense.'],
+['Temporary inhibition with tension, contrasted with repression, is…','Blocking',['Inhibition','Isolation','Denial','Undoing'],'Immature defense.'],
+['Tension expressed through bodily complaints, reducing guilt or avoiding responsibility…','Hypochondriasis',['Somatization','Dissociation','Humor','Displacement'],'Immature defense.'],
+['Behaving as if one were another person (loved object or aggressor)…','Identification',['Introjection','Projection','Regression','Splitting'],'Immature defense.'],
+['Internalizing characteristics of a loved object to keep closeness…','Introjection',['Identification','Altruism','Anticipation','Isolation'],'Listed in the additional mechanisms.'],
+['Indirect aggression through passivity or self-directed behavior…','Passive-aggressive behavior',['Acting out','Turning against the self','Displacement','Controlling'],'Additional mechanisms.'],
+['Using fantasy or autistic retreat for conflict resolution…','Schizoid fantasy',['Dissociation','Denial','Sublimation','Humor'],'Additional mechanisms.'],
+['Psychic distress expressed through bodily symptoms…','Somatization',['Hypochondriasis','Isolation','Inhibition','Repression'],'Additional mechanisms.'],
+['Redirecting an impulse aimed at others toward oneself…','Turning against the self',['Displacement','Projection','Reaction formation','Altruism'],'Additional mechanisms.'],
+['Excessive management of events or objects to minimize anxiety…','Controlling',['Inhibition','Anticipation','Blocking','Rationalization'],'Neurotic defense.'],
+['Unconscious shifting from one object to another…','Displacement',['Projection','Isolation','Splitting','Undoing'],'Neurotic defense.'],
+['Temporary, drastic change in character or identity to avoid distress…','Dissociation',['Repression','Denial','Identification','Humor'],'Neurotic defense.'],
+['Perceiving parts of one’s own personality or conflicts in the external world…','Externalization',['Projection','Isolation','Inhibition','Altruism'],'Neurotic defense.'],
+['Limiting specific ego functions to avoid anxiety from conflict…','Inhibition',['Blocking','Repression','Controlling','Undoing'],'Neurotic defense.'],
+['Thinking about an impulse instead of experiencing it…','Intellectualization',['Rationalization','Isolation','Denial','Humor'],'Neurotic defense.'],
+['Keeping an idea or feeling outside conscious awareness…','Repression',['Blocking','Denial','Isolation','Inhibition'],'Neurotic defense.'],
+['Giving an object or function sexual significance to reduce anxiety…','Sexualization',['Sublimation','Displacement','Identification','Humor'],'Neurotic defense.'],
+['Constructive, gratifying service to others is…','Altruism',['Anticipation','Humor','Sublimation','Controlling'],'Mature defense.'],
+['Planning and anticipating possible outcomes is…','Anticipation',['Controlling','Altruism','Rationalization','Inhibition'],'Mature defense.'],
+['Expressing feelings without discomfort or harm to others is…','Humor',['Acting out','Sublimation','Altruism','Distortion'],'Mature defense.'],
+['Which is a possible source of frustration?','Conflict',['Sublimation','Altruism','Humor','Anticipation'],'Environmental obstacles, personal limitations, conflict.']];
+var WR=[['Define frustration.','An unpleasant emotional state when satisfaction of a motive or achievement of a goal is blocked.'],['Name the six reactions to frustration.','Aggression, apathy, fantasy, stereotyped behavior, regression, anxiety.'],['Direct vs displaced aggression?','Direct = toward the source; displaced = redirected to an innocent person or object (scapegoating).'],['Compare direct and defensive coping.','Direct addresses the situation; defensive changes perception without solving the source.'],['What are defense mechanisms?','Unconscious mental mechanisms used to manage frustration and reduce anxiety; used by healthy and ill people.'],['Possible outcomes of defenses?','Healthy adjustment, symptom formation, maladaptation.'],['List the four categories.','Narcissistic, immature, neurotic, mature.'],['List the mature defenses.','Altruism, anticipation, asceticism, humor, sublimation.']];
+var tabs=[],secs=[],cur=0,app=document.getElementById('app'),tb=document.getElementById('tabs');
+function mm(root,br){var cw=190,W=br.length*cw+10,y,i,j,k,s='',rl=wrap(root,30),rh=14*rl.length+12,bus=rh+22,rw=Math.min(W-20,220),H=0,hs='';
+s+='<rect class="w" x="'+(W-rw)/2+'" y="4" width="'+rw+'" height="'+rh+'" rx="8" fill="#1e5aa0"/><g class="w">';
+for(i=0;i<rl.length;i++)s+='<text class="h" x="'+W/2+'" y="'+(20+i*14)+'" text-anchor="middle">'+rl[i]+'</text>';s+='</g>';
+s+='<path d="M'+W/2+' '+(4+rh)+'V'+bus+'M'+cw/2+' '+bus+'H'+(W-cw/2)+'" stroke="#8a97ad" fill="none"/>';
+for(i=0;i<br.length;i++){var x=i*cw,c=C[i%6],hl=wrap(br[i][0],20),hh=14*hl.length+10,y0=bus+12;
+s+='<path d="M'+(x+cw/2)+' '+bus+'V'+y0+'" stroke="#8a97ad"/><rect x="'+(x+5)+'" y="'+y0+'" width="'+(cw-10)+'" height="'+hh+'" rx="6" fill="'+c+'"/><g class="w">';
+for(j=0;j<hl.length;j++)s+='<text class="h" x="'+(x+cw/2)+'" y="'+(y0+16+j*14)+'" text-anchor="middle">'+hl[j]+'</text>';s+='</g>';
+y=y0+hh+14;var ys=y;
+for(j=0;j<br[i][1].length;j++){var pl=wrap(br[i][1][j],23);s+='<path d="M'+(x+12)+' '+(y-4)+'h8" stroke="'+c+'" stroke-width="2"/>';for(k=0;k<pl.length;k++)s+='<text x="'+(x+24)+'" y="'+y+'">'+pl[k]+'</text>',y+=15;y+=5}
+s+='<path d="M'+(x+12)+' '+(ys-14)+'V'+(y-14)+'" stroke="'+c+'" stroke-width="2"/>';if(y>H)H=y}
+H+=6;return '<div class="mmw" data-w="'+W+'" data-h="'+H+'" data-s="1"><div class="zc"><button class="b zb" data-d="-1">−</button><button class="b zb" data-d="0">100%</button><button class="b zb" data-d="1">+</button></div><svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+s+'</svg></div>'}
+function wrap(s,n){var w=s.split(' '),l=[],c='';for(var i=0;i<w.length;i++){if(c&&(c+' '+w[i]).length>n){l.push(c);c=w[i]}else c=c?c+' '+w[i]:w[i]}if(c)l.push(c);return l}
+function card(c){var h='<div class="card"><h3>'+c[0]+'</h3>';if(typeof c[1]==='string')h+=c[1];else{h+='<ul>';for(var i=0;i<c[1].length;i++)h+='<li class="pt">'+c[1][i]+'</li>';h+='</ul>'}if(c[2])h+='<p class="pt"><i>'+c[2]+'</i></p>';return h+'</div>'}
+function box(l,t,x){return '<div class="ar '+(x||'')+'"><b class="l">'+l+'</b>'+B(t)+'</div>'}
+function add(name,col,html){var d=document.createElement('section');d.className='sec';d.style.setProperty('--c',col);d.innerHTML=html;app.appendChild(d);secs.push(d);var b=document.createElement('button');b.textContent=name;b.style.setProperty('--tc',col);tb.appendChild(b);var n=secs.length-1;b.onclick=function(){go(n)};tabs.push(b)}
+var mem=0,store={};try{store=JSON.parse(localStorage.getItem('yaMem')||'{}')}catch(e){}
+function cnt(){var n=0;for(var k in store)if(store[k])n++;var e=document.getElementById('mc');if(e)e.textContent='Memorized '+n+' / '+S.length;for(var i=0;i<S.length;i++)tabs[i+1].textContent=(store[i]?'✓ ':'')+S[i].t}
+var ov='<div class="hero"><h1>Frustration &amp; Defense Mechanisms</h1><p>Understanding emotional reactions, anxiety, and the mind’s protective strategies</p><span class="chip">Psychiatry</span><span class="chip">Dr. Mohammad Abo Alabbass</span><span class="chip">Al-Azhar University</span><div class="by">by Mostafa Elshazly</div><br><button class="b" id="st">Start learning</button></div><div class="card" style="--c:#1e5aa0"><h3>Learning objectives</h3><ul><li class="pt">Define frustration</li><li class="pt">Describe reactions to frustration</li><li class="pt">Compare direct and defensive coping</li><li class="pt">Explain the role of defense mechanisms</li><li class="pt">Classify defenses and recognize examples</li></ul></div><h3 id="mc" style="padding:6px 0"></h3>'+mm('Frustration & Defense Mechanisms',[['Frustration',['Goal blocked']],['Reactions',['Aggression','Apathy','Fantasy','Regression','Anxiety']],['Coping',['Direct','Defensive']],['Defenses',['Unconscious','4 categories']],['Types',['Denial … Sublimation']],['Recap',['Key takeaways']]])+box('😂 تحشيشة','المحاضرة كلها بتقولك: لما الدنيا تقفل في وشك، متزعقش للي مالوش دعوة!','joke');
+add('Overview','#1e5aa0',ov);
+for(var i=0;i<S.length;i++){var s=S[i],h='<h2>'+s.t+'</h2>'+mm(s.root,s.br)+'<div class="card"><h3>Simple English</h3>'+s.simple+'</div>'+box('شرح بالمصري',s.masri);
+if(s.mech){h+='<div class="mech">';for(var j=0;j<s.mech.length;j++)h+=(j?'<i>→</i>':'')+'<span>'+s.mech[j]+'</span>';h+='</div>'}
+for(j=0;j<s.cards.length;j++)h+=card(s.cards[j]);
+h+='<div class="ar"><b class="l">🧠 Memory Aid · Extra Information</b>'+s.mem[0]+'<span class="en">'+s.mem[1]+'</span></div>';
+if(s.warn)h+=box('⚠️ تنبيه',s.warn,'warn');
+h+=box('',s.joke,'joke')+'<label class="done"><input type="checkbox" data-i="'+i+'"'+(store[i]?' checked':'')+'> ✅ حفظت القسم ده</label>';
+add(s.t,C[i%6],h)}
+add('High-Yield','#e08a1e','<h2>High-Yield Summary</h2><div class="card"><ul><li class="pt">Frustration = blocked motive or goal.</li><li class="pt">Reactions: aggression (direct/displaced), apathy, fantasy, stereotyped behavior, regression, anxiety.</li><li class="pt">Direct coping → situation; defensive coping → perception of threat.</li><li class="pt">Defenses are unconscious; outcomes: healthy adjustment, symptom formation, maladaptation.</li><li class="pt">Categories: Narcissistic, Immature, Neurotic, Mature.</li><li class="pt">Mature: Altruism, Anticipation, Asceticism, Humor, Sublimation.</li></ul></div>'+box('😂 تحشيشة','أهم نقطة: لو مش فاكر الاسم، اسأل نفسك: ده بيخبّي الحقيقة ولا بيحلها؟','joke'));
+var qh='<h2>MCQs &amp; Review</h2><div id="sc"><b id="stt">Answered 0 / '+Q.length+' · Score 0</b><button class="b" id="sr">Show result</button><button class="b" id="rs">Reset</button></div><div id="rsl"></div><div id="ql"></div><h3>Written Questions</h3>';
+for(i=0;i<WR.length;i++)qh+='<div class="q"><b>'+(i+1)+'. '+WR[i][0]+'</b><details><summary>Show model answer</summary>'+WR[i][1]+'</details></div>';
+var fl=NAR.concat(IMM,NEU,MAT,ADD);qh+='<h3>Flashcards (tap to flip)</h3><div>';for(i=0;i<fl.length;i++)qh+='<div class="fc"><b class="fr">'+fl[i][0]+'</b><span class="bk">'+fl[i][1]+'</span></div>';
+qh+='</div><div class="card" style="--c:#3a9a5c"><h3>Final checklist</h3><label><input type="checkbox"> I can define frustration</label><br><label><input type="checkbox"> I can list the reactions</label><br><label><input type="checkbox"> I can compare direct and defensive coping</label><br><label><input type="checkbox"> I know the four categories</label><br><label><input type="checkbox"> I can match each defense to its meaning</label></div>';
+add('MCQ','#7a5ab8',qh);
+var ql=document.getElementById('ql'),ans=0,sco=0;
+function build(){ql.innerHTML='';ans=sco=0;upd();for(var i=0;i<Q.length;i++){var o=Q[i][2].slice(),t=i%5;o.splice(t,0,Q[i][1]);var d=document.createElement('div');d.className='q';d.innerHTML='<b>'+(i+1)+'. '+Q[i][0]+'</b>';(function(d,o,t,e){for(var k=0;k<5;k++){var bt=document.createElement('button');bt.className='o';bt.textContent='ABCDE'.charAt(k)+'. '+o[k];bt.setAttribute('data-k',k);d.appendChild(bt)}
+var x=document.createElement('div');x.className='ex';x.innerHTML='<b>Correct: '+'ABCDE'.charAt(t)+'.</b> '+e;d.appendChild(x);d.onclick=function(ev){var b=ev.target;if(b.className.indexOf('o')<0||d.className.indexOf('a')>-1)return;d.className='q a';var bs=d.getElementsByTagName('button');bs[t].className='o ok';if(+b.getAttribute('data-k')===t)sco++;else b.className='o no';ans++;upd()}})(d,o,t,Q[i][3]);ql.appendChild(d)}}
+function upd(){document.getElementById('stt').textContent='Answered '+ans+' / '+Q.length+' · Score '+sco;document.getElementById('rsl').innerHTML=''}
+build();
+document.getElementById('rs').onclick=build;
+document.getElementById('sr').onclick=function(){var p=Math.round(sco/Q.length*100);document.getElementById('rsl').innerHTML='<div class="card" style="--c:#3a9a5c"><b>'+sco+' / '+Q.length+' ('+p+'%)</b> — '+(p>=85?'ممتاز! 🔥':p>=60?'كويس، كمّل مراجعة 💪':'راجع الأقسام وحاول تاني 📚')+'</div>'};
+function go(n){cur=Math.max(0,Math.min(secs.length-1,n));for(var i=0;i<secs.length;i++){secs[i].className='sec'+(i===cur?' on':'');tabs[i].className=i===cur?'on':'';tabs[i].style.display=''}document.documentElement.className=document.documentElement.className.replace(' js','')+' js';document.getElementById('pg').style.width=((cur+1)/secs.length*100)+'%';tabs[cur].scrollIntoView&&tb.scrollTo&&tb.scrollTo(tabs[cur].offsetLeft-20,0);window.scrollTo(0,0)}
+function zoom(m,d){var s=+m.getAttribute('data-s');s=d===0?1:Math.max(.4,Math.min(3,s+d*.25));m.setAttribute('data-s',s);var v=m.getElementsByTagName('svg')[0];v.setAttribute('width',m.getAttribute('data-w')*s);v.setAttribute('height',m.getAttribute('data-h')*s);m.querySelector('[data-d="0"]').textContent=Math.round(s*100)+'%'}
+document.addEventListener('click',function(e){var t=e.target;if(t.className&&t.className.indexOf('zb')>-1){zoom(t.parentNode.parentNode,+t.getAttribute('data-d'))}
+if(t.className==='pt'||t.className.indexOf&&t.className.indexOf('pt')===0)t.classList.toggle('open');
+if(t.type==='checkbox'&&t.hasAttribute('data-i')){store[t.getAttribute('data-i')]=t.checked;try{localStorage.setItem('yaMem',JSON.stringify(store))}catch(x){}cnt()}
+var f=t.closest&&t.closest('.fc');if(f)f.classList.toggle('f')});
+var ws=document.getElementsByClassName('mmw');for(i=0;i<ws.length;i++)ws[i].addEventListener('wheel',function(e){if(e.ctrlKey){e.preventDefault();zoom(this,e.deltaY<0?1:-1)}},{passive:false});
+document.getElementById('st').onclick=function(){go(1)};document.getElementById('nx').onclick=function(){go(cur+1)};document.getElementById('pv').onclick=function(){go(cur-1)};
+document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+document.getElementById('rc').onclick=function(){document.body.classList.toggle('rc')};
+document.getElementById('pr').onclick=function(){window.print()};
+function th(){var d=document.documentElement.classList.contains('dk');try{localStorage.setItem('yaTheme',d?'dk':'lt')}catch(e){}}
+document.getElementById('tm').onclick=function(){document.documentElement.classList.toggle('dk');th()};
+try{if(localStorage.getItem('yaTheme')==='dk')document.documentElement.classList.add('dk')}catch(e){}
+document.getElementById('sq').oninput=function(){var q=this.value.toLowerCase(),first=-1;for(var i=0;i<secs.length;i++){var m=!q||secs[i].textContent.toLowerCase().indexOf(q)>-1;tabs[i].style.display=m?'':'none';if(m&&first<0)first=i}if(q&&first>-1&&tabs[cur].style.display==='none')go(first)};
+cnt();go(0);
+})();
+</script><script src="../askai.js?v=20261212e1" defer></script>
+</body></html>

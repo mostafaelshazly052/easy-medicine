@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Biological Bases of Behavior · Easy Medicine</title>
+<style>
+html{--bg:#f6f7fb;--tx:#1d2330;--cd:#fff;--bd:#d9dce6}
+html[data-th=dark]{--bg:#12151c;--tx:#e8ebf2;--cd:#1c212c;--bd:#323a4a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,Segoe UI,Arial,sans-serif;overflow-x:hidden}
+.top{display:flex;gap:6px;padding:6px 8px;background:var(--cd);border-bottom:1px solid var(--bd)}
+.top input{flex:1;min-width:0;padding:6px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:8px;padding:5px 10px}
+#prog{height:4px;background:var(--bd)}#prog i{display:block;height:100%;width:0;background:#e67e22;transition:width .4s}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:8px;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--bd)}
+#tabs button{white-space:nowrap;border:2px solid var(--c);background:var(--cd);font-weight:600;transition:.2s}
+#tabs button.on{background:var(--c);color:#fff;transform:translateY(-2px);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+main{max-width:980px;margin:0 auto;padding:10px 10px 90px}
+.panel{position:relative;animation:fi .35s}.js .panel{display:none}.js .panel.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.bar{background:var(--c);color:#fff;padding:10px 14px;border-radius:10px;font-size:19px;font-weight:700;margin:6px 0 10px}
+.card{border:2px solid var(--c);border-radius:10px;margin:10px 0;overflow:hidden;background:linear-gradient(var(--t),var(--t)),var(--cd);break-inside:avoid}
+.card h4{margin:0;padding:6px 12px;background:var(--c);color:#fff;font-size:15px}.card>div{padding:6px 12px}
+.card li::marker{color:var(--c)}
+.bx{border-radius:10px;padding:8px 12px;margin:10px 0;border-inline-start:5px solid var(--k);background:var(--kb)}
+.bx b.h{display:block;color:var(--k)}
+.en{--k:#2980b9;--kb:rgba(41,128,185,.12)}.eg{--k:#27ae60;--kb:rgba(39,174,96,.12);direction:rtl;text-align:right}
+.sm{--k:#3498db;--kb:rgba(52,152,219,.12)}.jk{--k:#e67e22;--kb:rgba(230,126,34,.14);direction:rtl;text-align:right}
+.im{--k:#d4a017;--kb:rgba(241,196,15,.16)}.cl{--k:#e74c3c;--kb:rgba(231,76,60,.12)}.xt{--k:#9b59b6;--kb:rgba(155,89,182,.13)}
+.sc{overflow-x:auto;max-width:100%}table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{background:var(--c);color:#fff;padding:6px;text-align:start}td{padding:6px;border:1px solid var(--bd)}tr:nth-child(even) td{background:var(--t)}
+.mech{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.mech span{background:var(--c);color:#fff;padding:5px 9px;border-radius:8px;font-size:13px}.mech em{font-style:normal;font-weight:700;color:var(--c)}
+.mmw{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:6px;margin:8px 0}
+.hero{background:linear-gradient(135deg,#e67e22,#8e44ad,#2980b9);color:#fff;border-radius:14px;padding:26px 16px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:26px}.chip{display:inline-block;background:rgba(255,255,255,.22);border-radius:20px;padding:3px 10px;margin:3px;font-size:13px}
+.badge{display:inline-block;background:#ffd400;color:#222;font-weight:800;font-size:18px;padding:8px 18px;border-radius:12px;margin:12px 0}
+.hero button{background:#fff;color:#222;font-weight:700}
+.q{background:var(--cd);border:2px solid var(--c);border-radius:10px;padding:8px 10px;margin:10px 0}
+.op{border:1.5px solid var(--c);border-radius:8px;padding:6px 10px;margin:5px 0;cursor:pointer}
+.op.ok{background:#27ae60;border-color:#27ae60;color:#fff}.op.no{background:#e74c3c;border-color:#e74c3c;color:#fff}
+.ex2{display:none;margin-top:6px}.q.done .ex2{display:block}.q.done .op{cursor:default}
+.score{position:sticky;top:52px;z-index:10;background:var(--cd);border:2px solid #e67e22;border-radius:10px;padding:6px 10px;margin:6px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fc{background:var(--c);color:#fff;border-radius:12px;padding:16px;margin:8px 0;cursor:pointer;min-height:64px;font-weight:600}.fc.f{background:var(--cd);color:var(--tx);border:2px solid var(--c)}
+.wa{display:none}.wq.on .wa{display:block}
+.nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));right:12px;display:flex;gap:6px;z-index:30}.nav button{border-radius:50%;width:42px;height:42px;padding:0;background:#e67e22;color:#fff;font-size:18px}
+
+
+
+
+.mark{position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:6px;z-index:40;font-size:11px;background:#ffd400;color:#222;padding:1px 7px;border-radius:8px;opacity:.9;pointer-events:none}
+footer{text-align:center;padding:16px;font-weight:700}
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+}
+@media print{.panel{display:block!important;break-after:page}##tabs,.nav,.top,#prog,.score{display:none!important}.ex2{display:block!important}}
+</style><style id="tabfix">
+/* tabfix: full-width tablet layout, section tabs scroll in one row */
+@media (min-width:560px){
+  body{max-width:none!important;margin-left:0!important;margin-right:0!important;box-shadow:none!important}
+  #prog{max-width:none!important;left:0!important;right:0!important}
+  #prev{left:12px!important}
+  #next{right:12px!important}
+  .tabs,#tabs{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;row-gap:0!important}
+  .tab,#tabs>*{flex:0 0 auto!important}
+}
+</style>
+<style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Easy Medicine">
+<meta property="og:title" content="Biological Bases of Behavior">
+<meta property="og:description" content="Nervous system and glands, and their effect on behaviour">
+<meta property="og:url" content="https://mostafaelshazly052.github.io/easy-medicine/lectures/Biological_Bases_of_Behavior_Interactive.html">
+<meta property="og:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Easy Medicine - interactive medical study files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Biological Bases of Behavior">
+<meta name="twitter:description" content="Nervous system and glands, and their effect on behaviour">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+</head><body>
+<div class="top"><input id="se" placeholder="Search / بحث"><button id="th">🌓</button><button id="pr">🖨️</button></div><div id="prog"><i></i></div><nav id="tabs"></nav><main id="app"></main>
+<div class="mark">Mostafa Elshazly</div><footer>by Mostafa Elshazly</footer>
+<div class="nav"><button id="pv">‹</button><button id="nx">›</button></div>
+<script>
+(function(){
+var PAL=["#e67e22","#2980b9","#8e44ad","#16a085","#c0392b","#3f51b5","#d35400","#27ae60"];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function tint(h,a){var n=parseInt(h.slice(1),16);return "rgba("+(n>>16)+","+((n>>8)&255)+","+(n&255)+","+a+")"}
+function ul(a){return "<ul>"+a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"}
+function tbl(h,r){return "<div class=sc><table><tr>"+h.map(function(x){return "<th>"+x+"</th>"}).join("")+"</tr>"+r.map(function(x){return "<tr>"+x.map(function(y){return "<td>"+y+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function wrap(t,n){var l=[],c="";t.split(" ").forEach(function(x){if(c&&(c+" "+x).length>n){l.push(c);c=x}else c=c?c+" "+x:x});if(c)l.push(c);return l}
+function T(l,cx,top,lh,fs,fill,fw){var s="<text text-anchor='middle' font-size='"+fs+"' font-weight='"+fw+"' style='fill:"+fill+"'>";l.forEach(function(x,i){s+="<tspan x='"+cx+"' y='"+(top+6+lh*(i+.8))+"'>"+esc(x)+"</tspan>"});return s+"</text>"}
+function mm(d){var n=d.b.length,cw=176,W=Math.max(n*cw+16,300),ox=(W-n*cw)/2,rl=wrap(d.r,24),rh=18*rl.length+12,o="",y0=rh+40,mx=0;
+o+="<rect x='"+(W/2-110)+"' y='8' width='220' height='"+rh+"' rx='10' fill='#34495e'/>"+T(rl,W/2,8,18,14,"#fff",700);
+d.b.forEach(function(b,i){var c=PAL[i%8],bx=ox+i*cw+6,bw=cw-12,cx=bx+bw/2,hl=wrap(b[0],20),hh=16*hl.length+12,y=y0+hh+8;
+o+="<path d='M"+W/2+" "+(8+rh)+"V"+(y0-18)+"H"+cx+"V"+y0+"' stroke='"+c+"' fill='none' stroke-width='2'/>";
+o+="<rect x='"+bx+"' y='"+y0+"' width='"+bw+"' height='"+hh+"' rx='8' fill='"+c+"'/>"+T(hl,cx,y0,16,13,"#fff",700);
+b[1].forEach(function(p){var pl=wrap(p,21),ph=15*pl.length+12;o+="<rect x='"+bx+"' y='"+y+"' width='"+bw+"' height='"+ph+"' rx='6' fill='"+tint(c,.18)+"' stroke='"+c+"'/>"+T(pl,cx,y,15,12,"var(--tx)",400);y+=ph+6});if(y>mx)mx=y});
+return "<svg width='"+W+"' height='"+(mx+8)+"' viewBox='0 0 "+W+" "+(mx+8)+"'>"+o+"</svg>"}
+var NT=[["Acetylcholine (Ach","Excitatory in the Brain, spinal cord, peripheral nervous system","muscle movement, learning, and memory","In Alzheimer’s disease, ACh –producing neurons deteriorate"],
+["Dopamine","Inhibitory or excitatory in the brain","Movement control , attention Pleasure and reward.","Over activity linked to schizophrenia. underactivity linked to Parkinson’s disease"],
+["Serotonin","Inhibitory in the brain and spinal cord","Affects mood, eating, sleep, and arousal","Underactivity linked to depression and obsessive compulsive disorder"],
+["Norepinephrine","Excitatory in the brain and peripheral nervous system","control alertness, attention and arousal","Underactivity can cause depression."],
+["GABA)","A major inhibitory neurotransmitter in the Brain, spinal cord","Eating, aggression, sleeping","Undersupply linked to seizures, tremors, and insomnia"],
+["Glutamate","A major excitatory neurotransmitter Brain, spinal cord","involved in memory and learning","Over activity can overstimulate the brain, producing migraines or seizures."],
+["Endorphins","Primarily inhibitory","Pain suppression, pleasurable feelings, appetite and placebo effect","Drugs which act like endorphins e.g. morphine are highly addictive."]];
+var HM=[["Cortisol","It increase carbohydrate metabolism and mediate stress response"],["Estradiol","regulate sexual motivation and performance in male and females"],["Testosterone","promotes sexual motivation and behavior"],["Oxytocin","Promotes Sexual orgasm, pair bonding, group cohesion, and social trust."],["Prolactin","many actions related to reproduction, water balance and behaviors related to perinatal care."],["Thyroxin","Increase metabolic rate in tissues and affect neural development."],["Vasopressin","Increase water reabsorption in the kidney and affect learning and memory."],["Epinephrine and norepinephrine","prepare the body to face times of stress by increasing the heart rate, blood pressure and glucose metabolism."]];
+var ANS=[["increase heartbeat","Decrease heart rate"],["raise blood pressure","Decrease blood pressure"],["slow digestion","Accelerate digestion"],["raise blood sugar","Decrease blood sugar"],["increase sweating","Decrease sweating"],["increase attention","Decrease attention"]];
+var S=[
+{t:"Research Methods & Systems",c:"#e67e22",mm:{r:"Behavioral Neuroscience",b:[["Research methods",["Brain injury effects","Postmortem examination","Neuroimaging","Drug effects","Brain stimulation","Electrophysiological studies"]],["Two main systems",["The nervous system","Endocrine system"]]]},
+en:"Scientists study how the brain creates behavior in six ways. Two body systems influence human behavior: the nervous system and the endocrine system.",
+eg:"عشان نفهم السلوك بنبص على المخ بـ 6 طرق (إصابة، تشريح بعد الوفاة، تصوير، أدوية، تنشيط، قياس كهربي). والسلوك بيتحكم فيه جهازين: العصبي (سريع زي الواتساب) والغدد الصماء (بطيء زي البريد).",
+w:[["Postmortem","بوست مورتم","بعد الوفاة"],["Neuroimaging","نيورو إيمادجنج","تصوير المخ"],["Electrophysiological","إليكتروفيزيولوجيكال","قياس النشاط الكهربي"],["Endocrine","إندوكراين","الغدد الصماء"]],
+cards:[["Research methods in behavioral neuroscience",ul(["Studying the effect of brain injury on behavior","Postmortem examination of the brain of people with behavioral disturbances","Neuroimaging of the brain while performing behavior","Studying the effects of drugs on behavior","Brain stimulation techniques","Electrophysiological studies"])],["Two main systems influence human behavior",ul(["The nervous system","Endocrine system"])]],
+j:"😂 المخ مبيتكلمش، فالعلماء بيسألوه بالإصابة والصور والكهربا!",m:"🧠😂 6 طرق: إصابة - تشريح - تصوير - أدوية - تنشيط - كهرباء"},
+{t:"Neurons & Synapse",c:"#2980b9",mm:{r:"Neurons & Synapse",b:[["Neuron",["Nucleus: hereditary material","Receives messages","Carries message away","Sends messages"]],["Communication",["Terminal button releases neurotransmitter","Crosses synapse","Binds specific receptor","Enzyme / Reuptake"]],["Synapse types",["Excitatory: Glutamate, Na+","Inhibitory: GABA, Cl-","Integration: chemical calculator"]],["Other regulation",["Down/upregulation of receptors","Auto receptors"]]]},
+en:"A neuron receives a message, carries it along the axon, and passes it to the next neuron using a chemical (neurotransmitter). The synapse can excite or inhibit the next neuron.",
+eg:"الخلية العصبية زي موبايل: بتستقبل رسالة (dendrites) وتبعتها (axon) للي بعدها. الـ neurotransmitter هو الساعي اللي بيعدي الفجوة (synapse). ولما يخلص شغله يا يتفكك بإنزيم يا يرجع تاني (reuptake) زي إعادة التدوير.",
+mech:["Nerve impulse reaches end of axon (terminal button)","Terminal button releases neurotransmitter","Neurotransmitter crosses the synapse","Binds to its specific receptor on postsynaptic neuron","Terminated by enzyme deactivation or reuptake"],
+w:[["Synapse","سيناپس","الفجوة بين خليتين عصبيتين"],["Reuptake","ريـ أبتيك","رجوع الناقل للخلية اللي طلّعته"],["Excitatory","إكسايتاتوري","منشّط"],["Inhibitory","إنهيبيتوري","مثبّط"],["Autoreceptors","أوتو ريسبتورز","مستقبلات تفرمل الإفراز الزيادة"]],
+cards:[["Neurons: the basic elements of behavior",ul(["Contain a nucleus which incorporate the hereditary material","Receive messages from other neurons","Carries the message distant from the neurons","Send massages to other neurons"])],
+["How the neurons communicate with each other?",ul(["When a nerve impulse comes to the end of the axon and reaches a terminal button, the terminal button release a chemical carrier called neurotransmitter","The neurotransmitter cross the synapse and bind to specific receptor located at the postsynaptic neuron. Each neurotransmitter has its own specific receptor","After the neurotransmitter finish its action, its function is terminated by: 1- Deactivation by an enzyme. 2- Reuptake be the presynaptic neuron for reuse"])],
+["Synapse may be: Excitatory (Glutamate, Na+)",ul(["The receiving neuron will fire and an action potential will travel down its axon"])],
+["Synapse may be: Inhibitory (GABA, Cl-)",ul(["The neurotransmitter prevents or decreases the likelihood that a receiving neuron will fire"])],
+["Synapse may be: Integration",ul(["The dendrites of a neuron receive both excitatory and inhibitory messages simultaneously","The neuron must integrate the messages by using a kind of chemical calculator"])],
+["Other regulatory mechanisms that control neuronal firing and has a clinical relevance",ul(["Down or upregulation of post synaptic receptors according to the duration of neurotransmitter firing","Auto receptors which are present on the surface of presynaptic neurons that inhibit the release of the neurotransmitter when it leaks out of the synapse due to over release"])]],
+j:"😂 الـ dendrites زي جروب واتساب: بيستقبل رسايل تشجيع وانتقاد في نفس الوقت، والخلية تحسبها!",m:"🧠😂 Excitatory = Glutamate + Na+ (جلوتا = جاز! شغّل) | Inhibitory = GABA + Cl- (جابا = جامد، اهدى)"},
+{t:"Neurotransmitters",c:"#8e44ad",mm:{r:"Neurotransmitters",b:[["Excitatory",["Acetylcholine","Norepinephrine","Glutamate"]],["Inhibitory",["Serotonin","GABA","Endorphins"]],["Either",["Dopamine"]],["Disorders",["Alzheimer’s: ACh","Schizophrenia / Parkinson’s: Dopamine","Depression / OCD: Serotonin","Seizures: GABA / Glutamate"]]]},
+en:"Each neurotransmitter has a site, effect, function and a disease linked to its malfunction.",
+eg:"كل ناقل ليه شغلانة ومرض لو باظ: ACh للذاكرة (الزهايمر)، Dopamine للحركة والمكافأة (زيادته فصام / قلته باركنسون)، Serotonin للمزاج (اكتئاب ووسواس)، GABA الفرامل (تشنجات وأرق)، Glutamate البنزين (صداع وتشنجات).",
+w:[["Alzheimer’s","ألزهايمرز","مرض الخرف"],["Parkinson’s","باركنسونز","مرض رعشة وبطء حركة"],["Insomnia","إنسومنيا","الأرق"],["Placebo","پلاسيبو","علاج وهمي"],["Tremors","ترمورز","رعشة"]],
+cards:[["Neurotransmitters: site, effect, function and malfunctions",tbl(["Neurotransmitter","Site and effect","Function","Examples of Malfunctions"],NT)]],
+x:"Dopamine: زيادة النشاط = Schizophrenia، قلة النشاط = Parkinson’s (ورد في الجدول).",
+j:"😂 Dopamine لو زاد يبقى فصام، ولو قل يبقى باركنسون... خليك في النص زي الشاي!",m:"🧠😂 GABA = فرامل، Glutamate = بنزين. فرامل ناقصة = تشنجات"},
+{t:"Nervous System Divisions",c:"#16a085",mm:{r:"Nervous system",b:[["Central",["Brain","Spinal cord"]],["Peripheral",["Somatic: Motor, Sensory","Autonomic: Sympathetic, parasympathetic"]],["Sympathetic",["Fight or flight"]],["Parasympathetic",["Rest-and-digest"]]]},
+en:"The nervous system has central and peripheral parts. The autonomic system balances sympathetic (fight-or-flight) and parasympathetic (rest-and-digest).",
+eg:"الجهاز العصبي: مركزي (مخ + حبل شوكي) وطرفي. السمباثاوي = أدرينالين وجري (قلب أسرع، ضغط أعلى، هضم أبطأ). الپاراسمباثاوي = استرخاء (قلب أهدى وهضم أسرع) زي الضفدعة الرايقة.",
+w:[["Somatic","سوماتيك","الجسدي"],["Autonomic","أوتونوميك","اللاإرادي"],["Sympathetic","سمباثيتيك","الودّي"],["Parasympathetic","پاراسمباثيتيك","نظير الودّي"],["Homeostasis","هوميوستيسز","توازن الجسم"]],
+cards:[["Nervous system",ul(["Central: Brain, Spinal cord","peripheral: Somatic (Motor, Sensory), Autonomic (Sympathetic, parasympathetic)"])],["The spinal cord",ul(["Bundle of neurons (communicating channel)"])],
+["Autonomic nervous system (ANS)",tbl(["Sympathetic","parasympathetic"],ANS)],["Predominance",ul(["Sympathetic predominance: Fight or Flight","Parasympathetic predominance","Homeostasis is a dynamic balance between the autonomic branches. Rest-and-digest: Parasympathetic activity dominates. Fight-or-flight: Sympathetic activity dominates."])]],
+j:"😂 السمباثاوي: الدكتور دخل الامتحان! الپاراسمباثاوي: خلصنا وبنهضم الغدا.",m:"🧠😂 Sympathetic = كل حاجة تزيد (ما عدا الهضم) | Para = عكسها، والهضم يتسارع"},
+{t:"The Brain",c:"#c0392b",mm:{r:"The Brain",b:[["Gray matter",["Executive functions","Motor initiation / programming","Speech production","Calculation, visuospatial","Auditory, visual areas"]],["Subcortical nuclei",["Thalamus","Basal ganglia","Hypothalamus"]],["Limbic system",["Emotion, motivation, memory, learning"]],["Brain stem",["RAS: arousal, sleep-wake, attention"]],["Cerebellum",["Motoric memory","Coordination of movement"]]]},
+en:"The brain has gray matter, white matter, subcortical nuclei, brain stem, cerebrum and cerebellum. Each area controls specific functions.",
+eg:"المخ شركة: الفص الأمامي المدير (executive functions)، Broca بتخلّيك تتكلم، التلاموس محطة الحواس الأخيرة، الهيبوثالاموس بيتحكم في الأعصاب اللاإرادية والهرمونات، والمخيخ بيظبّط الحركة.",
+w:[["Thalamus","ثالاموس","محطة الحواس"],["Hypothalamus","هايبوثالاموس","مركز التحكم اللاإرادي والهرمونات"],["Circadian","سيركيدين","الساعة البيولوجية"],["Cerebellum","سيريبيلم","المخيخ"],["Automatism","أوتوماتيزم","حركات تلقائية"]],
+cards:[["Brain parts",ul(["Gray matter","White matter","Subcortical nuclei","Brain stem","Cerebrum","Cerebellum"])],
+["The gray matter",ul(["Executive functions","Initiation of motor activity","programming of motor actions","Primary somatosensory area","Knowledge of numbers and their relations, calculation, Visiospatial abilities","primary visual area, visual association area","Primary auditory area, coordination of speech, comprehension of speech","Production of speech (Broca area)"])],
+["The limbic system",ul(["Emotion, motivation, memory and learning","Components: Fornix, Corpus callosum, Pineal gland, Cingulate gyrus, Parahippocampal gyrus, Hippocampus, Anterior group of thalamic nuclei, Hypothalamus, Mamillary body, Amygdaloid body"])],
+["Subcortical nuclei",ul(["Thalamus: Final sensory pathway, Special senses, Sleep wake cycle","Basal ganglia: Control certain patterns of behavior, Automatism, Synergism, Emotional, Memorization of motoric activities","Hypothalamus: Higher center for autonomic nervous system, Endocrine system control, Circadian rhythm"])],
+["The brain stem and cerebellum",ul(["The brain stem (Reticular Activating System): Control level of arousal, sleep wake cycle and attention; Autonomic control center","The cerebellum: Motoric memory, Attention, Coordination of movement, Control of emotions"])]],
+j:"😂 المخيخ لو اتأذى، بتمشي زي اللي خارج من فرح الساعة 4 الفجر!",m:"🧠😂 Hypothalamus = 3 مهام: ANS + هرمونات + ساعة بيولوجية (أ هـ س)"},
+{t:"The Endocrine System",c:"#3f51b5",mm:{r:"Endocrine system",b:[["Features",["Hormones via bloodstream","Slower, longer-lasting","Influences nervous system"]],["Stress / metabolism",["Cortisol","Thyroxin","Epinephrine, norepinephrine"]],["Sexual / social",["Estradiol","Testosterone","Oxytocin"]],["Other",["Prolactin","Vasopressin"]]]},
+en:"Hormones travel in the blood, act more slowly and last longer than neurotransmitters, and influence behavior.",
+eg:"الهرمونات زي البوسطة: بتسافر في الدم، أبطأ من الأعصاب بس تأثيرها أطول. الكورتيزول للتوتر، الأوكسيتوسين للترابط والثقة، الفازوبريسين للماء في الكلى.",
+mech:["The nervous system","Pituitary gland","Other glands","Hormones","(feedback to the nervous system)"],
+w:[["Hormones","هورمونز","هرمونات"],["Pituitary","بيتيوتري","الغدة النخامية"],["Perinatal","بيرينيتال","حول الولادة"],["Reabsorption","ريابسوربشن","إعادة الامتصاص"]],
+cards:[["The endocrine system",ul(["Chemical communication network that sends messages throughout the body via the bloodstream","The action of hormones is much slower and last longer than the action of the neurotransmitters","Although the endocrine system is not part of the brain, It also influences - and is influenced by - the functioning of the nervous system"])],["Important hormones that influence our behavior",tbl(["Hormone","Action"],HM)]],
+j:"😂 الأوكسيتوسين هرمون الثقة... اللي مش واثق في حد مفيش عنده منه!",m:"🧠😂 Cortisol = كورتيزول = كارثة التوتر"}];
+var Q=[
+["Which is a research method in behavioral neuroscience?","Neuroimaging while performing behavior",["Interpreting dreams","Measuring skull shape","Blood typing","Handwriting analysis"],"Listed methods include neuroimaging.",0],
+["The two main systems that influence behavior are:","Nervous and endocrine",["Digestive and nervous","Endocrine and immune","Nervous and muscular","Circulatory and endocrine"],"Per the lecture.",0],
+["Which part carries the message away from the neuron?","Axon",["Dendrite","Nucleus","Cell body","Synaptic cleft"],"Axon carries the message distant from the neuron.",1],
+["The terminal button releases:","A neurotransmitter",["A hormone","DNA","An enzyme only","Myelin"],"A chemical carrier called neurotransmitter.",1],
+["Neurotransmitter action is terminated by:","Enzyme deactivation or reuptake",["Diffusion into blood only","Destruction of receptor","Hormone release","Myelin absorption"],"Deactivation by enzyme or reuptake by presynaptic neuron.",1],
+["Excitatory synapse is shown with:","Glutamate and Na+",["GABA and Cl-","Glutamate and Cl-","GABA and Na+","Dopamine and Cl-"],"Inhibitory = GABA and Cl-.",1],
+["An inhibitory synapse:","Decreases the likelihood that the receiving neuron fires",["Always causes firing","Produces hormones","Destroys the axon","Increases action potentials"],"It prevents or decreases firing.",1],
+["Auto receptors on presynaptic neurons:","Inhibit neurotransmitter release when it leaks out due to over release",["Increase release","Digest neurotransmitters","Upregulate postsynaptic receptors","Store DNA"],"Regulatory mechanism.",1],
+["ACh-producing neurons deteriorate in:","Alzheimer’s disease",["Parkinson’s disease","Depression","Schizophrenia","Epilepsy"],"From the table.",2],
+["Dopamine underactivity is linked to:","Parkinson’s disease",["Schizophrenia","Alzheimer’s disease","Insomnia","Migraine"],"Over activity = schizophrenia.",2],
+["Serotonin underactivity is linked to:","Depression and OCD",["Alzheimer’s","Parkinson’s","Seizures","Migraine"],"From the table.",2],
+["GABA undersupply is linked to:","Seizures, tremors and insomnia",["Alzheimer’s","Schizophrenia","OCD only","Parkinson’s"],"GABA is a major inhibitory neurotransmitter.",2],
+["Glutamate overactivity can produce:","Migraines or seizures",["Parkinson’s","Alzheimer’s","Insomnia only","Depression"],"It overstimulates the brain.",2],
+["Endorphins are linked to:","Pain suppression and placebo effect",["Water balance","Metabolic rate","Circadian rhythm","Motor coordination"],"Morphine-like drugs are highly addictive.",2],
+["Norepinephrine controls:","Alertness, attention and arousal",["Pain suppression","Sleep only","Eating only","Water balance"],"Underactivity can cause depression.",2],
+["The central nervous system consists of:","Brain and spinal cord",["Somatic and autonomic","Motor and sensory","Sympathetic and parasympathetic","Ganglia and nerves"],"Peripheral = somatic + autonomic.",3],
+["The somatic division includes:","Motor and sensory",["Sympathetic and parasympathetic","Brain and spinal cord","Central and peripheral","Gray and white"],"Autonomic = sympathetic + parasympathetic.",3],
+["Sympathetic effects include:","Increase heartbeat, raise blood pressure, slow digestion",["Decrease heart rate","Accelerate digestion","Decrease sweating","Decrease blood sugar"],"Parasympathetic is the opposite.",3],
+["Which is parasympathetic predominance?","Rest-and-digest",["Fight-or-flight","Fight or Flight","Raised attention","Increased sweating"],"Per the lecture diagram.",3],
+["Broca area is related to:","Production of speech",["Visual association","Calculation","Primary auditory area","Sleep-wake cycle"],"Gray matter functions.",4],
+["Hypothalamus is the higher center for:","Autonomic nervous system",["Final sensory pathway","Motoric memory","Speech production","Calculation"],"Also endocrine control and circadian rhythm.",4],
+["The brain stem (RAS) controls:","Arousal, sleep-wake cycle and attention",["Speech comprehension","Motoric memory only","Hereditary material","Hormone release"],"Also autonomic control center.",4],
+["The cerebellum is involved in:","Motoric memory and coordination of movement",["Final sensory pathway","Circadian rhythm","Hormones","Speech production"],"Also attention and control of emotions.",4],
+["Thalamus is the:","Final sensory pathway",["Higher center for ANS","Control of hormones","Motoric coordination","Reticular system"],"Also special senses and sleep wake cycle.",4],
+["Compared with neurotransmitters, hormones act:","Slower and last longer",["Faster and shorter","Faster and longer","Slower and shorter","Equally fast"],"They travel in the bloodstream.",5],
+["Oxytocin promotes:","Pair bonding, group cohesion and social trust",["Water reabsorption","Carbohydrate metabolism","Metabolic rate","Lactation only"],"Also sexual orgasm.",5],
+["Vasopressin:","Increases water reabsorption in the kidney",["Increases metabolic rate","Mediates stress response","Promotes sexual motivation","Regulates perinatal care"],"Also affects learning and memory.",5],
+["Cortisol:","Increases carbohydrate metabolism and mediates stress response",["Increases water reabsorption","Promotes pair bonding","Affects neural development","Regulates perinatal care"],"From the lecture.",5],
+["Thyroxin:","Increases metabolic rate and affects neural development",["Mediates stress response","Increases water reabsorption","Promotes social trust","Regulates sexual motivation"],"From the lecture.",5],
+["Epinephrine and norepinephrine prepare the body for stress by:","Increasing heart rate, blood pressure and glucose metabolism",["Decreasing heart rate","Decreasing blood pressure","Slowing metabolism","Promoting pair bonding"],"From the lecture.",5]];
+var W=[["Name the six research methods in behavioral neuroscience.","Brain injury effects; postmortem examination; neuroimaging; drug effects; brain stimulation; electrophysiological studies."],["Explain how neurons communicate.","Impulse reaches terminal button → neurotransmitter released → crosses synapse → binds specific postsynaptic receptor → terminated by enzyme or reuptake."],["Compare excitatory and inhibitory synapses.","Excitatory: receiving neuron fires (Glutamate, Na+). Inhibitory: prevents/decreases firing (GABA, Cl-)."],["Compare sympathetic and parasympathetic.","Sympathetic: increase heartbeat, BP, sugar, sweating, attention; slow digestion. Parasympathetic: the opposite; accelerates digestion."],["Functions of hypothalamus, thalamus and cerebellum?","Hypothalamus: ANS higher center, endocrine control, circadian rhythm. Thalamus: final sensory pathway, special senses, sleep-wake. Cerebellum: motoric memory, attention, coordination, emotions."],["Compare hormones with neurotransmitters.","Hormones travel via bloodstream, act much slower and last longer."]];
+var F=[["Dopamine malfunction","Over activity: schizophrenia; underactivity: Parkinson’s"],["Serotonin underactivity","Depression and obsessive compulsive disorder"],["Major inhibitory NT","GABA"],["Major excitatory NT","Glutamate"],["Alzheimer’s NT","Acetylcholine (ACh)"],["Reticular Activating System","Brain stem: arousal, sleep-wake, attention"],["Final sensory pathway","Thalamus"],["Oxytocin","Orgasm, pair bonding, group cohesion, social trust"],["Vasopressin","Water reabsorption in the kidney; learning and memory"],["Sympathetic","Fight-or-flight"]];
+var app=document.getElementById("app"),tabs=document.getElementById("tabs"),panels=[],cur=0,ans=0,sc=0;
+function tab(n,c){var b=document.createElement("button");b.textContent=n;b.style.setProperty("--c",c);tabs.appendChild(b);return b}
+function pnl(id,c){var d=document.createElement("section");d.className="panel";d.id=id;d.style.setProperty("--c",c);d.style.setProperty("--t",tint(c,.1));app.appendChild(d);panels.push(d);return d}
+function box(k,h,t){return "<div class='bx "+k+"'><b class=h>"+h+"</b>"+t+"</div>"}
+var bad=function(n,e){try{console.log(n,e)}catch(x){}};
+function build(f,n){try{f()}catch(e){bad(n,e)}}
+var tabsB=[];
+build(function(){var p=pnl("ov","#e67e22");tabsB.push(tab("Overview","#e67e22"));
+var d={r:"Biological Bases of Behavior",b:S.map(function(s){return [s.t,s.mm.b.map(function(b){return b[0]}).slice(0,3)]})};
+p.innerHTML="<div class=hero><h1>Biological Bases of Behavior</h1><div><span class=chip>Ayman Al Hosainey</span><span class=chip>Psychiatry · Al Azhar</span></div><div class=badge>by Mostafa Elshazly</div><br><button id=st>Start learning</button></div><div class='card'><h4>Contents</h4><div>"+ul(S.map(function(s){return s.t}))+"</div></div><div class='sc mmw'>"+mm(d)+"</div>"},"ov");
+S.forEach(function(s,i){build(function(){var p=pnl("s"+i,s.c);tabsB.push(tab((i+1)+". "+s.t,s.c));var h="<div class=bar>"+s.t+"</div>";
+build(function(){h+="<div class='sc mmw'>"+mm(s.mm)+"</div>"},"mm");
+h+=box("en","Simple English",s.en)+box("eg","شرح بالمصري",s.eg);
+if(s.mech)h+="<div class=card><h4>Mechanism</h4><div class=mech>"+s.mech.map(function(x){return "<span>"+x+"</span>"}).join("<em>➜</em>")+"</div></div>";
+h+="<div class=card><h4>ترجمة الكلمات الصعبة</h4>"+tbl(["#","Word","النطق","المعنى"],s.w.map(function(w,k){return [k+1,w[0],w[1],w[2]]}))+"</div>";
+s.cards.forEach(function(c){h+="<div class=card><h4>"+c[0]+"</h4><div class=sc>"+c[1]+"</div></div>"});
+h+=box("sm","💡 شرح مبسط",s.eg);if(s.x)h+=box("xt","Extra Information",s.x);
+h+=box("im","Important note","راجع الجداول والـ Mind Map قبل الأسئلة.")+box("jk","😂 تحشيشة",s.j)+box("jk","🧠😂 تحشيشة للحفظ",s.m);p.innerHTML=h},"s"+i)});
+build(function(){var p=pnl("hy","#27ae60");tabsB.push(tab("High-Yield","#27ae60"));
+p.innerHTML="<div class=bar>High-Yield Summary</div><div class=card><h4>Neurotransmitters</h4><div class=sc>"+tbl(["NT","Function","Malfunction"],NT.map(function(r){return [r[0],r[2],r[3]]}))+"</div></div><div class=card><h4>Hormones</h4><div class=sc>"+tbl(["Hormone","Action"],HM)+"</div></div><div class=card><h4>Sympathetic vs parasympathetic</h4><div class=sc>"+tbl(["Sympathetic","parasympathetic"],ANS)+"</div></div>"},"hy");
+function mcq(){var p=document.getElementById("mq");ans=0;sc=0;var h="<div class=bar>MCQs</div><div class=score><b id=sb>Answered 0 / "+Q.length+" · Score 0</b><button id=sr>Show result</button><button id=rs>Reset</button></div><div id=rr></div>",last=-1;
+Q.forEach(function(q,i){if(q[4]!==last){last=q[4];h+="<h3 style='color:"+S[last].c+"'>"+S[last].t+"</h3>"}var o=q[2].slice(),pos=(i*3+1)%5;o.splice(pos,0,q[1]);
+h+="<div class=q data-p="+pos+" style='--c:"+S[q[4]].c+"'><b>"+(i+1)+". "+esc(q[0])+"</b>"+o.map(function(x,k){return "<div class=op data-k="+k+">"+"ABCDE".charAt(k)+". "+esc(x)+"</div>"}).join("")+"<div class='ex2 bx en'><b class=h>Explanation</b>"+esc(q[3])+"</div></div>"});p.innerHTML=h}
+build(function(){var p=pnl("mq","#e67e22");tabsB.push(tab("MCQ","#e67e22"));mcq()},"mq");
+build(function(){var p=pnl("wr","#8e44ad");tabsB.push(tab("Written","#8e44ad"));p.innerHTML="<div class=bar>Written Questions</div>"+W.map(function(w,i){return "<div class='q wq'><b>"+(i+1)+". "+w[0]+"</b><br><button class=wb2>Show model answer</button><div class='wa bx en'>"+w[1]+"</div></div>"}).join("")},"wr");
+build(function(){var p=pnl("fc","#16a085");tabsB.push(tab("Flashcards","#16a085"));p.innerHTML="<div class=bar>Flashcards</div>"+F.map(function(f){return "<div class=fc data-q='"+esc(f[0])+"' data-a='"+esc(f[1])+"'>"+esc(f[0])+"</div>"}).join("")+"<div class=card><h4>Final checklist</h4><div>"+ul(S.map(function(s){return "☐ "+s.t}))+"</div></div>"},"fc");
+
+function fit(){}
+function show(i){try{if(i<0||i>=panels.length)return;cur=i;panels.forEach(function(p,k){p.classList.toggle("on",k==i)});tabsB.forEach(function(b,k){b.classList.toggle("on",k==i)});if(tabsB[i])tabsB[i].scrollIntoView&&0;tabs.scrollLeft=tabsB[i].offsetLeft-60;document.documentElement.className+=document.documentElement.className.indexOf("js")<0?" js":"";document.querySelector("#prog i").style.width=(i/(panels.length-1)*100)+"%";window.scrollTo(0,0);fit()}catch(e){bad("show",e)}}
+tabsB.forEach(function(b,k){b.onclick=function(){show(k)}});
+document.getElementById("pv").onclick=function(){show(cur-1)};document.getElementById("nx").onclick=function(){show(cur+1)};
+document.addEventListener("keydown",function(e){if(e.target.tagName=="INPUT")return;if(e.key=="ArrowRight")show(cur+1);if(e.key=="ArrowLeft")show(cur-1)});
+app.addEventListener("click",function(e){var t=e.target;
+if(t.id=="st")show(1);
+var o=t.closest&&t.closest(".op");if(o){var q=o.parentNode;if(q.className.indexOf("done")>-1)return;q.className+=" done";var k=+o.getAttribute("data-k"),p=+q.getAttribute("data-p");var ops=q.querySelectorAll(".op");ops[p].className+=" ok";if(k!=p){o.className+=" no"}else sc++;ans++;document.getElementById("sb").textContent="Answered "+ans+" / "+Q.length+" · Score "+sc;fit()}
+if(t.id=="sr"){var pc=Math.round(sc/Q.length*100);document.getElementById("rr").innerHTML=box("im","Result",sc+" / "+Q.length+" ("+pc+"%) — "+(pc>=85?"ممتاز! 🔥":pc>=60?"كويس، كمّل مراجعة 💪":"راجع المحاضرة تاني وانت هتوصل 🌱"))}
+if(t.id=="rs"){mcq();fit()}
+if(t.className=="wb2"){t.parentNode.classList.toggle("on");fit()}
+var f=t.closest&&t.closest(".fc");if(f){var fl=f.className.indexOf(" f")>-1;f.className=fl?"fc":"fc f";f.textContent=fl?f.getAttribute("data-q"):f.getAttribute("data-a")}});
+document.getElementById("se").oninput=function(){var v=this.value.toLowerCase();document.documentElement.className=v?"":"js";if(!v)document.documentElement.className="js";[].forEach.call(document.querySelectorAll(".card,.bx"),function(c){c.style.display=!v||c.textContent.toLowerCase().indexOf(v)>-1?"":"none"});if(v)panels.forEach(function(p,k){p.style.display=k<7?"block":"none"});else panels.forEach(function(p){p.style.display=""})};
+document.getElementById("th").onclick=function(){var d=document.documentElement,x=d.getAttribute("data-th")=="dark"?"light":"dark";d.setAttribute("data-th",x);try{localStorage.setItem("th",x)}catch(e){}};
+try{var sv=localStorage.getItem("th");if(sv)document.documentElement.setAttribute("data-th",sv)}catch(e){}
+document.getElementById("pr").onclick=function(){window.print()};
+show(0);
+})();
+</script><script src="../askai.js?v=20261212e1" defer></script>
+</body></html>

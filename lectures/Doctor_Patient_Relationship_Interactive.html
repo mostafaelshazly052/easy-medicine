@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doctor-Patient Relationship · Easy Medicine</title>
+<style>
+:root{--bg:#f4f6fb;--fg:#1d2433;--card:#fff;--mut:#5b6578;--bd:#dfe4ee;--y:#ffd43b}
+html[data-t="dark"]{--bg:#0f1420;--fg:#e8ecf5;--card:#1a2133;--mut:#a3adc2;--bd:#2c3650}
+*{box-sizing:border-box}
+html,body{margin:0;max-width:100%;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;padding:100px 0 80px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--card);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top,0)}
+.tools{display:flex;gap:6px;padding:6px 10px;align-items:center}
+.tools input{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font-size:14px}
+.tools button,.btn{border:0;border-radius:8px;padding:7px 11px;background:#3b5bdb;color:#fff;cursor:pointer;font-size:14px}
+.tabs{display:flex;overflow-x:auto;white-space:nowrap;gap:4px;padding:0 10px 6px;-webkit-overflow-scrolling:touch}
+.tabs button{flex:0 0 auto;border:1px solid var(--bd);background:var(--bg);color:var(--fg);padding:5px 11px;border-radius:16px;cursor:pointer;font-size:13px}
+.tabs button.on{background:var(--c,#3b5bdb);color:#fff;border-color:transparent}
+#pg{height:3px;background:var(--bd)}#pgb{height:3px;width:0;background:#f59f00;transition:width .4s}
+main{max-width:980px;margin:0 auto;padding:0 12px}
+.sec{animation:fi .4s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html.js .sec{display:none}html.js .sec.on{display:block}
+.sh{background:var(--c);color:#fff;border-radius:12px;padding:14px 16px;margin:12px 0;font-size:20px;font-weight:700}
+.blk{background:var(--card);border:1px solid var(--bd);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px;margin:12px 0;break-inside:avoid}
+.blk h3{margin:0 0 6px;font-size:16px;color:var(--c)}
+.blk ul{margin:4px 0;padding-left:20px}
+.rtl{direction:rtl;text-align:right;background:rgba(245,159,0,.1);border-right:5px solid #f59f00}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--c);text-transform:uppercase}
+.ar{direction:rtl;text-align:right}.ar p{margin:4px 0;line-height:2;font-size:16px}.ar bdi{unicode-bidi:isolate}
+.warn{background:rgba(229,57,53,.1);border-left:5px solid #e53935}
+.extra{background:rgba(32,201,151,.12);border-left:5px solid #12b886}
+.fun{background:rgba(255,212,59,.2);border-left:5px solid #fab005;direction:rtl;text-align:right}
+.scr{overflow-x:auto;max-width:100%}
+.zt{display:flex;gap:6px;justify-content:flex-end;margin-bottom:6px}.zt button{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:8px;min-width:44px;padding:4px 10px;font-size:15px;cursor:pointer}
+.scr svg{max-width:none;display:block;margin:0 auto;color:var(--fg)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.steps span.s{background:var(--c);color:#fff;border-radius:8px;padding:5px 10px;font-size:14px}
+.steps span.a{font-size:20px;color:var(--c)}
+.hero{background:linear-gradient(135deg,#3b5bdb,#7048e8 55%,#e64980);color:#fff;border-radius:16px;padding:28px 18px;text-align:center;margin:12px 0}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,6vw,40px)}
+.chip{display:inline-block;background:rgba(255,255,255,.2);border-radius:14px;padding:3px 12px;margin:3px;font-size:13px}
+.badge{display:inline-block;background:var(--y);color:#222;font-weight:800;font-size:clamp(16px,4vw,22px);padding:8px 20px;border-radius:12px;margin:14px 0}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0;break-inside:avoid}
+.o{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer;font-size:15px}
+.o.ok{background:#2f9e44;color:#fff;border-color:#2f9e44}.o.no{background:#e03131;color:#fff;border-color:#e03131}
+.ex{display:none;margin-top:6px;padding:8px;border-radius:8px;background:rgba(59,91,219,.12);font-size:14px}.q.done .ex{display:block}
+#sb{position:sticky;top:92px;z-index:20;background:#3b5bdb;color:#fff;border-radius:10px;padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#sb button{background:#fff;color:#3b5bdb;font-weight:700}
+#res{display:none;margin:10px 0;padding:14px;border-radius:12px;background:var(--y);color:#222;font-weight:700}
+.ans{display:none;margin-top:6px;padding:8px;background:rgba(47,158,68,.15);border-radius:8px}.ans.show{display:block}
+.fc{perspective:800px;display:inline-block;width:calc(50% - 8px);min-width:240px;margin:4px;vertical-align:top}
+.fc div{min-height:110px;background:var(--card);border:1px solid var(--bd);border-top:5px solid #7048e8;border-radius:12px;padding:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;transition:transform .3s}
+.fc.f div{background:#7048e8;color:#fff}
+.fl{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0));z-index:40;width:44px;height:44px;border-radius:50%;border:0;background:#3b5bdb;color:#fff;font-size:20px;cursor:pointer;opacity:.9}
+#pv{left:14px}#nx{right:14px}
+#me{position:fixed;bottom:calc(6px + env(safe-area-inset-bottom,0));left:50%;transform:translateX(-50%);background:var(--y);color:#222;font-size:11px;font-weight:700;padding:2px 10px;border-radius:10px;z-index:45;opacity:.9}
+footer{text-align:center;color:var(--mut);padding:20px;font-size:13px}
+.hid{display:none!important}
+html.rc .blk li{filter:blur(6px);cursor:pointer;transition:filter .2s}html.rc .blk li.show{filter:none}
+.mem{display:block;cursor:pointer;font-weight:700}.mem input{width:20px;height:20px;vertical-align:middle}
+.tabs button.dn::before{content:"✓ ";color:#2f9e44;font-weight:700}.tabs button.on.dn::before{color:#fff}
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .o{padding:13px 15px;font-size:1.02rem;margin:8px 0}
+  .ex,.ans{font-size:1rem;line-height:1.65;padding:12px 14px}
+}
+@media print{html.rc .blk li{filter:none}
+body{padding:0;background:#fff}nav,.fl,.tools,#sb,.zt,.btn,.pbtn{display:none!important}
+html.js .sec,.sec{display:block!important}.ex,.ans{display:block!important}.fc{width:48%}
+#me{display:block}
+}
+.extra.ar{border-left:1px solid var(--bd);border-right:5px solid #12b886}.warn.ar{border-left:1px solid var(--bd);border-right:5px solid #e53935}.fun.ar{border-left:1px solid var(--bd);border-right:5px solid #fab005}
+</style>
+<style id="tabfix">
+/* tabfix: full-width tablet layout, section tabs scroll in one row */
+@media (min-width:560px){
+  body{max-width:none!important;margin-left:0!important;margin-right:0!important;box-shadow:none!important}
+  #prog{max-width:none!important;left:0!important;right:0!important}
+  #prev{left:12px!important}
+  #next{right:12px!important}
+  .tabs,#tabs{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;row-gap:0!important}
+  .tab,#tabs>*{flex:0 0 auto!important}
+}
+</style>
+<style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Easy Medicine">
+<meta property="og:title" content="Doctor-Patient Relationship">
+<meta property="og:description" content="Communication skills and building trust with patients">
+<meta property="og:url" content="https://mostafaelshazly052.github.io/easy-medicine/lectures/Doctor_Patient_Relationship_Interactive.html">
+<meta property="og:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Easy Medicine - interactive medical study files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Doctor-Patient Relationship">
+<meta name="twitter:description" content="Communication skills and building trust with patients">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+</head>
+<body>
+<nav><div class="tools"><input id="se" type="search" placeholder="Search / بحث"><button id="rc" type="button" title="Recall mode">🙈</button><button id="th" type="button">🌓</button><button id="pr" type="button">🖨️</button></div><div class="tabs" id="tabs"></div><div id="pg"><div id="pgb"></div></div></nav>
+<main id="m"></main>
+<button class="fl" id="pv" type="button" aria-label="Prev">&#8592;</button><button class="fl" id="nx" type="button" aria-label="Next">&#8594;</button>
+<div id="me">Mostafa Elshazly</div>
+<footer>by Mostafa Elshazly · Works offline · Doctor Patient Relationship</footer>
+<script>
+(function(){
+var COL=["#e03131","#d9480f","#e67700","#2f9e44","#0c8599","#1971c2","#3b5bdb","#6741d9","#9c36b5","#c2255c","#099268","#5c940d"];
+var S=[
+{t:"Communication Problems",
+cards:[["Is there a problem with doctor-patient communication?",["2/3 of psychosocial and psychiatric problems are missed","54% of patients’ complaints are not elicited by physicians","45% of patients’ concerns are not elicited","50% of consultations doctor and patient did not agree on main presenting problem"]]],
+en:"Doctors often miss what the patient is really worried about. Many problems and concerns are not asked about, and in half of the visits the doctor and the patient do not even agree on the main problem.",
+eg:"تخيل تروح لدكتور تقوله «بطني وجعاني» وهو فاهم إنك جاي تسأل عن الضغط! نص الزيارات كده الدكتور والمريض مش متفقين أصلاً على المشكلة الأساسية.",
+warn:"الرقمين 54% (complaints) و 45% (concerns) قريبين من بعض لكن مختلفين؛ اتكتبوا زي ما هما في الملف.",
+fun:"😂 الدكتور بيسأل «إيه اللي تعبك؟» والمريض بيرد «وانت مالك يا دكتور؟» – طب إزاي نتفق على المشكلة؟"},
+{t:"Doctor-Patient Relationship & Rapport",
+cards:[["Doctor-Patient Relationship",["The quality of doctor patient relationship is crucial to the practice of medicine.","An effective relationship is characterized by good rapport."]],
+["Definition of rapport:",["“The spontaneous conscious feelings of harmonious responsiveness that promotes the development of constructive therapeutic alliance”"]],
+["Rapport",["is the spontaneous, conscious feeling of harmonious responsiveness","that promotes the development of a constructive therapeutic relationship","Understanding, and trust","Patient feels accepted inspite of his disabilities"]],
+["Notes (Thai, as in the source)",["การมีสัมพันธภาพที่ดีจะเกิดขึ้นเมื่อผู้ป่วยรู้สึกว่าได้รับการยอมรับ","บ่อยครั้งที่แพทย์อาจเป็นบุคคลเดียวที่ผู้ป่วยสามารถพูดคุยได้ทุกเรื่อง ในเรื่องที่เขาไม่สามารถพูดคุยกับใครได้","และคาดหวังว่าแพทย์จะเก็บรักษาความลับ (confidentiality)","การรักษาความลับของผู้ป่วยเป็นสิ่งสำคัญที่ทำให้ผู้ป่วยเกิดความไว้วางใจในตัวผู้ตรวจ"]]],
+en:"Rapport is a natural, conscious feeling of harmony between doctor and patient. It builds a constructive therapeutic relationship based on understanding and trust, where the patient feels accepted.",
+eg:"الـ rapport هو «الكيمياء» بينك وبين الدكتور. لما المريض يحس إنه متقبَّل وبيثق فيك، بيحكيلك كل حاجة.",
+warn:"التعريف الأول بيقول «therapeutic alliance» والتاني «therapeutic relationship» – اتكتبوا زي ما هما.",
+fun:"😂 الـ rapport إنك تحس إن الدكتور فاهمك… مش إنه فاهم إنك بتضيع وقته!"},
+{t:"Importance of Good Doctor-Patient Relationship",
+cards:[["The importance of good doctor- patient relationship",["Good doctor patient communication has been shown to be associated with:","Better emotional and physical health","Higher symptom resolution","Better control of chronic medical conditions.","Better compliance with medications.","More patient satisfaction.","Decrease unnecessary health care expenditure.","Decrease legal complaints."]],
+["Why is the doctor-patient relationship important? (text inside a picture)",["All medical care is effected through the the dr.- pt. relationship (DPR)","Nature of relationship determines degree of pt. participation","DPR is the main determinant of patient satisfaction.","Case outcome therefore dependant upon optimum DPR."]]],
+en:"A good relationship improves health, symptom resolution, chronic disease control, compliance and satisfaction, and reduces cost and legal complaints. All care passes through the relationship.",
+eg:"العلاقة الكويسة زي الأساس في البيت: كل العلاج بيتبني عليها. ولو الأساس ضعيف، المريض مش هيلتزم ولا هيرضى.",
+fun:"😂 المريض الراضي بيقلل الشكاوى القانونية… يعني ابتسامة واحدة بتوفر محامي!"},
+{t:"Models of Doctor-Patient Relationship",
+steps:["Paternalistic","Informative","Interpretive","Deliberative"],
+cards:[["1) The paternalistic model أبوي",["It assumes that the doctor knows best.","He or she will prescribe treatment, and the patient is expected to comply without questioning.","The physician asks most of the questions and generally dominates the interview.","More suitable in emergency situation"]],
+["2) The informative model معلوماتي",["All available data are freely given, but the choice is left wholly up to the patient.","Appropriate for certain one-time consultations."]],
+["3) The interpretive model تفسيري",["The doctors know their patients better so they are better able to make recommendations suitable for the unique characteristics of an individual patient.","The doctor in this model is flexible, and is willing to consider question and alternative suggestions.","A sense of shared decision-making is established."]],
+["4) The deliberative model التداول",["The physician acts as a friend or counselor to the patient.","Commonly used by doctors hoping to modify injurious behavior."]],
+["Styles of Relating",["1. The paternalistic model","2. The informative model","3. The interpretive model","4. The deliberative model"]]],
+en:"Four models: paternalistic (doctor decides), informative (patient decides after receiving all data), interpretive (shared decision-making), deliberative (doctor as friend/counselor).",
+eg:"الأبوي: «اسمع كلامي وبس» (مفيد في الطوارئ). المعلوماتي: «ده كل الكلام، اختار انت». التفسيري: «نقرر سوا». التداولي: الدكتور صاحبك وبيقنعك تبطل عادة وحشة.",
+fun:"😂 الدكتور الأبوي: «خد الدوا وماتسألش!» – وفي الطوارئ ده بالظبط المطلوب."},
+{t:"Ethical Values",
+cards:[["Ethical values governing doctor patient relationship",["1) Autonomy: recognizes the rights of individuals to selfdetermination after being given sufficient information and time to understand the benefits, risks, and costs of all reasonable options.","2) Beneficence: taking actions that serve the best to the patients.","3) Non-harmful : it is more important not to harm your patient, than to do them good “first, do no harm”.","4) Respect for persons.","5) Truthfulness and honesty."]]],
+en:"Five values: Autonomy, Beneficence, Non-harmful (first, do no harm), Respect for persons, Truthfulness and honesty.",
+eg:"أهم قاعدة: «ماتأذيش المريض» أهم من إنك تفيده. والمريض له حق يقرر بعد ما تشرحله الفوائد والمخاطر والتكلفة.",
+extra:"Extra Information: Non-harmful تقابل مصطلح Non-maleficence في الأخلاقيات الطبية.",
+fun:"😂 «First, do no harm» يعني لو مش متأكد… ماتجربش على المريض!"},
+{t:"Ways of Improving the Relationship",
+cards:[["Active listening",["Active listening."]],
+["Empathy",["It means demonstrating an understanding of the patient's pain and distress while maintaining an objective and observant stance."]],
+["Educating patients",["Education plays a crucial part in a good doctor-patient relationship.","Education involves a dialogue where the physician elicits the patient’s thoughts, feelings and beliefs, and then provides new information consistent with the patient’s needs and interests.","Written materials can be particularly helpful."]],
+["Agreeing on a treatment plan",["It is important for the patient and physician to agree upon a treatment plan.","Physician should take into account the patient's personal experiences and life style, and provide choices that are consistent with these factors."]],
+["Avoid overreacting",["Some patients may appear demanding, dependent or even adversarial.","It is the physician's responsibility to not overreact in these situations.","This can be achieved by establishing (boundaries) on what can be provided and suggesting appropriate ways for the patient to contact the physician."]],
+["Confidentiality",["Physician should discuss the extent and limitations of confidentiality with patients.","Mentioning Confidentiality is crucial for building patient trust.","It may be wholly or partially broken in some specific situations e.g. in the clinical round or for legal issues."]]],
+en:"Improve the relationship by active listening, empathy, education, agreeing on a plan, not overreacting (set boundaries), and discussing confidentiality and its limits.",
+eg:"اسمع كويس، حس بالمريض من غير ما تفقد موضوعيتك، اشرحله، اتفقوا على خطة تناسب حياته، ولو كان رخم ماتتعصبش – حط حدود بلُطف. والسرية لازم تتقال حدودها.",
+fun:"😂 المريض بيتصل الساعة 3 الفجر؟ هنا بتيجي «establishing boundaries» يا دكتور!"},
+{t:"Functions of the Medical Interview",
+steps:["Function 1: Rapport","Function 2: Gather data","Function 3: Treatment & education"],
+cards:[["Functions of the Medical Interview",["develop rapport and respond to emotions","gather data to understand the patient’s problem(s)","educate the patient and implement a treatment plan"]],
+["Function 1 - Develop Rapport",["enhance patient willingness to provide information (function 2)","relieve physical and psychological distress","enhance patient cooperation (function 3)","enhance patient and physician satisfaction"]],
+["Function 2- Gather Data",["diagnosis the patient’s disease or disorder","understand the patient’s response to perceived disease (illness behavior)","monitor changes in the patient’s disease (and illness behavior)","provide knowledge base for treatment planning and patient education (function 3)"]],
+["Function 3 - Treatment Planning and Patient Education",["achieve consensus on the nature of the problem(s), the nature of the relationship, and diagnostic and treatment plans","enhance patient satisfaction","enhance patient cooperation (adherence, compliance)","improve patient outcomes"]]],
+en:"The interview has three functions that feed each other: rapport leads to more information, data leads to a treatment plan and education.",
+eg:"الأول تكسب ثقة المريض، بعدين يحكيلك كل حاجة، وبعدين تشرحله الخطة وتتفقوا عليها.",
+fun:"😂 لو الـ function 1 فشلت، الـ function 2 هتبقى «اسمك إيه؟» والمريض يرد «ملكش دعوة»."},
+{t:"Variety of Models & Patterns",
+cards:[["Variety of Models of the Doctor Patient Relationship",["TASK ORIENTED","DOCTOR CENTRED","PATIENT CENTRED","BEHAVIOUR ORIENTED"]],
+["Patterns of Doctor-Patient Relationship",["Parent-Child","Man-to-Man","Child-Parent"]],
+["Several aspects of Doctor-Patient relationship",["Use of the biopsychosocial model","Empathic listening","Styles of relating","The concepts of transference, countertransference, and the real relationship","Issues of compliance","Difficult doctor-patient relationship"]]],
+en:"The relationship can be task oriented, doctor centred, patient centred or behaviour oriented, and can follow patterns: Parent-Child, Man-to-Man, Child-Parent.",
+eg:"ممكن الدكتور يتصرف كأب، أو ندّ لندّ، أو المريض هو اللي يتصرف كأب. وفي 6 جوانب لازم تذاكرها.",
+fun:"😂 لما المريض يعامل الدكتور كأنه ابنه: «كل يا دكتور وانت بتشتغل!» – Child-Parent."},
+{t:"Successful Relationship & Atmosphere of Trust",
+steps:["Trust · Degree of Control · Respect · Satisfaction","Successful health-care Relationship","Compliance"],
+cards:[["Doctor / Patient",["Doctor: Trust","Doctor: Degree of Control","Patient: Respect","Patient: Satisfaction","Successful health-care Relationship","Compliance"]],
+["Atmosphere of Trust",["Compassion","Interest","Concern","Kindness","Friendliness","Tactful","Cheerfulness"]]],
+en:"Doctor: trust and degree of control. Patient: respect and satisfaction. Together they create a successful health-care relationship that leads to compliance.",
+eg:"الدكتور بيدّي ثقة وتحكم، المريض بيدّي احترام ورضا، والنتيجة: التزام بالعلاج. وجو الثقة بيتبني بالعطف والاهتمام واللطف.",
+fun:"😂 «Cheerfulness» يعني تبتسم… حتى لو العيادة فيها 60 مريض!"},
+{t:"Non-Verbal Communication & First Visit",
+cards:[["Non-Verbal Communication",["Body language : gesture ,facial expression, limbs movements , posture.","Physical characteristics: age, skin color, evidence of health.","Paralanguage: tone, volume of voice…","Touch","Proxemics : spatial factors","Clothings , Furniture , décor…"]],
+["The First Visit – A Good First Impression",["Speak softly","Well dressed","Quiet ways","Eyes that do not wander"]]],
+en:"Non-verbal communication includes body language, physical characteristics, paralanguage, touch, proxemics, clothing and decor. A good first impression: speak softly, dress well, quiet ways, steady eyes.",
+eg:"قبل ما تتكلم، جسمك وصوتك ولبسك بيتكلموا. أول زيارة: صوت هادي، لبس مرتب، وماتبصش يمين وشمال.",
+extra:"Extra Information: Paralanguage هي طريقة الكلام (نبرة وصوت) مش الكلام نفسه.",
+fun:"😂 «Eyes that do not wander» يعني ماتبصش في الموبايل وانت بتكشف!"},
+{t:"Transference & Countertransference",
+cards:[["Transference",["The patient is “transfering” feeling towards other in his(her) life onto the physician","The more intense the relationship the more likely to evoke feelings related to the past relationships"]],
+["Countertransference",["The emotional reaction to the patient that often involve the physician’s past experience"]]],
+en:"Transference: the patient transfers feelings about others onto the doctor. Countertransference: the doctor’s emotional reaction to the patient, often from the doctor’s own past.",
+eg:"المريض شايف فيك أبوه أو مدرسه القديم (transference). وانت أحياناً بتتضايق من مريض عشان بيفكرك بحد (countertransference).",
+fun:"😂 المريض: «انت شبه عمي اللي كان بيزعقلي». الدكتور: «يا ساتر… transference!»"},
+{t:"Compliance",
+cards:[["Successful Doctor Patient relationship and Compliance",["(section title)"]],
+["Factor related to noncompliance",["low level of subjective distress","denial of illness","poor communication between physician and patient","complex regimen","treatment that embarrassing or humiliating","patient’s perception that it is beneficial to remain ill","side effects that are significant for the patient"]],
+["Notes (Thai, as in the source)",["1. ไม่ได้ร้สึกว่าเป็นการป่วย เช่น คนที่กินยาลดความดัน","2. ปฏิเสธความเจ็บป่วย ไม่ยอมรับ การกินยาเป็นการยอมรับว่าตนเองป่วย","3. สื่อสารไม่ดี ผ้ป่วยไม่เข้าใจว่าทำไมต้องกินยา","4. การกินยาที่ย่งยาก หลายชนิด หลายๆ เวลา","5. ร้สึกว่าการกินยาเป็นเรื่องน่าอาย มักพบในเด็กหรือวัยร่น","6. ได้ประโยชน์จากการเจ็บป่วย ได้รับความสนใจ เอาอกเอาใจ","7. ผลข้างเคียงจากยา"]],
+["Factors that enhance compliance",["Good rapport between physician and patient","Simple regimen","Clear instructions that patient can repeat back to physician","Positive feedback for adherance","Increased level of distress","Increased time with physician"]]],
+en:"Noncompliance is linked to low distress, denial, poor communication, complex regimen, embarrassing treatment, secondary gain from illness, and side effects. Compliance improves with rapport, simple regimen, clear instructions, positive feedback, more distress and more time.",
+eg:"المريض مابياخدش الدوا لو مش حاسس إنه تعبان، أو منكر مرضه، أو الدوا معقد أو بيكسفه. والحل: علاقة كويسة، نظام بسيط، تعليمات واضحة، وتشجيع.",
+warn:"الملف بيكتب «adherance» وبيكتب «transfering» بالغلط الإملائي؛ اتكتبوا زي ما هما.",
+fun:"😂 «Clear instructions that patient can repeat back» يعني تسأله: «كرر ورايا»… زي المدرسة!"}
+];
+var MN=[["ثلثين ضايعين، 54 شكوى، 45 قلق، ونص الزيارات مش متفقين.", "2/3 · 54% · 45% · 50%"], ["Rapport = تلات حاجات: فاهمين، وثقة، والمريض متقبَّل.", "U · T · A = Understanding · Trust · Accepted"], ["7 فوايد = 5 زيادات + 2 نقص.", "Up: health · symptom resolution · control · compliance · satisfaction | Down: expenditure · legal complaints"], ["اربط كل نموذج بجملة: «أنا أقرر» · «انت تقرر» · «نقرر سوا» · «صاحبك المقنع».", "P · I · I · D = Paternalistic · Informative · Interpretive · Deliberative"], ["5 قيم، والحروف الأولى:", "A · B · N · R · T = Autonomy · Beneficence · Non-harmful · Respect · Truthfulness"], ["6 طرق، والحروف الأولى:", "A · E · E · A · A · C = Active listening · Empathy · Educating · Agreeing · Avoid overreacting · Confidentiality"], ["الترتيب 1-2-3:", "R → G → T = Rapport → Gather data → Treatment & education"], ["4 نماذج و 3 أنماط:", "T · D · P · B = Task · Doctor · Patient · Behaviour | PC · MM · CP = Parent-Child · Man-to-Man · Child-Parent"], ["الدكتور بيدي ثقة وتحكم، والمريض بيدي احترام ورضا، والنتيجة التزام. وجو الثقة 7 كلمات.", "Doctor: Trust + Control | Patient: Respect + Satisfaction → Compliance | C · I · C · K · F · T · C"], ["6 عناصر للـ non-verbal و 4 للزيارة الأولى:", "B · P · P · T · P · C = Body · Physical · Para · Touch · Proxemics · Clothing | S · W · Q · E = Soft · Well-dressed · Quiet · Eyes steady"], ["الـ counter يعني رد فعل الدكتور:", "Transference: Patient → Doctor | Counter-transference: Doctor → Patient"], ["عدم الالتزام 7 عوامل، والتحسين 6:", "L · D · P · C · E · B · S = Low distress · Denial · Poor communication · Complex · Embarrassing · Beneficial to be ill · Side effects | Enhance: Rapport · Simple · Clear · Feedback · Distress↑ · Time↑"]];
+var Q=[
+[0,"Which proportion of psychosocial and psychiatric problems is missed?",["1/3","1/2","2/3","1/4","3/4"],2,"2/3 of psychosocial and psychiatric problems are missed."],
+[0,"What percentage of patients’ complaints are not elicited by physicians?",["54%","45%","50%","66%","25%"],0,"54% of complaints are not elicited."],
+[0,"In what percentage of consultations did doctor and patient disagree on the main presenting problem?",["45%","54%","2/3","50%","10%"],3,"50% of consultations."],
+[0,"What percentage of patients’ concerns are not elicited?",["54%","50%","45%","33%","60%"],2,"45% of concerns are not elicited."],
+[1,"An effective doctor-patient relationship is characterized by:",["Authority","Good rapport","Short visits","Medication","Silence"],1,"An effective relationship is characterized by good rapport."],
+[1,"Rapport is best defined as:",["Spontaneous conscious feelings of harmonious responsiveness","A treatment plan","A legal contract","A diagnostic test","A fee agreement"],0,"Definition from the source."],
+[1,"Rapport promotes the development of a:",["Legal complaint","Constructive therapeutic alliance/relationship","Payment","Diagnosis","Referral"],1,"It promotes constructive therapeutic alliance/relationship."],
+[1,"In rapport, the patient feels accepted in spite of his:",["Wealth","Age","Disabilities","Education","Gender"],2,"Patient feels accepted inspite of his disabilities."],
+[2,"Good doctor-patient communication is associated with:",["Higher legal complaints","Higher unnecessary expenditure","Higher symptom resolution","Lower satisfaction","Worse compliance"],2,"Higher symptom resolution."],
+[2,"Which is NOT an association of good communication?",["Better compliance","More patient satisfaction","Decrease legal complaints","Decrease unnecessary expenditure","Increase legal complaints"],4,"Good communication decreases legal complaints."],
+[2,"The main determinant of patient satisfaction is:",["Drug price","DPR","Waiting room","Test results","Clinic location"],1,"DPR is the main determinant of patient satisfaction."],
+[2,"The nature of the relationship determines:",["Degree of patient participation","Drug dose","Diagnosis","Hospital size","Salary"],0,"Nature of relationship determines degree of pt. participation."],
+[3,"Which model assumes the doctor knows best?",["Informative","Interpretive","Deliberative","Paternalistic","Task"],3,"Paternalistic model."],
+[3,"Which model is more suitable in emergency situations?",["Paternalistic","Informative","Interpretive","Deliberative","Parent-Child only"],0,"Paternalistic: more suitable in emergency."],
+[3,"All data given freely, choice wholly up to the patient:",["Paternalistic","Informative","Interpretive","Deliberative","None"],1,"Informative model."],
+[3,"Which model establishes shared decision-making?",["Interpretive","Paternalistic","Informative","Task oriented","None"],0,"Interpretive model."],
+[3,"Doctor as friend or counselor, used to modify injurious behavior:",["Paternalistic","Informative","Interpretive","Behaviour","Deliberative"],4,"Deliberative model."],
+[3,"Informative model is appropriate for:",["Emergencies","Certain one-time consultations","Behaviour change","Chronic care only","Children"],1,"Appropriate for certain one-time consultations."],
+[4,"“First, do no harm” refers to:",["Autonomy","Beneficence","Non-harmful","Honesty","Respect"],2,"Non-harmful."],
+[4,"Self-determination after sufficient information is:",["Autonomy","Beneficence","Truthfulness","Non-harmful","Compliance"],0,"Autonomy."],
+[4,"Taking actions that serve the best to the patients:",["Autonomy","Non-harmful","Honesty","Beneficence","Rapport"],3,"Beneficence."],
+[4,"How many ethical values are listed?",["3","4","5","6","7"],2,"Five values."],
+[5,"Empathy means:",["Agreeing with all demands","Understanding pain while maintaining an objective stance","Avoiding emotions","Giving orders","Ignoring distress"],1,"Understanding the patient's pain and distress while maintaining an objective and observant stance."],
+[5,"Education involves a dialogue where the physician elicits the patient’s:",["Income","Thoughts, feelings and beliefs","Insurance","Age only","Family tree"],1,"Thoughts, feelings and beliefs."],
+[5,"What can be particularly helpful in education?",["Written materials","Silence","Shorter visits","Gifts","Drugs"],0,"Written materials."],
+[5,"To avoid overreacting with demanding patients, the physician should:",["Refuse care","Establish boundaries","Argue","Ignore","Transfer"],1,"Establish boundaries and suggest contact ways."],
+[5,"Confidentiality may be broken in:",["Any case","Never","Specific situations e.g. clinical round or legal issues","Social media","Gossip"],2,"Specific situations."],
+[5,"Mentioning confidentiality is crucial for:",["Billing","Building patient trust","Speed","Referral","Research"],1,"Building patient trust."],
+[6,"How many functions does the medical interview have?",["2","3","4","5","6"],1,"Three functions."],
+[6,"Which is Function 1?",["Gather data","Treatment planning","Develop rapport","Diagnose","Monitor"],2,"Develop rapport."],
+[6,"“Understand illness behavior” belongs to:",["Function 1","Function 2","Function 3","None","All"],1,"Function 2 - Gather Data."],
+[6,"Achieving consensus on diagnostic and treatment plans belongs to:",["Function 1","Function 2","Function 3","Function 4","None"],2,"Function 3."],
+[6,"Rapport enhances willingness to provide information, which is function:",["1","2","3","4","5"],1,"Function 2."],
+[7,"Which is NOT a pattern of doctor-patient relationship?",["Parent-Child","Man-to-Man","Child-Parent","Teacher-Teacher","None of these"],3,"Patterns: Parent-Child, Man-to-Man, Child-Parent."],
+[7,"Which is a variety of model?",["Task oriented","Time oriented","Cost oriented","Drug oriented","None"],0,"Task, Doctor centred, Patient centred, Behaviour oriented."],
+[7,"Which is listed among the aspects of the relationship?",["Biopsychosocial model","Stock market","Radiology","Pharmacy","Surgery"],0,"Use of the biopsychosocial model."],
+[8,"Which is the doctor’s element in the successful relationship diagram?",["Respect","Satisfaction","Trust","Hostility","Fee"],2,"Doctor: Trust, Degree of Control."],
+[8,"Patient’s elements are:",["Trust and control","Respect and satisfaction","Fees","Time","Distress"],1,"Respect and Satisfaction."],
+[8,"A successful health-care relationship leads to:",["Compliance","Denial","Complexity","Cost","Embarrassment"],0,"Compliance."],
+[8,"Which is NOT an atmosphere of trust element?",["Kindness","Tactful","Cheerfulness","Hostility","Concern"],3,"Hostility is not listed."],
+[9,"Proxemics refers to:",["Tone of voice","Spatial factors","Touch","Clothing","Posture"],1,"Proxemics: spatial factors."],
+[9,"Paralanguage includes:",["Gesture","Tone and volume of voice","Furniture","Skin color","Touch"],1,"Tone, volume of voice."],
+[9,"Which is part of a good first impression?",["Eyes that wander","Loud voice","Speak softly","Casual dress","Rushing"],2,"Speak softly."],
+[10,"Patient transfers feelings about others onto the physician:",["Countertransference","Transference","Rapport","Compliance","Empathy"],1,"Transference."],
+[10,"Doctor’s emotional reaction involving his past experience:",["Transference","Rapport","Countertransference","Empathy","Boundaries"],2,"Countertransference."],
+[10,"The more intense the relationship, the more likely to evoke:",["Anger only","Feelings related to past relationships","Compliance","Cost","Silence"],1,"Feelings related to past relationships."],
+[11,"Which factor is related to noncompliance?",["Simple regimen","Complex regimen","Positive feedback","Good rapport","Increased time"],1,"Complex regimen."],
+[11,"Which enhances compliance?",["Denial of illness","Embarrassing treatment","Clear instructions patient can repeat back","Significant side effects","Poor communication"],2,"Clear instructions the patient can repeat back."],
+[11,"Increased level of distress:",["Enhances compliance","Reduces compliance","Causes denial","Causes side effects","No effect"],0,"Increased distress enhances compliance; low distress relates to noncompliance."],
+[11,"Perception that it is beneficial to remain ill is:",["Enhancer of compliance","Factor of noncompliance","Atmosphere of trust","Ethical value","Function 1"],1,"A factor related to noncompliance."]
+];
+(function(){for(var a=0;a<Q.length;a++){var r=(a*3+1)%5,o=Q[a][2],n=[],b;for(b=0;b<5;b++){n[(b+r)%5]=o[b];}Q[a][2]=n;Q[a][3]=(Q[a][3]+r)%5;}})();
+var W=[
+["Define rapport.","“The spontaneous conscious feelings of harmonious responsiveness that promotes the development of constructive therapeutic alliance”"],
+["List the benefits of good doctor-patient communication.","Better emotional and physical health; higher symptom resolution; better control of chronic conditions; better compliance; more patient satisfaction; decrease unnecessary expenditure; decrease legal complaints."],
+["Explain the four models of the relationship.","Paternalistic (doctor knows best), Informative (data given, patient chooses), Interpretive (shared decision-making), Deliberative (doctor as friend/counselor)."],
+["List the ethical values.","Autonomy, Beneficence, Non-harmful, Respect for persons, Truthfulness and honesty."],
+["Define empathy.","Demonstrating an understanding of the patient's pain and distress while maintaining an objective and observant stance."],
+["How can the physician avoid overreacting?","Establish boundaries on what can be provided and suggest appropriate ways for the patient to contact the physician."],
+["Discuss confidentiality.","Discuss its extent and limitations; crucial for trust; may be wholly or partially broken e.g. in clinical round or legal issues."],
+["List the three functions of the medical interview.","1) Develop rapport and respond to emotions 2) Gather data 3) Educate the patient and implement a treatment plan."],
+["List the elements of non-verbal communication.","Body language, physical characteristics, paralanguage, touch, proxemics, clothings/furniture/décor."],
+["Define transference and countertransference.","Transference: patient transfers feelings toward others onto the physician. Countertransference: physician’s emotional reaction, often involving past experience."],
+["List factors related to noncompliance.","Low subjective distress, denial of illness, poor communication, complex regimen, embarrassing treatment, perception that it is beneficial to remain ill, significant side effects."],
+["List factors that enhance compliance.","Good rapport, simple regimen, clear instructions patient can repeat back, positive feedback, increased distress, increased time with physician."]
+];
+var F=[["Rapport","Spontaneous, conscious feeling of harmonious responsiveness"],["Paternalistic","Doctor knows best; suitable in emergency (أبوي)"],["Informative","All data given, choice up to patient (معلوماتي)"],["Interpretive","Shared decision-making (تفسيري)"],["Deliberative","Doctor as friend/counselor; modify injurious behavior (التداول)"],["Autonomy","Self-determination after sufficient information"],["Beneficence","Actions that serve the best to the patients"],["Non-harmful","First, do no harm"],["Empathy","Understanding pain while staying objective"],["Function 1","Develop rapport"],["Function 2","Gather data"],["Function 3","Treatment planning and patient education"],["Proxemics","Spatial factors"],["Transference","Patient transfers feelings onto the physician"],["Countertransference","Physician’s emotional reaction involving past experience"],["Compliance enhancers","Rapport, simple regimen, clear instructions, feedback, distress, time"]];
+var HY=["2/3 of psychosocial and psychiatric problems are missed; 54% of complaints and 45% of concerns not elicited; 50% disagree on main problem.","Effective relationship = good rapport.","Four models: paternalistic, informative, interpretive, deliberative.","Ethical values: Autonomy, Beneficence, Non-harmful, Respect for persons, Truthfulness and honesty.","Ways to improve: active listening, empathy, education, agreeing on plan, avoid overreacting, confidentiality.","Three functions of the interview: rapport, gather data, treatment planning and education.","Patterns: Parent-Child, Man-to-Man, Child-Parent.","Non-verbal: body language, physical characteristics, paralanguage, touch, proxemics, clothings/furniture/décor.","Transference (patient) vs Countertransference (physician).","Noncompliance: low distress, denial, poor communication, complex regimen, embarrassment, benefit from illness, side effects."];
+function E(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function X(s){var p=String(s).split(/([A-Za-z0-9](?:[A-Za-z0-9 \-\/·.:%+’'↑]*[A-Za-z0-9%↑])?|[\u0600-\u06FF]+(?: [\u0600-\u06FF]+)*)/),o="",a;for(a=0;a<p.length;a++){if(!p[a])continue;if(a%2){o+='<bdi dir="'+(/[\u0600-\u06FF]/.test(p[a])?"rtl":"ltr")+'">'+E(p[a])+'</bdi>';}else{o+=E(p[a]);}}return o;}
+function T(s,n){s=String(s);return s.length>n?s.substr(0,n-1)+"…":s;}
+function mm(root,br,c){var n=br.length,w=Math.max(600,n*170),x0=w/(2*n),h=80,i,j,o,mx=0;
+for(i=0;i<n;i++){mx=Math.max(mx,br[i].p.length);}
+h=170+mx*24;
+o='<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" xmlns="http://www.w3.org/2000/svg" style="--c:'+c+'">';
+o+='<rect x="'+(w/2-130)+'" y="8" width="260" height="38" rx="19" fill="'+c+'"/><text x="'+w/2+'" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">'+E(T(root,34))+'</text>';
+for(i=0;i<n;i++){var x=x0+i*(w/n);
+o+='<path d="M'+w/2+' 46 L'+w/2+' 62 L'+x+' 62 L'+x+' 76" stroke="'+c+'" stroke-width="2" fill="none"/>';
+o+='<rect x="'+(x-76)+'" y="76" width="152" height="34" rx="8" fill="none" stroke="'+c+'" stroke-width="2"/><text x="'+x+'" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">'+E(T(br[i].h,22))+'</text>';
+if(br[i].p.length){o+='<line x1="'+(x-72)+'" y1="110" x2="'+(x-72)+'" y2="'+(130+(br[i].p.length-1)*24)+'" stroke="'+c+'" stroke-opacity=".5" stroke-width="2"/>';}
+for(j=0;j<br[i].p.length;j++){var y=134+j*24;
+o+='<line x1="'+(x-72)+'" y1="'+(y-4)+'" x2="'+(x-64)+'" y2="'+(y-4)+'" stroke="'+c+'" stroke-opacity=".5" stroke-width="2"/><text x="'+(x-60)+'" y="'+y+'" font-size="11" fill="currentColor">'+E(T(br[i].p[j],22))+'</text>';}}
+o+='</svg>';
+return '<div class="mapw" data-s="1"><div class="zt"><button type="button" class="zb" data-z="-">−</button><button type="button" class="zb" data-z="0">100%</button><button type="button" class="zb" data-z="+">+</button></div><div class="scr">'+o+'</div></div>';}
+var TH={"1": ["العلاقة الكويسة بتحصل لما المريض يحس إنه متقبَّل.", "كتير الدكتور بيبقى الشخص الوحيد اللي المريض يقدر يتكلم معاه في أي حاجة، حتى الحاجات اللي مش قادر يقولها لأي حد تاني.", "والمريض بيتوقع إن الدكتور يحافظ على السرية (confidentiality).", "سرية المريض مهمة جداً، لأنها اللي بتخلّي المريض يثق في الدكتور اللي بيكشف عليه."], "11": ["مش حاسس إنه مريض، زي اللي بياخد دوا الضغط.", "بينكر المرض ومش بيقبله؛ أخذ الدوا معناه إنه يعترف إنه مريض.", "تواصل ضعيف؛ المريض مش فاهم ليه لازم ياخد الدوا.", "نظام دوا صعب: أدوية كتير في مواعيد كتير.", "بيحس إن أخذ الدوا محرج، وده بيتكرر مع الأطفال والمراهقين.", "بيستفيد من المرض: بياخد اهتمام ودلع.", "الآثار الجانبية للدوا."]};
+function isTh(i,t){return TH[i]&&t.indexOf('Notes (Thai')===0;}
+var h='',i,j,k,names=["Overview"],cols=["#3b5bdb"];
+/* overview */
+var ob=[];for(i=0;i<S.length;i++){ob.push({h:S[i].t,p:[]});}
+h+='<section class="sec" style="--c:#3b5bdb"><div class="hero"><h1>Doctor Patient Relationship</h1><div><span class="chip">12 Sections</span><span class="chip">MCQs</span><span class="chip">Written Q</span><span class="chip">Flashcards</span><span class="chip">Offline</span></div><div class="badge">by Mostafa Elshazly</div><div id="mp" style="font-weight:700;margin-bottom:8px"></div><div><button class="btn pbtn" id="st" type="button" style="background:#fff;color:#3b5bdb;font-weight:700">Start learning →</button></div></div>';
+h+='<div class="blk"><h3>Mind Map – كل الأقسام</h3>'+mm("Doctor Patient Relationship",ob,"#3b5bdb")+'</div>';
+h+='<div class="blk ar"><h3>بسم الله الرحمن الرحيم</h3><div>Doctor Patient Relationship</div></div></section>';
+for(i=0;i<S.length;i++){var s=S[i],c=COL[i];names.push(s.t);cols.push(c);
+var br=[];for(j=0;j<s.cards.length;j++){br.push({h:isTh(i,s.cards[j][0])?'Notes · ملاحظات':s.cards[j][0],p:(isTh(i,s.cards[j][0])?TH[i]:s.cards[j][1]).slice(0,4)});}
+h+='<section class="sec" style="--c:'+c+'"><div class="sh">'+(i+1)+'. '+E(s.t)+'</div>';
+h+='<div class="blk"><div class="lbl">Mind Map</div>'+mm(s.t,br,c)+'</div>';
+h+='<div class="blk"><div class="lbl">Simple English</div><p>'+E(s.en)+'</p></div>';
+h+='<div class="blk rtl ar"><div class="lbl">شرح بالمصري</div><p>'+X(s.eg)+'</p></div>';
+if(s.steps){h+='<div class="blk"><div class="lbl">Mechanism / Sequence</div><div class="steps">';for(k=0;k<s.steps.length;k++){h+=(k?'<span class="a">➜</span>':'')+'<span class="s">'+E(s.steps[k])+'</span>';}h+='</div></div>';}
+for(j=0;j<s.cards.length;j++){var cd=s.cards[j];
+if(isTh(i,cd[0])){h+='<div class="blk ar"><h3 dir="ltr" style="text-align:right">Notes · ملاحظات المتحدث</h3><div class="lbl" dir="ltr" style="text-align:right">Extra Information · ترجمة النص التايلاندي</div><ol>';for(k=0;k<TH[i].length;k++){h+='<li>'+X(TH[i][k])+'</li>';}h+='</ol><details dir="ltr" style="text-align:left"><summary>النص الأصلي بالتايلاندي (Thai original)</summary><ul>';for(k=0;k<cd[1].length;k++){h+='<li>'+E(cd[1][k])+'</li>';}h+='</ul></details></div>';continue;}
+h+='<div class="blk"><h3>'+X(cd[0])+'</h3><ul>';for(k=0;k<cd[1].length;k++){h+='<li>'+E(cd[1][k])+'</li>';}h+='</ul></div>';}
+h+='<div class="blk extra ar"><div class="lbl" dir="ltr" style="text-align:right">🧠 Memory Aid · Extra Information</div><p>'+X(MN[i][0])+'</p>'+MN[i][1].split(' | ').map(function(l){return '<p dir="ltr" style="text-align:left;font-weight:600;margin:2px 0">'+E(l)+'</p>';}).join('')+'</div>';
+if(s.extra){h+='<div class="blk extra ar"><div class="lbl" dir="ltr" style="text-align:right">💡 Extra Information</div><p>'+X(s.extra.replace(/^Extra Information:\s*/,""))+'</p></div>';}
+if(s.warn){h+='<div class="blk warn ar"><div class="lbl">⚠️ تنبيه</div><p>'+X(s.warn)+'</p></div>';}
+h+='<div class="blk fun ar"><p>'+X(s.fun)+'</p></div><label class="blk mem pbtn"><input type="checkbox" class="mc" data-n="'+i+'"> ✅ حفظت القسم ده</label></section>';}
+/* summary */
+names.push("High-Yield");cols.push("#f59f00");
+h+='<section class="sec" style="--c:#f59f00"><div class="sh">High-Yield Summary</div><div class="blk"><ul>';
+for(i=0;i<HY.length;i++){h+='<li>'+E(HY[i])+'</li>';}h+='</ul></div></section>';
+/* mcq */
+names.push("MCQs");cols.push("#3b5bdb");
+h+='<section class="sec" style="--c:#3b5bdb"><div class="sh">MCQs</div><div id="sb"><span id="sc"></span><span><button class="btn" id="shr" type="button">Show result</button> <button class="btn" id="rs" type="button">Reset</button></span></div><div id="res"></div><div id="ql">';
+var L="ABCDE";
+for(i=0;i<Q.length;i++){h+='<div class="q blk" data-i="'+i+'" style="--c:'+COL[Q[i][0]]+'"><div class="lbl">'+E(S[Q[i][0]].t)+'</div><b>'+(i+1)+'. '+E(Q[i][1])+'</b>';
+for(k=0;k<5;k++){h+='<button type="button" class="o" data-k="'+k+'">'+L.charAt(k)+') '+E(Q[i][2][k])+'</button>';}
+h+='<div class="ex"><b>Correct: '+L.charAt(Q[i][3])+'.</b> '+E(Q[i][4])+'</div></div>';}
+h+='</div></section>';
+names.push("Written");cols.push("#c2255c");
+h+='<section class="sec" style="--c:#c2255c"><div class="sh">Written Questions</div>';
+for(i=0;i<W.length;i++){h+='<div class="blk"><b>'+(i+1)+'. '+E(W[i][0])+'</b><br><button class="btn pbtn sa" type="button" style="margin-top:6px">Show model answer</button><div class="ans">'+E(W[i][1])+'</div></div>';}
+h+='</section>';
+names.push("Flashcards");cols.push("#7048e8");
+h+='<section class="sec" style="--c:#7048e8"><div class="sh">Flashcards &amp; Final Checklist</div><div>';
+for(i=0;i<F.length;i++){h+='<div class="fc" data-b="'+E(F[i][1])+'" data-f="'+E(F[i][0])+'"><div>'+E(F[i][0])+'</div></div>';}
+h+='</div><div class="blk"><h3>Final Checklist ✅</h3><ul style="list-style:none;padding:0">';
+var CK=["Definition of rapport","4 models","5 ethical values","Ways to improve the relationship","3 functions of the interview","Patterns of the relationship","Non-verbal communication","Transference / Countertransference","Compliance factors"];
+for(i=0;i<CK.length;i++){h+='<li><label><input type="checkbox"> '+E(CK[i])+'</label></li>';}
+h+='</ul></div></section>';
+document.getElementById("m").innerHTML=h;
+var secs=document.getElementsByClassName("sec"),tb=document.getElementById("tabs"),cur=0,tbs=[];
+function go(n){if(n<0||n>=secs.length)return;cur=n;
+for(var a=0;a<secs.length;a++){secs[a].className="sec"+(a===n?" on":"");tbs[a].className=(a===n?"on":"")+(tbs[a].className.indexOf("dn")>-1?" dn":"");}
+tbs[n].style.setProperty("--c",cols[n]);
+document.getElementById("pgb").style.width=((n+1)/secs.length*100)+"%";
+try{window.scrollTo(0,0);}catch(e){}
+document.documentElement.className=document.documentElement.className.replace(/\bjs\b/,"")+" js";}
+for(i=0;i<names.length;i++){(function(n){var b=document.createElement("button");b.type="button";b.textContent=n===0?names[0]:(n<=S.length?n+". "+names[n]:names[n]);b.onclick=function(){go(n);};tb.appendChild(b);tbs.push(b);})(i);}
+go(0);
+/* zoom */
+function zm(w,s){s=Math.max(.4,Math.min(3,s));w.setAttribute("data-s",s);var v=w.getElementsByTagName("svg")[0];v.style.width=(v.getAttribute("width")*s)+"px";v.style.height=(v.getAttribute("height")*s)+"px";w.getElementsByClassName("zb")[1].textContent=Math.round(s*100)+"%";}
+document.addEventListener("click",function(e){var b=e.target;if(!b.className||String(b.className).indexOf("zb")<0)return;var w=b.parentNode.parentNode,s=parseFloat(w.getAttribute("data-s")),z=b.getAttribute("data-z");zm(w,z==="+"?s+.25:z==="-"?s-.25:1);});
+var mw=document.getElementsByClassName("mapw");for(i=0;i<mw.length;i++){(function(w){w.addEventListener("wheel",function(e){if(e.ctrlKey){e.preventDefault();zm(w,parseFloat(w.getAttribute("data-s"))+(e.deltaY<0?.1:-.1));}},{passive:false});})(mw[i]);}
+/* recall + memorized */
+document.getElementById("rc").onclick=function(){var r=document.documentElement,on=r.className.indexOf("rc")>-1;r.className=on?r.className.replace(/ ?\brc\b/,""):r.className+" rc";var l=document.querySelectorAll("li.show");for(var a=0;a<l.length;a++){l[a].className="";}};
+document.addEventListener("click",function(e){var t=e.target;if(t.tagName==="LI"&&document.documentElement.className.indexOf("rc")>-1){t.className=t.className?"":"show";}});
+var mk="dpr_mem",mem=[],mcs=document.getElementsByClassName("mc");
+try{mem=JSON.parse(localStorage.getItem(mk)||"[]");}catch(e){mem=[];}
+function mu(){var c=0;for(var a=0;a<mcs.length;a++){var n=+mcs[a].getAttribute("data-n"),d=mem.indexOf(n)>-1;mcs[a].checked=d;tbs[n+1].className=(tbs[n+1].className.replace(/ ?dn/,""))+(d?" dn":"");if(d)c++;}document.getElementById("mp").textContent="Memorized "+c+" / "+S.length;}
+for(i=0;i<mcs.length;i++){(function(c){c.onchange=function(){var n=+c.getAttribute("data-n"),p=mem.indexOf(n);if(c.checked&&p<0){mem.push(n);}else if(!c.checked&&p>-1){mem.splice(p,1);}try{localStorage.setItem(mk,JSON.stringify(mem));}catch(e){}mu();};})(mcs[i]);}
+mu();
+window.onbeforeprint=function(){var d=document.getElementsByTagName('details');for(var a=0;a<d.length;a++){d[a].open=true;}};
+/* theme */
+var tk="dpr_theme";
+try{var sv=localStorage.getItem(tk);if(sv){document.documentElement.setAttribute("data-t",sv);}}catch(e){}
+document.getElementById("th").onclick=function(){var d=document.documentElement.getAttribute("data-t")==="dark"?"light":"dark";document.documentElement.setAttribute("data-t",d);try{localStorage.setItem(tk,d);}catch(e){}};
+document.getElementById("pr").onclick=function(){window.print();};
+document.getElementById("st").onclick=function(){go(1);};
+document.getElementById("pv").onclick=function(){go(cur-1);};
+document.getElementById("nx").onclick=function(){go(cur+1);};
+document.addEventListener("keydown",function(e){if(e.target&&e.target.tagName==="INPUT")return;if(e.key==="ArrowRight"){go(cur+1);}else if(e.key==="ArrowLeft"){go(cur-1);}});
+/* mcq */
+var qs=document.querySelectorAll(".q"),ans=0,sco=0;
+function upd(){document.getElementById("sc").textContent="Answered "+ans+" / "+Q.length+" · Score "+sco;}
+upd();
+for(i=0;i<qs.length;i++){(function(q){var idx=+q.getAttribute("data-i"),os=q.getElementsByClassName("o");
+for(var z=0;z<os.length;z++){(function(o){o.onclick=function(){if(q.className.indexOf("done")>-1)return;var kk=+o.getAttribute("data-k");q.className+=" done";ans++;
+if(kk===Q[idx][3]){sco++;o.className="o ok";}else{o.className="o no";os[Q[idx][3]].className="o ok";}upd();};})(os[z]);}})(qs[i]);}
+document.getElementById("shr").onclick=function(){var p=Math.round(sco/Q.length*100),m=p>=85?"ممتاز! 🌟":p>=65?"كويس جداً، كمّل 💪":p>=50?"مقبول، راجع تاني 📖":"ذاكر أكتر وهتبقى أحسن 🔥";var r=document.getElementById("res");r.style.display="block";r.textContent="Score "+sco+" / "+Q.length+" ("+p+"%) – "+m+" (Answered "+ans+")";};
+document.getElementById("rs").onclick=function(){ans=0;sco=0;for(var a=0;a<qs.length;a++){qs[a].className="q blk";var os=qs[a].getElementsByClassName("o");for(var b=0;b<os.length;b++){os[b].className="o";}}document.getElementById("res").style.display="none";upd();};
+var sa=document.getElementsByClassName("sa");
+for(i=0;i<sa.length;i++){(function(b){b.onclick=function(){b.nextSibling.className="ans show";};})(sa[i]);}
+var fc=document.getElementsByClassName("fc");
+for(i=0;i<fc.length;i++){(function(f){f.onclick=function(){var fl=f.className.indexOf(" f")>-1;f.className=fl?"fc":"fc f";f.firstChild.textContent=fl?f.getAttribute("data-f"):f.getAttribute("data-b");};})(fc[i]);}
+/* search */
+document.getElementById("se").oninput=function(){var v=this.value.toLowerCase().replace(/^\s+|\s+$/g,""),bl=document.querySelectorAll(".blk,.sh,.fc"),a,any;
+if(!v){document.documentElement.className=document.documentElement.className.replace(/ ?srch/,"");for(a=0;a<bl.length;a++){bl[a].className=bl[a].className.replace(/ ?hid/g,"");}go(cur);return;}
+document.documentElement.className+=" srch";
+for(a=0;a<secs.length;a++){any=false;var bs=secs[a].querySelectorAll(".blk,.fc");for(var b=0;b<bs.length;b++){var hit=(bs[b].textContent+(bs[b].getAttribute("data-b")||"")).toLowerCase().indexOf(v)>-1;bs[b].className=bs[b].className.replace(/ ?hid/g,"")+(hit?"":" hid");if(hit)any=true;}
+secs[a].className="sec"+(any?" on":"");}};
+})();
+</script>
+<script src="../askai.js?v=20261212e1" defer></script>
+</body>
+</html>

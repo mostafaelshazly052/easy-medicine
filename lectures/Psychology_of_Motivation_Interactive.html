@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motivation · Easy Medicine</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --text:#1d2433; --muted:#5b667a; --border:#e1e7f0;
+  --teal:#0f9d8f; --purple:#7c4dff; --red:#e5484d; --amber:#f5a623; --blue:#2f7df6;
+  --teal-bg:#e3f6f4; --purple-bg:#efe9ff; --red-bg:#fde8e9; --amber-bg:#fff3da; --blue-bg:#e4efff;
+  --shadow:0 4px 18px rgba(30,50,90,.08);
+}
+:root[data-theme="dark"]{
+  --bg:#0f1420; --card:#171e2e; --text:#e8edf7; --muted:#9aa6bd; --border:#27314a;
+  --teal-bg:#10312f; --purple-bg:#2a2248; --red-bg:#3a1e22; --amber-bg:#3a2e14; --blue-bg:#152a4a;
+  --shadow:0 4px 18px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",Arial,sans-serif;line-height:1.65;font-size:16px}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:100;background:linear-gradient(90deg,var(--teal),var(--blue),var(--purple),var(--red),var(--amber));transition:width .1s}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#0f9d8f 0%,#2f7df6 35%,#7c4dff 65%,#e5484d 100%);color:#fff;padding:54px 20px 40px;text-align:center;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.18),transparent 45%);pointer-events:none}
+.hero .icon{font-size:76px;animation:float 3.5s ease-in-out infinite;display:block}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hero h1{margin:8px 0 6px;font-size:clamp(28px,6vw,46px);letter-spacing:.3px}
+.hero p{margin:0 auto 16px;max-width:640px;opacity:.95}
+.badge-big{display:inline-block;background:#ffd23f;color:#3a2a00;font-weight:800;font-size:clamp(18px,4.6vw,26px);padding:10px 26px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);margin:6px 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px auto 20px;max-width:760px}
+.chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);padding:5px 13px;border-radius:999px;font-size:14px;backdrop-filter:blur(3px)}
+.btn{background:#fff;color:#2a2f8f;border:0;padding:12px 28px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+
+/* Tabs */
+.tabbar{position:sticky;top:4px;z-index:90;background:var(--card);border-bottom:1px solid var(--border);box-shadow:var(--shadow);display:flex;align-items:center}
+.tabs{flex:1;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap;transition:.2s}
+.tab.done{border-color:var(--teal)}
+.tab.active{background:linear-gradient(90deg,var(--teal),var(--blue));color:#fff;border-color:transparent}
+.themebtn{flex:0 0 auto;margin:0 10px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:15px}
+
+main{max-width:900px;margin:0 auto;padding:18px 14px 90px}
+.sec{display:none;animation:fade .35s ease}
+.sec.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2.sectitle{font-size:26px;margin:10px 0 4px}
+.slides{color:var(--muted);font-size:13px;margin-bottom:12px}
+
+.card{background:var(--card);border:1px solid var(--border);border-top:5px solid var(--teal);border-radius:14px;padding:16px 18px;margin:16px 0;box-shadow:var(--shadow)}
+.card.c-purple{border-top-color:var(--purple)} .card.c-red{border-top-color:var(--red)} .card.c-amber{border-top-color:var(--amber)} .card.c-blue{border-top-color:var(--blue)}
+.card h3{margin:0 0 8px;font-size:20px;color:var(--teal)}
+.c-purple h3{color:var(--purple)} .c-red h3{color:var(--red)} .c-amber h3{color:#c98300} .c-blue h3{color:var(--blue)}
+:root[data-theme="dark"] .c-amber h3{color:var(--amber)}
+.term{font-weight:700;color:var(--purple)}
+.en{margin:6px 0}
+.simple{margin:6px 0;color:var(--muted);font-style:italic}
+
+.box{border-radius:12px;padding:11px 14px;margin:12px 0;border-inline-start:5px solid}
+.box b.t{display:block;margin-bottom:3px}
+.eg{background:var(--teal-bg);border-color:var(--teal);direction:rtl;text-align:right}
+.imp{background:var(--red-bg);border-color:var(--red)}
+.extra{background:var(--blue-bg);border-color:var(--blue)}
+.clin{background:var(--purple-bg);border-color:var(--purple)}
+.joke{background:var(--amber-bg);border-color:var(--amber);direction:rtl;text-align:right}
+.warn{background:var(--amber-bg);border-color:#d98a00}
+
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.step{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px}
+.arrow{font-size:20px;color:var(--purple);font-weight:800}
+
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--teal-bg);color:var(--text)}
+ul{padding-inline-start:22px;margin:6px 0} li{margin:4px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.mini{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+
+/* Pyramid */
+.pyr{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px 0}
+.lvl{color:#fff;text-align:center;padding:10px 8px;border-radius:8px;font-weight:700;font-size:14px}
+.l6{width:34%;background:#7c4dff}.l5{width:46%;background:#2f7df6}.l4{width:58%;background:#0f9d8f}.l3{width:70%;background:#d98a00}.l2{width:82%;background:#e5742d}.l1{width:94%;background:#e5484d}
+.lvl small{display:block;font-weight:400;opacity:.92;font-size:12px}
+@media(max-width:560px){.l6{width:50%}.l5{width:60%}.l4{width:70%}.l3{width:80%}.l2{width:90%}.l1{width:100%}}
+
+/* Quiz */
+.q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:12px 0}
+.q h4{margin:0 0 8px;font-size:16px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:15px}
+.opt.right{background:var(--teal-bg);border-color:var(--teal)}
+.opt.wrong{background:var(--red-bg);border-color:var(--red)}
+.why{display:none;margin-top:6px;font-size:14px;color:var(--muted)}
+.score{position:sticky;bottom:60px;background:var(--card);border:2px solid var(--purple);border-radius:12px;padding:8px 14px;font-weight:700;text-align:center;box-shadow:var(--shadow)}
+
+footer{text-align:center;padding:26px 14px 90px;color:var(--muted);border-top:1px solid var(--border)}
+footer .by{font-size:22px;font-weight:800;color:var(--purple)}
+.navbtns{display:flex;justify-content:space-between;gap:10px;margin:22px 0}
+.navbtns button{background:linear-gradient(90deg,var(--teal),var(--blue));color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer}
+.navbtns button[disabled]{opacity:.35;cursor:default}
+.signature{position:fixed;right:10px;bottom:10px;z-index:95;background:#ffd23f;color:#3a2a00;font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
+
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .opt{padding:13px 15px;font-size:1.02rem;margin:8px 0}
+}
+@media print{
+  .tabbar,.hero .btn,.navbtns,#progress,.score{display:none!important}
+  .sec{display:block!important;page-break-inside:avoid}
+  body{background:#fff}
+  .signature{position:fixed;right:8px;bottom:8px}
+}
+</style>
+<style id="tabfix">
+/* tabfix: full-width tablet layout, section tabs scroll in one row */
+@media (min-width:560px){
+  body{max-width:none!important;margin-left:0!important;margin-right:0!important;box-shadow:none!important}
+  #prog{max-width:none!important;left:0!important;right:0!important}
+  #prev{left:12px!important}
+  #next{right:12px!important}
+  .tabs,#tabs{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;row-gap:0!important}
+  .tab,#tabs>*{flex:0 0 auto!important}
+}
+</style>
+<style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Easy Medicine">
+<meta property="og:title" content="Motivation">
+<meta property="og:description" content="Theories of motivation, incentives and behaviour">
+<meta property="og:url" content="https://mostafaelshazly052.github.io/easy-medicine/lectures/Psychology_of_Motivation_Interactive.html">
+<meta property="og:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Easy Medicine - interactive medical study files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Motivation">
+<meta name="twitter:description" content="Theories of motivation, incentives and behaviour">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero">
+  <span class="icon">🧠</span>
+  <h1>Psychology of Motivation</h1>
+  <p>Definition · Components · Extrinsic vs Intrinsic · Classification of Motives · Theories · Maslow's Hierarchy</p>
+  <div class="badge-big">by Mostafa Elshazly</div>
+  <div class="chips">
+    <span class="chip">Definition</span><span class="chip">3 Components</span><span class="chip">Extrinsic vs Intrinsic</span>
+    <span class="chip">Innate &amp; Learned Motives</span><span class="chip">How to Provoke Motivation</span>
+    <span class="chip">5 Theories</span><span class="chip">Maslow</span><span class="chip">Quiz</span>
+  </div>
+  <button class="btn" id="startBtn">Start learning ▶</button>
+</header>
+
+<div class="tabbar">
+  <div class="tabs" id="tabs"></div>
+  <button class="themebtn" id="themeBtn" title="Light / Dark">🌓</button>
+</div>
+
+<main>
+
+<!-- 0 OVERVIEW -->
+<section class="sec" data-title="🏁 Overview">
+  <h2 class="sectitle">🏁 Overview</h2>
+  <div class="slides">Slides 1 &amp; 35</div>
+  <div class="card">
+    <h3>What this lecture covers</h3>
+    <ul>
+      <li>What motivation is + its <span class="term">3 components</span></li>
+      <li><span class="term">Extrinsic</span> vs <span class="term">Intrinsic</span> motivation</li>
+      <li>Classification of motives: <span class="term">Innate</span> vs <span class="term">Learned</span></li>
+      <li>How to provoke motivation</li>
+      <li>Theories: Instinct · Incentive · Drive · Arousal · Humanistic (Maslow)</li>
+    </ul>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>المحاضرة بتجاوب على سؤال واحد: "إيه اللي بيخلّي الواحد يعمل حاجة؟" وبعدين بتقسّم الإجابة لأنواع ونظريات. اللي يفهم الترتيب ده يحل نص الأسئلة.</div>
+    <div class="box warn"><b class="t">⚠️ Note about the source</b>
+      Slide 34 (Maslow's Hierarchy of needs) contains <b>only an image with no text</b>; its text was not received. The pyramid in the Maslow tab is drawn from the text of slides 28–33, not from that image.</div>
+  </div>
+  <div class="box joke"><b class="t">😂 تحشيشة</b>الـ Motivation هو اللي بيخلّيك تفتح المحاضرة. الـ Persistence هو اللي بيخلّيك ما تقفلهاش عند أول سلايد تقيل. والـ Intensity إنك تذاكر من غير ما تبص في الموبايل. عادةً الواحد بيخلّص الأول بس.</div>
+</section>
+
+<!-- 1 DEFINITION & COMPONENTS -->
+<section class="sec" data-title="📖 Definition & Components">
+  <h2 class="sectitle">📖 Definition &amp; Components</h2>
+  <div class="slides">Slides 2 – 4</div>
+
+  <div class="card">
+    <h3>Definition of Motivation</h3>
+    <p class="en"><span class="term">Motivation</span> is the process that <b>initiates</b>, <b>guides</b> and <b>maintains</b> goal-oriented behavior. This goal is called an <span class="term">incentive</span>.</p>
+    <p class="simple">Simple English: motivation is what starts you moving, points you in the right direction, and keeps you going until you reach your goal.</p>
+    <div class="flow"><span class="step">Initiates</span><span class="arrow">➜</span><span class="step">Guides</span><span class="arrow">➜</span><span class="step">Maintains</span><span class="arrow">➜</span><span class="step">Goal = Incentive</span></div>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>الـ Motivation هو "البنزين + الدركسيون + الفرامل" بتوع السلوك: بيشغّلك، بيوجّهك، ويخلّيك مكمّل. والهدف اللي رايحله اسمه Incentive، زي إنك تنجح في الامتحان أو تاخد الدرجة.</div>
+  </div>
+
+  <div class="card c-purple">
+    <h3>Why do people act? (Forces beneath motivation)</h3>
+    <p class="en">The term motivation is frequently used to describe <b>why a person does something</b>. The forces beneath it can be of <span class="term">biological</span>, <span class="term">social</span>, <span class="term">emotional</span> or <span class="term">cognitive</span> nature.</p>
+    <div class="grid2">
+      <div class="mini">🧬 <b>Biological</b><br>e.g. hunger, thirst (examples of biological needs are in the later slides)</div>
+      <div class="mini">👥 <b>Social</b></div>
+      <div class="mini">❤️ <b>Emotional</b></div>
+      <div class="mini">💡 <b>Cognitive</b></div>
+    </div>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>السبب اللي بيخليك تعمل حاجة ممكن يكون من جسمك (جعان)، أو من الناس (عايز تثبت نفسك)، أو من مشاعرك (خايف أو فرحان)، أو من تفكيرك (عايز تفهم).</div>
+    <div class="box extra"><b class="t">ℹ️ Extra Information (not from the file)</b>The slide only names the four categories without examples. The examples above for social/emotional/cognitive are left empty on purpose to avoid adding content that is not in the source.</div>
+  </div>
+
+  <div class="card c-red">
+    <h3>The 3 Components of Motivation</h3>
+    <table>
+      <tr><th>Component</th><th>Meaning (from the file)</th></tr>
+      <tr><td><span class="term">Activation</span></td><td>Involves the <b>decision to initiate</b> a behavior.</td></tr>
+      <tr><td><span class="term">Persistence</span></td><td>The <b>continued effort</b> towards a goal <b>even through obstacles</b>.</td></tr>
+      <tr><td><span class="term">Intensity</span></td><td>Seen in the <b>concentration and vigor</b> that goes into pursuing a goal.</td></tr>
+    </table>
+    <div class="flow"><span class="step">Activation (start)</span><span class="arrow">➜</span><span class="step">Persistence (keep going)</span><span class="arrow">➜</span><span class="step">Intensity (how hard)</span></div>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>تخيّل إنك قررت تذاكر: القرار نفسه = Activation. إنك ما تسيبش لما الموضوع يبقى صعب = Persistence. وتركيزك وشدّتك وانت بتذاكر = Intensity.</div>
+    <div class="box clin"><b class="t">🩺 Clinical correlation (Extra Information)</b>Not in the file. A patient who decides to follow a treatment plan (activation), keeps following it despite side effects (persistence), and applies it carefully (intensity) shows all three components.</div>
+    <div class="box imp"><b class="t">⭐ Important</b>Don't mix them up in the exam: <b>Persistence = obstacles</b>, <b>Intensity = concentration and vigor</b>, <b>Activation = decision to start</b>.</div>
+  </div>
+  <div class="box joke"><b class="t">😂 تحشيشة</b>Activation: "هذاكر بكرة". Persistence: لسه بتقول "بكرة" كل يوم. Intensity: ساعة الامتحان بتبقى في أعلى درجاتها.</div>
+</section>
+
+<!-- 2 EXTRINSIC VS INTRINSIC -->
+<section class="sec" data-title="⚖️ Extrinsic vs Intrinsic">
+  <h2 class="sectitle">⚖️ Extrinsic vs Intrinsic Motivation</h2>
+  <div class="slides">Slides 5 – 6</div>
+  <div class="card c-amber">
+    <h3>Two main types</h3>
+    <p class="en">Different types of motivation are frequently described as being either <span class="term">extrinsic</span> or <span class="term">intrinsic</span>.</p>
+    <table>
+      <tr><th></th><th>Extrinsic</th><th>Intrinsic</th></tr>
+      <tr><td><b>Source</b></td><td>Arises from <b>outside</b> the individual</td><td>Arises from <b>within</b> the individual</td></tr>
+      <tr><td><b>Typical drivers</b></td><td>Rewards such as <b>money</b>, <b>social recognition</b> or <b>praise</b></td><td>Personal gratification of solving a problem</td></tr>
+      <tr><td><b>Example (file)</b></td><td>Money, praise</td><td>Doing a complicated <b>crossword puzzle</b> or a <b>Sudoku</b> game</td></tr>
+    </table>
+    <p class="simple">Simple English: extrinsic = you do it for a reward from others. Intrinsic = you do it because you enjoy it.</p>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>Extrinsic: بتذاكر عشان الدرجة أو عشان أهلك يفرحوا بيك. Intrinsic: بتحل سودوكو لأنك مبسوط وانت بتحلّها، ومحدش مدّيك جايزة.</div>
+    <div class="box extra"><b class="t">ℹ️ Extra Information (not from the file)</b>The same person can be driven by both types at the same time. The file does not say which one is better.</div>
+  </div>
+  <div class="box joke"><b class="t">😂 تحشيشة</b>لو بتذاكر عشان "الدرجات" فده Extrinsic. ولو بتذاكر "حباً في العلم" فده Intrinsic. ولو بتقول إنك بتذاكر حباً في العلم وانت عينك على الدرجات... فكّر تاني 😅</div>
+</section>
+
+<!-- 3 CLASSIFICATION -->
+<section class="sec" data-title="🧩 Classification of Motives">
+  <h2 class="sectitle">🧩 Classification of Motives</h2>
+  <div class="slides">Slides 7 – 15</div>
+
+  <div class="card">
+    <h3>Overview</h3>
+    <p class="en">Motives are generally classified into <span class="term">innate motives</span> and <span class="term">learned motives</span>.</p>
+    <div class="flow"><span class="step">Motives</span><span class="arrow">➜</span><span class="step">Innate (born with)</span><span class="step">Learned (acquired)</span></div>
+  </div>
+
+  <div class="card c-red">
+    <h3>I. Innate Motives</h3>
+    <p class="en">Characterized by:</p>
+    <ul>
+      <li><span class="term">Universality</span>: present in all people.</li>
+      <li>Presence <b>since birth</b>.</li>
+      <li><span class="term">Permanency</span>: "not amenable to distinction" (as written in the file).</li>
+    </ul>
+    <div class="box warn"><b class="t">⚠️ Note</b>The phrase "not amenable to distinction" is written exactly as in the file. It is unclear as worded (possibly meant to say the motive does not disappear/extinguish), so I am not correcting it silently. Just remember: <b>Permanency</b>.</div>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>الدوافع الفطرية (Innate) بتتولد معاك: موجودة عند كل الناس، من أول يوم، وما بتروحش. ماحدش علّمك تجوع أو تعطش.</div>
+
+    <h4>Innate motives are classified into two major categories</h4>
+
+    <div class="card c-purple">
+      <h3>A) Motives serving the INTERNAL needs</h3>
+      <p class="en">These may be <span class="term">organic needs</span> or <span class="term">psychological needs</span>.</p>
+      <div class="grid2">
+        <div class="mini"><b>Organic motives</b><ul><li>Hunger</li><li>Thirst</li><li>Respiration</li><li>Sex</li><li>Rest</li></ul></div>
+        <div class="mini"><b>Psychological motives</b><ul><li>To love</li><li>To be loved</li><li>Belongingness</li></ul></div>
+      </div>
+      <div class="box eg"><b class="t">🇪🇬 بالمصري</b>العضوية = احتياجات الجسم. النفسية = احتياجات القلب: تحب، وتتحب، وتحس إنك "ليك مكان" وسط ناس.</div>
+    </div>
+
+    <div class="card c-blue">
+      <h3>B) Motives for dealing with the ENVIRONMENT</h3>
+      <p class="en">From slide 9: <b>Objective needs</b> are for <b>exploration, manipulation</b>, and <b>like and dislike of objects</b>. <b>Emergency needs</b> appear in <b>specific situations</b>.</p>
+      <p class="en">Slides 10–11 then list under the same heading ("These include"):</p>
+      <table>
+        <tr><th>Motive</th><th>Associated with / appears in</th></tr>
+        <tr><td><span class="term">Escape</span></td><td>Fear, in dangerous situations</td></tr>
+        <tr><td><span class="term">Combat</span></td><td>Anger; appears in battle</td></tr>
+        <tr><td><span class="term">Mastery</span></td><td>Determination; appears also in battle</td></tr>
+        <tr><td><span class="term">Submission</span></td><td>Appears in an overwhelming dangerous situation</td></tr>
+        <tr><td><span class="term">Chase</span></td><td>Appears in combating with a weak enemy</td></tr>
+      </table>
+      <div class="box warn"><b class="t">⚠️ Note on structure</b>In the file, slides 10 and 11 repeat the heading "Motives for dealing with the environment" and then say "These include", without saying explicitly that these five are the <i>emergency needs</i>. I wrote them as in the file and did not reassign them to emergency needs myself. Ask your doctor/instructor if it matters.</div>
+      <div class="box eg"><b class="t">🇪🇬 بالمصري</b>دي دوافع الطوارئ: لو الخطر كبير تهرب (Escape)، تتخانق وانت غضبان (Combat)، تصمّم تنتصر (Mastery)، تستسلم لو الخطر أكبر منك (Submission)، أو تطارد عدو ضعيف (Chase).</div>
+      <div class="flow"><span class="step">Danger</span><span class="arrow">➜</span><span class="step">Fear</span><span class="arrow">➜</span><span class="step">Escape motive</span></div>
+      <div class="flow"><span class="step">Battle</span><span class="arrow">➜</span><span class="step">Anger</span><span class="arrow">➜</span><span class="step">Combat motive</span></div>
+    </div>
+    <div class="box joke"><b class="t">😂 تحشيشة</b>Escape = تهرب من الدكتور لما يسأل "مين يجاوب؟". Combat = تتخانق على آخر شيت في المكتبة. Submission = لما الدكتور يقول "هسمّع في الأول" وانت ما ذاكرتش: استسلمت. Mastery = لما تقول "هخلّص المنهج ده مهما حصل" وانت مصمم.</div>
+  </div>
+
+  <div class="card c-amber">
+    <h3>II. Learned Motives</h3>
+    <p class="en">New motives that <b>emerge from the individual's dealing with the environment</b>. They are classified into: <span class="term">Attitude</span>, <span class="term">Interest</span>, <span class="term">Purpose</span>.</p>
+
+    <h4>1) Attitude</h4>
+    <p class="en">A <b>disposition to act</b> towards an object, an idea or a situation <b>according to its characteristics as far as we are acquainted with them</b>. It is <b>retained in an active state</b> (disposition) and is <b>aroused by a suitable stimulus</b>, and then it is expressed as attitude.</p>
+    <div class="flow"><span class="step">Disposition (stored)</span><span class="arrow">➜</span><span class="step">Suitable stimulus</span><span class="arrow">➜</span><span class="step">Aroused</span><span class="arrow">➜</span><span class="step">Expressed as attitude</span></div>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>الـ Attitude هو "موقفك الجاهز" من حاجة بناءً على اللي تعرفه عنها. موجود جواك هادي، ولما يحصل مؤثر مناسب بيظهر في تصرفك.</div>
+
+    <h4>2) Interest</h4>
+    <p class="en">A <b>positive attitude</b>; it makes <b>attention</b> to an object <b>easy</b>.</p>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>الاهتمام = Attitude إيجابي. لما بتحب الحاجة، انتباهك ليها بيبقى سهل من غير مجهود.</div>
+
+    <h4>3) Purpose</h4>
+    <p class="en">A <b>goal set with foresight</b> of the results to be obtained. It is <b>more specific</b> than the general attitude.</p>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>الـ Purpose هدف واضح وانت متوقّع نتيجته. أخص من الـ Attitude العام.</div>
+
+    <table>
+      <tr><th>Learned motive</th><th>Key idea</th></tr>
+      <tr><td>Attitude</td><td>Disposition to act, aroused by a stimulus</td></tr>
+      <tr><td>Interest</td><td>Positive attitude, makes attention easy</td></tr>
+      <tr><td>Purpose</td><td>Goal set with foresight, more specific</td></tr>
+    </table>
+    <div class="box imp"><b class="t">⭐ Important</b>Innate = <b>universal, since birth, permanent</b>. Learned = <b>emerge from dealing with the environment</b>.</div>
+  </div>
+  <div class="box joke"><b class="t">😂 تحشيشة</b>Interest عندك في الكورة: بتفتكر تشكيلة الفريق كلها. Interest في الفسيولوجي: بتنسى اسم العضلة بعد دقيقة. كلاهما Attitude... بس واحد إيجابي أكتر 😄</div>
+</section>
+
+<!-- 4 HOW TO PROVOKE -->
+<section class="sec" data-title="🚀 Provoking Motivation">
+  <h2 class="sectitle">🚀 How to Provoke Motivation</h2>
+  <div class="slides">Slides 16 – 17</div>
+  <div class="card c-teal">
+    <h3>Six points (as in the file)</h3>
+    <ol>
+      <li>A <b>definite purpose</b> should be provided.</li>
+      <li>The goal should be <b>vital and near</b>. For <b>distant goals</b>, <b>landmarks (intermediate goals)</b> should be put along the way.</li>
+      <li><b>Mutual confidence</b> between subordinates and leaders.</li>
+      <li><b>Equipments</b> are very essential tools to maintain provocation of positives and their continuation with full energy.</li>
+      <li><b>Feeling with opposing negative motives</b>.</li>
+      <li><b>Self-competition</b>.</li>
+    </ol>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>
+      <ul>
+        <li>هدف واضح.</li>
+        <li>هدف قريب وحيوي، ولو بعيد قسّمه لمحطات صغيرة (زي ما بتذاكر باب باب مش الكتاب كله مرة واحدة).</li>
+        <li>ثقة متبادلة بين القائد والفريق.</li>
+        <li>أدوات ووسائل تساعد تفضل شغّال بطاقتك الكاملة.</li>
+        <li>ينافس نفسه: يتخطى مستواه امبارح.</li>
+      </ul></div>
+    <div class="box warn"><b class="t">⚠️ Note</b>Points 4 and 5 are worded unclearly in the file ("provocation of positives", "Feeling with opposing negative motives"). I kept the wording exactly and did not guess the meaning. The 🇪🇬 explanation above covers only the clear points.</div>
+    <div class="flow"><span class="step">Distant goal</span><span class="arrow">➜</span><span class="step">Landmark 1</span><span class="arrow">➜</span><span class="step">Landmark 2</span><span class="arrow">➜</span><span class="step">Final goal</span></div>
+  </div>
+  <div class="box joke"><b class="t">😂 تحشيشة</b>الـ Landmarks زي الاستراحات في السفر: لو عايز تروح الإسكندرية بدون ما تقف خالص هتزهق. وكده برضه المنهج: خلّيه محطات، وكل محطة كوباية شاي ☕</div>
+</section>
+
+<!-- 5 THEORIES -->
+<section class="sec" data-title="🔬 Theories">
+  <h2 class="sectitle">🔬 Theories to Explain Motivation</h2>
+  <div class="slides">Slides 18 – 33</div>
+
+  <div class="card">
+    <h3>1) Instinct Theory</h3>
+    <p class="en">People are motivated to behave in certain ways because they are <b>evolutionarily programmed</b> to do so.</p>
+    <ul>
+      <li>Animal example: <b>seasonal migration</b>. Animals do not learn it; it is an <b>inborn pattern</b> of behavior.</li>
+      <li><span class="term">William James</span> listed human instincts: attachment, play, shame, anger, fear, shyness, modesty, love.</li>
+      <li><b>Problem</b>: it did not really <b>explain</b> behavior, it just <b>described</b> it.</li>
+    </ul>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>الغريزة: حاجة متبرمجة جواك من الأصل، زي الطيور اللي بتهاجر من غير ما حد يعلّمها. العيب: النظرية بتقول "بتعمل كده لأنها غريزة" بس ما بتفسّرش ليه.</div>
+  </div>
+
+  <div class="card c-purple">
+    <h3>2) Incentive Theory</h3>
+    <p class="en">People are motivated to do things because of <b>external rewards</b>.</p>
+    <ul><li>Example: going to work each day for the <b>money</b> reward of being paid.</li>
+      <li>Behavioral learning concepts such as <b>association</b> and <b>reinforcement</b> play an important role.</li></ul>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>بتروح الشغل عشان المرتب. المكافأة الخارجية هي اللي بتشدّك، والتعزيز (Reinforcement) بيخلّيك تكرر السلوك.</div>
+  </div>
+
+  <div class="card c-red">
+    <h3>3) Drive Theory</h3>
+    <p class="en">People take certain actions in order to <b>reduce internal tension</b> caused by <b>unmet needs</b>.</p>
+    <div class="flow"><span class="step">Unmet need (thirst)</span><span class="arrow">➜</span><span class="step">Internal tension</span><span class="arrow">➜</span><span class="step">Action (drink water)</span><span class="arrow">➜</span><span class="step">Tension reduced</span></div>
+    <p class="en">Useful for behaviors with a <b>strong biological component</b>, like thirst or hunger.</p>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>جسمك عنده نقص → بيحس بتوتر → بتتحرك تعمل حاجة (تشرب) → التوتر يهدا. كل ما الحاجة بيولوجية أكتر (جوع، عطش) النظرية دي بتفسّرها أحسن.</div>
+  </div>
+
+  <div class="card c-amber">
+    <h3>4) Arousal Theory</h3>
+    <p class="en">People take actions to either <b>decrease or increase</b> their level of <span class="term">arousal</span>. We are motivated to maintain an <b>optimal level of arousal</b>, although it can vary between individuals or situations.</p>
+    <div class="flow"><span class="step">Arousal too LOW</span><span class="arrow">➜</span><span class="step">Watch an exciting movie</span><span class="arrow">➜</span><span class="step">Arousal ↑</span></div>
+    <div class="flow"><span class="step">Arousal too HIGH</span><span class="arrow">➜</span><span class="step">Meditate / read a book</span><span class="arrow">➜</span><span class="step">Arousal ↓</span></div>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>زي الترموستات: لو مملّ بتدوّر على حاجة تهيّجك، ولو متوتر بتدوّر على حاجة تهدّيك. وكل واحد درجته المثالية مختلفة.</div>
+    <div class="box extra"><b class="t">ℹ️ Extra Information (not from the file)</b>This idea is often linked with the Yerkes–Dodson law (performance is best at a moderate arousal level). It is not mentioned in the slides.</div>
+  </div>
+
+  <div class="card c-blue">
+    <h3>5) Humanistic Theory</h3>
+    <p class="en">Based on the idea that people have <b>strong cognitive reasons</b> to perform various actions (as written in the file). Famously illustrated by <span class="term">Maslow's hierarchy of needs</span>. Details are in the next tab.</p>
+    <div class="box warn"><b class="t">⚠️ Note</b>The slide says "cognitive reasons". Humanistic theories are usually described with emphasis on personal growth and needs. I kept the wording as in the file.</div>
+  </div>
+
+  <div class="card">
+    <h3>Comparison table</h3>
+    <table>
+      <tr><th>Theory</th><th>Core idea</th><th>Example in file</th></tr>
+      <tr><td>Instinct</td><td>Evolutionarily programmed behavior</td><td>Seasonal migration</td></tr>
+      <tr><td>Incentive</td><td>External rewards</td><td>Going to work for pay</td></tr>
+      <tr><td>Drive</td><td>Reduce internal tension from unmet needs</td><td>Drinking water for thirst</td></tr>
+      <tr><td>Arousal</td><td>Keep optimal arousal level</td><td>Exciting movie / meditation</td></tr>
+      <tr><td>Humanistic</td><td>Hierarchy of needs → self-actualization</td><td>Maslow's pyramid</td></tr>
+    </table>
+    <div class="box imp"><b class="t">⭐ Tip</b>Link: Incentive ≈ <b>extrinsic</b> motivation (external rewards). Drive = <b>internal tension</b>. This link is my own comparison (Extra), not stated in the slides.</div>
+  </div>
+  <div class="box joke"><b class="t">😂 تحشيشة</b>الـ Instinct: الطيور بتهاجر من غير مستر "Google Maps". الـ Incentive: انت بتروح الشغل عشان المرتب مش عشان بتحب الزحمة. الـ Arousal: ملل ← فيلم أكشن، توتر ← "ربنا يسهّل".</div>
+</section>
+
+<!-- 6 MASLOW -->
+<section class="sec" data-title="🔺 Maslow's Hierarchy">
+  <h2 class="sectitle">🔺 Maslow's Hierarchy of Needs</h2>
+  <div class="slides">Slides 27 – 34</div>
+
+  <div class="card c-blue">
+    <h3>The idea</h3>
+    <ul>
+      <li>Different people are motivated to fulfill basic biological needs for <b>food and shelter</b>, then <b>safety, love and esteem</b>.</li>
+      <li>Once lower-level needs are met, the primary motivation becomes <span class="term">self-actualization</span>: the desire to fulfill one's individual potential.</li>
+      <li>Maslow's terms: Physiological, Safety, Belongingness and Love, Esteem, Self-Actualization and Self-Transcendence.</li>
+      <li>Portrayed as a <b>pyramid</b>: largest, most fundamental needs at the bottom, self-actualization at the top.</li>
+      <li>The four most basic layers = <span class="term">"deficiency needs"</span> (esteem, friendship and love, security, physical). If not met → the individual feels <b>anxious and tense</b>.</li>
+      <li>The most basic level must be met before the individual strongly desires the higher levels.</li>
+    </ul>
+  </div>
+
+  <div class="card c-purple">
+    <h3>The pyramid (drawn from the text)</h3>
+    <div class="pyr">
+      <div class="lvl l6">Self-Transcendence</div>
+      <div class="lvl l5">Self-Actualization<small>fulfill one's potential</small></div>
+      <div class="lvl l4">Esteem</div>
+      <div class="lvl l3">Belongingness &amp; Love</div>
+      <div class="lvl l2">Safety</div>
+      <div class="lvl l1">Physiological<small>food, shelter</small></div>
+    </div>
+    <div class="flow"><span class="step">Physiological</span><span class="arrow">➜</span><span class="step">Safety</span><span class="arrow">➜</span><span class="step">Belonging &amp; Love</span><span class="arrow">➜</span><span class="step">Esteem</span><span class="arrow">➜</span><span class="step">Self-actualization</span></div>
+    <div class="box warn"><b class="t">⚠️ Notes about the source</b>
+      <ul>
+        <li>Slide 34 is an image only; its text was not received. The pyramid above is built from slides 30–33.</li>
+        <li>Slide 30 lists <b>six</b> terms including Self-Transcendence, but slide 31 says self-actualization is <b>at the top</b>. I wrote it as in the file and placed Self-Transcendence above as listed in slide 30. Check your instructor's version of the pyramid.</li>
+        <li>Slide 32 says "the four layers contain deficiency needs" and lists them as esteem, friendship and love, security and physical needs, which matches Physiological, Safety, Belonging &amp; Love, Esteem.</li>
+      </ul></div>
+    <div class="box eg"><b class="t">🇪🇬 بالمصري</b>تخيّل سلّم: مش هتفكر تطلع فوق قبل ما تضمن الأساس. لو جعان ومش لاقي مكان تنام، مش هتفكر في تحقيق ذاتك. ولو الاحتياجات الأساسية ناقصة، هتحس بقلق وتوتر. لما تتغطى، تبدأ تدوّر على تحقيق إمكانياتك.</div>
+    <div class="box clin"><b class="t">🩺 Clinical correlation (Extra Information)</b>Not in the file. A hospitalized patient in pain or fear (basic needs unmet) may not be able to focus on education or long-term goals until those needs are addressed.</div>
+    <div class="box extra"><b class="t">ℹ️ Extra Information (not from the file)</b>Self-Transcendence is commonly described as a later addition to the hierarchy. The slides only list it among the terms.</div>
+  </div>
+  <div class="box joke"><b class="t">😂 تحشيشة</b>Maslow قال: ماتفكرش في "تحقيق الذات" وانت جعان. وده بيفسّر ليه المذاكرة بعد الغدا أحسن من المذاكرة قبله... وبعد النوم أحسن بعد أحسن 😴</div>
+</section>
+
+<!-- 7 QUIZ -->
+<section class="sec" data-title="📝 Quiz">
+  <h2 class="sectitle">📝 Quick Quiz</h2>
+  <div class="slides">Questions are based only on the lecture text.</div>
+  <div id="quiz"></div>
+  <div class="score" id="score">Score: 0 / 0</div>
+  <button class="btn" style="margin-top:12px;background:linear-gradient(90deg,var(--teal),var(--blue));color:#fff" id="resetQuiz">Reset quiz</button>
+</section>
+
+<!-- 8 CHEAT SHEET -->
+<section class="sec" data-title="📌 Cheat Sheet">
+  <h2 class="sectitle">📌 Last-minute Cheat Sheet</h2>
+  <div class="slides">Quick revision of the whole lecture</div>
+  <div class="card">
+    <h3>Must remember</h3>
+    <ul>
+      <li><b>Motivation</b> = initiates, guides, maintains goal-oriented behavior. Goal = <b>incentive</b>.</li>
+      <li>Components: <b>Activation</b> (decision), <b>Persistence</b> (despite obstacles), <b>Intensity</b> (concentration and vigor).</li>
+      <li><b>Extrinsic</b> = outside (money, recognition, praise). <b>Intrinsic</b> = inside (Sudoku, crossword).</li>
+      <li><b>Innate</b>: universal, since birth, permanent. Two categories: internal needs (organic + psychological) and dealing with environment.</li>
+      <li>Organic: hunger, thirst, respiration, sex, rest. Psychological: to love, to be loved, belongingness.</li>
+      <li>Escape ↔ fear · Combat ↔ anger · Mastery ↔ determination · Submission ↔ overwhelming danger · Chase ↔ weak enemy.</li>
+      <li><b>Learned</b>: Attitude, Interest (positive attitude), Purpose (goal with foresight).</li>
+      <li>Provoke motivation: definite purpose, near goal + landmarks, mutual confidence, equipment, self-competition.</li>
+      <li>Theories: Instinct (described, not explained) · Incentive (rewards) · Drive (reduce tension) · Arousal (optimal level) · Humanistic (Maslow).</li>
+      <li>Maslow: bottom → top: Physiological, Safety, Belonging &amp; Love, Esteem, Self-Actualization. Unmet deficiency needs → anxiety and tension.</li>
+    </ul>
+  </div>
+  <div class="box joke"><b class="t">😂 تحشيشة</b>لو وصلت هنا فأنت عملت Activation و Persistence و Intensity كلهم. ممكن تاخد استراحة... بس استراحة قصيرة، المحطة الجاية الامتحان 😉</div>
+</section>
+
+<div class="navbtns"><button id="prevBtn">◀ Previous</button><button id="nextBtn">Next ▶</button></div>
+</main>
+
+<footer>
+  <div class="by">by Mostafa Elshazly</div>
+  <div>Psychology of Motivation · Study guide based on the lecture slides</div>
+</footer>
+<div class="signature">Mostafa Elshazly</div>
+
+<script>
+(function(){
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.sec'));
+  var tabsEl = document.getElementById('tabs');
+  var cur = 0, visited = {};
+
+  function safeGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function safeSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
+  secs.forEach(function(s,i){
+    var b = document.createElement('button');
+    b.className = 'tab';
+    b.type = 'button';
+    b.textContent = s.getAttribute('data-title');
+    b.addEventListener('click', function(){ show(i); });
+    tabsEl.appendChild(b);
+  });
+  var tabBtns = tabsEl.children;
+
+  function show(i){
+    if (i < 0 || i >= secs.length) return;
+    cur = i; visited[i] = true;
+    secs.forEach(function(s,j){ s.classList.toggle('active', j === i); });
+    Array.prototype.forEach.call(tabBtns, function(b,j){
+      b.classList.toggle('active', j === i);
+      b.classList.toggle('done', !!visited[j] && j !== i);
+    });
+    var t = tabBtns[i];
+    if (t && tabsEl.scrollTo) { try { tabsEl.scrollTo({left: Math.max(0, t.offsetLeft - 20), behavior:'smooth'}); } catch(e){ tabsEl.scrollLeft = Math.max(0, t.offsetLeft - 20); } }
+    document.getElementById('prevBtn').disabled = (i === 0);
+    document.getElementById('nextBtn').disabled = (i === secs.length - 1);
+    window.scrollTo(0, document.querySelector('.tabbar').offsetTop > 0 ? 0 : 0);
+    updateProgress();
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function(){ show(0); window.scrollTo(0, document.querySelector('.tabbar').offsetTop); });
+  document.getElementById('prevBtn').addEventListener('click', function(){ show(cur-1); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ show(cur+1); });
+
+  function updateProgress(){
+    var h = document.documentElement;
+    var max = Math.max(1, h.scrollHeight - h.clientHeight);
+    var inSec = (window.scrollY || h.scrollTop) / max;
+    var pct = ((cur + Math.min(1, inSec)) / secs.length) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  window.addEventListener('resize', updateProgress);
+
+  // Theme
+  var root = document.documentElement;
+  var saved = safeGet('em-theme');
+  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    safeSet('em-theme', next);
+  });
+
+  // Quiz
+  var Q = [
+    {q:'Motivation is the process that ______ goal-oriented behavior.', o:['only initiates','initiates, guides and maintains','only maintains','only ends'], a:1, w:'Slide 2: initiates, guides and maintains.'},
+    {q:'The goal of motivated behavior is called:', o:['Drive','Attitude','Incentive','Instinct'], a:2, w:'Slide 2: this goal is called an incentive.'},
+    {q:'Which component is the continued effort towards a goal even through obstacles?', o:['Activation','Persistence','Intensity','Arousal'], a:1, w:'Slide 4: Persistence.'},
+    {q:'Concentration and vigor in pursuing a goal reflect:', o:['Activation','Persistence','Intensity','Purpose'], a:2, w:'Slide 4: Intensity.'},
+    {q:'Money, social recognition and praise are examples of:', o:['Intrinsic motivation','Extrinsic motivation','Innate motives','Learned attitude'], a:1, w:'Slide 5.'},
+    {q:'Doing Sudoku for the personal gratification of solving a problem is:', o:['Extrinsic','Intrinsic','Incentive theory','Emergency need'], a:1, w:'Slide 6.'},
+    {q:'Which is NOT a characteristic of innate motives?', o:['Universality','Present since birth','Permanency','Emerge from dealing with the environment'], a:3, w:'That is the description of learned motives (slide 12).'},
+    {q:'Which of these is NOT an organic motive?', o:['Hunger','Thirst','Rest','Belongingness'], a:3, w:'Belongingness is a psychological motive (slide 8).'},
+    {q:'The combat motive is associated with:', o:['Fear','Anger','Determination','Overwhelming danger'], a:1, w:'Slide 10: combat ↔ anger.'},
+    {q:'The escape motive is associated with:', o:['Fear in dangerous situations','Anger','Weak enemy','Determination'], a:0, w:'Slide 10.'},
+    {q:'Interest is defined as:', o:['A goal set with foresight','A positive attitude that makes attention easy','Retained disposition only','An organic need'], a:1, w:'Slide 14.'},
+    {q:'Purpose is:', o:['A goal set with foresight, more specific than attitude','A general attitude','A fear response','An unlearned motive'], a:0, w:'Slide 15.'},
+    {q:'Seasonal migration is an example of which theory?', o:['Drive','Incentive','Instinct','Arousal'], a:2, w:'Slide 18.'},
+    {q:'The main criticism of instinct theory is that it:', o:['Is too complex','Described behavior but did not really explain it','Ignores animals','Ignores rewards'], a:1, w:'Slide 19.'},
+    {q:'Drinking water to reduce thirst-related tension fits:', o:['Drive theory','Incentive theory','Humanistic theory','Instinct theory'], a:0, w:'Slides 22–23.'},
+    {q:'According to arousal theory, when arousal is too low a person might:', o:['Meditate','Watch an exciting movie','Read a book to relax','Do nothing'], a:1, w:'Slide 25.'},
+    {q:'At the top of Maslow\'s pyramid (slide 31) is:', o:['Esteem','Safety','Self-actualization','Physiological needs'], a:2, w:'Slide 31 (note the Self-Transcendence remark in the Maslow tab).'},
+    {q:'If Maslow\'s deficiency needs are not met, the individual feels:', o:['Calm','Anxious and tense','Self-actualized','Intrinsically motivated'], a:1, w:'Slide 32.'}
+  ];
+  var correct = 0, answered = 0;
+  var quizEl = document.getElementById('quiz');
+  function renderQuiz(){
+    quizEl.innerHTML = ''; correct = 0; answered = 0; updScore();
+    Q.forEach(function(item, qi){
+      var box = document.createElement('div'); box.className = 'q';
+      var h = document.createElement('h4'); h.textContent = (qi+1) + '. ' + item.q; box.appendChild(h);
+      var why = document.createElement('div'); why.className = 'why'; why.textContent = item.w;
+      var done = false;
+      item.o.forEach(function(txt, oi){
+        var b = document.createElement('button'); b.type='button'; b.className = 'opt'; b.textContent = txt;
+        b.addEventListener('click', function(){
+          if (done) return; done = true; answered++;
+          var opts = box.querySelectorAll('.opt');
+          if (oi === item.a){ b.classList.add('right'); correct++; }
+          else { b.classList.add('wrong'); opts[item.a].classList.add('right'); }
+          why.style.display = 'block'; updScore();
+        });
+        box.appendChild(b);
+      });
+      box.appendChild(why); quizEl.appendChild(box);
+    });
+  }
+  function updScore(){ document.getElementById('score').textContent = 'Score: ' + correct + ' / ' + answered + '  (of ' + Q.length + ')'; }
+  document.getElementById('resetQuiz').addEventListener('click', renderQuiz);
+  renderQuiz();
+
+  show(0);
+})();
+</script>
+<script src="../askai.js?v=20261212e1" defer></script>
+</body>
+</html>

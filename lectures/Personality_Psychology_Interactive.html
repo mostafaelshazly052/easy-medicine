@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personality · Easy Medicine</title>
+<style>
+:root{
+  --bg:#f4f7fb; --bg2:#e8eef7; --card:#ffffff; --text:#1e293b; --muted:#64748b; --line:#e2e8f0;
+  --teal:#0d9488; --purple:#7c3aed; --red:#dc2626; --amber:#d97706; --blue:#2563eb; --green:#16a34a;
+  --teal-bg:#ccfbf1; --purple-bg:#ede9fe; --red-bg:#fee2e2; --amber-bg:#fef3c7; --blue-bg:#dbeafe;
+  --shadow:0 4px 18px rgba(30,41,59,.08);
+}
+:root[data-theme="dark"]{
+  --bg:#0b1220; --bg2:#111a2e; --card:#16213a; --text:#e5ecf6; --muted:#94a3b8; --line:#263552;
+  --teal-bg:#0f3b3a; --purple-bg:#2a2150; --red-bg:#3f1d1d; --amber-bg:#3d2f10; --blue-bg:#14284d;
+  --shadow:0 4px 18px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Tahoma,Arial,sans-serif;line-height:1.65;font-size:16px}
+a{color:inherit}
+/* top bar */
+#topbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+#progress{height:4px;background:linear-gradient(90deg,var(--teal),var(--purple),var(--red),var(--amber));width:0%}
+.bar-row{display:flex;align-items:center;gap:8px;padding:6px 10px}
+#nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
+#nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:6px 11px;border-radius:999px;background:var(--bg2);color:var(--text)}
+#nav a.active{background:var(--teal);color:#fff}
+.btn{border:0;background:var(--bg2);color:var(--text);padding:7px 11px;border-radius:10px;cursor:pointer;font-size:14px}
+.btn:hover{filter:brightness(.95)}
+.btn.primary{background:var(--teal);color:#fff}
+#search{padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:130px;font-size:14px}
+/* hero */
+.hero{background:linear-gradient(135deg,#0d9488 0%,#7c3aed 55%,#dc2626 100%);color:#fff;padding:54px 20px 60px;text-align:center}
+.hero h1{margin:0 0 10px;font-size:clamp(28px,6vw,48px)}
+.hero p{margin:0 auto;max-width:720px;opacity:.95;font-size:clamp(15px,2.5vw,19px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:13px}
+.hero .btn{margin-top:22px;background:#fff;color:#0f172a;font-weight:600}
+/* layout */
+main{max-width:1000px;margin:0 auto;padding:18px 14px 90px}
+section{margin:34px 0;animation:fade .6s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h2.sec{font-size:clamp(22px,4vw,30px);margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.sec-sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.card{background:var(--card);border-radius:16px;padding:18px 18px;margin:14px 0;box-shadow:var(--shadow);border-top:5px solid var(--teal);transition:transform .2s}
+.card:hover{transform:translateY(-2px)}
+.card.purple{border-top-color:var(--purple)} .card.red{border-top-color:var(--red)} .card.amber{border-top-color:var(--amber)} .card.blue{border-top-color:var(--blue)}
+.card h3{margin:0 0 8px;font-size:19px;color:var(--teal)}
+.card.purple h3{color:var(--purple)} .card.red h3{color:var(--red)} .card.amber h3{color:var(--amber)} .card.blue h3{color:var(--blue)}
+.card h4{margin:14px 0 4px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid .card{margin:0}
+.en{margin:6px 0}
+.ar{direction:rtl;text-align:right;background:var(--teal-bg);border-right:4px solid var(--teal);padding:10px 14px;border-radius:10px;margin:10px 0;font-size:16px;line-height:1.9}
+.ar b{color:var(--teal)}
+.note{background:var(--amber-bg);border-left:4px solid var(--amber);padding:10px 14px;border-radius:10px;margin:10px 0;font-size:15px}
+.extra{background:var(--purple-bg);border-left:4px solid var(--purple);padding:10px 14px;border-radius:10px;margin:10px 0;font-size:15px}
+.extra::before{content:"Extra Information (not in the slides): ";font-weight:700;color:var(--purple)}
+.note::before{content:"Important: ";font-weight:700;color:var(--amber)}
+.clin{background:var(--red-bg);border-left:4px solid var(--red);padding:10px 14px;border-radius:10px;margin:10px 0;font-size:15px}
+.clin::before{content:"Clinical correlation: ";font-weight:700;color:var(--red)}
+.src{font-size:12px;color:var(--muted);margin-top:6px}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--teal-bg);color:var(--teal);margin-right:4px;font-weight:600}
+.tag.p{background:var(--purple-bg);color:var(--purple)} .tag.r{background:var(--red-bg);color:var(--red)} .tag.a{background:var(--amber-bg);color:var(--amber)} .tag.b{background:var(--blue-bg);color:var(--blue)}
+details{background:var(--bg2);border-radius:10px;padding:8px 12px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
+.tw{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
+th{background:var(--teal);color:#fff;text-align:left;padding:9px 10px}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--bg)}
+ul{padding-left:20px;margin:6px 0} li{margin:3px 0}
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:12px 0}
+.fbox{padding:10px 14px;border-radius:12px;font-weight:600;text-align:center;font-size:14px;min-width:110px}
+.arrow{font-size:22px;color:var(--muted)}
+.f-teal{background:var(--teal-bg);color:var(--teal)} .f-purple{background:var(--purple-bg);color:var(--purple)} .f-red{background:var(--red-bg);color:var(--red)} .f-amber{background:var(--amber-bg);color:var(--amber)} .f-blue{background:var(--blue-bg);color:var(--blue)}
+.spectrum{margin:10px 0}
+.spectrum .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.spectrum .track{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--amber),var(--red));margin:4px 0}
+.stack{display:flex;flex-direction:column;gap:8px;max-width:480px;margin:10px auto}
+.stack div{padding:12px;border-radius:12px;text-align:center;font-weight:600}
+svg{max-width:100%;height:auto}
+svg text{fill:var(--text);font-family:inherit}
+/* timeline */
+.tl{display:flex;overflow-x:auto;gap:10px;padding:6px 2px}
+.tl .st{min-width:150px;flex:1;background:var(--bg2);border-radius:12px;padding:10px;border-top:4px solid var(--purple)}
+.tl .st b{display:block;color:var(--purple)}
+.tl .st small{color:var(--muted)}
+/* mcq */
+.q{background:var(--card);border-radius:14px;padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.q .qt{font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg2);border:2px solid transparent;color:var(--text);padding:10px 12px;border-radius:10px;margin:6px 0;cursor:pointer;font-size:15px;font-family:inherit}
+.opt:hover{border-color:var(--teal)}
+.opt.correct{background:var(--teal-bg);border-color:var(--green)}
+.opt.wrong{background:var(--red-bg);border-color:var(--red)}
+.exp{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--amber-bg);font-size:14.5px}
+.q.done .exp{display:block}
+#scorebox{position:sticky;top:60px;z-index:5;background:var(--card);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+#result{display:none;text-align:center;font-size:20px;padding:18px;border-radius:14px;background:var(--purple-bg);margin:14px 0}
+/* flashcards */
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fc{perspective:900px;height:150px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-weight:600;font-size:14.5px}
+.fc-f{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff}
+.fc-b{background:var(--amber-bg);color:var(--text);transform:rotateY(180deg);font-weight:500}
+/* floating nav */
+#floatnav{position:fixed;bottom:14px;right:14px;display:flex;gap:8px;z-index:60}
+#floatnav .btn{box-shadow:var(--shadow);background:var(--teal);color:#fff;padding:10px 14px;font-weight:600}
+.hl{background:#fde047;color:#000;border-radius:3px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media (max-width:600px){
+  body{font-size:15px}
+  .card{padding:14px}
+  #search{width:90px}
+}
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .opt{padding:13px 15px;font-size:1.02rem;margin:8px 0}
+}
+@media print{
+  #topbar,#floatnav,.hero .btn,#scorebox,.no-print{display:none!important}
+  body{background:#fff;color:#000}
+  .hero{background:#0d9488!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:20px}
+  .card,.q{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  section{break-inside:auto;animation:none}
+  .exp{display:block!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+#nav{position:relative}
+html{-webkit-text-size-adjust:100%}
+.js section{display:none}
+.js section.on{display:block}
+.js.searching section{display:block}
+#nav a{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+#floatnav{bottom:calc(14px + env(safe-area-inset-bottom))}
+@media (min-width:900px){main{max-width:1100px}.grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.bar-row{max-width:1100px;margin:0 auto}}
+@media (min-width:1400px){body{font-size:17px}main{max-width:1200px}}
+@media (max-width:420px){.hero{padding:34px 14px 40px}.fbox{min-width:90px;font-size:13px}.tl .st{min-width:130px}.card{padding:13px}}
+@media print{.js section{display:block!important}.js #top.hidden{display:block!important}}
+
+.joke{direction:rtl;text-align:right;background:linear-gradient(90deg,var(--amber-bg),var(--purple-bg));border-right:4px solid var(--amber);padding:10px 14px;border-radius:10px;margin:10px 0;font-size:15.5px;line-height:1.9}
+.joke::before{content:"😂 تحشيشة: ";font-weight:700;color:var(--amber)}
+
+.byline{margin-top:16px;font-size:15px;font-weight:600;letter-spacing:.3px;opacity:.95}
+.byline span{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);padding:5px 16px;border-radius:999px;display:inline-block}
+
+.byline{margin-top:22px!important;font-size:clamp(20px,5vw,28px)!important;font-weight:800!important;opacity:1!important}
+.byline span{background:linear-gradient(90deg,#fde047,#fbbf24)!important;color:#1e1b4b!important;border:0!important;padding:10px 26px!important;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+footer b{font-size:20px;color:var(--teal)}
+#credit{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(90deg,#fde047,#fbbf24);color:#1e1b4b;font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none}
+@media print{#credit{display:block!important;position:fixed;bottom:6px;left:8px}}
+</style>
+<style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Easy Medicine">
+<meta property="og:title" content="Personality">
+<meta property="og:description" content="Theories of personality and their dimensions">
+<meta property="og:url" content="https://mostafaelshazly052.github.io/easy-medicine/lectures/Personality_Psychology_Interactive.html">
+<meta property="og:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Easy Medicine - interactive medical study files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Personality">
+<meta name="twitter:description" content="Theories of personality and their dimensions">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+</head>
+<body>
+
+<div id="topbar">
+  <div id="progress"></div>
+  <div class="bar-row">
+    <nav id="nav"></nav>
+    <input id="search" type="search" placeholder="Search…" aria-label="Search">
+    <button class="btn" id="theme" title="Light / Dark">🌓</button>
+    <button class="btn" id="print" title="Print">🖨️</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div style="font-size:54px">🧠</div>
+  <h1>Psychology of Personality</h1>
+  <p>Temperament, character &amp; personality · Eysenck traits · Biological, Psychoanalytic, Behavioral, Humanistic &amp; Cognitive approaches</p>
+  <div class="chips">
+    <span class="chip">Medical English</span><span class="chip">شرح بالمصري</span><span class="chip">Diagrams</span><span class="chip">Mind Map</span><span class="chip">MCQs</span><span class="chip">Revision</span>
+  </div>
+  <div class="byline"><span>✍️ by Mostafa Elshazly</span></div>
+  <button class="btn" onclick="var o=document.getElementById('overview');if(o&&o.scrollIntoView)o.scrollIntoView();">Start learning ⬇</button>
+</header>
+
+<main id="main">
+
+<!-- OVERVIEW -->
+<section id="overview" data-title="Overview">
+  <h2 class="sec">📋 Lecture Overview</h2>
+  <p class="sec-sub">A quick map of everything in this lecture (based on the 68 slides provided).</p>
+  <div class="grid">
+    <div class="card"><h3>1. Basics</h3><ul><li>Definition of personality</li><li>Temperament vs Character</li><li>Factors affecting personality</li></ul></div>
+    <div class="card purple"><h3>2. Describing personality</h3><ul><li>Personality traits</li><li>Eysenck: E, N, P</li><li>Big Five</li></ul></div>
+    <div class="card red"><h3>3. Five approaches</h3><ul><li>Biological (Sheldon)</li><li>Psychoanalytic (Freud)</li><li>Behavioral / Social learning</li><li>Humanistic (Rogers, Maslow)</li><li>Cognitive (Kelly)</li></ul></div>
+  </div>
+  <div class="ar"><b>الفكرة العامة:</b> المحاضرة بتجاوب على سؤال واحد: "الشخصية بتتكوّن ازاي ونفسرها ازاي؟". كل مدرسة (approach) بتبص للموضوع من زاوية مختلفة: الجينات والجسم، اللاوعي، التعلّم، الإحساس بالذات، أو طريقة التفكير.</div>
+  <div class="note">Some slides contain only images/diagrams (for example Sheldon's table, Big Five list, Maslow's pyramid, reinforcement-schedule graphs). Their content was not in the text I received, so where I explain them it is marked as <b>Extra Information</b>.</div>
+</section>
+
+<!-- DEFINITION -->
+<section id="definition" data-title="Basics">
+  <h2 class="sec">🧩 Definition &amp; Components</h2>
+  <p class="sec-sub">Slides 2–4</p>
+  <div class="card">
+    <h3>Personality – Definition</h3>
+    <p class="en">The <b>total quality of an individual's behavior</b> as shown in his characteristic <b>habits, thoughts, expressions, attitudes, interests and philosophy in life</b>.</p>
+    <div class="flow">
+      <div class="fbox f-teal">Personality</div><span class="arrow">=</span>
+      <div class="fbox f-purple">Character<br><small>conduct: right/wrong, meets or fails social standards</small></div><span class="arrow">+</span>
+      <div class="fbox f-amber">Trait (Temperament)<br><small>unique behavior &amp; style of each individual</small></div>
+    </div>
+    <div class="ar"><b>بالبلدي:</b> الشخصية هي "مجموع طريقتك في التصرف والتفكير والعادات والاهتمامات وفلسفتك في الحياة". بتتكون من حاجتين: <b>الـ character</b> (تصرفك صح ولا غلط بالنسبة لمعايير المجتمع)، و<b>الـ trait/temperament</b> (أسلوبك الخاص المميز ليك).</div>
+    <div class="joke">الـ temperament إنك اتولدت بتحب الأكل، والـ character إنك بتقسم السندوتش مع صاحبك ولا لأ.</div>
+  </div>
+
+  <div class="card purple">
+    <h3>Temperament vs Character vs Personality</h3>
+    <div class="tw"><table>
+      <tr><th>Temperament</th><th>Character</th><th>Personality</th></tr>
+      <tr><td>Genetically determined<br>Biologically based<br>Apparent from <b>childhood</b></td><td>Result of <b>experience</b><br>Develops over the <b>lifespan</b><br>Apparent in <b>adulthood</b></td><td>The <b>resultant of temperament</b> interacting with individual, social and cultural factors</td></tr>
+    </table></div>
+    <div class="flow">
+      <div class="fbox f-teal">Temperament<br><small>(born with)</small></div><span class="arrow">+</span>
+      <div class="fbox f-amber">Individual + Social + Cultural factors</div><span class="arrow">➜</span>
+      <div class="fbox f-purple">Personality</div>
+    </div>
+    <div class="ar"><b>المزاج (Temperament)</b> = اللي اتولدت بيه (جيناتك)، بيبان من وإنت طفل. <b>الـ Character</b> = اللي اتعلمته من الحياة والتجارب، بيبان لما تكبر. <b>الشخصية</b> = المزاج بعد ما اتفاعل مع البيئة والمجتمع والثقافة.</div>
+    <div class="clin">Example: two babies may differ from the first weeks (one calm, one irritable) = temperament. Later, how each one handles rules, honesty and responsibility = character.<br><i>(Example added for explanation, not from the slides.)</i></div>
+  </div>
+
+  <div class="card amber">
+    <h3>Factors Affecting Personality</h3>
+    <div class="grid">
+      <div><span class="tag">Biological</span> Health status of the individual.</div>
+      <div><span class="tag p">Geographical</span> Each society has general characteristics, e.g. Japanese individuals' voice is low, while Middle Eastern individuals have a loud voice.</div>
+      <div><span class="tag r">Prenatal</span> Exposure to toxins during pregnancy.</div>
+      <div><span class="tag a">Social</span> Environment, caregiver neglect, and order in the family (birth order/family arrangement).</div>
+    </div>
+    <div class="ar"><b>ببساطة:</b> الشخصية بتتأثر بـ: صحة الشخص، البلد اللي عايش فيها (مثلاً اليابانيين صوتهم واطي والشرق أوسطيين صوتهم عالي)، التعرض لسموم وإنت جنين، والبيئة الاجتماعية (إهمال مقدم الرعاية وترتيب الأسرة).</div>
+    <div class="note">The slide says "order in family". Its exact meaning (birth order vs family organization) is not specified in the slide.</div>
+  </div>
+</section>
+
+<!-- TRAITS -->
+<section id="traits" data-title="Traits">
+  <h2 class="sec">🧬 Describing Personality: Traits</h2>
+  <p class="sec-sub">Slides 5–8</p>
+  <div class="card purple">
+    <h3>Personality traits &amp; Hans Eysenck (1953)</h3>
+    <p class="en">There are <b>more than 4500 traits</b> in the English dictionary. Eysenck tried to <b>reduce</b> this huge list to <b>three major genetically influenced dimensions</b> that everyone possesses to varying degrees. His theory is <b>trait as well as type</b> in nature.</p>
+    <p class="en">He used <b>factor analysis</b>: a statistical procedure that identifies <b>common factors among groups of items</b>, to simplify a long list of traits into three dimensions.</p>
+    <div class="ar"><b>الفكرة:</b> فيه أكتر من 4500 صفة في القاموس الإنجليزي، فـ Eysenck اختصرهم في 3 أبعاد بس (متأثرين بالجينات) وكل واحد فينا عنده الثلاثة بدرجات مختلفة. استخدم الـ factor analysis، وهي طريقة إحصائية بتجمّع الصفات المتشابهة تحت عامل واحد.</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>E – Extroversion</h3>
+      <p class="en">Measures <b>sociability</b> and tendency to pay attention to the <b>external environment</b>, as opposed to our private mental experiences.</p>
+      <div class="spectrum"><div class="lbl"><span>Introversion (private mental experience)</span><span>Extroversion</span></div><div class="track"></div></div>
+      <div class="ar">الـ extrovert اجتماعي ومهتم بالعالم الخارجي، عكس اللي بيركز في أفكاره الداخلية.</div></div>
+    <div class="card red"><h3>N – Neuroticism</h3>
+      <p class="en">Measures level of <b>instability</b> (moody, anxious, unreliable) as opposed to <b>stability</b> (calm, even-tempered, reliable).</p>
+      <div class="spectrum"><div class="lbl"><span>Stable: calm, reliable</span><span>Unstable: moody, anxious</span></div><div class="track"></div></div>
+      <div class="ar">كل ما الـ N عالي = متقلب وقلقان وصعب الاعتماد عليه. كل ما واطي = هادي ومتزن.</div>
+    <div class="joke">الـ N العالي هو اللي يفتح الامتحان ويقول "أنا مش فاكر أي حاجة" وهو حافظ المنهج كله.</div></div>
+    <div class="card amber"><h3>P – Psychoticism</h3>
+      <p class="en">Measures <b>tough-mindedness</b> (hostile, ruthless, insensitive) as opposed to <b>tender-mindedness</b> (friendly, empathetic, cooperative).</p>
+      <div class="spectrum"><div class="lbl"><span>Tender-minded</span><span>Tough-minded</span></div><div class="track"></div></div>
+      <div class="ar">الـ P العالي = قاسي وعدائي وعديم الإحساس. الواطي = ودود ومتعاطف ومتعاون.</div></div>
+  </div>
+  <div class="note">Note: the word "psychoticism" here is a personality dimension name; the slide defines it only as tough-mindedness vs tender-mindedness.</div>
+
+  <div class="card blue">
+    <h3>The "Big Five"</h3>
+    <p class="en">A consensus is emerging among many trait researchers that <b>five trait dimensions</b> capture most of what we mean by personality, referred to as the <b>Big Five</b>.</p>
+    <div class="ar">كتير من الباحثين متفقين إن 5 أبعاد بس كفاية لوصف أغلب الشخصية، وبيسموهم الـ Big Five.</div>
+    <div class="extra">The five dimensions are not named in the text of the slides (probably in an image). Commonly they are: <b>O</b>penness, <b>C</b>onscientiousness, <b>E</b>xtraversion, <b>A</b>greeableness, <b>N</b>euroticism (OCEAN). Check your slide image to confirm.</div>
+  </div>
+</section>
+
+<!-- APPROACHES -->
+<section id="approaches" data-title="Approaches">
+  <h2 class="sec">🗺️ Approaches to Understanding Personality</h2>
+  <p class="sec-sub">Slide 9</p>
+  <div class="card">
+    <div class="flow">
+      <div class="fbox f-teal">1. Biological</div>
+      <div class="fbox f-purple">2. Psychoanalytical</div>
+      <div class="fbox f-red">3. Social learning (behavioural)</div>
+      <div class="fbox f-amber">4. Humanistic</div>
+      <div class="fbox f-blue">5. Cognitive</div>
+    </div>
+    <div class="ar">فيه 5 مدارس بتحاول تفسر الشخصية. اتعلمهم بالترتيب ده لأنهم هما ترتيب المحاضرة.</div>
+  </div>
+</section>
+
+<!-- BIOLOGICAL -->
+<section id="biological" data-title="Biological">
+  <h2 class="sec">🦴 Biological (Body Image) Approach</h2>
+  <p class="sec-sub">Slides 10–11</p>
+  <div class="card">
+    <h3>Sheldon</h3>
+    <p class="en">Sheldon described <b>personality temperament on the basis of body structure</b> (the <b>embryonic layers</b>).</p>
+    <div class="ar">Sheldon ربط المزاج بشكل الجسم، وبنى كده على الطبقات الجنينية (embryonic layers).</div>
+    <div class="note">The slide text only mentions the idea. The actual table is in an image that I did not receive.</div>
+    <div class="extra">Sheldon's somatotypes (from general knowledge): <b>Endomorph</b> (endoderm; soft, round body; sociable, comfort-loving = viscerotonia), <b>Mesomorph</b> (mesoderm; muscular; assertive, energetic = somatotonia), <b>Ectomorph</b> (ectoderm; thin, fragile; restrained, introspective = cerebrotonia). Compare with your slide image.</div>
+  </div>
+</section>
+
+<!-- PSYCHOANALYTIC -->
+<section id="psychoanalytic" data-title="Psychoanalytic">
+  <h2 class="sec">🧊 Psychoanalytic Approach (Sigmund Freud)</h2>
+  <p class="sec-sub">Slides 12–22. Freud developed three hypothetical models of how the mind (psyche) works.</p>
+  <div class="flow"><div class="fbox f-purple">a) Topographic model<br><small>how the mind is organized</small></div><div class="fbox f-red">b) Structural model<br><small>how personality works</small></div><div class="fbox f-amber">c) Psychosexual model<br><small>stages of development</small></div></div>
+
+  <div class="card purple">
+    <h3>a) Topographic model: the mind has 3 levels</h3>
+    <svg viewBox="0 0 520 300" role="img" aria-label="Iceberg model of the mind">
+      <rect x="0" y="0" width="520" height="300" rx="14" fill="#bae6fd" opacity=".35"/>
+      <polygon points="260,20 330,95 190,95" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+      <rect x="0" y="95" width="520" height="205" fill="#0369a1" opacity=".18"/>
+      <polygon points="190,95 330,95 350,150 170,150" fill="#7dd3fc" stroke="#0369a1" stroke-width="2"/>
+      <polygon points="170,150 350,150 420,270 100,270" fill="#6d28d9" opacity=".75" stroke="#4c1d95" stroke-width="2"/>
+      <line x1="0" y1="95" x2="520" y2="95" stroke="#0369a1" stroke-dasharray="6 4"/>
+      <text x="260" y="75" text-anchor="middle" font-weight="700" font-size="14">CONSCIOUS</text>
+      <text x="260" y="128" text-anchor="middle" font-weight="700" font-size="14">PRECONSCIOUS</text>
+      <text x="260" y="205" text-anchor="middle" font-weight="700" font-size="15" style="fill:#fff">UNCONSCIOUS</text>
+      <text x="260" y="228" text-anchor="middle" font-size="12" style="fill:#fff">repressed &amp; disturbing memories</text>
+      <text x="8" y="88" font-size="11">water line</text>
+    </svg>
+    <div class="tw"><table>
+      <tr><th>Level</th><th>What it holds</th></tr>
+      <tr><td><b>Conscious</b></td><td>Everything you are <b>currently aware</b> of.</td></tr>
+      <tr><td><b>Preconscious</b> (Sub-conscious)</td><td>Everything you <b>could become aware of</b> but are not currently thinking about.</td></tr>
+      <tr><td><b>Unconscious</b></td><td>The part we <b>cannot usually become aware of</b>; the deepest part. All <b>repressed and disturbing memories</b> are stored here.</td></tr>
+    </table></div>
+    <div class="ar"><b>تشبيه الجبل الجليدي:</b> الوعي (Conscious) هو اللي إنت حاسس بيه دلوقتي (القمة فوق الميّه). الـ Preconscious هو اللي تقدر تفتكره لو ركّزت (مثلاً رقم تليفونك). الـ Unconscious هو الجزء الأكبر التحت الميّه، فيه الذكريات المكبوتة والمزعجة اللي مبنقدرش نوصلها بسهولة.</div>
+    <div class="joke">الـ Unconscious هو الشنطة المرميّة تحت السرير بقالها 3 سنين وإنت متأكد إنها فاضية.</div>
+  </div>
+
+  <div class="card red">
+    <h3>b) Structural model: Id, Ego, Superego</h3>
+    <div class="stack">
+      <div class="f-blue">SUPEREGO: moral guidance (parental &amp; societal values)</div>
+      <div class="f-teal">EGO: reality principle, rational, delays id discharge</div>
+      <div class="f-red">ID: pleasure principle, instinctual, unconscious</div>
+    </div>
+    <div class="tw"><table>
+      <tr><th>Structure</th><th>Function</th><th>Principle / key words</th></tr>
+      <tr><td><b>Id</b></td><td>Works at the <b>unconscious</b> level, tied to <b>instinctual and biological processes</b>. The primitive core from which ego and superego develop.</td><td><b>Pleasure principle</b>: all needs must be satisfied immediately, avoid pain, seek pleasure regardless of external conditions.</td></tr>
+      <tr><td><b>Ego</b></td><td>Ensures the id's impulses are <b>expressed effectively in the real world</b>. Source of rationality.</td><td><b>Reality principle</b>: delay discharge of energy from the id until an appropriate object or activity is found.</td></tr>
+      <tr><td><b>Superego</b></td><td>Provides <b>moral guidance</b>, embodying parental and societal values.</td><td>Conscience / morals</td></tr>
+    </table></div>
+    <div class="ar"><b>بالمصري:</b> الـ <b>Id</b> = الطفل الجعان اللي عايز كل حاجة دلوقتي حالاً (مبدأ المتعة). الـ <b>Superego</b> = الضمير والأخلاق اللي اتعلمناها من الأهل والمجتمع. الـ <b>Ego</b> = العاقل اللي في النص: بيقول للـ id "استنى لما نلاقي الوقت والمكان المناسب" (مبدأ الواقع).</div>
+    <div class="joke">الـ Id = إنت الساعة 3 الفجر قدام التلاجة. الـ Superego = أمك صاحية: "إنت بتاكل إيه دلوقتي؟". الـ Ego = تاخد لقمة وتقول "هكمل الصبح".</div>
+    <div class="clin"><i>Illustrative example (extra):</i> You are very hungry (id: grab food now). Superego: "it's not yours". Ego: wait until you can buy it or eat at the right time.</div>
+    <div class="note">Slides 16–17 are images (likely the diagram of the structural model). The text above is from slide 15.</div>
+  </div>
+
+  <div class="card amber">
+    <h3>Instincts: Eros vs Thanatos</h3>
+    <div class="grid">
+      <div><span class="tag">Life instinct = Eros</span><p>A drive for <b>life, love, growth, self-preservation, constructive work and human propagation</b>. <b>Libido</b> = energy force for sexual activities.</p></div>
+      <div><span class="tag r">Death instinct = Thanatos</span><p>A drive for <b>aggression, death and destructiveness</b>. If <b>external</b> → toward <b>homicide</b>. If <b>internal</b> → toward <b>suicide or self-harm</b>.</p></div>
+    </div>
+    <div class="ar">Eros = غريزة الحياة (حب، نمو، بناء). Thanatos = غريزة الموت (عدوانية وتدمير): لو اتوجهت لبرة تبقى قتل، ولو اتوجهت لجوّه تبقى انتحار أو إيذاء للنفس.</div>
+  </div>
+
+  <div class="card purple">
+    <h3>c) Psychosexual model: 5 stages</h3>
+    <p class="en">Freud emphasized <b>stages of personality development</b> and gave importance to <b>childhood traumas</b> as the key to <b>neurotic disorder</b> in adulthood. People normally progress through <b>five</b> stages.</p>
+    <div class="tl">
+      <div class="st"><b>1. Oral</b><small>0 – 18 months</small></div>
+      <div class="st"><b>2. Anal</b><small>18 months – 3 years</small></div>
+      <div class="st"><b>3. Phallic</b><small>3 – 6 years</small></div>
+      <div class="st"><b>4. Latency</b><small>7 years – puberty</small></div>
+      <div class="st"><b>5. Genital</b><small>puberty and above</small></div>
+    </div>
+    <div class="tw"><table>
+      <tr><th>Stage</th><th>Key features</th></tr>
+      <tr><td><b>Oral</b> (0–18 months)</td><td>Newborn <b>completely dependent</b> on others. Body pleasure centered on the <b>mouth</b>: sucking, eating, biting during feeding.</td></tr>
+      <tr><td><b>Anal</b> (18 months–3 y)</td><td>Pleasure shifts to the <b>anus</b>: concern with <b>retention and expulsion of feces</b>. <b>Toilet training</b> = first experience of <b>externally imposed control</b>; its pattern may influence later personal qualities and conflicts.</td></tr>
+      <tr><td><b>Phallic</b> (3–6 y)</td><td>Child notices the <b>difference between male and female</b>; experiences <b>Oedipus complex</b> (boys) and <b>Electra complex</b> (girls): attraction that leads to serious conflict.</td></tr>
+      <tr><td><b>Latency</b> (7–puberty)</td><td>Very little explicit/overt concern with sexuality. The child <b>represses</b> memories of infantile sexuality and forbidden sexual activity.</td></tr>
+      <tr><td><b>Genital</b> (puberty+)</td><td>Person attains <b>maturity</b>: capable of <b>genuine love</b> for others and adult sexual satisfaction; relates to others in a heterosexual fashion (as stated in the slide).</td></tr>
+    </table></div>
+    <div class="note"><b>Fixation:</b> if the journey toward the genital stage is marked by <b>excessive stress or overindulgence</b>, it may cause <b>fixation to an earlier stage</b>.</div>
+    <div class="ar"><b>الخلاصة:</b> فرويد شاف إن الطفولة هي الأساس. الطفل بيعدي بـ 5 مراحل حسب المكان اللي بياخد منه المتعة: الفم، الشرج، الأعضاء التناسلية (مع عقدة أوديب للولد وإلكترا للبنت)، ثم فترة هدوء (latency)، ثم النضج (genital). لو حصل ضغط زيادة أو دلع زيادة في مرحلة، الشخص ممكن "يتثبّت" (fixation) فيها.</div>
+    <div class="joke">اللي بيقضم القلم وهو بيذاكر "oral fixation"؟ ده تحشيش بس، متشخّصش نفسك وإنت بتذاكر!</div>
+    <div class="clin">Freud linked <b>childhood traumas</b> to <b>neurotic disorders</b> in adulthood, and toilet-training patterns to later personal qualities (as stated in slides).</div>
+  </div>
+</section>
+
+<!-- BEHAVIORAL -->
+<section id="behavioral" data-title="Behavioral">
+  <h2 class="sec">🔔 Behavioral (Learning) Approach</h2>
+  <p class="sec-sub">Slides 23–43</p>
+
+  <div class="card red">
+    <h3>Definition of learning</h3>
+    <p class="en">The process by which <b>experience</b> produces a <b>relatively enduring (permanent) change</b> in the organism's <b>behavior or capacities</b>.</p>
+    <div class="ar">التعلّم = تغيّر شبه دائم في سلوك الكائن أو قدراته بسبب التجربة.</div>
+  </div>
+
+  <div class="card">
+    <h3>1) Classical Conditioning</h3>
+    <div class="flow">
+      <div class="fbox f-amber">Unconditioned stimulus (US)</div><span class="arrow">➜</span><div class="fbox f-red">Unconditioned response (UR)</div>
+    </div>
+    <div class="flow">
+      <div class="fbox f-blue">Neutral stimulus (NS)</div><span class="arrow">+ paired with US, repeatedly ➜</span><div class="fbox f-purple">NS becomes Conditioned stimulus (CS)</div><span class="arrow">➜</span><div class="fbox f-teal">Conditioned response (CR)</div>
+    </div>
+    <p class="en">The <b>conditioned response is elicited by the conditioned stimulus after repeated pairings</b> of the UCS and CS.</p>
+    <div class="ar">فيه حاجة بتجيب رد فعل طبيعي من غير تعلم (US ➜ UR). حاجة محايدة (NS) لو اتقدّمت معاها مرات كتير، المحايدة دي لوحدها تبقى تجيب نفس رد الفعل (CS ➜ CR).</div>
+    <div class="extra">Classic example (Pavlov's dogs): food (US) → salivation (UR). Bell (NS) paired with food repeatedly; later bell alone (CS) → salivation (CR). A medical example: a patient who feels nausea at the smell of the hospital after chemotherapy.</div>
+    <h4>Therapy / modification based on classical conditioning</h4>
+    <div class="flow"><div class="fbox f-teal">Systematic desensitization</div><div class="fbox f-purple">Exposure</div><div class="fbox f-red">Aversive conditioning</div></div>
+    <div class="extra">Brief meaning: <b>Systematic desensitization</b> = gradual exposure to the feared stimulus while relaxed. <b>Exposure</b> = facing the feared stimulus until fear fades. <b>Aversive conditioning</b> = pairing an unwanted behavior with an unpleasant stimulus. (The slide lists only the names.)</div>
+  </div>
+
+  <div class="card purple">
+    <h3>2) Operant (Instrumental) Conditioning</h3>
+    <p class="en">A new response is <b>emitted</b>, perhaps randomly at first, which results in a <b>consequence (contingency)</b>. The consequence acts as <b>reinforcement</b> and changes the <b>probability of the response's future occurrence</b>.</p>
+    <div class="ar">الكائن بيعمل سلوك (يمكن بالصدفة)، وبييجي بعده نتيجة. النتيجة دي بتزوّد أو بتقلّل احتمال إنه يكرر السلوك تاني.</div>
+    <h4>The four contingencies</h4>
+    <div class="tw"><table>
+      <tr><th></th><th>Reinforcer (↑ likelihood of behavior)</th><th>Punisher (↓ likelihood of behavior)</th></tr>
+      <tr><td><b>Positive</b> (something is <b>added</b> after the behavior)</td><td><b>Positive reinforcement</b> (reinforcement)</td><td><b>Positive punishment</b> (punishment)</td></tr>
+      <tr><td><b>Negative</b> (something is <b>withdrawn</b> after the behavior)</td><td><b>Negative reinforcement</b> (escape)</td><td><b>Negative punishment</b> (penalty)</td></tr>
+    </table></div>
+    <div class="ar"><b>قاعدة سهلة:</b> "Positive/Negative" معناها إضافة أو سحب حاجة. "Reinforcement/Punishment" معناها السلوك هيزيد ولا هيقل. يعني: Negative reinforcement = سحبنا حاجة مزعجة فالسلوك زاد (مش عقاب!).</div>
+    <div class="joke">الأم تقول "ذاكر وأنا هبطّل زنّ": الزنّ اتسحب فالمذاكرة زادت، ده Negative reinforcement. أمهاتنا أمهر علماء operant في مصر.</div>
+    <div class="extra">Examples: Positive reinforcement = praise after studying. Positive punishment = extra chores after misbehavior. Negative reinforcement = taking a painkiller removes pain (so you take it again). Negative punishment = losing phone privileges.</div>
+  </div>
+
+  <div class="card amber">
+    <h3>Reinforcement schedules &amp; Extinction</h3>
+    <ul>
+      <li><b>Schedules of reinforcement</b> can be <b>continuous or intermittent</b>.</li>
+      <li><b>Ratio schedules</b> are based on the <b>number of behaviors</b> elicited before reinforcement is given.</li>
+      <li><b>Extinction</b> is a topic of its own (slide 40).</li>
+      <li>Slide 41 title: <b>Therapy/Modification based on operant conditioning</b>.</li>
+    </ul>
+    <div class="note">Slides 37–41 have little text (graphs/images). Details below are marked as extra.</div>
+    <div class="extra"><b>Continuous</b> = reinforced every time. <b>Intermittent</b> = reinforced sometimes (fixed/variable ratio; fixed/variable interval). <b>Extinction</b> = the behavior decreases when reinforcement stops. Operant-based therapy examples: token economy, shaping.</div>
+  </div>
+
+  <div class="card blue">
+    <h3>3) Observational (Social) Learning</h3>
+    <ul>
+      <li><b>Watching someone else get reinforcement</b> is enough to change behavior.</li>
+      <li>Part of why <b>group therapy</b> works.</li>
+      <li>Other applications: <b>assertiveness training, social skills training, preparing children</b> for frightening or painful medical/surgical procedures.</li>
+    </ul>
+    <div class="ar">مش لازم تجرّب بنفسك: لو شفت حد اتكافأ على سلوك، ده كفاية يغيّر سلوكك. وده سبب نجاح العلاج الجماعي، وبيتستخدم كمان في تدريب الثقة بالنفس والمهارات الاجتماعية وتحضير الأطفال للعمليات والإجراءات المخيفة.</div>
+    <div class="joke">تشوف زميلك أخد درجات على الحضور فجأة تبطّل تتأخر؟ ده observational learning شغّال.</div>
+  </div>
+</section>
+
+<!-- HUMANISTIC -->
+<section id="humanistic" data-title="Humanistic">
+  <h2 class="sec">🌱 Humanistic Approach</h2>
+  <p class="sec-sub">Slides 44–61</p>
+
+  <div class="card teal">
+    <h3>How it started</h3>
+    <p class="en">A <b>reaction to the dominance</b> of the psychoanalytic and behavioral approaches. In <b>1962</b>, a group of psychologists founded the <b>Association of Humanistic Psychology</b>, seeing it as a <b>"third force"</b>, an alternative to the other two. Main figures: <b>Carl Rogers</b> and <b>Abraham Maslow</b>.</p>
+    <div class="ar">المدرسة الإنسانية ظهرت كرد فعل على سيطرة التحليل النفسي والسلوكية، واتسمّت "القوة الثالثة". اتأسست جمعيتها سنة 1962. أشهر أسماءها: Rogers وMaslow.</div>
+  </div>
+
+  <div class="card">
+    <h3>Carl Rogers (1902–1987)</h3>
+    <h4>Actualizing tendency</h4>
+    <p class="en">A tendency toward <b>fulfillment or actualization of all the capacities</b> of the organism. Central idea: the individual's <b>innate tendency to move toward growth, maturity and positive change</b>.</p>
+    <p class="en">A person may not always clearly perceive which actions lead to growth and which do not. <b>Once the course is clear, the individual chooses to grow.</b></p>
+    <div class="ar">كل إنسان جواه ميل فطري للنمو والنضج. ممكن مايبقاش واضح له الطريق الصح، بس لما يتضح بيختار ينمو.</div>
+
+    <h4>Structure of personality: the Self</h4>
+    <div class="grid">
+      <div class="card blue"><h3>Self-image</h3>How they <b>see themselves</b> ("what I am").</div>
+      <div class="card blue"><h3>Self-esteem</h3><b>How much value</b> they place on themselves.</div>
+      <div class="card blue"><h3>Ideal self</h3>The person they <b>aspire to be</b>.</div>
+    </div>
+    <p class="en">Behavior is the <b>goal-directed attempt of the organism to satisfy its needs</b> as experienced, in the field as perceived. We want to feel and behave consistently with our self-image and our ideal self (Rogers, 1959).</p>
+
+    <h4>Congruence vs Incongruence</h4>
+    <svg viewBox="0 0 560 210" role="img" aria-label="Congruence and incongruence diagram">
+      <g><circle cx="105" cy="100" r="62" fill="#0d9488" opacity=".55"/><circle cx="165" cy="100" r="62" fill="#7c3aed" opacity=".55"/>
+      <text x="75" y="105" font-size="12" text-anchor="middle">Self</text><text x="195" y="105" font-size="12" text-anchor="middle">Ideal</text><text x="135" y="105" font-size="11" text-anchor="middle" style="fill:#fff;font-weight:700">overlap</text>
+      <text x="135" y="190" font-size="13" text-anchor="middle" font-weight="700">Large overlap = Self actualization</text></g>
+      <g><circle cx="400" cy="100" r="62" fill="#0d9488" opacity=".55"/><circle cx="500" cy="100" r="62" fill="#dc2626" opacity=".45"/>
+      <text x="365" y="105" font-size="12" text-anchor="middle">Self</text><text x="535" y="105" font-size="12" text-anchor="middle">Ideal /Reality</text>
+      <text x="450" y="190" font-size="13" text-anchor="middle" font-weight="700">Gap = Tension &amp; anxiety</text></g>
+    </svg>
+    <div class="note">The more areas of experience a person <b>denies</b> because they are inconsistent with his self-concept, the <b>wider the gap between the self and reality</b> and the <b>greater the potential for maladjustment</b>. Gap → <b>tension and anxiety and no self-actualization</b>; Match → <b>self-actualization</b>.</div>
+    <div class="ar">لو صورتك عن نفسك قريبة من الواقع ومن اللي نفسك تبقاه = توازن وتحقيق ذات. لو بتنكر خبرات عشان مش متوافقة مع صورتك عن نفسك، الفجوة بتكبر وبييجي توتر وقلق وسوء توافق (maladjustment).</div>
+
+    <h4>Positive regard</h4>
+    <div class="tw"><table>
+      <tr><th>Unconditional positive regard</th><th>Conditional positive regard</th></tr>
+      <tr><td>The child is valued <b>for who he is</b>. People function <b>more effectively</b> if brought up with it.</td><td>The child is valued <b>only when he behaves, thinks or feels "correctly"</b>. The child's <b>self-concept is likely to be distorted</b>.</td></tr>
+    </table></div>
+    <p class="en">Each of the (parental-response) attitudes <b>distorts the truth</b>. The third alternative is the <b>easiest for children to accept</b>, but in doing so they <b>deny their real feelings, which then become unconscious</b>. The more people are forced to <b>deny their feelings and accept others' values</b>, the more <b>uncomfortable</b> they feel about themselves.</p>
+    <p class="en"><b>Rogers' suggestion:</b> parents should <b>recognize the child's feelings as valid</b> while <b>explaining why hitting is not acceptable</b>.</p>
+    <div class="ar"><b>مثال تطبيقي:</b> طفل ضرب أخوه الصغير. الأهل ممكن يقولوله "إنت وحش ومش بنحبك" (حب مشروط، بيشوّه صورته عن نفسه). الأحسن: "أنا فاهم إنك زعلان أو غيران (مشاعرك طبيعية)، بس الضرب مش مقبول وده السبب". كده الطفل مش بينكر مشاعره.</div>
+    <div class="joke">قول "أنا فاهم إنك متعصّب"، مش "إنت ولد وحش". وجرّبها على نفسك قدام المراية قبل الامتحان.</div>
+    <div class="note">The three alternatives mentioned on slide 59 are not listed in the text I received (probably in an image).</div>
+  </div>
+
+  <div class="card amber">
+    <h3>Abraham Maslow (1908–1970): Hierarchy of needs</h3>
+    <div class="note">The slide gives only the title (the pyramid is in an image).</div>
+    <div class="extra">The usual hierarchy from base to top: <b>Physiological</b> → <b>Safety</b> → <b>Love/Belonging</b> → <b>Esteem</b> → <b>Self-actualization</b>. Lower needs generally must be met before higher ones.</div>
+    <div class="stack">
+      <div class="f-purple">Self-actualization</div><div class="f-blue">Esteem</div><div class="f-teal">Love / Belonging</div><div class="f-amber">Safety</div><div class="f-red">Physiological</div>
+    </div>
+  </div>
+</section>
+
+<!-- COGNITIVE -->
+<section id="cognitive" data-title="Cognitive">
+  <h2 class="sec">💡 Cognitive Approach: Personal Construct Theory</h2>
+  <p class="sec-sub">Slides 62–68 · George Kelly (1905–1966)</p>
+  <div class="card blue">
+    <h3>Key ideas</h3>
+    <ul>
+      <li>People develop <b>personal constructs</b> = <b>mental frameworks</b> about how the world works, used to <b>make sense of observations and experiences</b>.</li>
+      <li>A mental framework = a set of <b>cognitive categories</b> used to make sense of events, objects and people.</li>
+      <li>Kelly believed we are all <b>scientists</b>: we want to <b>understand</b> the world, <b>predict</b> what will happen next, and <b>create theories</b> to explain events.</li>
+      <li>We form ideas, <b>test</b> them, then <b>adjust our frameworks</b> based on what we learned.</li>
+      <li>Each individual uses a <b>unique set of constructs</b>; constructs tend to have an <b>either–or</b> form.</li>
+    </ul>
+    <div class="flow"><div class="fbox f-teal">Experience a new event</div><span class="arrow">➜</span><div class="fbox f-purple">Interpret using constructs</div><span class="arrow">➜</span><div class="fbox f-amber">Predict &amp; test</div><span class="arrow">➜</span><div class="fbox f-red">Adjust constructs</div></div>
+    <div class="ar"><b>بالبلدي:</b> كل واحد فينا عامل "نظارة" فكرية بيشوف بيها الدنيا (personal constructs)، وغالباً بتبقى بشكل "إما كذا أو كذا" (مثلاً: صديق/عدو، آمن/خطر). بنتصرف كأننا علماء: نتوقع، نجرّب، نعدّل. الاختلاف في الـ constructs بيعمل اختلاف في السلوك، واختلاف السلوك = اختلاف الشخصية.</div>
+    <div class="joke">لما تسأل "الدكتور هيجيب إيه في الامتحان؟" إنت بتعمل hypothesis زي Kelly بالظبط، والتجربة يوم الامتحان.</div>
+    <div class="note">Result: one person may respond <b>positively</b> to a new event while another <b>avoids</b> it. These behavior differences produce <b>differences in personality</b>.</div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="compare" data-title="Comparison">
+  <h2 class="sec">⚖️ Comparison Table</h2>
+  <p class="sec-sub">Everything in one view (built from the slides)</p>
+  <div class="card purple">
+    <div class="tw"><table>
+      <tr><th>Approach</th><th>Main figure</th><th>Core idea</th><th>Key terms</th></tr>
+      <tr><td>Trait</td><td>Eysenck</td><td>3 genetically influenced dimensions</td><td>E, N, P, factor analysis</td></tr>
+      <tr><td>Biological</td><td>Sheldon</td><td>Temperament from body structure</td><td>Embryonic layers</td></tr>
+      <tr><td>Psychoanalytic</td><td>Freud</td><td>Unconscious &amp; childhood determine personality</td><td>Id/Ego/Superego, Eros/Thanatos, 5 psychosexual stages</td></tr>
+      <tr><td>Behavioral</td><td>(learning theories)</td><td>Personality is learned from experience</td><td>Classical, operant, observational learning</td></tr>
+      <tr><td>Humanistic</td><td>Rogers, Maslow</td><td>Innate drive toward growth</td><td>Actualizing tendency, self-concept, positive regard, hierarchy of needs</td></tr>
+      <tr><td>Cognitive</td><td>Kelly</td><td>We interpret the world through constructs</td><td>Personal constructs</td></tr>
+    </table></div>
+  </div>
+  <div class="card amber">
+    <h3>Classical vs Operant</h3>
+    <div class="tw"><table>
+      <tr><th></th><th>Classical</th><th>Operant</th></tr>
+      <tr><td>Key elements</td><td>US, UR, NS/CS, CR</td><td>Response + consequence (contingency)</td></tr>
+      <tr><td>Learning through</td><td>Repeated pairing of stimuli</td><td>Reinforcement / punishment</td></tr>
+      <tr><td>Therapy examples</td><td>Systematic desensitization, exposure, aversive conditioning</td><td>Modification based on operant conditioning</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- MIND MAP -->
+<section id="mindmap" data-title="Mind Map">
+  <h2 class="sec">🕸️ Mind Map</h2>
+  <p class="sec-sub">How all the ideas connect</p>
+  <div class="card">
+    <svg viewBox="0 0 760 560" role="img" aria-label="Mind map of personality">
+      <g stroke-width="3" fill="none">
+        <path d="M380 280 L130 90" stroke="#0d9488"/><path d="M380 280 L380 70" stroke="#7c3aed"/><path d="M380 280 L630 90" stroke="#dc2626"/>
+        <path d="M380 280 L110 360" stroke="#d97706"/><path d="M380 280 L650 360" stroke="#2563eb"/><path d="M380 280 L380 500" stroke="#16a34a"/>
+      </g>
+      <ellipse cx="380" cy="280" rx="78" ry="42" fill="#7c3aed"/><text x="380" y="285" text-anchor="middle" font-weight="700" style="fill:#fff" font-size="16">Personality</text>
+      <g font-size="12" text-anchor="middle">
+        <rect x="45" y="55" width="170" height="70" rx="12" fill="#0d9488"/><text x="130" y="82" style="fill:#fff" font-weight="700">Basics</text><text x="130" y="100" style="fill:#fff">Temperament + Character</text><text x="130" y="116" style="fill:#fff">Factors (bio, geo, prenatal, social)</text>
+        <rect x="295" y="25" width="170" height="60" rx="12" fill="#7c3aed"/><text x="380" y="50" style="fill:#fff" font-weight="700">Traits (Eysenck)</text><text x="380" y="68" style="fill:#fff">E · N · P · Big Five</text>
+        <rect x="545" y="55" width="170" height="70" rx="12" fill="#dc2626"/><text x="630" y="82" style="fill:#fff" font-weight="700">Psychoanalytic</text><text x="630" y="100" style="fill:#fff">Topographic · Structural</text><text x="630" y="116" style="fill:#fff">Instincts · 5 stages</text>
+        <rect x="25" y="325" width="170" height="70" rx="12" fill="#d97706"/><text x="110" y="352" style="fill:#fff" font-weight="700">Biological</text><text x="110" y="372" style="fill:#fff">Sheldon: body structure</text>
+        <rect x="565" y="325" width="170" height="70" rx="12" fill="#2563eb"/><text x="650" y="352" style="fill:#fff" font-weight="700">Behavioral</text><text x="650" y="372" style="fill:#fff">Classical · Operant · Social</text>
+        <rect x="285" y="470" width="190" height="70" rx="12" fill="#16a34a"/><text x="380" y="497" style="fill:#fff" font-weight="700">Humanistic + Cognitive</text><text x="380" y="517" style="fill:#fff">Rogers · Maslow · Kelly</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- HIGH YIELD -->
+<section id="highyield" data-title="High-Yield">
+  <h2 class="sec">⭐ High-Yield Summary</h2>
+  <div class="card red">
+    <ul>
+      <li><b>Temperament</b> = genetic, from childhood. <b>Character</b> = experience, adulthood. <b>Personality</b> = temperament × individual/social/cultural factors.</li>
+      <li>Factors: biological, geographical, prenatal (toxins), social.</li>
+      <li><b>Eysenck (1953):</b> 3 dimensions (E, N, P) via <b>factor analysis</b>. &gt;4500 traits in English.</li>
+      <li><b>Freud:</b> topographic (conscious / preconscious / unconscious), structural (id = pleasure, ego = reality, superego = morals), instincts (Eros/Thanatos), 5 psychosexual stages.</li>
+      <li><b>Stages:</b> Oral 0–18 m · Anal 18 m–3 y · Phallic 3–6 y (Oedipus/Electra) · Latency 7–puberty · Genital puberty+. Fixation = stress or overindulgence.</li>
+      <li><b>Learning:</b> classical (US/UR/NS/CS/CR), operant (4 contingencies), observational (group therapy, assertiveness training).</li>
+      <li><b>Contingencies:</b> positive = add, negative = remove; reinforcement ↑ behavior, punishment ↓ behavior.</li>
+      <li><b>Rogers:</b> actualizing tendency; self-image, self-esteem, ideal self; unconditional positive regard; gap between self and reality = anxiety.</li>
+      <li><b>Maslow:</b> hierarchy of needs. <b>Kelly:</b> personal constructs, "people as scientists".</li>
+    </ul>
+  </div>
+</section>
+
+<!-- MCQ -->
+<section id="mcq" data-title="MCQs">
+  <h2 class="sec">📝 Interactive MCQs</h2>
+  <p class="sec-sub">Choose an answer to see the explanation instantly.</p>
+  <div id="scorebox"><span id="scoretxt">Answered 0 / 0 · Score 0</span><span><button class="btn" id="finish">Show result</button> <button class="btn" id="reset">Reset</button></span></div>
+  <div id="mcqs"></div>
+  <div id="result"></div>
+</section>
+
+<!-- WRITTEN -->
+<section id="written" data-title="Written">
+  <h2 class="sec">✍️ Written Questions</h2>
+  <p class="sec-sub">Try answering first, then open the model answer.</p>
+  <div id="writtens"></div>
+</section>
+
+<!-- REVISION -->
+<section id="revision" data-title="Revision">
+  <h2 class="sec">🔁 Final Revision (Flashcards)</h2>
+  <p class="sec-sub">Tap a card to flip it.</p>
+  <div class="fc-grid" id="fcs"></div>
+  <div class="card amber"><h3>Last checklist</h3>
+    <ul style="list-style:none;padding-left:0">
+      <li><label><input type="checkbox"> I can define personality, temperament and character</label></li>
+      <li><label><input type="checkbox"> I know Eysenck's 3 dimensions</label></li>
+      <li><label><input type="checkbox"> I can draw the topographic and structural models</label></li>
+      <li><label><input type="checkbox"> I know the 5 psychosexual stages with ages</label></li>
+      <li><label><input type="checkbox"> I can explain the 4 operant contingencies</label></li>
+      <li><label><input type="checkbox"> I understand Rogers' self-concept and positive regard</label></li>
+      <li><label><input type="checkbox"> I can explain Kelly's personal constructs</label></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer><b>by Mostafa Elshazly</b><br>Built from the lecture slides "Psychology of personality". Items marked <b>Extra Information</b> are not from the slides. Always cross-check with your lecture.</footer>
+
+<div id="credit">✍️ Mostafa Elshazly</div>
+<div id="floatnav"><button class="btn" id="prev">◀ Prev</button><button class="btn" id="next">Next ▶</button></div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  /* ---------- Theme ---------- */
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('pp-theme'); if(t)root.setAttribute('data-theme',t);}catch(e){}
+  $('#theme').onclick=function(){
+    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',n);
+    try{localStorage.setItem('pp-theme',n)}catch(e){}
+  };
+
+  /* ---------- Nav (tabs: one section at a time, no hash links) ---------- */
+  var sections=$$('main > section');
+  var nav=$('#nav'), cur=0;
+  function setProgress(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var f=h>0?Math.min(1,Math.max(0,window.scrollY/h)):1;
+    $('#progress').style.width=(((cur+f)/sections.length)*100)+'%';
+  }
+  function clearSearch(){
+    document.documentElement.classList.remove('searching');
+    $$('main .card, main .q, main > section').forEach(function(c){c.classList.remove('hidden');});
+  }
+  function show(i,keepScroll){
+    if(i<0||i>=sections.length)return;
+    cur=i;
+    var sb=$('#search'); if(sb&&sb.value){sb.value='';}
+    clearSearch();
+    sections.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    var hero=$('#top'); if(hero)hero.classList.toggle('hidden',i!==0);
+    $$('#nav a').forEach(function(a,k){
+      var on=(k===i); a.classList.toggle('active',on);
+      if(on){ try{nav.scrollLeft=a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2;}catch(e){} }
+    });
+    $('#prev').style.opacity=(i===0?'0.4':'1');
+    $('#next').style.opacity=(i===sections.length-1?'0.4':'1');
+    if(!keepScroll){ try{window.scrollTo(0,0);}catch(e){} }
+    setProgress();
+  }
+  sections.forEach(function(s,i){
+    var a=document.createElement('a');
+    a.setAttribute('role','button'); a.setAttribute('tabindex','0');
+    a.textContent=s.getAttribute('data-title')||s.id;
+    a.addEventListener('click',function(){show(i);});
+    a.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i);} });
+    nav.appendChild(a);
+  });
+  window.addEventListener('scroll',setProgress,{passive:true});
+  $('#next').onclick=function(){show(cur+1);};
+  $('#prev').onclick=function(){show(cur-1);};
+  document.addEventListener('keydown',function(e){
+    var t=(e.target&&e.target.tagName)||'';
+    if(t==='INPUT'||t==='TEXTAREA')return;
+    if(e.key==='ArrowRight')show(cur+1);
+    if(e.key==='ArrowLeft')show(cur-1);
+  });
+  show(0);
+  document.documentElement.classList.add('js');
+
+  /* ---------- Print ---------- */
+  $('#print').onclick=function(){window.print();};
+  window.addEventListener('beforeprint',function(){ $$('details').forEach(function(d){d.setAttribute('open','');}); });
+
+  /* ---------- Search (searches all sections) ---------- */
+  $('#search').addEventListener('input',function(){
+    var q=this.value.trim().toLowerCase();
+    if(!q){ show(cur,true); return; }
+    document.documentElement.classList.add('searching');
+    var hero=$('#top'); if(hero)hero.classList.add('hidden');
+    var first=null;
+    $$('main .card, main .q').forEach(function(c){
+      var m=c.textContent.toLowerCase().indexOf(q)>-1;
+      c.classList.toggle('hidden',!m);
+      if(m&&!first)first=c;
+    });
+    sections.forEach(function(s){
+      var any=$$('.card, .q',s).some(function(c){return !c.classList.contains('hidden');});
+      s.classList.toggle('hidden',!any);
+    });
+    if(first){ try{first.scrollIntoView({block:'center'});}catch(e){} }
+  });
+
+  /* ---------- MCQs ---------- */
+  var Q=[
+  {q:"Which statement best defines personality?",o:["Only the inherited emotional style of a person","The total quality of an individual's behavior shown in habits, thoughts, expressions, attitudes, interests and philosophy in life","Only behavior that meets social standards","Only the unconscious conflicts from childhood","Only the physical body structure"],a:1,e:"Personality is the total quality of behavior (habits, thoughts, expressions, attitudes, interests, philosophy). Option A describes temperament only; C describes character only; D is a Freudian idea; E is Sheldon's view."},
+  {q:"Which feature belongs to TEMPERAMENT?",o:["Result of experience","Develops over the lifespan","Apparent in adulthood","Genetically determined and apparent from childhood","Formed only by culture"],a:3,e:"Temperament is genetically determined, biologically based, and apparent from childhood. A, B and C describe character."},
+  {q:"Character is best described as:",o:["Genetically determined","Result of experience, developing over the lifespan and apparent in adulthood","Apparent from the first days of life","Unrelated to social standards","Identical to temperament"],a:1,e:"Character results from experience and develops over the lifespan. The slides also describe it as conduct that meets or fails social standards."},
+  {q:"A low voice among Japanese individuals versus a loud voice among Middle Eastern individuals is an example of which factor?",o:["Prenatal","Biological","Geographical","Cognitive","Operant"],a:2,e:"The slide uses this as the example of the geographical factor: each society has general characteristics."},
+  {q:"Exposure to toxins during pregnancy is classified as which factor affecting personality?",o:["Social","Prenatal","Geographical","Biological (health status)","Cultural"],a:1,e:"Prenatal factors include toxin exposure during pregnancy."},
+  {q:"Eysenck simplified the long list of traits into three dimensions using:",o:["Free association","Operant conditioning","Factor analysis","Hierarchy of needs","Personal constructs"],a:2,e:"Factor analysis is a statistical procedure that identifies common factors among groups of items."},
+  {q:"Which Eysenck dimension measures moodiness, anxiety and unreliability versus calm and even-tempered?",o:["Extroversion","Neuroticism","Psychoticism","Introversion","Openness"],a:1,e:"Neuroticism = instability (moody, anxious, unreliable) vs stability (calm, even-tempered, reliable)."},
+  {q:"High 'tough-mindedness' (hostile, ruthless, insensitive) corresponds to:",o:["Extroversion","Neuroticism","Psychoticism","Self-actualization","Superego"],a:2,e:"Psychoticism: tough-minded vs tender-minded (friendly, empathetic, cooperative)."},
+  {q:"The id operates according to the:",o:["Reality principle","Pleasure principle","Moral principle","Self-esteem principle","Conditioning principle"],a:1,e:"The id is based on the pleasure principle: immediate satisfaction of needs, avoiding pain, seeking pleasure."},
+  {q:"Which structure delays the discharge of id energy until an appropriate object or activity is found?",o:["Superego","Id","Ego","Preconscious","Libido"],a:2,e:"The ego follows the reality principle and acts as the source of rationality."},
+  {q:"Which structure provides moral guidance, embodying parental and societal values?",o:["Id","Ego","Superego","Unconscious","Eros"],a:2,e:"This is the superego."},
+  {q:"Everything you could become aware of but are not currently thinking about is in the:",o:["Conscious","Preconscious","Unconscious","Id only","Superego only"],a:1,e:"Preconscious (sub-conscious) holds material that can be brought into awareness. Conscious = currently aware; unconscious = cannot usually be accessed."},
+  {q:"According to Freud, where are repressed and disturbing memories stored?",o:["Conscious","Preconscious","Unconscious","Ego","Eros"],a:2,e:"They are stored in the unconscious, the deepest part of the mind."},
+  {q:"The death instinct (Thanatos) directed internally leads toward:",o:["Homicide","Suicide or self-harm","Human propagation","Constructive work","Growth"],a:1,e:"Externally directed Thanatos leads toward homicide; internally directed leads toward suicide or self-harm."},
+  {q:"The oral stage occurs at:",o:["0 to 18 months","18 months to 3 years","3 to 6 years","7 years to puberty","Puberty and above"],a:0,e:"Oral: 0–18 months. Anal: 18 months–3 y. Phallic: 3–6 y. Latency: 7–puberty. Genital: puberty and above."},
+  {q:"Oedipus and Electra complexes are experienced in which stage?",o:["Oral","Anal","Phallic","Latency","Genital"],a:2,e:"The phallic stage (3–6 years), when the child notices male/female differences."},
+  {q:"In which stage does the child repress memories of infantile sexuality, with very little overt concern with sexuality?",o:["Anal","Phallic","Latency","Genital","Oral"],a:2,e:"This describes the latency stage (7 to puberty)."},
+  {q:"Excessive stress or overindulgence during development may cause:",o:["Extinction","Fixation to an earlier stage","Actualization","Reinforcement","Observational learning"],a:1,e:"Fixation to an earlier stage may result if the journey toward the genital stage is marked by excessive stress or overindulgence."},
+  {q:"After repeated pairings of UCS and CS, the CS alone elicits the:",o:["Unconditioned response","Conditioned response","Punishment","Extinction","Ideal self"],a:1,e:"That is classical conditioning: the conditioned response is elicited by the conditioned stimulus."},
+  {q:"Which of the following is a therapy based on classical conditioning?",o:["Systematic desensitization","Assertiveness training","Group therapy modeling only","Hierarchy of needs","Personal construct therapy"],a:0,e:"Classical-conditioning-based therapies listed: systematic desensitization, exposure, aversive conditioning."},
+  {q:"A behavior increases because something unpleasant is WITHDRAWN after it. This is:",o:["Positive reinforcement","Negative reinforcement (escape)","Positive punishment","Negative punishment","Extinction"],a:1,e:"Negative = withdrawn; reinforcement = behavior more likely. Negative punishment (penalty) also withdraws something but DEcreases behavior."},
+  {q:"Positive punishment is:",o:["Something added, behavior less likely","Something withdrawn, behavior less likely","Something added, behavior more likely","Something withdrawn, behavior more likely","No consequence"],a:0,e:"Positive = added; punisher = decreases likelihood of behavior."},
+  {q:"Ratio schedules of reinforcement are based on:",o:["Time passed","The number of behaviors elicited before reinforcement","The type of stimulus","The age of the person","Self-esteem"],a:1,e:"Ratio schedules depend on the number of responses before reinforcement."},
+  {q:"Which is an application of observational (social) learning?",o:["Toilet training only","Assertiveness training and social skills training","Factor analysis","Free association","Hierarchy of needs"],a:1,e:"Also group therapy and preparing children for frightening/painful procedures."},
+  {q:"The humanistic approach was seen as the:",o:["First force","Second force","Third force","Only force","Biological force"],a:2,e:"It was seen as a third force, an alternative to psychoanalytic and behavioral approaches (Association of Humanistic Psychology founded in 1962)."},
+  {q:"According to Rogers, people function more effectively if brought up with:",o:["Conditional positive regard","Unconditional positive regard","Strict punishment","Denial of feelings","Reinforcement schedules"],a:1,e:"Unconditional positive regard supports a healthy self-concept."},
+  {q:"A growing gap between self-concept and reality leads to:",o:["Self-actualization","Tension, anxiety and potential maladjustment","Extinction","Fixation only","Better adjustment"],a:1,e:"The more experience is denied because it conflicts with the self-concept, the wider the gap and the greater the maladjustment."},
+  {q:"Kelly compared people to:",o:["Machines","Scientists","Children only","Animals in cages","Artists"],a:1,e:"We understand, predict and theorize about events using personal constructs, then test and adjust them."}
+  ];
+  var answered=0,score=0;
+  var box=$('#mcqs');
+  Q.forEach(function(item,qi){
+    var d=document.createElement('div'); d.className='q';
+    var h='<div class="qt">'+(qi+1)+'. '+item.q+'</div>';
+    item.o.forEach(function(o,oi){ h+='<button class="opt" data-i="'+oi+'">'+String.fromCharCode(65+oi)+'. '+o+'</button>'; });
+    h+='<div class="exp"><b>Explanation:</b> '+item.e+'</div>';
+    d.innerHTML=h; box.appendChild(d);
+    $$('.opt',d).forEach(function(b){
+      b.onclick=function(){
+        if(d.classList.contains('done'))return;
+        d.classList.add('done'); answered++;
+        var pick=+b.getAttribute('data-i');
+        if(pick===item.a){score++; b.classList.add('correct');}
+        else{ b.classList.add('wrong'); $$('.opt',d)[item.a].classList.add('correct'); }
+        upd();
+      };
+    });
+  });
+  function upd(){ $('#scoretxt').textContent='Answered '+answered+' / '+Q.length+' · Score '+score; }
+  upd();
+  $('#finish').onclick=function(){
+    var r=$('#result'); var pct=Math.round(score/Q.length*100);
+    var msg=pct>=85?'Excellent! 🌟':pct>=65?'Good, review the missed points 👍':'Keep revising 📚';
+    r.style.display='block'; r.innerHTML='<b>Your result: '+score+' / '+Q.length+' ('+pct+'%)</b><br>'+msg+(answered<Q.length?'<br><small>'+(Q.length-answered)+' question(s) unanswered</small>':'');
+    r.scrollIntoView({block:'center'});
+  };
+  $('#reset').onclick=function(){
+    answered=0;score=0; $('#result').style.display='none';
+    $$('#mcqs .q').forEach(function(d){ d.classList.remove('done'); $$('.opt',d).forEach(function(b){b.classList.remove('correct','wrong');}); });
+    upd(); $('#mcq').scrollIntoView();
+  };
+
+  /* ---------- Written ---------- */
+  var W=[
+  {q:"Define personality and distinguish temperament from character.",a:"Personality is the total quality of an individual's behavior as shown in characteristic habits, thoughts, expressions, attitudes, interests and philosophy in life. Temperament: genetically/biologically determined and apparent from childhood. Character: result of experience, develops over the lifespan, apparent in adulthood. Personality is the resultant of temperament interacting with individual, social and cultural factors."},
+  {q:"List four factors affecting personality with an example for each.",a:"Biological (health status); Geographical (Japanese individuals' low voice vs Middle Eastern loud voice); Prenatal (exposure to toxins during pregnancy); Social (environment, caregiver neglect, order in the family)."},
+  {q:"Describe Eysenck's three dimensions of personality.",a:"Extroversion: sociability and attention to the external environment (vs private mental experiences). Neuroticism: instability (moody, anxious, unreliable) vs stability (calm, even-tempered, reliable). Psychoticism: tough-mindedness (hostile, ruthless, insensitive) vs tender-mindedness (friendly, empathetic, cooperative). Derived by factor analysis; genetically influenced."},
+  {q:"Explain Freud's topographic model.",a:"Conscious: currently aware. Preconscious: could become aware but not currently thinking about it. Unconscious: deepest part, usually inaccessible, stores repressed and disturbing memories."},
+  {q:"Compare id, ego and superego.",a:"Id: unconscious, instinctual, pleasure principle (immediate satisfaction). Ego: rational, reality principle, delays discharge until appropriate object/activity found. Superego: moral guidance, parental and societal values."},
+  {q:"Describe the five psychosexual stages with ages.",a:"Oral (0–18 months): mouth pleasure, dependence. Anal (18 months–3 y): retention/expulsion of feces, toilet training = first imposed control. Phallic (3–6 y): Oedipus/Electra complexes. Latency (7–puberty): repression of infantile sexuality. Genital (puberty+): maturity, genuine love. Fixation may occur with excessive stress or overindulgence."},
+  {q:"Distinguish Eros from Thanatos.",a:"Eros (life instinct): life, love, growth, self-preservation, constructive work, human propagation; libido is the energy for sexual activities. Thanatos (death instinct): aggression, death, destructiveness; external → homicide, internal → suicide or self-harm."},
+  {q:"Explain classical conditioning and name three therapies based on it.",a:"An unconditioned stimulus produces an unconditioned response. A neutral stimulus paired repeatedly with the US becomes a conditioned stimulus that elicits a conditioned response. Therapies: systematic desensitization, exposure, aversive conditioning."},
+  {q:"Describe the four operant contingencies.",a:"Positive reinforcement (add, behavior increases); Negative reinforcement/escape (withdraw, behavior increases); Positive punishment (add, behavior decreases); Negative punishment/penalty (withdraw, behavior decreases)."},
+  {q:"Explain Rogers' view of self-concept and the role of positive regard.",a:"Self-concept includes self-image (what I am), self-esteem (value placed on oneself) and ideal self. We seek consistency between experience and self-image/ideal self. Denying experiences inconsistent with the self widens the gap with reality → tension, anxiety, maladjustment. Unconditional positive regard promotes effective functioning; conditional positive regard distorts the self-concept. Parents should accept the child's feelings while explaining why behavior such as hitting is unacceptable."},
+  {q:"Summarize Kelly's personal construct theory.",a:"People develop personal constructs (mental frameworks) to make sense of events, objects and people. Like scientists, they understand, predict and theorize, test ideas and adjust frameworks. Constructs are unique to each person and tend to be either–or; differences in constructs lead to different behavior and therefore different personalities."}
+  ];
+  var wb=$('#writtens');
+  W.forEach(function(w,i){
+    var c=document.createElement('div'); c.className='card amber';
+    c.innerHTML='<h3>Q'+(i+1)+'. '+w.q+'</h3><details><summary>Show model answer</summary><p>'+w.a+'</p></details>';
+    wb.appendChild(c);
+  });
+
+  /* ---------- Flashcards ---------- */
+  var F=[
+  ["Temperament","Genetically determined, biologically based, apparent from childhood"],
+  ["Character","Result of experience; develops over lifespan; apparent in adulthood"],
+  ["Eysenck's 3 dimensions","Extroversion, Neuroticism, Psychoticism"],
+  ["Factor analysis","Statistical procedure identifying common factors among groups of items"],
+  ["Id","Unconscious, instinctual; pleasure principle"],
+  ["Ego","Rational; reality principle; delays id discharge"],
+  ["Superego","Moral guidance; parental and societal values"],
+  ["Eros / Thanatos","Life instinct / Death instinct (external → homicide, internal → suicide or self-harm)"],
+  ["Oral stage","0–18 months; mouth pleasure; total dependence"],
+  ["Anal stage","18 months–3 years; retention/expulsion; toilet training"],
+  ["Phallic stage","3–6 years; Oedipus (boys) / Electra (girls)"],
+  ["Latency stage","7 years–puberty; repression of infantile sexuality"],
+  ["Genital stage","Puberty+; maturity; genuine love"],
+  ["Negative reinforcement","Something withdrawn → behavior more likely (escape)"],
+  ["Negative punishment","Something withdrawn → behavior less likely (penalty)"],
+  ["Unconditional positive regard","Valuing the child regardless of behavior; supports effective functioning (Rogers)"],
+  ["Personal constructs","Unique either–or mental frameworks used to interpret and predict events (Kelly)"]
+  ];
+  var fg=$('#fcs');
+  F.forEach(function(f){
+    var d=document.createElement('div'); d.className='fc';
+    d.innerHTML='<div class="fc-in"><div class="fc-f">'+f[0]+'</div><div class="fc-b">'+f[1]+'</div></div>';
+    d.onclick=function(){d.classList.toggle('flip');};
+    fg.appendChild(d);
+  });
+})();
+</script>
+<script src="../askai.js?v=20261212e1" defer></script>
+</body>
+</html>

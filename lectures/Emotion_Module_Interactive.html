@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emotion · Easy Medicine</title>
+<style>
+:root{
+  --bg:#f4f7fb; --bg2:#e8eef7; --card:#ffffff; --text:#1e293b; --muted:#64748b; --line:#e2e8f0;
+  --teal:#0d9488; --purple:#7c3aed; --red:#dc2626; --amber:#d97706; --blue:#2563eb; --green:#16a34a;
+  --teal-bg:#ccfbf1; --purple-bg:#ede9fe; --red-bg:#fee2e2; --amber-bg:#fef3c7; --blue-bg:#dbeafe;
+  --shadow:0 4px 18px rgba(30,41,59,.08);
+}
+:root[data-theme="dark"]{
+  --bg:#0b1220; --bg2:#111a2e; --card:#16213a; --text:#e5ecf6; --muted:#94a3b8; --line:#263552;
+  --teal-bg:#0f3b3a; --purple-bg:#2a2150; --red-bg:#3f1d1d; --amber-bg:#3d2f10; --blue-bg:#14284d;
+  --shadow:0 4px 18px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Tahoma,Arial,sans-serif;line-height:1.65;font-size:16px}
+a{color:inherit}
+/* top bar */
+#topbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+#progress{height:4px;background:linear-gradient(90deg,var(--teal),var(--purple),var(--red),var(--amber));width:0%}
+.bar-row{display:flex;align-items:center;gap:8px;padding:6px 10px}
+#nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
+#nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:6px 11px;border-radius:999px;background:var(--bg2);color:var(--text)}
+#nav a.active{background:var(--teal);color:#fff}
+.btn{border:0;background:var(--bg2);color:var(--text);padding:7px 11px;border-radius:10px;cursor:pointer;font-size:14px}
+.btn:hover{filter:brightness(.95)}
+.btn.primary{background:var(--teal);color:#fff}
+#search{padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:130px;font-size:14px}
+/* hero */
+.hero{background:linear-gradient(135deg,#0d9488 0%,#7c3aed 55%,#dc2626 100%);color:#fff;padding:54px 20px 60px;text-align:center}
+.hero h1{margin:0 0 10px;font-size:clamp(28px,6vw,48px)}
+.hero p{margin:0 auto;max-width:720px;opacity:.95;font-size:clamp(15px,2.5vw,19px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:13px}
+.hero .btn{margin-top:22px;background:#fff;color:#0f172a;font-weight:600}
+/* layout */
+main{max-width:1000px;margin:0 auto;padding:18px 14px 90px}
+section{margin:34px 0;animation:fade .6s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h2.sec{font-size:clamp(22px,4vw,30px);margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.sec-sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.card{background:var(--card);border-radius:16px;padding:18px 18px;margin:14px 0;box-shadow:var(--shadow);border-top:5px solid var(--teal);transition:transform .2s}
+.card:hover{transform:translateY(-2px)}
+.card.purple{border-top-color:var(--purple)} .card.red{border-top-color:var(--red)} .card.amber{border-top-color:var(--amber)} .card.blue{border-top-color:var(--blue)}
+.card h3{margin:0 0 8px;font-size:19px;color:var(--teal)}
+.card.purple h3{color:var(--purple)} .card.red h3{color:var(--red)} .card.amber h3{color:var(--amber)} .card.blue h3{color:var(--blue)}
+.card h4{margin:14px 0 4px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid .card{margin:0}
+.en{margin:6px 0}
+.ar{direction:rtl;text-align:right;background:var(--teal-bg);border-right:4px solid var(--teal);padding:10px 14px;border-radius:10px;margin:10px 0;font-size:16px;line-height:1.9}
+.ar b{color:var(--teal)}
+.note{background:var(--amber-bg);border-left:4px solid var(--amber);padding:10px 14px;border-radius:10px;margin:10px 0;font-size:15px}
+.extra{background:var(--purple-bg);border-left:4px solid var(--purple);padding:10px 14px;border-radius:10px;margin:10px 0;font-size:15px}
+.extra::before{content:"Extra Information (not in the slides): ";font-weight:700;color:var(--purple)}
+.note::before{content:"Important: ";font-weight:700;color:var(--amber)}
+.clin{background:var(--red-bg);border-left:4px solid var(--red);padding:10px 14px;border-radius:10px;margin:10px 0;font-size:15px}
+.clin::before{content:"Clinical correlation: ";font-weight:700;color:var(--red)}
+.src{font-size:12px;color:var(--muted);margin-top:6px}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--teal-bg);color:var(--teal);margin-right:4px;font-weight:600}
+.tag.p{background:var(--purple-bg);color:var(--purple)} .tag.r{background:var(--red-bg);color:var(--red)} .tag.a{background:var(--amber-bg);color:var(--amber)} .tag.b{background:var(--blue-bg);color:var(--blue)}
+details{background:var(--bg2);border-radius:10px;padding:8px 12px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
+.tw{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
+th{background:var(--teal);color:#fff;text-align:left;padding:9px 10px}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--bg)}
+ul{padding-left:20px;margin:6px 0} li{margin:3px 0}
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:12px 0}
+.fbox{padding:10px 14px;border-radius:12px;font-weight:600;text-align:center;font-size:14px;min-width:110px}
+.arrow{font-size:22px;color:var(--muted)}
+.f-teal{background:var(--teal-bg);color:var(--teal)} .f-purple{background:var(--purple-bg);color:var(--purple)} .f-red{background:var(--red-bg);color:var(--red)} .f-amber{background:var(--amber-bg);color:var(--amber)} .f-blue{background:var(--blue-bg);color:var(--blue)}
+.spectrum{margin:10px 0}
+.spectrum .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.spectrum .track{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--amber),var(--red));margin:4px 0}
+.stack{display:flex;flex-direction:column;gap:8px;max-width:480px;margin:10px auto}
+.stack div{padding:12px;border-radius:12px;text-align:center;font-weight:600}
+svg{max-width:100%;height:auto}
+svg text{fill:var(--text);font-family:inherit}
+/* timeline */
+.tl{display:flex;overflow-x:auto;gap:10px;padding:6px 2px}
+.tl .st{min-width:150px;flex:1;background:var(--bg2);border-radius:12px;padding:10px;border-top:4px solid var(--purple)}
+.tl .st b{display:block;color:var(--purple)}
+.tl .st small{color:var(--muted)}
+/* mcq */
+.q{background:var(--card);border-radius:14px;padding:16px;margin:14px 0;box-shadow:var(--shadow)}
+.q .qt{font-weight:600;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg2);border:2px solid transparent;color:var(--text);padding:10px 12px;border-radius:10px;margin:6px 0;cursor:pointer;font-size:15px;font-family:inherit}
+.opt:hover{border-color:var(--teal)}
+.opt.correct{background:var(--teal-bg);border-color:var(--green)}
+.opt.wrong{background:var(--red-bg);border-color:var(--red)}
+.exp{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--amber-bg);font-size:14.5px}
+.q.done .exp{display:block}
+#scorebox{position:sticky;top:60px;z-index:5;background:var(--card);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+#result{display:none;text-align:center;font-size:20px;padding:18px;border-radius:14px;background:var(--purple-bg);margin:14px 0}
+/* flashcards */
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fc{perspective:900px;height:150px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-weight:600;font-size:14.5px}
+.fc-f{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff}
+.fc-b{background:var(--amber-bg);color:var(--text);transform:rotateY(180deg);font-weight:500}
+/* floating nav */
+#floatnav{position:fixed;bottom:14px;right:14px;display:flex;gap:8px;z-index:60}
+#floatnav .btn{box-shadow:var(--shadow);background:var(--teal);color:#fff;padding:10px 14px;font-weight:600}
+.hl{background:#fde047;color:#000;border-radius:3px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media (max-width:600px){
+  body{font-size:15px}
+  .card{padding:14px}
+  #search{width:90px}
+}
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .opt{padding:13px 15px;font-size:1.02rem;margin:8px 0}
+}
+@media print{
+  #topbar,#floatnav,.hero .btn,#scorebox,.no-print{display:none!important}
+  body{background:#fff;color:#000}
+  .hero{background:#0d9488!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:20px}
+  .card,.q{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+  section{break-inside:auto;animation:none}
+  .exp{display:block!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+#nav{position:relative}
+html{-webkit-text-size-adjust:100%}
+.js section{display:none}
+.js section.on{display:block}
+.js.searching section{display:block}
+#nav a{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+#floatnav{bottom:calc(14px + env(safe-area-inset-bottom))}
+@media (min-width:900px){main{max-width:1100px}.grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.bar-row{max-width:1100px;margin:0 auto}}
+@media (min-width:1400px){body{font-size:17px}main{max-width:1200px}}
+@media (max-width:420px){.hero{padding:34px 14px 40px}.fbox{min-width:90px;font-size:13px}.tl .st{min-width:130px}.card{padding:13px}}
+@media print{.js section{display:block!important}.js #top.hidden{display:block!important}}
+
+.joke{direction:rtl;text-align:right;background:linear-gradient(90deg,var(--amber-bg),var(--purple-bg));border-right:4px solid var(--amber);padding:10px 14px;border-radius:10px;margin:10px 0;font-size:15.5px;line-height:1.9}
+.joke::before{content:"😂 تحشيشة: ";font-weight:700;color:var(--amber)}
+
+.byline{margin-top:16px;font-size:15px;font-weight:600;letter-spacing:.3px;opacity:.95}
+.byline span{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);padding:5px 16px;border-radius:999px;display:inline-block}
+
+.byline{margin-top:22px!important;font-size:clamp(20px,5vw,28px)!important;font-weight:800!important;opacity:1!important}
+.byline span{background:linear-gradient(90deg,#fde047,#fbbf24)!important;color:#1e1b4b!important;border:0!important;padding:10px 26px!important;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+footer b{font-size:20px;color:var(--teal)}
+#credit{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(90deg,#fde047,#fbbf24);color:#1e1b4b;font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none}
+@media print{#credit{display:block!important;position:fixed;bottom:6px;left:8px}}
+</style>
+<style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .me{bottom:72px!important}
+  .fnav button{pointer-events:auto!important}
+}
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Easy Medicine">
+<meta property="og:title" content="Emotion">
+<meta property="og:description" content="Components and theories of emotion, with practice questions">
+<meta property="og:url" content="https://mostafaelshazly052.github.io/easy-medicine/lectures/Emotion_Module_Interactive.html">
+<meta property="og:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Easy Medicine - interactive medical study files">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Emotion">
+<meta name="twitter:description" content="Components and theories of emotion, with practice questions">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
+</head>
+<body>
+
+<div id="topbar">
+  <div id="progress"></div>
+  <div class="bar-row">
+    <nav id="nav"></nav>
+    <input id="search" type="search" placeholder="Search…" aria-label="Search">
+    <button class="btn" id="theme" title="Light / Dark">🌓</button>
+    <button class="btn" id="print" title="Print">🖨️</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div style="font-size:54px">💓</div>
+  <h1>Emotion Module</h1>
+  <p>Definition · Classification · 11 theories of emotion · Neuroscience · Disorders of emotion</p>
+  <div class="chips">
+    <span class="chip">Medical English</span><span class="chip">شرح بالمصري</span><span class="chip">Diagrams</span><span class="chip">Mind Map</span><span class="chip">MCQs</span><span class="chip">Revision</span>
+  </div>
+  <div class="byline"><span>✍️ by Mostafa Elshazly</span></div>
+  <button class="btn" onclick="var o=document.getElementById('overview');if(o&&o.scrollIntoView)o.scrollIntoView();">Start learning ⬇</button>
+</header>
+
+<main id="main">
+
+<!-- OVERVIEW -->
+<section id="overview" data-title="Overview">
+  <h2 class="sec">📋 Lecture Overview</h2>
+  <p class="sec-sub">Everything in the Emotion module, organized in 5 parts.</p>
+  <div class="grid">
+    <div class="card"><h3>1. What is emotion?</h3><ul><li>Definition</li><li>Emotion vs Feeling vs Mood vs Affect</li><li>Functions of emotions</li></ul></div>
+    <div class="card purple"><h3>2. Classification</h3><ul><li>By source: internalized / externalized</li><li>By response: cognitive / affective / somatic</li><li>Primary / secondary / tertiary</li></ul></div>
+    <div class="card red"><h3>3. Theories (11)</h3><ul><li>Cannon-Bard, James-Lange, Common sense</li><li>Facial feedback, Schachter-Singer, Lazarus</li><li>de Sousa, Prinz, Freud, Scherer, Plutchik</li></ul></div>
+    <div class="card amber"><h3>4. Neuroscience</h3><ul><li>Neuroanatomy &amp; hemispheres</li><li>HPA axis &amp; ANS</li><li>Neurotransmitters</li></ul></div>
+    <div class="card blue"><h3>5. Disorders of emotion</h3><ul><li>Yerkes–Dodson</li><li>Predisposition, reaction, expression</li><li>Morbid, quantitative, qualitative</li></ul></div>
+  </div>
+  <div class="ar"><b>الفكرة العامة:</b> المحاضرة بتشرح: يعني إيه Emotion، بتتقسم لإيه، النظريات اللي بتفسّر بتحصل ازاي (الجسم الأول ولا الشعور الأول؟)، المخ والهرمونات المسؤولة عنها، وأخيراً الاضطرابات (Disorders) بتاعتها وده الجزء الأهم لأسئلة الامتحان بالمصطلحات.</div>
+    <div class="joke">لو المصطلحات صعّبت عليك اشرب شاي وارجع (تحشيش، مش معلومة طبية).</div>
+  <div class="note">Content is taken from the Word file "Emotion Module". Images inside the file were redrawn here as clean diagrams. Any addition from outside the file is marked <b>Extra Information</b>.</div>
+</section>
+
+<!-- DEFINITION -->
+<section id="definition" data-title="Definition">
+  <h2 class="sec">💓 Definition &amp; Functions</h2>
+  <p class="sec-sub">What is an emotion?</p>
+  <div class="card">
+    <h3>Definition of Emotion</h3>
+    <ul>
+      <li>A <b>complex state of feeling</b> that results in <b>physical and psychological changes</b> that influence <b>thought and behavior</b>, usually involving our <b>ego</b>.</li>
+      <li>Emotions are <b>unique to each individual</b> and are <b>perception-based subjective experiences</b>.</li>
+    </ul>
+    <div class="ar"><b>بالبلدي:</b> الـ Emotion حالة شعورية مركّبة بتعمل تغييرات في الجسم والنفس، وبتأثر على تفكيرنا وتصرفاتنا. وهي شخصية جداً: كل واحد بيحس بيها بطريقته حسب فهمه للموقف.</div>
+  </div>
+
+  <div class="card purple">
+    <h3>Emotion vs Feeling vs Mood vs Affect</h3>
+    <div class="tw"><table>
+      <tr><th>Term</th><th>Meaning</th><th>Easy memory trick</th></tr>
+      <tr><td><b>Feeling</b></td><td>The <b>subjective experience</b> associated with an emotion.</td><td>What <i>I</i> feel inside</td></tr>
+      <tr><td><b>Mood</b></td><td>An emotional state that is <b>pervasive and extended in time</b>, affecting <b>world perception</b>.</td><td>Long-lasting "weather"</td></tr>
+      <tr><td><b>Affect</b></td><td>The <b>objective component observed by others</b>; encompasses feelings, mood, and categories of emotion (e.g., positive or negative affect).</td><td>What the doctor <i>sees</i></td></tr>
+    </table></div>
+    <div class="ar"><b>الفرق ببساطة:</b> الـ Feeling = اللي إنت حاسس بيه جواك. الـ Mood = حالة طويلة بتلوّن نظرتك للدنيا كلها (زي الطقس). الـ Affect = اللي الناس والدكتور بيلاحظوه من برّه (تعبير وشك ونبرة صوتك).</div>
+    <div class="joke">الـ Mood = الطقس طول الأسبوع. الـ Affect = وشك لما الدكتور يقول "هنعمل كويز". الـ Feeling = اللي جواك وإنت ساكت.</div>
+    <div class="clin">In a psychiatric examination, the doctor documents the patient's <b>mood</b> (what the patient reports) and the <b>affect</b> (what the doctor observes). <i>(Extra explanation, not in the file.)</i></div>
+  </div>
+
+  <div class="card amber">
+    <h3>Functions of Emotions</h3>
+    <div class="flow">
+      <div class="fbox f-teal">Increase / decrease / regulate <b>arousal</b></div>
+      <div class="fbox f-purple">Direct <b>perception &amp; attention</b></div>
+      <div class="fbox f-red">Influence <b>learning &amp; memory</b></div>
+      <div class="fbox f-amber">Organize &amp; <b>motivate behavior</b></div>
+      <div class="fbox f-blue"><b>Communicate</b> with others</div>
+    </div>
+    <div class="ar">الانفعالات مش مجرد إحساس: بتظبط مستوى التنبيه، وبتوجّه انتباهك، وبتأثر على التعلّم والذاكرة، وبتحرّكك للفعل، وبتخلّيك تتواصل مع الناس.</div>
+  </div>
+</section>
+
+<!-- CLASSIFICATION -->
+<section id="classification" data-title="Classification">
+  <h2 class="sec">🗂️ Classification of Emotions</h2>
+  <p class="sec-sub">Three ways to classify</p>
+
+  <div class="card">
+    <h3>1) According to the Source of Stimulus</h3>
+    <div class="grid">
+      <div class="card blue"><h3>Internalized</h3><p>Triggered by <b>internal stimuli</b> (thoughts, memories, internal states).</p><p><b>Example:</b> depressed mood arising <b>without any external event</b>.</p></div>
+      <div class="card red"><h3>Externalized</h3><p>Triggered by <b>external stimuli</b> (people, events, environmental triggers).</p><p><b>Example:</b> anger in response to <b>provocation</b>.</p></div>
+    </div>
+    <div class="ar">Internalized = السبب جاي من جواك (فكرة أو ذكرى). Externalized = السبب جاي من برّه (حد استفزك).</div>
+  </div>
+
+  <div class="card purple">
+    <h3>2) According to the Nature of the Response</h3>
+    <div class="tw"><table>
+      <tr><th>Type</th><th>Description</th><th>Examples</th></tr>
+      <tr><td><b>Cognitive</b></td><td>Based on <b>mental appraisal or judgment</b> of the situation</td><td>Anxiety (worrying thoughts), Anger (hostile interpretation), Grief (loss awareness)</td></tr>
+      <tr><td><b>Affective</b></td><td>Based on the <b>subjective feeling</b> or emotional experience itself</td><td>Fear (emotional feeling), Irritability (emotional tension), Sorrow (emotional pain)</td></tr>
+      <tr><td><b>Somatic</b></td><td>Based on <b>bodily or physiological reactions</b></td><td>Rapid heartbeat (anxiety), flushed face (anger), tears (grief)</td></tr>
+    </table></div>
+    <h4>Illustrative examples: the same emotion has 3 components</h4>
+    <div class="tw"><table>
+      <tr><th>Emotion</th><th>Cognitive</th><th>Affective</th><th>Somatic</th></tr>
+      <tr><td><b>Anxiety</b></td><td>Worrying thoughts</td><td>Fear</td><td>Rapid heartbeat</td></tr>
+      <tr><td><b>Anger</b></td><td>Hostile judgment</td><td>Irritability</td><td>Flushed face, deep breaths</td></tr>
+      <tr><td><b>Grief</b></td><td>Perception of loss</td><td>Sorrow</td><td>Tears, physical changes</td></tr>
+    </table></div>
+    <div class="ar"><b>حفظها بسهولة:</b> الـ Cognitive = "بفكّر". الـ Affective = "بحس". الـ Somatic = "جسمي بيتفاعل". مثال القلق: بفكّر في حاجات مخيفة، بحس بالخوف، وقلبي بيدق بسرعة.</div>
+    <div class="joke">قبل الامتحان: Cognitive = "هسقط". Affective = الخوف. Somatic = إيدك بتعرق وبطنك بتقرقر. التلاتة مع بعض في نفس اللحظة.</div>
+  </div>
+
+  <div class="card red">
+    <h3>3) Primary vs Secondary vs Tertiary Emotions</h3>
+    <ul>
+      <li><b>Primary emotions:</b> the <b>first emotions</b> a person feels consequent to an event. There are <b>8 basic emotions</b>: love, joy, surprise, anger, sadness, fear, disgust, anticipation.</li>
+      <li><b>Secondary emotions:</b> felt most strongly and may <b>mask</b> primary emotions.</li>
+      <li><b>Tertiary emotions:</b> <b>augment</b> the primary and secondary emotions.</li>
+    </ul>
+    <div class="flow"><div class="fbox f-teal">Event</div><span class="arrow">➜</span><div class="fbox f-purple">Primary<br><small>first reaction</small></div><span class="arrow">➜</span><div class="fbox f-amber">Secondary<br><small>may mask primary</small></div><span class="arrow">➜</span><div class="fbox f-red">Tertiary<br><small>augments both</small></div></div>
+    <div class="note">The file lists the 8 primary emotions here as <b>love, joy, surprise, anger, sadness, fear, disgust, anticipation</b>, but in Plutchik's section it lists <b>acceptance</b> instead of <b>love</b>. Know both; the difference is that "love" vs "acceptance" appears in the two lists.</div>
+    <div class="ar"><b>مثال تقريبي (إضافي):</b> حد خد منك حاجة غصب: أول رد فعل ممكن يكون خوف (primary)، وبعدها بتحس بغضب شديد بيغطي على الخوف (secondary).</div>
+  </div>
+</section>
+
+<!-- THEORIES -->
+<section id="theories" data-title="Theories">
+  <h2 class="sec">🧪 Theories of Emotion</h2>
+  <p class="sec-sub">The key question: which comes first, the body reaction or the feeling? (Dog scenario)</p>
+
+  <div class="card">
+    <h3>Quick map: sequence of each theory</h3>
+    <div class="tw"><table>
+      <tr><th>Theory</th><th>Sequence</th></tr>
+      <tr><td>Common sense</td><td>Stimulus → Emotion → Physiological arousal</td></tr>
+      <tr><td>James-Lange</td><td>Stimulus → Physiological arousal → Emotion</td></tr>
+      <tr><td>Cannon-Bard</td><td>Stimulus → Emotion + Physiological arousal (simultaneous)</td></tr>
+      <tr><td>Facial feedback</td><td>Stimulus → Facial expression + ANS arousal → Emotion</td></tr>
+      <tr><td>Schachter-Singer (two factor)</td><td>Stimulus → Cognitive appraisal (labeling) + ANS arousal → Emotion</td></tr>
+      <tr><td>Lazarus (cognitive-mediational)</td><td>Stimulus → Cognitive appraisal + Emotion → ANS arousal</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card purple">
+    <h3>1. Cannon-Bard theory</h3>
+    <p class="en">Emotions and physiological arousal happen <b>at the same time</b>, not one after the other.</p>
+    <div class="flow"><div class="fbox f-teal">Stimulus</div><span class="arrow">➜</span><div class="fbox f-red">Emotion<br>+<br>Physiological arousal<br><small>(simultaneous)</small></div></div>
+    <div class="ar">الإحساس بالخوف وتغيّرات الجسم بيحصلوا مع بعض في نفس اللحظة، مش واحد بعد التاني.</div>
+  </div>
+
+  <div class="card red">
+    <h3>2. James-Lange theory</h3>
+    <p class="en">We feel emotions <b>because of</b> physiological changes in our body.</p>
+    <div class="flow"><div class="fbox f-teal">Stimulus</div><span class="arrow">➜</span><div class="fbox f-amber">Physiological arousal</div><span class="arrow">➜</span><div class="fbox f-red">Emotion</div></div>
+    <div class="ar">الجسم يتفاعل الأول وبعدين ندرك إننا خايفين. "أنا خايف لأن قلبي بيدق".</div>
+    <div class="joke">James-Lange بيقول إنك حزين لأنك بتعيّط، مش العكس. يعني جسمك يسبق دماغك وإنت آخر من يعلم.</div>
+  </div>
+
+  <div class="card amber">
+    <h3>3. Common sense theory</h3>
+    <p class="en">A stimulus (snarling dog) leads to an emotion of <b>fear</b>, which then leads to <b>bodily arousal</b>.</p>
+    <div class="flow"><div class="fbox f-teal">Stimulus<br><small>snarling dog</small></div><span class="arrow">➜</span><div class="fbox f-red">Emotion<br><small>fear</small></div><span class="arrow">➜</span><div class="fbox f-amber">Physiological arousal</div></div>
+    <div class="ar">ده التفكير العادي: شفت كلب بينهج، اتخضيت (انفعال)، وبعدها جسمي اتوتر. عكس James-Lange.</div>
+    <div class="joke">ده منطق حماتك: "اتخضيت ليه؟ عشان الكلب كان خطر طبعاً".</div>
+  </div>
+
+  <div class="card blue">
+    <h3>4. Facial feedback theory</h3>
+    <p class="en">Facial expressions provide <b>feedback to the brain</b> about the emotion being expressed, which <b>intensifies</b> the emotion and also <b>actually causes</b> it.</p>
+    <div class="flow"><div class="fbox f-teal">Stimulus</div><span class="arrow">➜</span><div class="fbox f-purple">Facial expression<br>+<br>ANS arousal</div><span class="arrow">➜</span><div class="fbox f-red">Emotion</div></div>
+    <div class="ar">تعبير وشك بيبعت رسالة للمخ تزوّد الإحساس أو حتى تعمله. يعني لو ابتسمت ممكن تحس بتحسّن.</div>
+    <div class="joke">ابتسم قبل الامتحان! لو ماظبطش، على الأقل الدكتور هيفتكرك واثق من نفسك.</div>
+  </div>
+
+  <div class="card">
+    <h3>5. Schachter-Singer cognitive arousal theory (two-factor theory)</h3>
+    <p class="en">Two things must happen before emotion occurs: <b>physical arousal</b> and a <b>labeling of the arousal</b> based on <b>cues from the surrounding environment</b>. They happen at the <b>same time</b>, resulting in the labeling of the emotion.</p>
+    <div class="flow"><div class="fbox f-teal">Stimulus</div><span class="arrow">➜</span><div class="fbox f-purple">Cognitive appraisal (label)<br>+<br>ANS arousal</div><span class="arrow">➜</span><div class="fbox f-red">Emotion</div></div>
+    <div class="ar">محتاج عاملين: إثارة جسدية + تفسير للإثارة دي من الموقف حواليك. قلبك بيدق: الـ label (خوف ولا فرحة؟) بيتحدد من الظروف.</div>
+    <div class="joke">قلبك بيدق في ماتش الأهلي والزمالك = حماس. في الامتحان = رعب. قدام الكلب = إنت عارف.</div>
+  </div>
+
+  <div class="card purple">
+    <h3>6. Lazarus's cognitive-mediational theory</h3>
+    <p class="en">A stimulus causes an <b>immediate appraisal</b> (e.g., "The dog is snarling and not behind a fence, so this is dangerous"). The appraisal results in an <b>emotional response</b>, which is then followed by the appropriate <b>bodily response</b>.</p>
+    <div class="flow"><div class="fbox f-teal">Stimulus</div><span class="arrow">➜</span><div class="fbox f-purple">Cognitive appraisal<br>+<br>Emotion</div><span class="arrow">➜</span><div class="fbox f-amber">ANS arousal</div></div>
+    <div class="ar">الأول بتقيّم الموقف ("الكلب مش ورا سور، يبقى خطر")، فيطلع الانفعال، وبعدها الجسم يتفاعل.</div>
+    <div class="note"><b>Compare:</b> Schachter-Singer: appraisal + arousal together. Lazarus: appraisal + emotion first, arousal afterwards.</div>
+  </div>
+
+  <div class="card red">
+    <h3>7. Ronald de Sousa: Philosophical &amp; Social Context</h3>
+    <p class="en">Emotions are shaped by <b>social norms and individual perception</b>; they are <b>neither objectively true nor false</b>. Emotions and experiences influence each other in a <b>circular relationship</b>.</p>
+    <p class="en"><b>Dog scenario:</b> "I'm scared, therefore the dog must be dangerous" OR "The dog is dangerous, therefore I'm scared."</p>
+    <div class="ar">الانفعال والتجربة بيأثروا في بعض في دايرة: ممكن أخاف فأحكم إن الكلب خطر، وممكن أحكم إنه خطر فأخاف.</div>
+  </div>
+
+  <div class="card amber">
+    <h3>8. Jesse Prinz: Embodied Appraisal Theory</h3>
+    <p class="en">Emotion is not just physiological arousal + perception, but also involves <b>contextual appraisal</b> of the situation.</p>
+    <div class="tw"><table>
+      <tr><th>Dog seems…</th><th>Body response</th><th>Emotion</th></tr>
+      <tr><td>Cute</td><td>Normal heartbeat</td><td>Happiness 😊</td></tr>
+      <tr><td>Dangerous</td><td>Fight or flight</td><td>Fear 😨</td></tr>
+      <tr><td>Unfamiliar</td><td>Slight arousal</td><td>Curiosity 🤔</td></tr>
+    </table></div>
+    <div class="ar">نفس المثير (الكلب) بيطلع انفعالات مختلفة حسب تقييمك للموقف.</div>
+    <div class="joke">نفس الكلب: لو لطيف "يا قمر!"، لو خطر جري، لو غريب "ده بيعمل إيه ده؟".</div>
+  </div>
+
+  <div class="card purple">
+    <h3>9. Sigmund Freud: Repressed emotion &amp; psychosomatic symptoms</h3>
+    <ul>
+      <li>Emotional distress and mental illness stem from <b>repressed emotions in the unconscious</b>.</li>
+      <li><b>Unreleased emotional energy</b> can cause <b>psychosomatic symptoms</b>.</li>
+      <li><b>Releasing</b> these emotions is essential for mental health.</li>
+    </ul>
+    <div class="clin">Psychosomatic symptoms = physical symptoms arising from emotional causes (per Freud's view in this module).</div>
+    <div class="ar">لو الانفعال اتكبت في اللاوعي، الطاقة بتاعته بتطلع في صورة أعراض جسدية. العلاج: إنك تفرّغ الانفعال.</div>
+  </div>
+
+  <div class="card blue">
+    <h3>10. Klaus Scherer: Component Process Model (CPM)</h3>
+    <p class="en">Emotion is a complex process involving <b>five interconnected subsystems</b>:</p>
+    <div class="tw"><table>
+      <tr><th>#</th><th>Component</th><th>Role</th></tr>
+      <tr><td>1</td><td><b>Cognitive appraisal</b></td><td>Evaluating and interpreting the event</td></tr>
+      <tr><td>2</td><td><b>Physiological arousal</b></td><td>Preparing the body for action (fight or flight)</td></tr>
+      <tr><td>3</td><td><b>Motoric component</b></td><td>Facial expressions and body language</td></tr>
+      <tr><td>4</td><td><b>Motivational component</b></td><td>The impulse to act or not act</td></tr>
+      <tr><td>5</td><td><b>Subjective feeling</b></td><td>Personal emotional experience</td></tr>
+    </table></div>
+    <div class="ar">الانفعال مش حاجة واحدة، هو 5 أنظمة شغالة مع بعض: تقييم، جسم، حركة وتعبير، دافع للفعل، وإحساس شخصي.</div>
+  </div>
+
+  <div class="card">
+    <h3>11. Robert Plutchik: Wheel of Emotions</h3>
+    <p class="en">Identified <b>8 primary emotions</b>: fear, anger, sadness, disgust, surprise, anticipation, acceptance, joy. <b>Complex emotions</b> emerge from <b>combinations</b> of primary emotions. Emotions serve <b>adaptive functions</b> to help individuals <b>return to equilibrium</b>.</p>
+    <div id="wheelbox" style="max-width:420px;margin:10px auto"></div>
+    <div class="flow"><div class="fbox f-teal">See dog</div><span class="arrow">➜</span><div class="fbox f-red">Fear</div><span class="arrow">➜</span><div class="fbox f-amber">Run</div><span class="arrow">➜</span><div class="fbox f-blue">Safety</div><span class="arrow">➜</span><div class="fbox f-purple">Calm</div></div>
+    <div class="extra">In Plutchik's wheel the opposite pairs are: joy ↔ sadness, acceptance ↔ disgust, fear ↔ anger, surprise ↔ anticipation. The wheel drawing above is a simplified redraw.</div>
+    <div class="ar">الفكرة: 8 انفعالات أساسية، ومنهم بتتكوّن الانفعالات المركّبة. والانفعال له وظيفة تكيّفية: يرجّعك لحالة التوازن (شفت الكلب → خوف → جريت → أمان → هدوء).</div>
+    <div class="joke">الخوف ده أحسن مدرب جري في حياتك، والكلب هو الكابتن.</div>
+  </div>
+</section>
+
+<!-- NEURO -->
+<section id="neuro" data-title="Neuroscience">
+  <h2 class="sec">🧠 Neuroscience of Emotion</h2>
+  <p class="sec-sub">Neuroanatomy · Neuroendocrinology · Neurotransmitters</p>
+
+  <div class="card purple">
+    <h3>A) Neuroanatomy of Emotions</h3>
+    <p class="en"><b>Limbic system and basal ganglia</b> are involved in the <b>recognition and experience</b> of emotions.</p>
+    <div class="tw"><table>
+      <tr><th>Structure</th><th>Role / effect of damage</th></tr>
+      <tr><td><b>Amygdala</b></td><td>Damage impairs recognition and expression of <b>fear, anger and happiness</b></td></tr>
+      <tr><td><b>Basal ganglia</b></td><td>Damage impairs recognition and expression of <b>disgust</b></td></tr>
+      <tr><td><b>Prefrontal cortex</b></td><td><b>Regulation and interpretation</b></td></tr>
+      <tr><td><b>Posterior cortex</b></td><td><b>Integration</b> of sensory and emotional signals</td></tr>
+      <tr><td><b>Insula</b></td><td><b>Interoceptive awareness</b> of emotional states</td></tr>
+    </table></div>
+    <div class="ar"><b>تلميحة للحفظ:</b> Amygdala = الخوف والغضب والسعادة. Basal ganglia = القرف (disgust). Prefrontal = بيظبط ويفسّر. Insula = بتحس بحالة جسمك الداخلية.</div>
+    <div class="joke">الـ Amygdala إنذار الحريق اللي بيرن وإنت بتحمّص توست. والـ Prefrontal الراجل اللي بيقولك "اهدى، دي مجرد توست".</div>
+
+    <h4>Hemispheric functions</h4>
+    <div class="grid">
+      <div class="card red"><h3>Right hemisphere</h3><ul><li>↑ Activity → linked to <b>depression</b></li><li>Damage → <b>emotional indifference</b></li></ul></div>
+      <div class="card"><h3>Left hemisphere</h3><ul><li>↑ Activity → <b>positive emotions</b></li><li>↓ Activity → associated with <b>depression</b></li></ul></div>
+    </div>
+    <div class="note">Right ↑ = depression. Left ↓ = depression. Left ↑ = positive emotions. Right damage = indifference.</div>
+  </div>
+
+  <div class="card amber">
+    <h3>B) Neuroendocrinology of Emotions</h3>
+    <h4>HPA axis (Hypothalamic–Pituitary–Adrenal): central in stress response and emotional regulation</h4>
+    <div class="flow"><div class="fbox f-purple">Hypothalamus<br><small>regulates hormonal functions via pituitary</small></div><span class="arrow">➜</span><div class="fbox f-teal">Pituitary gland<br><small>"master gland", relays signals to endocrine glands</small></div><span class="arrow">➜</span><div class="fbox f-red">Adrenal glands<br><small>secrete cortisol during emotional stress</small></div></div>
+    <h4>ANS (Autonomic Nervous System)</h4>
+    <p class="en">Coordinates bodily responses to emotional and cognitive stimuli.</p>
+    <div class="grid">
+      <div class="card red"><h3>Sympathetic</h3>Arousal, <b>fight or flight</b></div>
+      <div class="card"><h3>Parasympathetic</h3><b>Calming</b></div>
+    </div>
+    <div class="ar">الضغط النفسي ➜ الهايبوثالامس ➜ الغدة النخامية ➜ الغدة الكظرية بتفرز الكورتيزول. والـ ANS بيظبط ردود فعل الجسم: السمبثاوي = هجوم/هروب، الباراسمبثاوي = تهدئة.</div>
+    <div class="joke">الكورتيزول هو الهرمون اللي بيفتكر معاد الامتحان قبلك بأسبوع.</div>
+  </div>
+
+  <div class="card blue">
+    <h3>C) Neurotransmitters of Emotion</h3>
+    <div class="tw"><table>
+      <tr><th>Substance</th><th>Role</th></tr>
+      <tr><td><b>Serotonin</b></td><td>Mood regulation, emotional stability</td></tr>
+      <tr><td><b>Norepinephrine</b></td><td>Arousal, alertness, stress response</td></tr>
+      <tr><td><b>Dopamine</b></td><td>Reward, motivation, pleasure</td></tr>
+      <tr><td><b>GABA</b> (inhibitory)</td><td>Calming, anti-anxiety effects</td></tr>
+      <tr><td><b>Glutamate</b> (excitatory)</td><td>Emotional reactivity, learning, memory</td></tr>
+    </table></div>
+    <div class="note">The file groups GABA and glutamate under the heading "Key Neuropeptides".</div>
+    <div class="extra">GABA and glutamate are classified as amino-acid neurotransmitters, not neuropeptides. In an exam, follow your lecturer's wording.</div>
+  </div>
+</section>
+
+<!-- DISORDERS -->
+<section id="disorders" data-title="Disorders">
+  <h2 class="sec">⚠️ Disorders of Emotion</h2>
+  <p class="sec-sub">Normal vs abnormal · five-part classification</p>
+
+  <div class="card red">
+    <h3>Classification &amp; Yerkes–Dodson curve</h3>
+    <p class="en">Distinguish <b>normal vs abnormal</b> emotional reactions. <b>Yerkes–Dodson curve:</b> stress <b>improves performance up to a point, then impairs it</b>.</p>
+    <svg viewBox="0 0 420 240" role="img" aria-label="Yerkes-Dodson curve">
+      <line x1="50" y1="200" x2="400" y2="200" stroke="currentColor" stroke-width="2"/><line x1="50" y1="200" x2="50" y2="20" stroke="currentColor" stroke-width="2"/>
+      <path d="M50 195 C130 190 150 40 225 38 C300 40 320 190 400 195" fill="none" stroke="#dc2626" stroke-width="4"/>
+      <circle cx="225" cy="38" r="6" fill="#0d9488"/>
+      <text x="225" y="28" text-anchor="middle" font-size="12" font-weight="700">Optimal performance</text>
+      <text x="225" y="222" text-anchor="middle" font-size="13">Stress / arousal →</text>
+      <text x="18" y="115" font-size="13" transform="rotate(-90 18 115)" text-anchor="middle">Performance →</text>
+      <text x="100" y="170" font-size="12">Low stress</text><text x="320" y="170" font-size="12">Too much stress</text>
+    </svg>
+    <h4>The five categories</h4>
+    <div class="flow">
+      <div class="fbox f-teal">1. Abnormal emotional <b>predisposition</b></div>
+      <div class="fbox f-purple">2. Abnormal emotional <b>reaction</b></div>
+      <div class="fbox f-amber">3. Abnormal <b>expression</b> of emotion</div>
+      <div class="fbox f-red">4. <b>Morbid</b> disorder of emotion</div>
+      <div class="fbox f-blue">5. <b>Morbid</b> disorder of <b>expression</b> of emotion</div>
+    </div>
+    <div class="ar">ذاكر الـ Yerkes–Dodson كحرف U مقلوب: شوية ضغط بيحسّن الأداء، وزيادة الضغط بتبوّظه.</div>
+    <div class="joke">ضغط قبل الامتحان بليلة = ذاكرت. ضغط قبله بدقيقة = "هو أنا اسمي إيه؟".</div>
+  </div>
+
+  <div class="card">
+    <h3>1) Abnormal Emotional Predisposition</h3>
+    <div class="tw"><table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td><b>Hyperthymic</b></td><td>Overly cheerful</td></tr>
+      <tr><td><b>Dysthymic</b></td><td>Sad disposition</td></tr>
+      <tr><td><b>Cyclothymic</b></td><td>Mood swings</td></tr>
+    </table></div>
+    <p class="en">Affective traits are <b>shaped by early experiences</b> (e.g., <b>maternal deprivation</b>).</p>
+    <div class="ar">Predisposition = طبع أو استعداد ثابت: مرح زيادة (Hyper)، حزين (Dys)، متقلب (Cyclo).</div>
+    <div class="joke">الـ Hyperthymic هو صاحبك اللي بيصحى فرحان الساعة 6 الصبح وإنت مش طايق نفسك.</div>
+  </div>
+
+  <div class="card purple">
+    <h3>2) Abnormal Emotional Reaction</h3>
+    <div class="tw"><table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td><b>Anxiety</b></td><td>Fear <b>without adequate reason</b></td></tr>
+      <tr><td><b>Phobia</b></td><td>Fear <b>tied to a specific object or situation</b></td></tr>
+      <tr><td><b>Reactive depression</b></td><td>Anger, resentment, sympathy seeking</td></tr>
+      <tr><td><b>Verstimmung</b></td><td>Irritable depressive mood</td></tr>
+      <tr><td><b>Euphoria</b></td><td>Undue cheerfulness</td></tr>
+    </table></div>
+    <div class="ar">القلق = خوف من غير سبب كافي. الفوبيا = خوف من حاجة أو موقف محدد.</div>
+    <div class="joke">اللي بيخاف من الصرصار فوبيا. اللي بيخاف من الامتحان قلق عادي، شد حيلك.</div>
+  </div>
+
+  <div class="card amber">
+    <h3>3) Abnormal Expression of Emotion</h3>
+    <p class="en">Emotional expression deviates from norms but the <b>patient is aware</b>. <b>Cultural norms</b> affect expression.</p>
+    <div class="tw"><table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td><b>Dissociation of affect</b></td><td>Lack of expected emotion</td></tr>
+      <tr><td><b>Apathy</b></td><td>Emotional indifference</td></tr>
+      <tr><td><b>Perplexity</b></td><td>Bewildered emotional state</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card red">
+    <h3>4) Morbid Disorders of Emotion</h3>
+    <div class="tw"><table>
+      <tr><th>Term</th><th>Meaning / seen in</th></tr>
+      <tr><td><b>Depression</b></td><td>Gloom, emptiness, inner deadness</td></tr>
+      <tr><td><b>Anxiety</b></td><td>Often with depression</td></tr>
+      <tr><td><b>Irritability</b></td><td>Common with anxiety</td></tr>
+      <tr><td><b>Apathy</b></td><td>Severe depression, schizophrenia</td></tr>
+      <tr><td><b>Euphoria / Elation</b></td><td>Mania, schizophrenia, organic states</td></tr>
+      <tr><td><b>Ecstasy</b></td><td>Extreme well-being, sometimes in psychosis or drug states</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card blue">
+    <h3>5) Morbid Expressions of Emotion</h3>
+    <p class="en">The <b>patient is unaware</b> of the morbidity.</p>
+    <div class="tw"><table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td><b>Parathymia</b></td><td>Emotional blunting (as written in the file)</td></tr>
+      <tr><td><b>Incongruity of affect</b></td><td>Mismatch between emotion and event</td></tr>
+      <tr><td><b>Affective incontinence</b></td><td>Uncontrolled laughing/crying (e.g., multiple sclerosis)</td></tr>
+      <tr><td><b>Labile affect</b></td><td>Rapid mood shifts</td></tr>
+    </table></div>
+    <div class="note">Abnormal expression (patient <b>aware</b>) vs Morbid expression (patient <b>unaware</b>): a frequent exam point.</div>
+    <div class="extra">In many psychiatry textbooks, <b>parathymia</b> is defined as incongruity of affect (emotion not matching the situation), while <b>blunting</b> is a separate term. Use the file's definition unless your lecturer says otherwise.</div>
+  </div>
+
+  <div class="card">
+    <h3>Quantitative vs Qualitative emotional disorders</h3>
+    <div class="tw"><table>
+      <tr><th>Category</th><th>Contents</th></tr>
+      <tr><td><b>Quantitative: unpleasant mood</b></td><td>Depression, dysthymia, bereavement, guilt, dysphoria, anxiety, irritability</td></tr>
+      <tr><td><b>Quantitative: pleasant mood</b></td><td>Elation, euphoria, exaltation, ecstasy, expansive mood</td></tr>
+      <tr><td><b>Quantitative: reduced emotional reaction</b></td><td>Dullness, indifference, apathy, blunted or constricted affect</td></tr>
+      <tr><td><b>Qualitative</b></td><td>Incongruity of affect, labile affect, inappropriate affect, ambivalence</td></tr>
+    </table></div>
+    <div class="ar">Quantitative = الانفعال زاد أو قلّ (حزين زيادة، فرحان زيادة، أو بارد). Qualitative = الانفعال نوعه نفسه غلط (مش مناسب للموقف، أو متقلب، أو متناقض).</div>
+    <div class="joke">الـ Labile affect = مزاجك في الجروب لما حد يقول "الامتحان اتأجّل" وبعدها "لأ اتلغى التأجيل".</div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="compare" data-title="Comparison">
+  <h2 class="sec">⚖️ Comparison Tables</h2>
+  <div class="card purple">
+    <h3>Emotion terms</h3>
+    <div class="tw"><table>
+      <tr><th></th><th>Feeling</th><th>Mood</th><th>Affect</th></tr>
+      <tr><td>Nature</td><td>Subjective experience</td><td>Pervasive, extended in time</td><td>Objective, observed by others</td></tr>
+      <tr><td>Effect</td><td>Linked to an emotion</td><td>Colors world perception</td><td>Includes feelings, mood, categories of emotion</td></tr>
+    </table></div>
+  </div>
+  <div class="card amber">
+    <h3>Abnormal vs Morbid expression</h3>
+    <div class="tw"><table>
+      <tr><th></th><th>Abnormal expression</th><th>Morbid expression</th></tr>
+      <tr><td>Patient insight</td><td>Aware</td><td>Unaware</td></tr>
+      <tr><td>Examples</td><td>Dissociation of affect, apathy, perplexity</td><td>Parathymia, incongruity of affect, affective incontinence, labile affect</td></tr>
+    </table></div>
+  </div>
+  <div class="card red">
+    <h3>Right vs Left hemisphere</h3>
+    <div class="tw"><table>
+      <tr><th></th><th>Right</th><th>Left</th></tr>
+      <tr><td>↑ activity</td><td>Depression</td><td>Positive emotions</td></tr>
+      <tr><td>↓ activity / damage</td><td>Damage → emotional indifference</td><td>↓ activity → depression</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- MIND MAP -->
+<section id="mindmap" data-title="Mind Map">
+  <h2 class="sec">🕸️ Mind Map</h2>
+  <div class="card">
+    <svg viewBox="0 0 760 560" role="img" aria-label="Mind map of emotion">
+      <g stroke-width="3" fill="none">
+        <path d="M380 280 L130 90" stroke="#0d9488"/><path d="M380 280 L380 70" stroke="#7c3aed"/><path d="M380 280 L630 90" stroke="#dc2626"/>
+        <path d="M380 280 L130 470" stroke="#d97706"/><path d="M380 280 L630 470" stroke="#2563eb"/>
+      </g>
+      <ellipse cx="380" cy="280" rx="70" ry="40" fill="#7c3aed"/><text x="380" y="286" text-anchor="middle" font-weight="700" style="fill:#fff" font-size="17">Emotion</text>
+      <g font-size="12" text-anchor="middle">
+        <rect x="35" y="50" width="190" height="80" rx="12" fill="#0d9488"/><text x="130" y="78" style="fill:#fff" font-weight="700">Definition</text><text x="130" y="97" style="fill:#fff">Feeling · Mood · Affect</text><text x="130" y="114" style="fill:#fff">5 functions</text>
+        <rect x="285" y="20" width="190" height="70" rx="12" fill="#7c3aed"/><text x="380" y="46" style="fill:#fff" font-weight="700">Classification</text><text x="380" y="65" style="fill:#fff">Source · Response</text><text x="380" y="80" style="fill:#fff">Primary / secondary / tertiary</text>
+        <rect x="535" y="50" width="190" height="80" rx="12" fill="#dc2626"/><text x="630" y="78" style="fill:#fff" font-weight="700">11 Theories</text><text x="630" y="97" style="fill:#fff">James-Lange · Cannon-Bard</text><text x="630" y="114" style="fill:#fff">Lazarus · Plutchik …</text>
+        <rect x="35" y="430" width="190" height="80" rx="12" fill="#d97706"/><text x="130" y="458" style="fill:#fff" font-weight="700">Neuroscience</text><text x="130" y="477" style="fill:#fff">Amygdala · HPA axis</text><text x="130" y="494" style="fill:#fff">Serotonin · DA · NE · GABA</text>
+        <rect x="535" y="430" width="190" height="80" rx="12" fill="#2563eb"/><text x="630" y="458" style="fill:#fff" font-weight="700">Disorders</text><text x="630" y="477" style="fill:#fff">Yerkes–Dodson · 5 categories</text><text x="630" y="494" style="fill:#fff">Quantitative / Qualitative</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- HIGH YIELD -->
+<section id="highyield" data-title="High-Yield">
+  <h2 class="sec">⭐ High-Yield Summary</h2>
+  <div class="card red">
+    <ul>
+      <li><b>Feeling</b> = subjective; <b>Mood</b> = pervasive, prolonged; <b>Affect</b> = objective, observed by others.</li>
+      <li>Functions: arousal, attention/perception, learning/memory, behavior motivation, communication.</li>
+      <li>Source: <b>internalized</b> vs <b>externalized</b>. Response: <b>cognitive</b> (thought), <b>affective</b> (feeling), <b>somatic</b> (body).</li>
+      <li>Primary → secondary (may mask primary) → tertiary (augment).</li>
+      <li><b>James-Lange:</b> arousal → emotion. <b>Common sense:</b> emotion → arousal. <b>Cannon-Bard:</b> simultaneous. <b>Schachter-Singer:</b> arousal + label. <b>Lazarus:</b> appraisal first. <b>Facial feedback:</b> face → emotion.</li>
+      <li><b>Scherer CPM:</b> 5 components: appraisal, physiological, motoric, motivational, subjective feeling.</li>
+      <li><b>Plutchik:</b> 8 primary emotions; emotions restore equilibrium.</li>
+      <li><b>Amygdala:</b> fear, anger, happiness. <b>Basal ganglia:</b> disgust. Right hemisphere ↑ = depression. Left ↑ = positive emotions.</li>
+      <li><b>HPA:</b> hypothalamus → pituitary → adrenal (cortisol). <b>GABA:</b> inhibitory; <b>glutamate:</b> excitatory.</li>
+      <li><b>Predisposition:</b> hyperthymic, dysthymic, cyclothymic. <b>Reaction:</b> anxiety, phobia, reactive depression, Verstimmung, euphoria.</li>
+      <li><b>Abnormal expression</b> (aware): dissociation, apathy, perplexity. <b>Morbid expression</b> (unaware): parathymia, incongruity, affective incontinence, labile affect.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- MCQ -->
+<section id="mcq" data-title="MCQs">
+  <h2 class="sec">📝 Interactive MCQs</h2>
+  <p class="sec-sub">Choose an answer to see the explanation instantly.</p>
+  <div id="scorebox"><span id="scoretxt">Answered 0 / 0 · Score 0</span><span><button class="btn" id="finish">Show result</button> <button class="btn" id="reset">Reset</button></span></div>
+  <div id="mcqs"></div>
+  <div id="result"></div>
+</section>
+
+<!-- WRITTEN -->
+<section id="written" data-title="Written">
+  <h2 class="sec">✍️ Written Questions</h2>
+  <p class="sec-sub">Try answering first, then open the model answer.</p>
+  <div id="writtens"></div>
+</section>
+
+<!-- REVISION -->
+<section id="revision" data-title="Revision">
+  <h2 class="sec">🔁 Final Revision (Flashcards)</h2>
+  <p class="sec-sub">Tap a card to flip it.</p>
+  <div class="fc-grid" id="fcs"></div>
+  <div class="card amber"><h3>Last checklist</h3>
+    <ul style="list-style:none;padding-left:0">
+      <li><label><input type="checkbox"> I can define emotion, feeling, mood and affect</label></li>
+      <li><label><input type="checkbox"> I know the sequence of each theory</label></li>
+      <li><label><input type="checkbox"> I know amygdala vs basal ganglia vs hemispheres</label></li>
+      <li><label><input type="checkbox"> I can draw the HPA axis</label></li>
+      <li><label><input type="checkbox"> I can separate abnormal vs morbid expression</label></li>
+      <li><label><input type="checkbox"> I know quantitative vs qualitative disorders</label></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+
+<footer><b>by Mostafa Elshazly</b><br>Built from the Word file "Emotion Module". Items marked <b>Extra Information</b> are not from the slides. Always cross-check with your lecture.</footer>
+
+<div id="credit">✍️ Mostafa Elshazly</div>
+<div id="floatnav"><button class="btn" id="prev">◀ Prev</button><button class="btn" id="next">Next ▶</button></div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  /* ---------- Theme ---------- */
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('pp-theme'); if(t)root.setAttribute('data-theme',t);}catch(e){}
+  $('#theme').onclick=function(){
+    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',n);
+    try{localStorage.setItem('pp-theme',n)}catch(e){}
+  };
+
+  /* ---------- Nav (tabs: one section at a time, no hash links) ---------- */
+  var sections=$$('main > section');
+  var nav=$('#nav'), cur=0;
+  function setProgress(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var f=h>0?Math.min(1,Math.max(0,window.scrollY/h)):1;
+    $('#progress').style.width=(((cur+f)/sections.length)*100)+'%';
+  }
+  function clearSearch(){
+    document.documentElement.classList.remove('searching');
+    $$('main .card, main .q, main > section').forEach(function(c){c.classList.remove('hidden');});
+  }
+  function show(i,keepScroll){
+    if(i<0||i>=sections.length)return;
+    cur=i;
+    var sb=$('#search'); if(sb&&sb.value){sb.value='';}
+    clearSearch();
+    sections.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    var hero=$('#top'); if(hero)hero.classList.toggle('hidden',i!==0);
+    $$('#nav a').forEach(function(a,k){
+      var on=(k===i); a.classList.toggle('active',on);
+      if(on){ try{nav.scrollLeft=a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2;}catch(e){} }
+    });
+    $('#prev').style.opacity=(i===0?'0.4':'1');
+    $('#next').style.opacity=(i===sections.length-1?'0.4':'1');
+    if(!keepScroll){ try{window.scrollTo(0,0);}catch(e){} }
+    setProgress();
+  }
+  sections.forEach(function(s,i){
+    var a=document.createElement('a');
+    a.setAttribute('role','button'); a.setAttribute('tabindex','0');
+    a.textContent=s.getAttribute('data-title')||s.id;
+    a.addEventListener('click',function(){show(i);});
+    a.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i);} });
+    nav.appendChild(a);
+  });
+  window.addEventListener('scroll',setProgress,{passive:true});
+  $('#next').onclick=function(){show(cur+1);};
+  $('#prev').onclick=function(){show(cur-1);};
+  document.addEventListener('keydown',function(e){
+    var t=(e.target&&e.target.tagName)||'';
+    if(t==='INPUT'||t==='TEXTAREA')return;
+    if(e.key==='ArrowRight')show(cur+1);
+    if(e.key==='ArrowLeft')show(cur-1);
+  });
+  show(0);
+  document.documentElement.classList.add('js');
+
+  /* ---------- Print ---------- */
+  $('#print').onclick=function(){window.print();};
+  window.addEventListener('beforeprint',function(){ $$('details').forEach(function(d){d.setAttribute('open','');}); });
+
+  /* ---------- Search (searches all sections) ---------- */
+  $('#search').addEventListener('input',function(){
+    var q=this.value.trim().toLowerCase();
+    if(!q){ show(cur,true); return; }
+    document.documentElement.classList.add('searching');
+    var hero=$('#top'); if(hero)hero.classList.add('hidden');
+    var first=null;
+    $$('main .card, main .q').forEach(function(c){
+      var m=c.textContent.toLowerCase().indexOf(q)>-1;
+      c.classList.toggle('hidden',!m);
+      if(m&&!first)first=c;
+    });
+    sections.forEach(function(s){
+      var any=$$('.card, .q',s).some(function(c){return !c.classList.contains('hidden');});
+      s.classList.toggle('hidden',!any);
+    });
+    if(first){ try{first.scrollIntoView({block:'center'});}catch(e){} }
+  });
+
+  /* ---------- MCQs ---------- */
+  var Q=[
+  {q:"Which term describes the objective component of emotion observed by others?",o:["Feeling","Mood","Affect","Appraisal","Arousal"],a:2,e:"Affect is the objective component observed by others. Feeling is the subjective experience; mood is pervasive and extended in time."},
+  {q:"An emotional state that is pervasive, extended in time and colors the perception of the world is a:",o:["Feeling","Mood","Affect","Reflex","Somatic response"],a:1,e:"That is the definition of mood. A feeling is the subjective experience tied to an emotion; affect is observed by others."},
+  {q:"Which of the following is NOT listed as a function of emotions in this module?",o:["Regulating arousal","Directing perception and attention","Influencing learning and memory","Producing hormones directly","Communicating with others"],a:3,e:"Listed functions: regulate arousal, direct perception/attention, influence learning/memory, organize and motivate behavior, communicate. Hormone production is not listed."},
+  {q:"A depressed mood arising without any external event is an example of:",o:["Externalized emotion","Internalized emotion","Somatic emotion","Tertiary emotion","Phobia"],a:1,e:"Internalized emotions are triggered by internal stimuli (thoughts, memories, internal states). Externalized emotions come from external triggers such as provocation."},
+  {q:"Anger in response to provocation is classified as:",o:["Internalized","Externalized","Primary only","Qualitative","Tertiary"],a:1,e:"Externalized: triggered by external stimuli (people, events, environment)."},
+  {q:"Worrying thoughts in anxiety represent which type of emotional response?",o:["Cognitive","Affective","Somatic","Motoric","Motivational"],a:0,e:"Cognitive = mental appraisal/judgment (worrying thoughts). Affective in anxiety = fear; somatic = rapid heartbeat."},
+  {q:"Rapid heartbeat in anxiety and tears in grief are examples of:",o:["Cognitive emotions","Affective emotions","Somatic emotions","Tertiary emotions","Mood"],a:2,e:"Somatic = bodily or physiological reactions."},
+  {q:"Which pair is correct for anger (cognitive / affective / somatic)?",o:["Perception of loss / sorrow / tears","Worrying thoughts / fear / rapid heartbeat","Hostile judgment / irritability / flushed face","Hostile judgment / sorrow / tears","Perception of loss / irritability / flushed face"],a:2,e:"Anger: hostile judgment (cognitive), irritability (affective), flushed face and deep breaths (somatic). Option A is grief and B is anxiety."},
+  {q:"Emotions that are felt most strongly and may mask the primary emotions are:",o:["Primary","Secondary","Tertiary","Somatic","Internalized"],a:1,e:"Secondary emotions may mask primary emotions. Tertiary emotions augment primary and secondary emotions."},
+  {q:"Which theory states that emotion and physiological arousal occur simultaneously?",o:["James-Lange","Common sense","Cannon-Bard","Lazarus","Facial feedback"],a:2,e:"Cannon-Bard: Stimulus → Emotion + physiological arousal at the same time."},
+  {q:"Stimulus → Physiological arousal → Emotion describes which theory?",o:["Common sense","James-Lange","Cannon-Bard","Lazarus","Schachter-Singer"],a:1,e:"James-Lange: we feel emotions because of bodily changes. Common sense is the reverse (emotion first)."},
+  {q:"Stimulus → Emotion (fear) → Bodily arousal is the sequence of the:",o:["Common sense theory","James-Lange theory","Facial feedback theory","Scherer's CPM","Prinz's theory"],a:0,e:"The common sense theory: the snarling dog causes fear, which then causes bodily arousal."},
+  {q:"According to the facial feedback theory, facial expression:",o:["Only reflects the emotion","Intensifies and actually causes the emotion","Has no effect","Replaces ANS arousal","Is controlled by the hippocampus"],a:1,e:"Facial feedback to the brain both intensifies and actually causes the emotion."},
+  {q:"The two factors in Schachter-Singer's theory are:",o:["Emotion and behavior","Physical arousal and labeling of the arousal using environmental cues","Appraisal and memory","Facial expression and motivation","Perception and learning"],a:1,e:"Two-factor theory: arousal + cognitive labeling based on environmental cues, occurring at the same time."},
+  {q:"Which theory states that an immediate cognitive appraisal results in an emotional response, followed by a bodily response?",o:["Schachter-Singer","Lazarus's cognitive-mediational theory","James-Lange","Cannon-Bard","Freud"],a:1,e:"Lazarus: Stimulus → appraisal + emotion → ANS arousal. In Schachter-Singer, appraisal and arousal occur together."},
+  {q:"'I'm scared, therefore the dog must be dangerous' reflects the circular relationship proposed by:",o:["Prinz","Scherer","de Sousa","Plutchik","Freud"],a:2,e:"Ronald de Sousa: emotions and experiences influence each other circularly; emotions are shaped by social norms and perception."},
+  {q:"In Prinz's embodied appraisal theory, a dog that seems cute produces:",o:["Fight or flight and fear","Normal heartbeat and happiness","Slight arousal and curiosity","Apathy","Anger"],a:1,e:"Cute: normal heartbeat + happiness. Dangerous: fight or flight + fear. Unfamiliar: slight arousal + curiosity."},
+  {q:"According to Freud's view in this module, unreleased emotional energy can cause:",o:["Psychosomatic symptoms","Facial feedback","Cognitive appraisal","Labile affect only","Increased dopamine"],a:0,e:"Repressed emotions in the unconscious may produce psychosomatic symptoms; releasing them is essential for mental health."},
+  {q:"Which is NOT one of the five subsystems of Scherer's Component Process Model?",o:["Cognitive appraisal","Physiological arousal","Motoric component","Motivational component","Hormonal component"],a:4,e:"The five are: cognitive appraisal, physiological arousal, motoric, motivational, subjective feeling."},
+  {q:"Damage to the amygdala impairs recognition and expression of:",o:["Disgust","Fear, anger and happiness","Only sadness","Interoception","Speech"],a:1,e:"Amygdala damage: fear, anger and happiness. Basal ganglia damage: disgust."},
+  {q:"Which structure provides interoceptive awareness of emotional states?",o:["Insula","Posterior cortex","Prefrontal cortex","Basal ganglia","Pituitary gland"],a:0,e:"Insula = interoceptive awareness. Prefrontal = regulation and interpretation. Posterior cortex = integration of sensory and emotional signals."},
+  {q:"Increased right hemisphere activity is linked to:",o:["Positive emotions","Depression","Emotional indifference","Euphoria","Hyperthymia"],a:1,e:"Right ↑ = depression; right damage = emotional indifference; left ↑ = positive emotions; left ↓ = depression."},
+  {q:"Which gland secretes cortisol during emotional stress?",o:["Pituitary","Hypothalamus","Adrenal glands","Thyroid","Pineal"],a:2,e:"HPA axis: hypothalamus → pituitary (master gland) → adrenal glands (cortisol)."},
+  {q:"Which neurotransmitter is inhibitory with calming, anti-anxiety effects?",o:["Glutamate","GABA","Dopamine","Norepinephrine","Serotonin"],a:1,e:"GABA is inhibitory. Glutamate is excitatory (reactivity, learning, memory)."},
+  {q:"The Yerkes–Dodson curve states that:",o:["Stress always impairs performance","Stress always improves performance","Stress improves performance up to a point, then impairs it","Performance is independent of stress","Only anxiety affects performance"],a:2,e:"An inverted-U relationship between stress and performance."},
+  {q:"A person with a persistently sad disposition is described as:",o:["Hyperthymic","Dysthymic","Cyclothymic","Euphoric","Apathetic"],a:1,e:"Hyperthymic = overly cheerful; dysthymic = sad; cyclothymic = mood swings."},
+  {q:"Fear tied to a specific object or situation is a:",o:["Anxiety","Phobia","Verstimmung","Euphoria","Ecstasy"],a:1,e:"Phobia = fear tied to a specific object/situation. Anxiety = fear without adequate reason."},
+  {q:"In abnormal expression of emotion (as opposed to morbid expression), the patient is:",o:["Unaware of the abnormality","Aware of the deviation","Always psychotic","Always depressed","Unable to feel any emotion"],a:1,e:"Abnormal expression: patient is aware. Morbid expression: patient is unaware of the morbidity."},
+  {q:"Uncontrolled laughing or crying, for example in multiple sclerosis, is called:",o:["Affective incontinence","Apathy","Perplexity","Dissociation of affect","Verstimmung"],a:0,e:"Affective incontinence is listed under morbid expressions of emotion (e.g., MS)."},
+  {q:"Which group belongs to qualitative emotional disorders?",o:["Elation, euphoria, ecstasy","Dullness, indifference, apathy","Incongruity of affect, labile affect, inappropriate affect, ambivalence","Depression, guilt, dysphoria","Bereavement, anxiety, irritability"],a:2,e:"Qualitative: incongruity, lability, inappropriate affect and ambivalence. The other groups are quantitative (unpleasant, pleasant, reduced reaction)."}
+];
+var W=[
+  {q:"Define emotion and differentiate feeling, mood and affect.",a:"Emotion is a complex state of feeling resulting in physical and psychological changes that influence thought and behavior, usually involving the ego; it is subjective and perception-based. Feeling: the subjective experience associated with an emotion. Mood: a pervasive emotional state extended in time that affects world perception. Affect: the objective component observed by others, encompassing feelings, mood and categories of emotion (positive or negative affect)."},
+  {q:"List the functions of emotions.",a:"Increase, decrease or regulate arousal; direct perception and attention; influence learning and memory; organize and motivate behavior; communicate with others."},
+  {q:"Classify emotions according to the source of stimulus, with examples.",a:"Internalized: triggered by internal stimuli (thoughts, memories, internal states), e.g., depressed mood without an external event. Externalized: triggered by external stimuli (people, events, environment), e.g., anger in response to provocation."},
+  {q:"Describe the cognitive, affective and somatic components of anxiety, anger and grief.",a:"Anxiety: worrying thoughts / fear / rapid heartbeat. Anger: hostile judgment / irritability / flushed face and deep breaths. Grief: perception of loss / sorrow / tears and physical changes."},
+  {q:"Differentiate primary, secondary and tertiary emotions.",a:"Primary: the first emotions felt after an event (8 basic: love, joy, surprise, anger, sadness, fear, disgust, anticipation). Secondary: felt most strongly and may mask primary emotions. Tertiary: augment primary and secondary emotions."},
+  {q:"Compare James-Lange, Cannon-Bard and the common sense theory.",a:"Common sense: stimulus → emotion → physiological arousal. James-Lange: stimulus → physiological arousal → emotion. Cannon-Bard: stimulus → emotion and physiological arousal simultaneously."},
+  {q:"Explain Schachter-Singer's two-factor theory and how it differs from Lazarus's theory.",a:"Schachter-Singer: physical arousal plus a cognitive label based on environmental cues occur at the same time, producing the emotion (stimulus → appraisal + ANS arousal → emotion). Lazarus: stimulus causes an immediate appraisal; appraisal results in the emotional response, followed by the bodily response (stimulus → appraisal + emotion → ANS arousal)."},
+  {q:"Describe the facial feedback theory.",a:"Facial expressions send feedback to the brain about the emotion being expressed, which intensifies the emotion and actually causes it. Sequence: stimulus → facial expression + ANS arousal → emotion."},
+  {q:"Outline Scherer's Component Process Model and Plutchik's wheel.",a:"Scherer: five interconnected subsystems: cognitive appraisal, physiological arousal, motoric component (facial expression, body language), motivational component (impulse to act or not), subjective feeling. Plutchik: 8 primary emotions (fear, anger, sadness, disgust, surprise, anticipation, acceptance, joy); complex emotions arise from combinations; emotions serve adaptive functions that return the person to equilibrium."},
+  {q:"Describe the neuroanatomy and hemispheric functions related to emotion.",a:"Limbic system and basal ganglia: recognition and experience of emotions. Amygdala damage impairs fear, anger and happiness; basal ganglia damage impairs disgust. Cortical areas: prefrontal (regulation and interpretation), posterior cortex (integration of sensory and emotional signals), insula (interoceptive awareness). Right hemisphere: increased activity linked to depression; damage causes emotional indifference. Left hemisphere: increased activity linked to positive emotions; decreased activity associated with depression."},
+  {q:"Explain the HPA axis, the ANS and the main neurotransmitters of emotion.",a:"HPA axis: hypothalamus regulates hormonal functions via the pituitary (master gland), which relays signals to endocrine glands; adrenal glands secrete cortisol during emotional stress. ANS: sympathetic (arousal, fight or flight) and parasympathetic (calming). Neurotransmitters: serotonin (mood, stability), norepinephrine (arousal, alertness, stress), dopamine (reward, motivation, pleasure), GABA (inhibitory, calming), glutamate (excitatory, reactivity, learning, memory)."},
+  {q:"List the classification of emotional disorders and give examples of abnormal predisposition and abnormal reaction.",a:"Five groups: abnormal emotional predisposition, abnormal emotional reaction, abnormal expression of emotion, morbid disorder of emotion, morbid disorder of expression of emotion. Predisposition: hyperthymic (overly cheerful), dysthymic (sad), cyclothymic (mood swings). Reaction: anxiety, phobia, reactive depression, Verstimmung, euphoria."},
+  {q:"Differentiate abnormal expression from morbid expression of emotion.",a:"Abnormal expression: deviates from norms, patient is aware, cultural norms matter (dissociation of affect, apathy, perplexity). Morbid expression: patient is unaware (parathymia, incongruity of affect, affective incontinence, labile affect)."},
+  {q:"Differentiate quantitative and qualitative emotional disorders.",a:"Quantitative: unpleasant mood (depression, dysthymia, bereavement, guilt, dysphoria, anxiety, irritability); pleasant mood (elation, euphoria, exaltation, ecstasy, expansive mood); reduced emotional reaction (dullness, indifference, apathy, blunted or constricted affect). Qualitative: incongruity of affect, labile affect, inappropriate affect, ambivalence."}
+];
+var F=[
+  ["Feeling","Subjective experience associated with an emotion"],
+  ["Mood","Pervasive emotional state, extended in time, affecting world perception"],
+  ["Affect","Objective component observed by others"],
+  ["Internalized emotion","Triggered by internal stimuli (thoughts, memories)"],
+  ["Externalized emotion","Triggered by external stimuli (people, events)"],
+  ["Cognitive / Affective / Somatic","Thought appraisal / subjective feeling / bodily reaction"],
+  ["James-Lange","Stimulus → physiological arousal → emotion"],
+  ["Common sense","Stimulus → emotion → physiological arousal"],
+  ["Cannon-Bard","Emotion and arousal occur simultaneously"],
+  ["Schachter-Singer","Arousal + cognitive label from environmental cues"],
+  ["Lazarus","Appraisal + emotion first, then ANS arousal"],
+  ["Facial feedback","Facial expression intensifies and causes emotion"],
+  ["Scherer CPM","Appraisal, physiological, motoric, motivational, subjective feeling"],
+  ["Amygdala damage","Impaired recognition/expression of fear, anger, happiness"],
+  ["Basal ganglia damage","Impaired recognition/expression of disgust"],
+  ["HPA axis","Hypothalamus → pituitary → adrenal glands (cortisol)"],
+  ["GABA vs Glutamate","Inhibitory, calming vs excitatory, reactivity and memory"],
+  ["Yerkes–Dodson","Stress improves performance up to a point, then impairs it"],
+  ["Hyper- / Dys- / Cyclothymic","Overly cheerful / sad / mood swings"],
+  ["Abnormal vs Morbid expression","Patient aware vs patient unaware"]
+];
+  var answered=0,score=0;
+  var box=$('#mcqs');
+  Q.forEach(function(item,qi){
+    var d=document.createElement('div'); d.className='q';
+    var h='<div class="qt">'+(qi+1)+'. '+item.q+'</div>';
+    item.o.forEach(function(o,oi){ h+='<button class="opt" data-i="'+oi+'">'+String.fromCharCode(65+oi)+'. '+o+'</button>'; });
+    h+='<div class="exp"><b>Explanation:</b> '+item.e+'</div>';
+    d.innerHTML=h; box.appendChild(d);
+    $$('.opt',d).forEach(function(b){
+      b.onclick=function(){
+        if(d.classList.contains('done'))return;
+        d.classList.add('done'); answered++;
+        var pick=+b.getAttribute('data-i');
+        if(pick===item.a){score++; b.classList.add('correct');}
+        else{ b.classList.add('wrong'); $$('.opt',d)[item.a].classList.add('correct'); }
+        upd();
+      };
+    });
+  });
+  function upd(){ $('#scoretxt').textContent='Answered '+answered+' / '+Q.length+' · Score '+score; }
+  upd();
+  $('#finish').onclick=function(){
+    var r=$('#result'); var pct=Math.round(score/Q.length*100);
+    var msg=pct>=85?'Excellent! 🌟':pct>=65?'Good, review the missed points 👍':'Keep revising 📚';
+    r.style.display='block'; r.innerHTML='<b>Your result: '+score+' / '+Q.length+' ('+pct+'%)</b><br>'+msg+(answered<Q.length?'<br><small>'+(Q.length-answered)+' question(s) unanswered</small>':'');
+    r.scrollIntoView({block:'center'});
+  };
+  $('#reset').onclick=function(){
+    answered=0;score=0; $('#result').style.display='none';
+    $$('#mcqs .q').forEach(function(d){ d.classList.remove('done'); $$('.opt',d).forEach(function(b){b.classList.remove('correct','wrong');}); });
+    upd(); $('#mcq').scrollIntoView();
+  };
+
+  /* ---------- Written ---------- */
+  var wb=$('#writtens');
+  W.forEach(function(w,i){
+    var c=document.createElement('div'); c.className='card amber';
+    c.innerHTML='<h3>Q'+(i+1)+'. '+w.q+'</h3><details><summary>Show model answer</summary><p>'+w.a+'</p></details>';
+    wb.appendChild(c);
+  });
+
+  /* ---------- Flashcards ---------- */
+  var fg=$('#fcs');
+  F.forEach(function(f){
+    var d=document.createElement('div'); d.className='fc';
+    d.innerHTML='<div class="fc-in"><div class="fc-f">'+f[0]+'</div><div class="fc-b">'+f[1]+'</div></div>';
+    d.onclick=function(){d.classList.toggle('flip');};
+    fg.appendChild(d);
+  });
+
+  /* ---------- Plutchik wheel ---------- */
+  (function(){
+    var box=document.getElementById('wheelbox'); if(!box)return;
+    var names=['Joy','Acceptance','Fear','Surprise','Sadness','Disgust','Anger','Anticipation'];
+    var cols=['#facc15','#84cc16','#16a34a','#06b6d4','#3b82f6','#a855f7','#dc2626','#f97316'];
+    var cx=200,cy=200,r=180,ri=48,h='<svg viewBox="0 0 400 400" role="img" aria-label="Plutchik wheel of emotions">';
+    function pt(R,a){return (cx+R*Math.cos(a)).toFixed(1)+' '+(cy+R*Math.sin(a)).toFixed(1);}
+    for(var i=0;i<8;i++){
+      var a0=(i*45-112.5)*Math.PI/180,a1=((i+1)*45-112.5)*Math.PI/180,am=(a0+a1)/2;
+      h+='<path d="M'+pt(ri,a0)+' L'+pt(r,a0)+' A'+r+' '+r+' 0 0 1 '+pt(r,a1)+' L'+pt(ri,a1)+' A'+ri+' '+ri+' 0 0 0 '+pt(ri,a0)+' Z" fill="'+cols[i]+'" opacity=".85" stroke="#fff" stroke-width="2"/>';
+      var tx=cx+(r*0.66)*Math.cos(am),ty=cy+(r*0.66)*Math.sin(am);
+      h+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="700" style="fill:#111">'+names[i]+'</text>';
+    }
+    h+='<circle cx="200" cy="200" r="'+ri+'" fill="#7c3aed"/><text x="200" y="198" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">8 primary</text><text x="200" y="214" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">emotions</text></svg>';
+    box.innerHTML=h;
+  })();
+})();
+</script>
+<script src="../askai.js?v=20261212e1" defer></script>
+</body>
+</html>
