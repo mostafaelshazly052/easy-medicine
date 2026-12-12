@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thinking · Easy Medicine</title>
+<!DOCTYPE html><html lang="en" data-t="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thinking · Easy Medicine</title>
 <style>
 :root{--bg:#f3f6fb;--c:#fff;--t:#172033}.dark svg text{filter:brightness(1.8)}.dark{--bg:#111827;--c:#1d2739;--t:#eef2ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
@@ -38,10 +38,6 @@ body{background:linear-gradient(160deg,#ede9fe,#e0f2fe,#fef3c7) fixed}html.dark 
   .ex{font-size:1rem;line-height:1.65;padding:12px 14px}
 }
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header,button,.fl{display:none!important}.js section{display:block}.recall li{filter:none}.q button{display:block!important}}
-
-/* Shared intro settle defaults for the live intro.js handoff. */
-#emIntro{pointer-events:none}
-header,main,nav{transition:opacity .40s ease, transform .40s cubic-bezier(.22,.61,.36,1)}
 </style><style id="navfix">
 /* navfix: page arrows go to the two screen edges so they never sit over the text */
 @media (min-width:560px){
@@ -71,11 +67,14 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Easy Medicine">
+<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Thinking">
 <meta name="twitter:description" content="Types of thinking, problem solving and creativity">
-<meta name="twitter:image" content="https://mostafaelshazly052.github.io/easy-medicine/og.png">
-<link rel="stylesheet" href="em-lecture.css?v=20261212e11"></head><body>
+
+
+
+<link rel="stylesheet" href="em-lecture.css?v=20261212e11"><meta name="em-synced" content="26124b8051065d84"></head><body>
 <header><div class="bar"><input id="find" placeholder="Search"><button id="rc">🙈 Recall mode</button><button id="th">🌓</button><button id="pr">🖨️</button></div><nav id="nav"></nav><div id="pg"></div></header>
 <main id="main"></main><div class="mark">Mostafa Elshazly</div><div class="fl"><button id="pv">‹ Prev</button><button id="nx">Next ›</button></div>
 <script>
@@ -214,5 +213,6 @@ function paint(el,c){el.style.setProperty("--k",c);el.style.setProperty("--s",c+
 [].forEach.call(d.querySelectorAll("button.q,div.q>button"),function(b){b.style.background=""});
 mem();sc();show(0);H.classList.add("js");
 })();
-</script><script src="../intro.js?v=20261212e11"></script><script src="../askai.js?v=20261212e11" defer></script>
+</script><script src="../intro.js?v=20261212e11"></script>
+<script src="../askai.js?v=20261212e11" defer></script>
 </body></html>
