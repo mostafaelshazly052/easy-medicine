@@ -9,14 +9,14 @@
   };
 
   /* theme */
-  var th = S.g('em-ren-theme');
+  var th = S.g('ren_theme');
   if (th) root.setAttribute('data-theme', th);
   var tbtn = $('#theme');
   function themeLabel() { tbtn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️ Light' : '🌙 Dark'; }
   themeLabel();
   tbtn.addEventListener('click', function () {
     var n = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', n); S.s('em-ren-theme', n); themeLabel();
+    root.setAttribute('data-theme', n); S.s('ren_theme', n); themeLabel();
   });
 
   /* tabs */
@@ -32,7 +32,7 @@
     tabBar.scrollLeft = t.offsetLeft - (tabBar.clientWidth - t.offsetWidth) / 2;
     $('#prog').style.width = ((i + 1) / ids.length * 100) + '%';
     window.scrollTo(0, 0);
-    S.s('em-ren-tab', ids[i]);
+    S.s('ren_tab', ids[i]);
   }
   tabs.forEach(function (t, i) { t.addEventListener('click', function () { clearSearch(); show(i); }); });
   $('#prev').addEventListener('click', function () { clearSearch(); show(cur - 1); });
@@ -130,8 +130,8 @@
     $$('.memcount').forEach(function (e) { e.textContent = n; });
   }
   mems.forEach(function (c) {
-    c.checked = S.g('em-ren-m-' + c.getAttribute('data-s')) === '1';
-    c.addEventListener('change', function () { S.s('em-ren-m-' + c.getAttribute('data-s'), c.checked ? '1' : '0'); memCount(); });
+    c.checked = S.g('ren_m_' + c.getAttribute('data-s')) === '1';
+    c.addEventListener('change', function () { S.s('ren_m_' + c.getAttribute('data-s'), c.checked ? '1' : '0'); memCount(); });
   });
   memCount();
 
@@ -190,8 +190,8 @@
   var cks = $$('.ck input');
   function ckc() { var n = 0; cks.forEach(function (c) { if (c.checked) { n++; } }); $('#ckn').textContent = n; }
   cks.forEach(function (c, i) {
-    c.checked = S.g('em-ren-ck-' + i) === '1';
-    c.addEventListener('change', function () { S.s('em-ren-ck-' + i, c.checked ? '1' : '0'); ckc(); });
+    c.checked = S.g('ren_ck_' + i) === '1';
+    c.addEventListener('change', function () { S.s('ren_ck_' + i, c.checked ? '1' : '0'); ckc(); });
   });
   ckc();
 
@@ -200,7 +200,7 @@
   window.addEventListener('beforeprint', function () { $$('details').forEach(function (x) { x.open = true; }); });
 
   /* start */
-  var start = ids.indexOf(S.g('em-ren-tab'));
+  var start = ids.indexOf(S.g('ren_tab'));
   show(start > -1 ? start : 0);
   root.className += ' js';
 })();
