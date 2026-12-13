@@ -17,10 +17,7 @@ every 70 to 100 minutes) and pushes the result.
 
 ## Commits on this branch
 
-(Hashes below are from the local build; if these files were committed through
-the GitHub web editor the hashes differ but the contents are the same.)
-
-`2ea23c7` **In-page assistant, dormant.**
+`405ad29` **In-page assistant, dormant.**
 Adds an answer sheet to `askai.js`. With no `em-assist-endpoint` meta tag on a
 page (the state everywhere today) the Ask button behaves exactly as it does on
 main: it opens ChatGPT with the question written. With that tag present it posts
@@ -29,7 +26,7 @@ fallback and a plain failure line if the endpoint is down or slow.
 State: **done, tested, dormant.** It cannot answer anything yet because no
 endpoint exists. Do not turn it on until the proxy below exists.
 
-`9dc7e24` **Lecture-body redesign, draft.**
+`47424c5` **Lecture-body redesign, draft.**
 Adds `em-lecture.css` (124 lines, additive only: it never redefines a colour
 variable and never touches the hero, so each page keeps its own palette). It
 gives section cards a left rule in their own accent, a heading underline and
