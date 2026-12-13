@@ -1,0 +1,10 @@
+/* Easy Medicine: the lecture body sheet.
+
+   Every lecture page links this file, because sync.py adds the link when it
+   ports a page from the old site. The link pointed at a file that was never
+   committed, so every lecture page asked for a stylesheet and got a 404. The
+   file lives here now and that request resolves.
+
+   It carries no rules on purpose. The lecture-body redesign that will live
+   here is drafted and waiting for approval; until it is approved this sheet
+   changes nothing, and every page keeps the look its author gave it. */
