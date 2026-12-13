@@ -362,3 +362,41 @@ html .yn-cbar,html .yn-cbar p{background:transparent!important}
   fill:#e8f1ef!important;font-weight:600!important;
 }
 .map svg line,.map svg path,.mmbox svg line,.mmbox svg path{stroke-opacity:.9}
+
+/* ---------- v4: lecture-body polish ----------
+   Only what the Night Ward skin above does not already do. The skin owns the
+   palette, the card frames and the box tints; this adds reading rhythm, a
+   table header you can keep your place in, the accent bar on a note box in its
+   own colour, and it clears the floating credit chip off the text on a phone. */
+
+/* cards: let them separate instead of stacking flush */
+html .card{margin:16px 0!important}
+
+/* card headings: a short accent rule under the title */
+html .card>h2::after,
+html .card>h3::after,
+html .card>h4::after{
+  content:'';display:block;width:34px;height:2px;margin-top:8px;border-radius:2px;
+  background:color-mix(in srgb,var(--c,var(--teal)) 80%,transparent);
+}
+
+/* note boxes: the left bar is the accent, kept at its full 8px and in colour */
+html .box,html .fbox{border-left-color:color-mix(in srgb,var(--c,var(--teal)) 70%,transparent)!important}
+
+/* the .bx box family (Developmental Psychology, Biological Bases of Behavior)
+   carries its accent in its own border colour, not in --c; match the weight of
+   the .box bar without touching that colour */
+html .bx:not(.eg):not(.jk){border-left-width:8px!important;border-left-style:solid!important}
+
+/* tables: a header you can keep your place in */
+html table th{
+  position:sticky;top:0;z-index:2;
+  font-size:11px!important;letter-spacing:.07em!important;text-transform:uppercase;
+}
+html table th,html table td{padding:9px 10px}
+
+/* the floating credit chip sits on top of the text at phone width; the hero
+   and the footer already credit him, so it goes below 640px */
+@media (max-width:640px){
+  html .mark,html .mk,html .me,html .nm,html #me,html #nm,html #mk{display:none!important}
+}
