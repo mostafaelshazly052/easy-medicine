@@ -299,6 +299,7 @@ def main():
 
     ok = True
     ok &= gate([os.path.join(SCRIPTS, 'sweep_intro_tag.py'), ROOT], 'intro tag sweep')
+    ok &= gate([os.path.join(SCRIPTS, 'sweep_questions_tag.py'), ROOT], 'questions tag sweep')
     ok &= gate([os.path.join(SCRIPTS, 'sweep_credits.py'), ROOT], 'credits sweep')
     ok &= gate([os.path.join(SCRIPTS, 'sweep_old_site.py'), ROOT], 'old-site sweep')
     if not ok:
