@@ -1,10 +1,14 @@
-/* Easy Medicine: the lecture body sheet.
+/* Easy Medicine: about this file name.
 
-   Every lecture page links this file, because sync.py adds the link when it
-   ports a page from the old site. The link pointed at a file that was never
-   committed, so every lecture page asked for a stylesheet and got a 404. The
-   file lives here now and that request resolves.
+   The lecture pages do not load this file. Each page links "em-lecture.css"
+   relatively, so from /lectures/ that resolves to
+   /easy-medicine/lectures/em-lecture.css, which is the lecture skin that
+   actually styles the pages.
 
-   It carries no rules on purpose. The lecture-body redesign that will live
-   here is drafted and waiting for approval; until it is approved this sheet
-   changes nothing, and every page keeps the look its author gave it. */
+   This file sits at the root only so that the path
+   /easy-medicine/em-lecture.css resolves instead of 404ing for anyone who asks
+   for it by name. It carries no rules and nothing links it, so editing it
+   changes nothing on the site.
+
+   The draft lecture-body redesign that was written against this path belongs
+   in lectures/em-lecture.css, or in a sheet of its own that the pages link. */
