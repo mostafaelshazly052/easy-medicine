@@ -27,7 +27,34 @@
     + '.askai .cpmsg{display:none;align-items:center;padding:0 12px;min-height:40px;color:#f8c020;font-weight:800}'
     + '.askai.copied .cpmsg{display:inline-flex}'
     + '.askai.copied .lbl,.askai.copied #askaiCopy{display:none}'
-    + '@media print{.askai{display:none}}';
+    + '@media print{.askai{display:none}}'
+    /* the in-page answer sheet. Dormant unless the page carries
+       <meta name="em-assist-endpoint">, so today the button still opens ChatGPT. */
+    + '.eask{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;'
+    + 'background:rgba(4,10,12,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}'
+    + '.eask[hidden]{display:none}'
+    + '.esheet{width:100%;max-width:560px;max-height:82vh;display:flex;flex-direction:column;background:#0d1618;color:#e8f1ef;'
+    + 'border:1px solid #1f2c2e;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.45);'
+    + 'font:400 15px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow:hidden}'
+    + '.ehead{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 10px;border-bottom:1px solid #1f2c2e}'
+    + '.ehead .k{font:700 9.5px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#5eead4}'
+    + '.ehead .t{margin-top:6px;font:600 13px/1.35 Inter,sans-serif;color:#93a9a5}'
+    + '.ex{margin-left:auto;flex:0 0 auto;width:30px;height:30px;border-radius:99px;border:1px solid #2a3a3c;background:#111e20;'
+    + 'color:#93a9a5;font-size:15px;line-height:1;display:grid;place-items:center;cursor:pointer}'
+    + '.ebody{flex:1;overflow:auto;padding:16px;-webkit-overflow-scrolling:touch}'
+    + '.ebody p{margin:0 0 12px;color:#e8f1ef}'
+    + '.ebody p:last-child{margin-bottom:0}'
+    + '.ewait{display:flex;align-items:center;gap:9px;color:#93a9a5;font-size:14px}'
+    + '.edots{display:inline-flex;gap:4px}'
+    + '.edots i{width:5px;height:5px;border-radius:99px;background:#5eead4;animation:eb 1.1s infinite ease-in-out}'
+    + '.edots i:nth-child(2){animation-delay:.15s}.edots i:nth-child(3){animation-delay:.3s}'
+    + '@keyframes eb{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}'
+    + '.ebad{color:#f87171;font-size:14px}'
+    + '.efoot{display:flex;gap:9px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #1f2c2e}'
+    + '.ebtn{flex:1;padding:13px;border-radius:13px;border:0;font:700 13px/1 Inter,sans-serif;cursor:pointer}'
+    + '.ebtn.chat{background:#12453d;color:#fffdf6;border:1px solid rgba(248,192,32,.45)}'
+    + '.ebtn.close{flex:0 0 96px;background:#111e20;color:#93a9a5;border:1px solid #2a3a3c}'
+    + '@media (prefers-reduced-motion:reduce){.edots i{animation:none}}';
 
   var st = document.createElement('style');
   st.id = 'askai-style';
@@ -48,6 +75,11 @@
   var TICK = '<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.8 9.4 17.6 19.5 6.8"/></svg>';
   var QUESTION = 'Walk me through it in Arabic as simply as you can, as if I am seeing it for the first time. One small step at a time, short sentences, one clinical example, and end with a short funny hook so it sticks.';
 
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
   function clean(t) { return String(t || '').replace(/\s+/g, ' ').replace(/([.?!])(?=[A-Z])/g, '$1 ').trim(); }
   function trim(t, max) {
     t = clean(t);
@@ -240,7 +272,116 @@
     try { location.href = url; } catch (e) {}
     return false;
   }
-  go.addEventListener('click', function (e) { e.preventDefault(); openChat(); });
+  /* ---- in-page assistant (dormant until the page sets an endpoint) -------------
+     A lecture page turns this on with one tag in its head:
+       <meta name="em-assist-endpoint" content="https://.../">
+     With no tag, or if the endpoint fails, the button keeps doing what it does
+     today: open ChatGPT with the question already written. The answer box must
+     never be the only way out. */
+  var ASSIST = (function () {
+    var m = document.querySelector('meta[name="em-assist-endpoint"]');
+    return m && m.content ? String(m.content).replace(/\s+$/, '') : '';
+  }());
+
+  var sheet = null;
+  function closeSheet() {
+    if (!sheet) return;
+    if (sheet.parentNode) sheet.parentNode.removeChild(sheet);
+    sheet = null;
+    document.documentElement.style.overflow = '';
+  }
+
+  function paragraphs(text) {
+    var out = document.createElement('div');
+    String(text || '').split(/\n{2,}/).forEach(function (para) {
+      var t = para.trim();
+      if (!t) return;
+      var p = document.createElement('p');
+      p.textContent = t;
+      out.appendChild(p);
+    });
+    return out;
+  }
+
+  function sheetOpen() {
+    var p = passage();
+    var h1 = document.querySelector('h1');
+    var lecture = h1 ? clean(h1.textContent) : clean(document.title.split('\u00b7')[0]);
+    var sec = p.el ? headingFor(p.el) : '';
+    if (sec === lecture) sec = '';
+
+    sheet = document.createElement('div');
+    sheet.className = 'eask';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-label', 'Ask about this lecture');
+    sheet.innerHTML = '<div class="esheet">'
+      + '<div class="ehead"><div><div class="k">Ask about this page</div>'
+      + '<div class="t">' + (lecture ? esc(lecture) : 'This lecture') + (sec ? ' \u00b7 ' + esc(sec) : '') + '</div></div>'
+      + '<button class="ex" type="button" aria-label="Close">&#10005;</button></div>'
+      + '<div class="ebody"><div class="ewait"><span class="edots"><i></i><i></i><i></i></span>Reading the card you are on...</div></div>'
+      + '<div class="efoot"><button class="ebtn chat" type="button">Ask in ChatGPT instead</button>'
+      + '<button class="ebtn close" type="button">Close</button></div></div>';
+    document.body.appendChild(sheet);
+    document.documentElement.style.overflow = 'hidden';
+
+    var body = sheet.querySelector('.ebody');
+    var chatBtn = sheet.querySelector('.ebtn.chat');
+    sheet.querySelector('.ex').addEventListener('click', closeSheet);
+    sheet.querySelector('.ebtn.close').addEventListener('click', closeSheet);
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+    chatBtn.addEventListener('click', function () { closeSheet(); openChat(); });
+
+    function fail(reason) {
+      body.innerHTML = '';
+      var d = document.createElement('div');
+      d.className = 'ebad';
+      d.textContent = reason || 'The assistant did not answer.';
+      body.appendChild(d);
+      var hint = document.createElement('p');
+      hint.style.marginTop = '10px';
+      hint.style.color = '#93a9a5';
+      hint.textContent = 'Use the ChatGPT button below and the question is already written for you.';
+      body.appendChild(hint);
+      chatBtn.textContent = 'Ask in ChatGPT';
+    }
+
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 45000);
+
+    fetch(ASSIST, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        prompt: question(true),
+        lecture: lecture,
+        section: sec,
+        passage: p.text ? trim(p.text, 3000) : ''
+      }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      var answer = d && (d.answer || d.text || d.reply);
+      if (!answer) throw new Error('empty answer');
+      body.innerHTML = '';
+      body.appendChild(paragraphs(answer));
+    }).catch(function (err) {
+      clearTimeout(timer);
+      var slow = err && err.name === 'AbortError';
+      fail(slow ? 'That took too long, so I stopped waiting.' : 'I could not reach the assistant just now.');
+    });
+  }
+
+  function askIt(e) {
+    if (e) e.preventDefault();
+    if (!ASSIST) { openChat(); return; }
+    if (sheet) return;
+    sheetOpen();
+  }
+
+  go.addEventListener('click', askIt);
   go.addEventListener('contextmenu', function (e) { if (!box.classList.contains('open')) e.preventDefault(); });
   cp.addEventListener('click', function (e) { e.preventDefault(); writeClip(question(true)); });
 })();
