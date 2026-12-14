@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CVS Practical 2027 · Easy Medicine</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--fg:#1c2331;--mut:#5b6678;--bd:#dde3ee;--ok:#1b8a4b;--bad:#c62828;--warn:#b26a00;--hl:#fff7d6;--shadow:0 2px 10px rgba(20,30,60,.08)}
+:root[data-theme=dark]{--bg:#12151c;--card:#1c212c;--fg:#e8ecf4;--mut:#9aa6bb;--bd:#2d3545;--ok:#4cd187;--bad:#ff6b6b;--warn:#ffb74d;--hl:#3a3320;--shadow:0 2px 10px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;line-height:1.75;font-size:16px;overflow-x:hidden}
+img{max-width:100%}
+bdi{unicode-bidi:isolate}
+#prog{position:fixed;top:0;right:0;height:5px;width:0;background:linear-gradient(90deg,#e53935,#fb8c00,#43a047);z-index:50;transition:width .3s}
+header.top{position:sticky;top:5px;z-index:40;background:var(--bg);padding:6px 8px 4px;border-bottom:1px solid var(--bd)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.tools button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:10px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+.tools button.on,.btn.on{background:#37474f;color:#fff;border-color:#37474f}
+.tools input{flex:1;min-width:120px;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;font:inherit;font-size:14px;background:var(--card);color:var(--fg)}
+#sres{position:absolute;right:8px;left:8px;top:100%;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:var(--shadow);max-height:55vh;overflow:auto;display:none;z-index:60}
+#sres a{display:block;padding:8px 12px;border-bottom:1px solid var(--bd);color:var(--fg);text-decoration:none;font-size:14px;cursor:pointer}
+#sres a small{color:var(--mut);display:block}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:0;border-bottom:4px solid var(--tc,#888);background:var(--card);color:var(--fg);padding:6px 10px;border-radius:10px 10px 0 0;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab.act{background:var(--tc,#37474f);color:#fff}
+main{max-width:900px;margin:0 auto;padding:10px 12px 90px}
+.panel{display:none}.panel.act{display:block}
+.hero{background:linear-gradient(135deg,#7f0f1f,#b71c1c 45%,#1565c0);color:#fff;border-radius:18px;padding:22px 16px;text-align:center;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 6px;font-size:26px;line-height:1.3}
+.hero p{margin:4px 0;opacity:.95}
+.hero .by{display:inline-block;margin-top:10px;background:rgba(255,255,255,.18);padding:6px 16px;border-radius:30px;font-weight:700;letter-spacing:.3px}
+.sec-h{display:flex;align-items:center;gap:10px;background:var(--c);color:#fff;border-radius:14px;padding:12px 14px;margin:6px 0 12px;box-shadow:var(--shadow)}
+.sec-h .ic{font-size:30px}.sec-h h2{margin:0;font-size:21px;line-height:1.3}.sec-h small{opacity:.9}
+.blk{background:var(--card);border:1px solid var(--bd);border-right:6px solid var(--c,#888);border-radius:14px;padding:12px 14px;margin:12px 0;box-shadow:var(--shadow)}
+.blk>h3{margin:0 0 8px;font-size:17px;color:var(--c)}
+.card{background:var(--card);border:1px solid var(--bd);border-right:6px solid var(--c);border-radius:12px;padding:10px 12px;margin:10px 0}
+.card h4{margin:0 0 6px;font-size:16px}
+.card.star{background:linear-gradient(0deg,var(--card),var(--card)) padding-box;box-shadow:0 0 0 2px rgba(255,193,7,.55)}
+.card ul{margin:0;padding:0 18px 0 0}.card li{margin:3px 0}
+.q{font-weight:700}
+.card li,.fc div,td,th,.step,.mem,.joke,.expl,.model li,.tt,.blk p,.blk li,.chk span{unicode-bidi:plaintext}
+.ans{background:var(--hl);border-radius:6px;padding:0 5px;font-weight:600}
+body.recall .ans{filter:blur(7px);cursor:pointer;user-select:none;transition:filter .2s}
+body.recall .ans.show{filter:none}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.fig{margin:0;background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.fig img{display:block;width:100%;height:190px;object-fit:contain;background:#fff;cursor:zoom-in}
+.fig figcaption{padding:8px 10px;font-size:14px;line-height:1.7}
+.cl{padding:2px 0;unicode-bidi:isolate}.cl.rtl{direction:rtl;text-align:right}.cl.ltr{direction:ltr;text-align:left;font-size:13.5px}
+.cl.t{font-weight:700;font-size:15px;border-bottom:1px dashed var(--bd);margin-bottom:3px;padding-bottom:3px}
+.cl bdi{font-weight:600}
+.qimgs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.qimgs img{height:150px;max-width:100%;object-fit:contain;background:#fff;border:1px solid var(--bd);border-radius:8px;cursor:zoom-in}
+.sech{margin:18px 0 8px;padding:9px 12px;border-radius:10px;background:var(--c);color:#fff;font-weight:700;font-size:16px;direction:rtl}
+.sech bdi{font-weight:800}
+.tbl{width:100%;overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:right;vertical-align:top}
+th{background:var(--c,#37474f);color:#fff}
+.tt{font-weight:700;margin:6px 0 2px}
+.extra{background:#e8f4fd;border:1px dashed #1e88e5;border-radius:12px;padding:10px 12px;margin:10px 0;color:#0d3b66}
+:root[data-theme=dark] .extra{background:#102a43;color:#bfe0ff}
+.extra h4,.warn h4{margin:0 0 4px}
+.warn{background:#fff4e0;border:1px dashed #fb8c00;border-radius:12px;padding:10px 12px;margin:10px 0;color:#6b3d00}
+:root[data-theme=dark] .warn{background:#3a2a10;color:#ffd9a0}
+.en{direction:ltr;text-align:left;font-size:15.5px}
+.en p{margin:6px 0}
+.steps{display:flex;flex-direction:column;gap:2px;align-items:stretch}
+.step{background:var(--card);border:1px solid var(--c);border-radius:10px;padding:6px 10px}
+.arr{text-align:center;color:var(--c);font-size:20px;line-height:1}
+.mem{background:linear-gradient(135deg,#ede7f6,#f3e5f5);border:2px solid #7e57c2;color:#311b92;border-radius:14px;padding:12px 14px;font-weight:600;font-size:17px}
+:root[data-theme=dark] .mem{background:#2a2145;color:#e1d5ff}
+.joke{background:#fff8e1;border:2px dashed #ffb300;color:#5d4200;border-radius:14px;padding:12px 14px;font-size:16px}
+:root[data-theme=dark] .joke{background:#3a3010;color:#ffe9a8}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;margin:12px 0}
+details summary{cursor:pointer;font-weight:700}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.thumbs img{width:100%;border:1px solid var(--bd);border-radius:8px;cursor:zoom-in;background:#fff}
+.done{display:flex;align-items:center;gap:10px;background:#e8f5e9;border:2px solid var(--ok);color:#14532d;border-radius:14px;padding:12px 14px;font-size:17px;font-weight:700;cursor:pointer}
+:root[data-theme=dark] .done{background:#14301f;color:#a7f3c4}
+.done input{width:24px;height:24px}
+.mmbox{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px}
+.mmc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-size:14px}
+.mmc button{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:8px;padding:2px 10px;font:inherit;cursor:pointer}
+.mmc input[type=range]{width:120px}
+.mmwrap{overflow:auto;max-height:70vh;border-radius:10px;background:var(--bg);text-align:center}
+.mmwrap svg{display:block;margin:0 auto;max-width:none}
+.mmt{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px 6px;font-size:12.5px;line-height:1.3;color:var(--fg);direction:rtl;overflow:hidden}
+.mmt.br{color:#fff;font-weight:700;font-size:13.5px}
+.mmt.rt{color:#fff;font-weight:800;font-size:15px}
+.nav2{display:flex;gap:8px;justify-content:space-between;margin:18px 0}
+.nav2 .btn{flex:1;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:2px solid var(--cc,#888);background:var(--card);color:var(--fg);border-radius:20px;padding:3px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--cc,#37474f);color:#fff}
+.score{position:sticky;top:96px;z-index:20;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0;box-shadow:var(--shadow);font-weight:700}
+.mq{background:var(--card);border:1px solid var(--bd);border-right:6px solid var(--c);border-radius:12px;padding:10px 12px;margin:10px 0}
+.mq .qt{direction:ltr;text-align:left;font-weight:700;margin-bottom:6px}
+.opt{display:flex;gap:8px;width:100%;direction:ltr;text-align:left;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:10px;padding:7px 10px;margin:4px 0;font:inherit;font-size:15px;cursor:pointer}
+.opt b{flex:0 0 22px}
+.opt.ok{background:#d8f3e3;border-color:var(--ok);color:#0b4a26}
+.opt.no{background:#fde0e0;border-color:var(--bad);color:#7a1010}
+:root[data-theme=dark] .opt.ok{background:#14412a;color:#bdf5d3}
+:root[data-theme=dark] .opt.no{background:#4a1a1a;color:#ffc9c9}
+.expl{display:none;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--hl)}
+.mq.done .expl{display:block}
+.wcard textarea{width:100%;min-height:80px;border:1px solid var(--bd);border-radius:10px;padding:8px;font:inherit;background:var(--bg);color:var(--fg)}
+.wcard .model{display:none;background:var(--hl);border-radius:10px;padding:6px 28px 6px 10px;margin-top:8px}
+.wcard.sh .model{display:block}
+.wcard .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.btn.k.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.r.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.wnum{display:inline-block;background:var(--c);color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;margin-left:8px;font-weight:700}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.fc{min-height:120px;border-radius:14px;border:2px solid var(--c);background:var(--card);padding:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600}
+.fc.flip{background:var(--c);color:#fff}
+.fc small{display:block;font-weight:400;opacity:.8;margin-bottom:4px}
+.chk label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px dotted var(--bd);cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:4px}
+#corner{position:fixed;left:8px;bottom:8px;z-index:45;background:#37474f;color:#fff;border-radius:20px;padding:3px 12px;font-size:13px;opacity:.88;direction:ltr}
+footer{text-align:center;color:var(--mut);padding:20px 10px 60px;border-top:1px solid var(--bd);margin-top:20px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;overflow:auto;cursor:zoom-out}
+#lb img{display:block;margin:20px auto;max-width:96vw;background:#fff}
+#lb.z img{max-width:none;width:180vw}
+.flash{animation:fl 1.6s}
+@keyframes fl{0%,60%{outline:4px solid #ffb300}100%{outline:4px solid transparent}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.kpi{display:flex;gap:8px;flex-wrap:wrap}.kpi div{flex:1;min-width:120px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px;text-align:center}.kpi b{display:block;font-size:22px}
+@media print{header.top,#corner,.nav2,#prog,.mmc,.tools{display:none!important}.panel{display:block!important;page-break-before:always}body{background:#fff;color:#000}details>*{display:block}body.recall .ans{filter:none}}
+@media(max-width:640px){#corner{display:none}}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="em-lecture.css?v=20261213e20"><meta name="em-synced" content="5046185a95add2bb"></head>
+<body>
+<div id="prog"></div>
+<div id="corner">Mostafa Elshazly</div>
+<header class="top">
+  <div class="tools">
+    <button id="bRecall" title="Recall mode">🙈 Recall</button>
+    <input id="search" type="search" placeholder="🔍 بحث في الملف كله…" autocomplete="off">
+    <button id="bTheme">🌙</button>
+    <button id="bPrint">🖨️</button>
+  </div>
+  <div id="sres"></div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+<main id="main"></main>
+<div id="lb"><img alt=""></div>
+<script>
+const SECTIONS=[],MCQ=[],WRITTEN=[],FLASH=[],CHECK=[],SUMMARY=[];
+</script>
+<script>const IMG={"a01":"cvs-practical-media/503ffd320075b70fd6d789e8.jpg","a02":"cvs-practical-media/893fb7777354a0567347e47f.jpg","a03":"cvs-practical-media/5546008729146dede899aacd.jpg","a04":"cvs-practical-media/4b27220db401f71f2b87c638.jpg","a05":"cvs-practical-media/e6bd92bc1507d0afa229b5ff.jpg","a06":"cvs-practical-media/2b1331766768ba87a15873a0.jpg","a07":"cvs-practical-media/cfebd9e18d0c4abe18bb8989.jpg","a08":"cvs-practical-media/e34f52229d97a0e35ed7b4ee.jpg","a09":"cvs-practical-media/e4d571132ca5344969324f9a.jpg","a10":"cvs-practical-media/f19cc03cf4075deb8ffe0f9e.jpg","a11":"cvs-practical-media/76d31d400ae275a24c84c8db.jpg","a12":"cvs-practical-media/713acfd471128a09e0abf651.jpg","a13":"cvs-practical-media/00296189048f3b60abcc4843.jpg","a14":"cvs-practical-media/8dd44839473f094760a7f76b.jpg","a15":"cvs-practical-media/0e4b06de3db389b78f61d562.jpg","a16":"cvs-practical-media/bd6f5f95bd1c208364eb3a67.jpg","b01":"cvs-practical-media/a43b0924fe573a955f6d0254.jpg","h01":"cvs-practical-media/1e31b9a1a1c91532627b321f.jpg","h02":"cvs-practical-media/98581b21409169e11a53ac06.jpg","h03":"cvs-practical-media/6874349d077a085045ea1a1f.jpg","h04":"cvs-practical-media/02bd6f5b55429d40a37b7c97.jpg","h05":"cvs-practical-media/ec222b333c9ecc21cd4d9e90.jpg","h06":"cvs-practical-media/4518924ed8e377b3c0a4eafd.jpg","h07":"cvs-practical-media/d0ad3008977c69693b2980fa.jpg","h08":"cvs-practical-media/dd7cb35471331aa413bd0c8e.jpg","h09":"cvs-practical-media/4e30796f82f8fe281ec8c61b.jpg","h10":"cvs-practical-media/fe5742043fc110614db6564d.jpg","h11":"cvs-practical-media/0a6d052ea98e0cdc1b56fce2.jpg","h12":"cvs-practical-media/8444ad4996b5cdc3dfcaf57b.jpg","h13":"cvs-practical-media/9bfa0a78b6d0719490d0eff0.jpg","h14":"cvs-practical-media/201b49247c961a5fd63eb2dd.jpg","h15":"cvs-practical-media/859dfb8dbf373ff8fadf78d0.jpg","h16":"cvs-practical-media/c7f749c2c69eb96ee51aa3c2.jpg","h17":"cvs-practical-media/3749ab74b4618280a53869e3.jpg","h18":"cvs-practical-media/9527522a6c4eec570f98b71a.jpg","h19":"cvs-practical-media/fe025d1b9cfb9bd6cc918e41.jpg","h20":"cvs-practical-media/cb1149c6cd4de207f8a0d269.jpg","m01":"cvs-practical-media/7fb3bcc19902059282fef057.jpg","m02":"cvs-practical-media/59ffb5d2db53d1e60ab4172a.jpg","m03":"cvs-practical-media/91332251d2639f38bab0f080.jpg","m04":"cvs-practical-media/901a335084304f83cd792a08.jpg","m05":"cvs-practical-media/ec163940240532c83f316589.jpg","m06":"cvs-practical-media/02b2f2fc07d414ca107b272f.jpg","m07":"cvs-practical-media/362e5be4a58367c44d2af442.jpg","m08":"cvs-practical-media/227216edec123dbd885b6b58.jpg","m09":"cvs-practical-media/6b2b354e468d00c55c18d2e9.jpg","m10":"cvs-practical-media/32edca45b7a82523cb6ef5f7.jpg","m11":"cvs-practical-media/1ab9ad28e9a62fec0f52885f.jpg","m12":"cvs-practical-media/83a29274c13d769760b27cbf.jpg","m13":"cvs-practical-media/851f1ce714a2a4ab7af7c608.jpg","m14":"cvs-practical-media/2630be995c33bb957ddd5025.jpg","p01a":"cvs-practical-media/1da0634c8feba443b709460e.jpg","p01b":"cvs-practical-media/9368d4d9ae2e46cdf332dd9f.jpg","p02":"cvs-practical-media/5a3ee9782ad714b513cccb78.jpg","p03a":"cvs-practical-media/e423f46f712cf47b8a0b81c0.jpg","p03b":"cvs-practical-media/53aebbcbb3988637a22e193e.jpg","p04a":"cvs-practical-media/bb1b5450871366379c10cf38.jpg","p04b":"cvs-practical-media/a769fe3572ee4a8462d47e53.jpg","p05a":"cvs-practical-media/ac9c6c5aba5548460608d57e.jpg","p05b":"cvs-practical-media/7cf8188cc426f5bf8472430b.jpg","p06a":"cvs-practical-media/f0d6f05c4e590f79b6e54176.jpg","p06b":"cvs-practical-media/960eb9962ebc6d9653b6f519.jpg","p07a":"cvs-practical-media/b5f04259321f8ca93034f6f7.jpg","p07b":"cvs-practical-media/76ce0f3bad781ef9f74157e3.jpg","p08":"cvs-practical-media/9eb8002287c131ba604b9a53.jpg","p09a":"cvs-practical-media/595e82ae468358d2fe7125da.jpg","p09b":"cvs-practical-media/52917ef5746a3cd8fdf1d1a0.jpg","p10":"cvs-practical-media/5fb8410201c4db2dd0daa805.jpg","p11a":"cvs-practical-media/e904e9fb885f656422f951c7.jpg","p11b":"cvs-practical-media/86e7fb50bd51bde4386c3bb8.jpg","p12a":"cvs-practical-media/dfeb37e67f4ea56e5e485f39.jpg","p12b":"cvs-practical-media/acbd796dc927b7ae5b1a312d.jpg","p13a":"cvs-practical-media/b14883ee10862b3ce65c20cb.jpg","p13b":"cvs-practical-media/caa7561dd6f565f40e86fa9c.jpg","p14a":"cvs-practical-media/7b0eb9785630914115340c3e.jpg","p14b":"cvs-practical-media/c28246184e3e0cb026544252.jpg","p15":"cvs-practical-media/228b940c21037ac9ecb5ea4a.jpg"};const SL={"s04":"cvs-practical-media/711e38b417927dd60b79de1b.jpg","s05":"cvs-practical-media/03d60942dde0b8dee6cc5079.jpg","s06":"cvs-practical-media/ed3026305aac03aa29ec57da.jpg","s07":"cvs-practical-media/c95c00cea3db52acce58d8e8.jpg","s08":"cvs-practical-media/3b79d9cc1fef53345dcabf6a.jpg","s09":"cvs-practical-media/41904a5de35afd232037932f.jpg","s10":"cvs-practical-media/c7bda94a46b9fc64be6945b3.jpg","s11":"cvs-practical-media/9362659e4f20abd594449e71.jpg","s12":"cvs-practical-media/d33230c1f9a09433bb91f6a0.jpg","s13":"cvs-practical-media/d2faf545e80018cffdbfe494.jpg","s14":"cvs-practical-media/52995bd6ade4d260d2fc88a9.jpg","s15":"cvs-practical-media/581280a40b680c0c4e1e0422.jpg","s16":"cvs-practical-media/ff18928c90a535ee2313cddc.jpg","s17":"cvs-practical-media/0d5d8bc1dd9aa64dc68908f8.jpg","s18":"cvs-practical-media/776e75b2a8b2b5aea5b4e2f6.jpg","s19":"cvs-practical-media/3e8f5130408740006a013c0b.jpg","s20":"cvs-practical-media/262c38d8012abf138d23a457.jpg","s21":"cvs-practical-media/53e5b50be292defe2fe75873.jpg","s22":"cvs-practical-media/89d8d799b2ae657a11136c36.jpg","s23":"cvs-practical-media/c61375d40440923a204ed40d.jpg","s25":"cvs-practical-media/57615a22ef2f313ca38724bd.jpg","s26":"cvs-practical-media/5ef06fa542e1c359535ab0bc.jpg","s27":"cvs-practical-media/fae12ece674a6ad8138741df.jpg","s28":"cvs-practical-media/69f230f2b75aa5a745341b68.jpg","s29":"cvs-practical-media/5919eaef8016560f954075f3.jpg","s30":"cvs-practical-media/2c7566315d0811b7e27a1a4c.jpg","s31":"cvs-practical-media/8743d974ff46aea84b282c0e.jpg","s32":"cvs-practical-media/8dfc659cbb70256c5978ac1b.jpg","s33":"cvs-practical-media/7c881e226e0329e4d03a2341.jpg","s34":"cvs-practical-media/c2d3dacbbcaa28c8a1b7be15.jpg","s35":"cvs-practical-media/97eb1fe0c0073b678d4a094f.jpg","s36":"cvs-practical-media/ca7c56d89a6bd580a81d0eb2.jpg","s37":"cvs-practical-media/ca0b3298a00cdf642ee60995.jpg","s38":"cvs-practical-media/df59559a96d98ef1fb86c0de.jpg","s39":"cvs-practical-media/10fe9d6bc5492f83fe82f949.jpg","s40":"cvs-practical-media/25f2efd058901dd81678b544.jpg","s42":"cvs-practical-media/df8f60278e58995f5cb75508.jpg","s43":"cvs-practical-media/bd464501a221f34c3d6e40a5.jpg","s44":"cvs-practical-media/d32ca7fcc5e35ad1b3743d4c.jpg","s45":"cvs-practical-media/939b528f03e5183ec249f4cd.jpg","s46":"cvs-practical-media/492730ec76025469c3b9fedd.jpg","s47":"cvs-practical-media/304cdef1ed58e5b4af7f22b7.jpg","s48":"cvs-practical-media/b459edaeeb36466a96e6a592.jpg","s49":"cvs-practical-media/ddd2544441c56a9997911235.jpg","s50":"cvs-practical-media/42e4e864c933030eb4c2ca40.jpg","s51":"cvs-practical-media/5cf9064cb091df8bf1156b7b.jpg","s52":"cvs-practical-media/4ad205e66c13d3a7d6789c99.jpg","s53":"cvs-practical-media/5fede76689f863251b6aea28.jpg","s55":"cvs-practical-media/02a73422409e26cf19db37f5.jpg","s56":"cvs-practical-media/77782fa15d5f126ef8fc455c.jpg","s57":"cvs-practical-media/409fd1f90ff6e4b864d57bfe.jpg","s58":"cvs-practical-media/219b1d10c6158cca44d504c4.jpg","s59":"cvs-practical-media/2178d48089ca7b4a8af4ad55.jpg","s60":"cvs-practical-media/818565f9a44b3913cb98ef50.jpg","s61":"cvs-practical-media/f9331bbfefb47efb10bc05ff.jpg","s62":"cvs-practical-media/f2f2e8c9f5fbdec49f1cdf37.jpg","s63":"cvs-practical-media/4499f96bd6ec9ced5982c989.jpg","s64":"cvs-practical-media/f2dbc00a7241d5c05300d705.jpg","s65":"cvs-practical-media/1381a9af78dca337f68d09cf.jpg","s66":"cvs-practical-media/32aab7df3bbe0fb2e37409b7.jpg","s67":"cvs-practical-media/680e5a0e9d46277dbf5a8efe.jpg","s68":"cvs-practical-media/7bdaf73cc53c53aa1460f55e.jpg","s69":"cvs-practical-media/10de497ac9a5d9d9b8548b8b.jpg","s70":"cvs-practical-media/2f34b4283d8796f4671085fa.jpg","s72":"cvs-practical-media/c59279e783b9a66e8d5d547e.jpg","s73":"cvs-practical-media/51480326909cffc3a039ef9e.jpg","s74":"cvs-practical-media/df9a09ebbba7b22d1772b9a7.jpg","s76":"cvs-practical-media/eb2113f6df87afc1ff8c1af1.jpg","s77":"cvs-practical-media/ba07132cc6660d8ed4a8ed47.jpg","s78":"cvs-practical-media/28002196b365cc74d914d6d8.jpg","s79":"cvs-practical-media/b7b86308646a7ea9d682db88.jpg","s80":"cvs-practical-media/e91ce5383de41dc292c22215.jpg"};</script>
+<script>let _n=0;
+function MQ(sec,q,c,w,e){const pos=_n%5;_n++;const o=w.slice();o.splice(pos,0,c);MCQ.push({sec,q,o,a:pos,e});}
+function W(sec,q,a){WRITTEN.push({sec,q,a});}
+function F(sec,f,b){FLASH.push({sec,f,b});}
+
+SECTIONS.push({id:'histo',en:'Histology',ar:'الهستولوجي',color:'#c2185b',icon:'🔬',
+map:{root:'Histology Practical',br:[
+{t:'Cardiac muscle (H&E)',c:['Intercalated discs','Central nucleus','Endomysium / Perimysium','Capillary + endothelial nucleus']},
+{t:'Heart wall',c:['Endocardium','Myocardium','Epicardium','Fibrous skeleton','Valve = dense fibrous CT']},
+{t:'Purkinje fibers / Moderator band',c:['Modified cardiac muscle fibers','CT around Purkinje fibers']},
+{t:'Blood vessels',c:['Tunica intima / media / adventitia','Artery: round, thick wall','Vein: larger, irregular, thin wall','Basilar artery → IEM']},
+{t:'Capillaries (EM)',c:['Continuous: small diameter, complete BL','Fenestrated: fenestrations, complete BL','Sinusoidal: gaps/pores, incomplete BL']}]},
+figs:[
+['h01','Identify؟ {{Cardiac Muscle (H&E)}} — ظاهر: Endocardium، Purkinje fibers (modified cardiac muscle fibers)، Myocardium (cardiac myocytes)، وفوقهم Lumen of ventricle.'],
+['h02','Identify؟ {{Cardiac Muscle (H&E)}} — ظاهر: Perimysium، Central nucleus، Endomysium.'],
+['h03','Identify؟ {{Cardiac Muscle (H&E)}} — ظاهر: muscle cell nucleus، intercalated discs (الدواير)، capillary، endothelial cell nucleus.'],
+['h04','Identify؟ {{Cardiac Muscle (H&E)}} — Arrow؟ {{intercalated discs}} (الأسهم الخضرا). N = Nucleus.'],
+['h05','Identify؟ {{Cardiac Muscle (H&E)}} (قطاع طولي بدون علامات).'],
+['h06','Identify؟ (زي المكتوب في الملف) Cardiac Muscle (H&E) — علامات: coronary sinus، atrial wall، circumflex branch of left coronary artery، fibrous skeleton، mitral valve، epicardium، myocardium، ventricular wall، valve.'],
+['h07','Identify؟ {{Heart Valve (H&E)}} — الـ valve بتتكون أساسًا من إيه؟ {{Dense fibrous connective tissue}}'],
+['h08','Identify؟ {{Moderator band}} — A: {{Purkinje fibers}} · B: {{CT around the Purkinje fibers}} · C: {{Myocardium}}'],
+['h09','Identify؟ {{Cardiac muscle and moderator band}} — Myocardium، Endocardium، Purkinje fiber (moderator band).'],
+['h10','Identify؟ {{Aorta}}'],
+['h11','Identify؟ {{Blood vessel wall (H&E)}} — Tunica intima، Tunica media، Tunica adventitia.'],
+['h12','Identify؟ {{Medium sized artery and vein}} — Artery: smaller, round, thick wall · Vein: larger, irregular shape, thin wall (Femoral artery and vein).'],
+['h13','Identify؟ {{Muscular artery, vein and nerve}}'],
+['h14','Identify؟ {{Artery and vein (H&E)}} — adipose tissue، nerve، artery lumen، vein lumen، adventitia، media.'],
+['h15','Identify؟ {{Large vein (Inferior vena cava)}} — Tunica intima، media، adventitia.'],
+['h16','Identify؟ {{Blood vessel wall (H&E)}} — Tunica media و Tunica adventitia.'],
+['h17','Identify؟ {{Basilar artery}} — Arrow؟ {{Internal Elastic Membrane (IEM)}}'],
+['h18','Identify؟ {{Continuous capillaries}} (EM) — Small diameter + Complete basal lamina.'],
+['h19','Identify؟ {{Fenestrated capillaries}} — Arrow؟ {{Fenestrations (F)}} — Basal lamina؟ {{Complete}}'],
+['h20','Identify؟ {{Sinusoidal capillaries}} — Arrow؟ {{Gaps or pores}} — Basal lamina؟ {{Incomplete}}']],
+cards:[
+{t:'Cardiac muscle (H&E) — إزاي تتعرف عليه',s:1,l:['Identify => Cardiac Muscle (H&E)','Arrow على الدواير/الخطوط بين الخلايا => intercalated discs','الـ nucleus => Central nucleus (النواة في النص)','التغليف حوالين الألياف: Endomysium (جوه) و Perimysium (حوالين الحزم)','فيه capillary بين الألياف وليه endothelial cell nucleus']},
+{t:'طبقات جدار القلب',s:1,l:['Endocardium => الطبقة اللي جنب Lumen of ventricle','Myocardium => Cardiac myocytes','Epicardium => الطبقة الخارجية (ظاهرة في قطاع الـ valve)','Fibrous skeleton => علّمها سهم أخضر تخين بين الـ atrial wall والـ valve','Purkinje fibers (LX) => Modified cardiac muscle fibers']},
+{t:'Heart valve',s:1,l:['Identify => Heart Valve (H&E)','تتكون أساسًا من => Dense fibrous connective tissue']},
+{t:'Moderator band',s:1,l:['A => Purkinje fibers','B => CT around the Purkinje fibers','C => Myocardium','في صورة تانية: Cardiac muscle and moderator band — الـ Purkinje fiber قريب من الـ Endocardium']},
+{t:'جدار الوعاء الدموي (3 طبقات)',s:1,l:['Tunica intima (جوه)','Tunica media (النص — سميكة في الـ aorta)','Tunica adventitia (بره)']},
+{t:'الـ Capillaries تحت الـ EM',s:1,l:['Continuous => Small diameter + Complete basal lamina','Fenestrated => Fenestrations (F) + Complete basal lamina','Sinusoidal => Gaps or pores + Incomplete basal lamina']},
+{t:'أمثلة أوعية تانية',l:['Aorta (قطاع كامل بجدار سميك)','Muscular artery + vein + nerve','Large vein => Inferior vena cava','Basilar artery => Arrow = Internal Elastic Membrane (IEM)']}],
+tables:[
+{t:'⭐ Artery vs Vein (Medium sized)',h:['','Artery','Vein'],r:[['الحجم','Smaller','Larger'],['الشكل','Round','Irregular shape'],['الجدار','Thick wall','Thin wall']]},
+{t:'⭐ أنواع الـ Capillaries',h:['النوع','العلامة المميزة (EM)','Basal lamina'],r:[['Continuous','Small diameter','Complete'],['Fenestrated','Fenestrations (F)','Complete'],['Sinusoidal','Gaps or pores','Incomplete']]}],
+warn:['في سلايدات Cardiac muscle (أول 4 صور) سؤال Arrow ؟ إجابته فاضية في الملف — اللي مكتوب فعلاً في الصور نفسها هو العلامات (Perimysium، Endomysium، intercalated discs…).','سلايد قطاع القلب اللي فيه mitral valve و fibrous skeleton عنوانه في الملف Cardiac Muscle (H&E) — سيبته زي ما هو.'],
+extra:['الـ Purkinje fibers معروفة إنها ألياف توصيل النبضة الكهربية في القلب (معلومة من خارج الملف).','تقدر تفتكر Fenestrated = فيها «شبابيك» صغيرة (Fenestra بالاتيني = شباك) — اشتقاق اللفظ من خارج الملف.'],
+en2:['Cardiac muscle in H&E has central nuclei and intercalated discs; connective tissue between fibers is endomysium and perimysium.','The heart wall has endocardium, myocardium and epicardium; the valve is made mainly of dense fibrous connective tissue.','Purkinje fibers are modified cardiac muscle fibers seen in the moderator band.','A blood vessel wall has three tunics: intima, media and adventitia. An artery is smaller, round with a thick wall; a vein is larger, irregular with a thin wall.','Continuous capillaries: small diameter, complete basal lamina. Fenestrated: fenestrations, complete basal lamina. Sinusoidal: gaps or pores, incomplete basal lamina.'],
+ex:['تخيل الـ capillaries ماسورة مية: الـ Continuous ماسورة سليمة من غير خروم وقطرها صغير، والـ Fenestrated ماسورة فيها خروم صغيرة (fenestrations) بس غلافها كامل، والـ Sinusoidal ماسورة فيها فجوات كبيرة وغلافها ناقص (Incomplete basal lamina).','والـ Artery زي ماسورة الحديد: مستديرة وجدارها تخين وأصغر، لكن الـ Vein زي الخرطوم المرن: أكبر وشكله مش منتظم وجداره رفيع.','وفي القلب: الـ Cardiac muscle شبه سلك متفرع، وكل ما تلاقي خطوط معترضة (intercalated discs) ونواة في النص، يبقى هو.'],
+mech:[{t:'تفرّق صورة وعاء بسرعة (من اللي مكتوب في الملف)',s:['بص على الجدار والشكل','لو مستدير + جدار تخين + أصغر ⟵ Artery','لو أكبر + شكل غير منتظم + جدار رفيع ⟵ Vein','لو في wavy Internal elastic membrane ⟵ Basilar artery (Arrow = IEM)']}],
+mem:'Continuous = Complete · Fenestrated = Fenestrations + Complete · Sinusoidal = Spaces (gaps) = Incomplete. وللأوعية: Artery = A for «أسمك» thick & round · Vein = irregular & thin.',
+joke:'الـ Sinusoidal capillary زي شقة بابها ناقص: Incomplete basal lamina — أي حد يدخل ويخرج براحته! 😂 أما الـ Continuous فزي شقة مقفولة بالضبة والمفتاح.',
+slides:['s04','s05','s06','s07','s08','s09','s10','s11','s12','s13','s14','s15','s16','s17','s18','s19','s20','s21','s22','s23']});
+
+MQ('histo','Intercalated discs are seen in which tissue (Histology practical slide)?','Cardiac muscle (H&E)',['Fenestrated capillary','Sinusoidal capillary','Tunica adventitia','Dense fibrous CT of valve'],'الأسهم في سلايد الـ Cardiac muscle بتشاور على intercalated discs.');
+MQ('histo','In H&E sections of cardiac muscle, the nucleus is located:','Centrally (central nucleus)',['At the periphery only','Absent from the cells','Inside the basal lamina','In the intercalated disc'],'الـ Central nucleus مكتوبة في السلايد.');
+MQ('histo','The connective tissue labelled around individual cardiac muscle fibers in the slide is:','Endomysium',['Perimysium only','Endocardium','Tunica media','Fibrous skeleton'],'اتكتب في السلايد: Perimysium و Central nucleus و Endomysium.');
+MQ('histo','Purkinje fibers are described in the slide as:','Modified cardiac muscle fibers',['Smooth muscle fibers','Elastic fibers of the aorta','Fenestrated endothelium','Collagen bundles of the valve'],'مكتوب: Purkinje Fibers (LX) – Modified cardiac muscle fibers.');
+MQ('histo','The layer next to the lumen of the ventricle in the cardiac slide is the:','Endocardium',['Epicardium','Tunica intima','Perimysium','Adventitia'],'السهم بيشاور Endocardium تحت Lumen of Ventricle.');
+MQ('histo','The cell/tissue labelled "Myocardium" in the slide consists of:','Cardiac myocytes',['Purkinje fibers only','Endothelial cells','Dense fibrous CT','Elastic membranes'],'Myocardium (Cardiac Myocytes).');
+MQ('histo','The heart valve is mainly composed of:','Dense fibrous connective tissue',['Cardiac muscle fibers','Smooth muscle','Adipose tissue','Purkinje fibers'],'إجابة السلايد: Dense fibrous connective tissue.');
+MQ('histo','In the moderator band slide, structure "A" (circled) is:','Purkinje fibers',['Myocardium','CT around Purkinje fibers','Endocardium','Valve cusp'],'A: Purkinje fibers.');
+MQ('histo','In the moderator band slide, structure "B" is:','CT around the Purkinje fibers',['Purkinje fibers','Myocardium','Tunica media','Epicardium'],'B: CT around the Purkinje fibers.');
+MQ('histo','In the moderator band slide, structure "C" is:','Myocardium',['Purkinje fibers','Endomysium','Internal elastic membrane','Vein wall'],'C: Myocardium.');
+MQ('histo','The three layers of a blood vessel wall from inside to outside are:','Tunica intima – media – adventitia',['Adventitia – media – intima','Endocardium – myocardium – epicardium','Intima – adventitia – media','Media – intima – adventitia'],'اللي مكتوب في السلايد: Tunica Intima, Tunica Media, Tunica Adventitia.');
+MQ('histo','In a companion artery and vein comparison, the ARTERY is:','Smaller, round, with a thick wall',['Larger, irregular, with a thin wall','Larger, round, with a thin wall','Smaller, irregular, with a thin wall','Same size with no wall difference'],'Artery: smaller, round, thick wall.');
+MQ('histo','In a companion artery and vein comparison, the VEIN is:','Larger, irregular in shape, thin wall',['Smaller, round, thick wall','Smaller, round, thin wall','Larger, round, thick wall','Always contains an internal elastic membrane'],'Vein: Larger, irregular shape, thin wall.');
+MQ('histo','A slide showing artery lumen, vein lumen, nerve and adipose tissue is identified as:','Artery and vein (H&E)',['Cardiac muscle and moderator band','Continuous capillaries','Basilar artery','Large vein (IVC)'],'السلايد اتسمّى Artery and vein (H&E).');
+MQ('histo','A large vein with tunica intima, media and adventitia in the slide is the:','Inferior vena cava',['Basilar artery','Aorta','Femoral artery','Sinusoidal capillary'],'Large vein (Inferior vena cava).');
+MQ('histo','The arrow pointing to the wavy layer in the basilar artery slide indicates:','Internal Elastic Membrane (IEM)',['Fenestrations','Moderator band','Fibrous skeleton','Endomysium'],'Basilar artery — Arrow: Internal Elastic Membrane.');
+MQ('histo','Which feature characterizes continuous capillaries?','Small diameter and complete basal lamina',['Fenestrations and incomplete basal lamina','Gaps or pores and incomplete basal lamina','Large diameter and absent basal lamina','Intercalated discs'],'إجابة السلايد.');
+MQ('histo','The arrows in the fenestrated capillary EM point to:','Fenestrations',['Gaps or pores','Intercalated discs','Internal elastic membrane','Purkinje fibers'],'Arrow: Fenestrations (F).');
+MQ('histo','The basal lamina of sinusoidal capillaries is:','Incomplete',['Complete','Absent in fenestrated only','Thicker than the vessel wall','Formed of smooth muscle'],'Sinusoidal: Incomplete basal lamina.');
+MQ('histo','"Gaps or pores" in an EM of a capillary indicate:','Sinusoidal capillaries',['Continuous capillaries','Fenestrated capillaries','Arteries','Veins'],'Sinusoidal: Gaps or pores + Incomplete basal lamina.');
+MQ('histo','Which pair of capillary types has a COMPLETE basal lamina?','Continuous and fenestrated',['Continuous and sinusoidal','Fenestrated and sinusoidal','Sinusoidal only','None of them'],'Continuous وFenestrated: complete — Sinusoidal: incomplete.');
+MQ('histo','In the cardiac muscle slide, the "endothelial cell nucleus" belongs to the:','Capillary',['Intercalated disc','Purkinje fiber','Endomysium','Valve'],'السلايد فيه capillary و endothelial cell nucleus.');
+MQ('histo','In the heart wall + valve section, the thick green arrow indicates the:','Fibrous skeleton',['Epicardium','Coronary sinus','Moderator band','Tunica media'],'علّمها السلايد fibrous skeleton.');
+MQ('histo','Which structure is labelled together with "atrial wall" and "coronary sinus" in the section?','Circumflex branch of left coronary artery',['Basilar artery','Femoral artery','Inferior vena cava','Moderator band'],'العلامات: coronary sinus, atrial wall, circumflex branch of left coronary artery.');
+MQ('histo','The slide showing myocardium, endocardium and a Purkinje fiber is identified as:','Cardiac muscle and moderator band',['Blood vessel wall','Aorta','Sinusoidal capillaries','Large vein'],'Identify: Cardiac muscle and moderator band.');
+MQ('histo','In the slide with "Perimysium" and "Endomysium", which other structure is labelled?','Central nucleus',['Fenestrations','Internal elastic membrane','Fibrous skeleton','Adventitia'],'العلامات التلاتة: Perimysium، Central nucleus، Endomysium.');
+MQ('histo','Which description matches "Muscular artery, vein and nerve" slide?','Artery with thick muscular wall next to a larger vein and a nerve',['Only capillaries with fenestrations','Cardiac muscle with intercalated discs','Valve of the heart','A single tunica intima'],'السلايد بيعرض muscular artery + vein + nerve.');
+MQ('histo','What does the letter "N" with an arrow mean in the cardiac muscle slide?','Nucleus',['Nerve','Node','Necrosis','Neutrophil'],'مكتوب Nucleus جنب N.');
+
+W('histo','Differentiate between the three types of capillaries (EM).',['**Continuous:** small diameter + complete basal lamina.','**Fenestrated:** fenestrations (F) + complete basal lamina.','**Sinusoidal:** gaps or pores + incomplete basal lamina.']);
+F('histo','Intercalated discs + central nucleus','Cardiac Muscle (H&E)');
+F('histo','Heart valve is mainly composed of?','Dense fibrous connective tissue');
+F('histo','Moderator band: A / B / C ?','A Purkinje fibers · B CT around Purkinje · C Myocardium');
+F('histo','Artery vs Vein (medium sized)','Artery: smaller, round, thick wall · Vein: larger, irregular, thin wall');
+F('histo','Sinusoidal capillaries?','Gaps or pores + Incomplete basal lamina');
+F('histo','Basilar artery arrow?','Internal Elastic Membrane (IEM)');
+CHECK.push('Cardiac muscle: intercalated discs + central nucleus + endomysium/perimysium','Moderator band: A / B / C','الفرق بين الـ artery والـ vein','الـ 3 أنواع capillaries وعلامة كل واحد');
+SUMMARY.push({sec:'histo',t:'🔬 Histology — High Yield',l:['Cardiac muscle => intercalated discs + central nucleus','Valve => Dense fibrous connective tissue','Purkinje fibers => Modified cardiac muscle fibers (moderator band)','Artery => smaller, round, thick wall · Vein => larger, irregular, thin wall','IVC => Large vein · Basilar artery => IEM','Continuous => small diameter/complete BL · Fenestrated => fenestrations/complete BL · Sinusoidal => gaps/incomplete BL']});
+
+SECTIONS.push({id:'patho',en:'Pathology',ar:'الباثولوجي',color:'#b71c1c',icon:'🫀',
+map:{root:'Pathology Practical',br:[
+{t:'Rheumatic fever',c:['Myocarditis → Aschoff bodies','Pericarditis → bread-and-butter / milk spot','Endocarditis → vegetations, McCallum patch, mitral stenosis','Chorea (basal ganglia)','Arthritis (fleeting, big joints)','Subcutaneous nodules']},
+{t:'Subacute bacterial endocarditis',c:['Large, multiple, grayish','Not adherent → emboli']},
+{t:'Myocardial infarction',c:['Recent: pale, swollen, friable','Complications: hemopericardium, mural thrombus','Healed: grayish-white fibrosis, aneurysm, ruptured aneurysm','Micro: 1st day → 3-4 days → 6 weeks']},
+{t:'Arteries',c:['Monckeberg sclerosis (media calcification)','Fatty streaks','Atheromatous plaque']}]},
+figs:[
+['p01a','Acute rheumatic myocarditis — السهم؟ {{Aschoff\'s bodies}}'],
+['p01b','Chronic rheumatic myocarditis — السهم؟ {{Fibrosis of Aschoff\'s bodies}}'],
+['p02','Acute rheumatic myocarditis (مجهري) — {{Aschoff body}}: نخر fibrinoid في النص وحواليه خلايا.'],
+['p03a','Acute rheumatic pericarditis — {{serofibrinous}} · bread-and-butter.'],
+['p03b','Chronic rheumatic pericarditis — السهم/البقعة البيضا؟ {{Milk spot}}'],
+['p04a','Chronic rheumatic mural endocarditis — السهم؟ {{McCallum patch}} (posterior wall of left atrium).'],
+['p04b','Acute rheumatic valvular endocarditis — السهم؟ {{Rheumatic vegetations}}'],
+['p05a','Subacute bacterial endocarditis — السهم؟ {{Bacterial endocarditis vegetations}}'],
+['p05b','Chronic rheumatic valvular endocarditis — {{marked mitral stenosis}} (fish-mouth / button-hole).'],
+['p06a','Rheumatic (Sydenham) chorea — الجزء المصاب؟ {{Basal ganglia}}'],
+['p06b','Rheumatic arthritis — {{fleeting}}، المفاصل الكبيرة، وAschoff body مجهريًا.'],
+['p07a','Rheumatic subcutaneous nodules — firm, painless، 0.5–2 cm، فوق bony prominences.'],
+['p07b','Recent myocardial infarction — الـ infarct؟ {{Pale, Swollen, Friable}}'],
+['p08','Recent MI complicated by {{hemopericardium}} (rupture).'],
+['p09a','Healed MI — {{firm grayish-white fibrosis}}، والباقي brownish-red.'],
+['p09b','Healed MI complicated by {{cardiac aneurysm}} (ventricular wall bulging).'],
+['p10','Healed MI complicated by {{ruptured cardiac aneurysm}} → hemopericardium.'],
+['p11a','Recent MI complicated by {{mural thrombus}} فوق الـ infarcted area.'],
+['p11b','MI (first day) مجهريًا — فوق normal، تحت {{necrosis with distinct pallor}}.'],
+['p12a','MI (3–4 days) — {{prominent acute inflammatory infiltrate}}.'],
+['p12b','Healed MI (6 weeks) — {{replacement with collagen fibers (fibrosis)}}.'],
+['p13a','{{Monckeberg sclerosis}} — Media calcification، والـ lumen patent.'],
+['p13b','Atherosclerosis (fatty streaks) — gross.'],
+['p14a','Atherosclerosis (fatty streaks) — مجهريًا: lipid accumulation, foam cells, lymphocytes.'],
+['p14b','Atherosclerosis (atheromatous plaque) — gross: yellow lipid core + white fibrous cap.'],
+['p15','Atheromatous plaque — مجهريًا: cap, core, shoulder.']],
+cards:[
+{t:'Rheumatic myocarditis',s:1,l:['Acute — Aschoff\'s bodies => 1–2 mm، grayish، perivascular','Chronic => Fibrosis of Aschoff\'s bodies','مجهريًا: normal cardiac fibers (intercalated disc + central nuclei)','الـ Aschoff body بين الألياف: Central zone of fibrinoid necrosis','حواليه: lymphocytes, macrophages, plasma cells, Anitschkow cells, Aschoff giant cells']},
+{t:'Rheumatic pericarditis',s:1,l:['Acute => Serofibrinous inflammation','Shaggy fibrin بين parietal و visceral => bread-and-butter appearance','Chronic => Fibrosis في الـ visceral layer → whitish patch => Milk spot']},
+{t:'Rheumatic endocarditis',s:1,l:['Chronic mural => Fibrosis on posterior wall of left atrium = McCallum patch','Acute valvular => Rheumatic vegetations: Small, Multiple, Grayish, Firmly adherent (No emboli)','Chronic valvular => chordae tendineae + papillary muscles: marked fibrosis (thickening)','Mitral cusps: markedly fibrotic + fused at commissures => marked mitral stenosis (fish-mouth / button-hole)']},
+{t:'Subacute Bacterial Endocarditis (SBE)',s:1,l:['Valve vegetations: Large, Multiple, Grayish','Not adherent => emboli']},
+{t:'Rheumatic (Sydenham) chorea',l:['أكتر في الإناث','بسبب إصابة المخ — specifically basal ganglia','الحركات: Jerky · Involuntary · Purposeless (dancing movements)']},
+{t:'Rheumatic arthritis',l:['Fleeting: مفصل واحد يتأثر بعد ما التاني يخف → resolution كامل','Primarily big joints','مجهريًا: Aschoff body','Clinical: Painful, Hot, Red, Swollen, Loss of movement']},
+{t:'Rheumatic subcutaneous nodules',l:['Firm, Painless','Size 0.5–2 cm','واضحة فوق bony prominences','مجهريًا: Aschoff\'s body']},
+{t:'Myocardial infarction — Gross',s:1,l:['Recent => Pale, Swollen, Friable','Rupture of infarct => blood في pericardial cavity = hemopericardium','Endocardium فوق الـ infarct => mural thrombus','Healed => large firm grayish-white fibrosis (old infarct)، الباقي brownish-red','Ventricular wall bulging => cardiac aneurysm','Aneurysm ممكن يترّبط بـ rupture => hemopericardium']},
+{t:'Atherosclerosis — Gross',s:1,l:['Monckeberg sclerosis => medium-sized artery، Media calcification (whitish chalky)، lumen patent','Fatty streaks => multiple، 1–2 mm (تتجمع لحد 1 cm)، yellow، flat intimal spots، no disturbance of blood flow','Atheromatous plaque => raised patch 0.5–1.5 cm، ممكن تتجمع، yellow lipid core + white fibrous cap، بتعطّل الـ blood flow']},
+{t:'Atherosclerosis — Microscopic',s:1,l:['Fatty streaks => lipid accumulation, foam cells, lymphocytes','Plaque cap => collagen + smooth muscle cells','Plaque core => lipid + foam cells','Plaque shoulder => smooth muscle cells, lymphocytes, macrophages','+ neovascularization and calcification']}],
+tables:[
+{t:'⭐ Vegetations: Rheumatic (acute) vs SBE',h:['','Acute rheumatic valvular','Subacute bacterial'],r:[['الحجم','Small','Large'],['العدد','Multiple','Multiple'],['اللون','Grayish','Grayish'],['الالتصاق','Firmly adherent','Not adherent'],['Emboli','No emboli','Emboli']]},
+{t:'⭐ Microscopic timeline للـ MI',h:['الوقت','اللي بيظهر'],r:[['First day','فوق normal myocardium · تحت necrosis of cardiac fibers بـ distinct pallor'],['3–4 days','تحت: prominent acute inflammatory infiltrate'],['6 weeks (Healed)','تحت: replacement with collagen fibers (fibrosis)']]},
+{t:'Fatty streak vs Atheromatous plaque',h:['','Fatty streak','Atheromatous plaque'],r:[['الحجم','1–2 mm (تتجمع 1 cm)','0.5–1.5 cm (ممكن تتجمع)'],['الشكل','Flat intimal spots','Raised patch'],['اللون','Yellow','Yellow lipid core + white fibrous cap'],['Blood flow','No disturbance','Disturbed']]}],
+warn:['أخطاء إملائية في الملف: RHEMATIC، VULVULAR (المقصود valvular)، MYOCADIAL، 6 WEAKS (المقصود weeks) — سيبتهم زي ما هم.','سلايد الـ SBE فيه ملحوظة بالعربي من واضع الملف: «فرق بينها وبين الاسلايد اللى فاتت» (يعني فرّق بين SBE والـ acute rheumatic vegetations) — سيبتها زي ما هي.','سلايد Rheumatic pericarditis المزمن مكتوب فيه Fibrosis On in the viscral layer (خطأ طباعة) — المقصود fibrosis في الـ visceral layer.'],
+extra:['الـ Aschoff body بيتعتبر العلامة المميزة للـ rheumatic fever (معلومة من خارج الملف).','Anitschkow cells بتتسمى أحيانًا caterpillar cells (من خارج الملف).'],
+en2:['Rheumatic fever can affect the heart, joints, brain and skin: myocarditis (Aschoff bodies), pericarditis, endocarditis, arthritis, chorea and subcutaneous nodules.','Acute rheumatic vegetations are small, multiple, grayish and firmly adherent. In subacute bacterial endocarditis they are large, multiple, grayish and not adherent, so emboli can occur.','A recent myocardial infarct is pale, swollen and friable. A healed infarct is a firm grayish-white scar. Complications include hemopericardium, mural thrombus, aneurysm and ruptured aneurysm.','Under the microscope an infarct shows pallor on day 1, acute inflammation at 3–4 days and collagen replacement at 6 weeks.','Atherosclerosis starts as fatty streaks (flat yellow spots) and progresses to atheromatous plaques with a lipid core and fibrous cap.'],
+ex:['الـ Aschoff body زي «بؤرة حريق صغيرة» وسط العضلة: النص محروق (fibrinoid necrosis) وحواليه زحمة ناس (lymphocytes, macrophages, plasma cells…) بيتفرجوا.','الـ vegetations: لو صغيرة ولازقة كويس (rheumatic) زي لبانة ملزّقة في الحيطة ما بتتحركش. لو كبيرة وسايبة (SBE) زي قطع الطين الطرية بتفلّ وتسافر في الدم = emboli.','الـ MI: العضلة المحرومة من الدم زي لحمة مسلوقة شاحبة وطرية (pale, swollen, friable). مع الأيام الجسم يرمّمها بكولاجين = ندبة بيضا جامدة. ولو الندبة ضعيفة تنفخ (aneurysm) وممكن تتفقع فيتملي الغشاء حوالين القلب بدم (hemopericardium).','والـ plaque زي طبقة جير جوه ماسورة المية: قلبها دهني أصفر وعليها غطاء ليفي أبيض، وبتضيّق وتعطّل الجريان.'],
+mech:[{t:'تطور الـ MI (مجهريًا)',s:['Normal myocardium','First day ⟵ necrosis of cardiac fibers + distinct pallor','3–4 days ⟵ prominent acute inflammatory infiltrate','6 weeks ⟵ replacement with collagen fibers (healed infarct = grayish-white fibrosis)']},{t:'مضاعفات الـ MI (من السلايدات)',s:['Recent infarct (pale, swollen, friable)','⟵ Rupture ⟵ blood في pericardial cavity = Hemopericardium','أو ⟵ Mural thrombus على الـ endocardium فوق الـ infarct','Healed infarct ⟵ ventricular wall bulging = Cardiac aneurysm ⟵ ممكن Ruptured aneurysm ⟵ Hemopericardium']}],
+mem:'SBE = Large + Loose (Not adherent) = Emboli. Rheumatic = Small + Stuck (Firmly adherent) = No emboli. MI: Day1 Pallor · Day3-4 Cells (inflammation) · Week6 Collagen (scar). Milk spot = Chronic pericarditis (visceral layer).',
+joke:'الـ Bread-and-butter pericarditis: القلب لابس سندوتش عيش وزبدة على غير ميعاده 🥪 — والدكتور بيسأل «ده إيه؟» وإنت لازم ما تقولش «فطار»! 😂',
+slides:['s25','s26','s27','s28','s29','s30','s31','s32','s33','s34','s35','s36','s37','s38','s39']});
+
+MQ('patho','Aschoff\'s bodies in acute rheumatic myocarditis (gross) are:','1–2 mm, grayish and perivascular',['5–10 mm, black and subendocardial','Large, yellow and subepicardial','Pale, swollen and friable','Whitish chalky deposits in the media'],'مكتوب: 1–2 mm، Grayish، Perivascular.');
+MQ('patho','The arrow in chronic rheumatic myocarditis indicates:','Fibrosis of Aschoff\'s bodies',['Aschoff\'s bodies (acute)','Mural thrombus','McCallum patch','Milk spot'],'Chronic: Fibrosis of Aschoff\'s bodies.');
+MQ('patho','The central zone of an Aschoff body shows:','Fibrinoid necrosis',['Coagulative necrosis with pallor','Fat necrosis','Calcification','Caseation'],'Central zone of fibrinoid necrosis.');
+MQ('patho','Which cell is NOT listed around the Aschoff body in the slide?','Neutrophils',['Anitschkow cells','Aschoff giant cells','Plasma cells','Macrophages'],'المكتوب: lymphocytes, macrophages, plasma cells, Anitschkow cells, Aschoff giant cells.');
+MQ('patho','Acute rheumatic pericarditis shows:','Serofibrinous inflammation (bread-and-butter)',['Fibrosis of the visceral layer','Fatty streaks','Hemopericardium','Mural thrombus'],'Serofibrinous + shaggy fibrin = bread-and-butter.');
+MQ('patho','The whitish patch of chronic rheumatic pericarditis is called:','Milk spot',['McCallum patch','Aschoff body','Fish-mouth','Plaque cap'],'Milk spot على الـ visceral layer.');
+MQ('patho','Chronic rheumatic pericarditis is a fibrosis of which layer?','Visceral layer of the pericardium',['Parietal layer only','Endocardium','Epicardium of the aorta','Media of arteries'],'Fibrosis in the visceral layer.');
+MQ('patho','McCallum patch is found on the:','Posterior wall of the left atrium',['Anterior wall of the right ventricle','Mitral valve cusps','Interventricular septum','Aortic arch'],'Chronic rheumatic mural endocarditis.');
+MQ('patho','Vegetations of acute rheumatic valvular endocarditis are:','Small, multiple, grayish, firmly adherent',['Large, multiple, grayish, not adherent','Large, single, black, adherent','Small, single, yellow, not adherent','Absent'],'من السلايد.');
+MQ('patho','Vegetations of subacute bacterial endocarditis are:','Large, multiple, grayish and not adherent (emboli)',['Small, multiple, firmly adherent (no emboli)','Whitish patches in the pericardium','Yellow streaks in the intima','Calcified in the media'],'SBE: Large, Multiple, Grayish, Not adherent (emboli).');
+MQ('patho','Which lesion is associated with emboli?','Subacute bacterial endocarditis',['Acute rheumatic valvular endocarditis','Rheumatic arthritis','Monckeberg sclerosis','Fatty streaks'],'الـ SBE vegetations مش لازقة فبتعمل emboli.');
+MQ('patho','"Fish-mouth" or "button-hole" appearance indicates:','Marked mitral stenosis',['Hemopericardium','Cardiac aneurysm','Mural thrombus','Aortic calcification'],'Chronic rheumatic valvular endocarditis.');
+MQ('patho','In chronic rheumatic valvular endocarditis the mitral cusps are:','Markedly fibrotic and fused at their commissures',['Covered by large friable vegetations','Pale and swollen','Normal with perivascular nodules','Calcified in the media'],'مكتوب في السلايد.');
+MQ('patho','Sydenham chorea affects which part of the brain?','Basal ganglia',['Cerebellum','Occipital lobe','Pons','Spinal cord'],'Basal ganglia.');
+MQ('patho','The movements of rheumatic chorea are:','Jerky, involuntary and purposeless',['Slow and purposeful','Rhythmic tremor at rest','Fixed rigidity','Voluntary and coordinated'],'3 صفات في السلايد.');
+MQ('patho','Rheumatic arthritis is typically:','Fleeting and affects big joints',['Symmetrical small joint destruction','Permanent with deformity','Painless','Only in the spine'],'Fleeting + Big joints + complete resolution.');
+MQ('patho','Rheumatic subcutaneous nodules are:','Firm and painless, 0.5–2 cm, over bony prominences',['Soft and painful, 5–10 cm','Hot and red','Only inside joints','Pigmented and ulcerated'],'من السلايد.');
+MQ('patho','A recent myocardial infarct appears grossly:','Pale, swollen and friable',['Grayish-white firm fibrosis','Yellow flat spots','Whitish chalky','Brownish-red normal'],'Recent MI.');
+MQ('patho','Rupture of the infarcted myocardium results in:','Hemopericardium',['Mural thrombus','Mitral stenosis','Milk spot','Fatty streaks'],'Blood collection in the pericardial cavity.');
+MQ('patho','A prominent thrombus on the endocardium over an infarct is a:','Mural thrombus',['Vegetation','Aschoff body','McCallum patch','Foam cell'],'Recent MI complicated by mural thrombus.');
+MQ('patho','A healed MI is characterized grossly by:','Large firm grayish-white fibrosis',['Pale swollen friable muscle','Yellow lipid core','Raised patch 0.5–1.5 cm','Whitish nodules on bony prominences'],'Healed MI.');
+MQ('patho','Ventricular wall bulging in healed MI is called:','Cardiac aneurysm',['Hemopericardium','Mural thrombus','Mitral stenosis','Milk spot'],'Healed MI complicated by cardiac aneurysm.');
+MQ('patho','Microscopic MI on the FIRST DAY shows:','Necrosis of cardiac fibers with distinct pallor',['Prominent acute inflammatory infiltrate','Replacement with collagen','Foam cells','Calcification'],'First day: pallor.');
+MQ('patho','MI at 3–4 days shows:','Prominent acute inflammatory infiltrate',['Distinct pallor only','Collagen fibers','Normal fibers','Plaque cap'],'3–4 days.');
+MQ('patho','Healed MI at 6 weeks shows:','Replacement with collagen fibers (fibrosis)',['Acute inflammatory infiltrate','Pallor','Fibrinoid necrosis','Foam cells'],'6 weeks.');
+MQ('patho','Monckeberg sclerosis shows:','Media calcification with a patent lumen',['Intimal lipid plaques narrowing the lumen','Fatty streaks','Aschoff bodies','Mural thrombus'],'Medium-sized artery, media calcification.');
+MQ('patho','Fatty streaks grossly are:','Yellow, flat intimal spots (1–2 mm) without disturbing blood flow',['Raised plaques disturbing blood flow','Whitish chalky media deposits','Large fibrous scars','Pale friable areas'],'Fatty streaks.');
+MQ('patho','Microscopically, fatty streaks show:','Lipid accumulation, foam cells and lymphocytes',['Fibrinoid necrosis','Collagen replacement','Aschoff giant cells','Fibrous cap with calcification only'],'من السلايد.');
+MQ('patho','An atheromatous plaque grossly has:','A yellow lipid core and a white fibrous cap',['A white core and a yellow cap','Only fibrinoid necrosis','A pale friable center','No effect on blood flow'],'من السلايد.');
+MQ('patho','The cap of an atheromatous plaque is composed of:','Collagen and smooth muscle cells',['Lipid and foam cells','Lymphocytes only','Aschoff cells','Fibrin'],'Cap: collagen + smooth muscle cells.');
+MQ('patho','The shoulder of the plaque contains:','Smooth muscle cells, lymphocytes and macrophages',['Foam cells only','Collagen only','Plasma cells and giant cells','Fibrinoid material'],'Shoulder.');
+MQ('patho','Which feature is part of the plaque microscopic description?','Neovascularization and calcification',['Fibrinoid necrosis','Perivascular Aschoff cells','Serofibrinous exudate','Mitral cusps fusion'],'with neovascularization and calcification.');
+
+W('patho','Describe the Aschoff body (gross and microscopic).',['**Gross (acute):** Aschoff\'s bodies 1–2 mm, grayish, perivascular. **Chronic:** fibrosis of Aschoff\'s bodies.','**Micro:** normal cardiac fibers (intercalated discs, central nuclei) with an Aschoff body between them.','Central zone of **fibrinoid necrosis**.','Surrounded by lymphocytes, macrophages, plasma cells, Anitschkow cells and Aschoff giant cells.']);
+W('patho','Compare vegetations of acute rheumatic valvular endocarditis and subacute bacterial endocarditis.',['**Rheumatic:** small, multiple, grayish, firmly adherent → no emboli.','**SBE:** large, multiple, grayish, not adherent → emboli.','Chronic rheumatic valvular: fibrosis of chordae/papillary muscles + fused cusps → marked mitral stenosis (fish-mouth / button-hole).']);
+W('patho','Describe the recent MI and its complications.',['Recent infarct: pale, swollen, friable.','Rupture → blood in pericardial cavity = hemopericardium.','Endocardium over the infarct → mural thrombus.','Healed: firm grayish-white fibrosis; remaining myocardium brownish-red.','Ventricular wall bulging = cardiac aneurysm → may rupture → hemopericardium.']);
+W('patho','Describe the microscopic stages of myocardial infarction.',['**First day:** upper normal myocardium; lower necrosis of fibers with distinct pallor.','**3–4 days:** prominent acute inflammatory infiltrate.','**6 weeks (healed):** replacement with collagen fibers (fibrosis).']);
+W('patho','Describe the atheromatous plaque (gross and microscopic).',['**Gross:** raised patch 0.5–1.5 cm, may coalesce; yellow lipid core + white fibrous cap; disturbs blood flow.','**Micro:** cap = collagen + smooth muscle cells.','Core = lipid + foam cells.','Shoulder = smooth muscle cells, lymphocytes, macrophages.','Neovascularization and calcification.']);
+F('patho','Aschoff body (micro)?','Central fibrinoid necrosis surrounded by lymphocytes, macrophages, plasma cells, Anitschkow cells, Aschoff giant cells');
+F('patho','Milk spot?','Chronic rheumatic pericarditis — fibrosis of the visceral layer (whitish patch)');
+F('patho','McCallum patch?','Fibrosis on the posterior wall of the left atrium (chronic rheumatic mural endocarditis)');
+F('patho','SBE vegetations?','Large, multiple, grayish, NOT adherent → emboli');
+F('patho','MI timeline (micro)?','Day 1 pallor/necrosis · 3–4 days acute inflammation · 6 weeks collagen');
+F('patho','Plaque anatomy?','Yellow lipid core + white fibrous cap (collagen + SMC); shoulder: SMC, lymphocytes, macrophages');
+F('patho','Fatty streaks gross?','Yellow, flat intimal spots 1–2 mm — no flow disturbance');
+CHECK.push('Aschoff body: gross + micro','الفرق بين rheumatic vegetations و SBE','MI: gross + micro timeline + مضاعفاته','Fatty streaks vs atheromatous plaque','Chorea / arthritis / nodules (صفات كل واحد)');
+SUMMARY.push({sec:'patho',t:'🫀 Pathology — High Yield',l:['Aschoff body => central fibrinoid necrosis + lymphocytes, macrophages, plasma cells, Anitschkow, giant cells','Acute pericarditis => bread-and-butter · Chronic => Milk spot','Chronic mural endocarditis => McCallum patch','Rheumatic vegetations => small, firmly adherent (no emboli) · SBE => large, not adherent (emboli)','MI => recent pale/swollen/friable · healed grayish-white fibrosis · aneurysm · hemopericardium · mural thrombus','MI micro => day 1 pallor · 3–4 d inflammation · 6 wk collagen','Monckeberg => media calcification · Fatty streak => 1–2 mm flat yellow · Plaque => 0.5–1.5 cm lipid core + fibrous cap']});
+
+SECTIONS.push({id:'pharma',en:'Pharmacology',ar:'الفارماكولوجي',color:'#1565c0',icon:'💊',
+map:{root:'Pharmacology Practical',br:[
+{t:'Ischemic heart disease',c:['Stable: nitrates / CCB / β-blocker / nicorandil + aspirin','Unstable: hospitalization, NTG IV, atenolol, antithrombotics','Acute MI: morphine, aspirin + clopidogrel, alteplase ≤6 h','Prinzmetal → amlodipine · Ranolazine add-on']},
+{t:'Heart failure',c:['Quadruple: ARNI + β-blocker + MRA + SGLT2i','Digoxin: AF / persistent symptoms','Digoxin toxicity + Fab','Dobutamine (β1) · Milrinone (PDE III)']},
+{t:'Hypertension',c:['<140/90: lifestyle only','Stage 1: thiazide / ACEI','Stage 2: 2 drugs → triple','Emergency: Na nitroprusside, labetalol']},
+{t:'Special situations',c:['ACEI cough → Losartan','DM + asthma → Captopril','PVD → CCB','Pregnancy → α-methyldopa','HTN + HFrEF → avoid verapamil']}]},
+figs:[],
+cards:[
+{t:'⭐ Stable angina (Case 1)',s:1,l:['Acute attack => Rapidly acting nitrates','General measures => stop smoking، weight & salt reduction، avoid stress/exertion/heavy meals/cold، treat HTN, DM, hypercholesterolemia','Long-term prophylaxis => long-acting nitrate OR CCB (verapamil, diltiazem, nifedipine) OR β-blocker (atenolol, metoprolol, propranolol) ± nicorandil','Aspirin => 75–150 mg/day (clopidogrel 75 mg لو aspirin مش متحمل)','Nitroglycerin => S.L. 0.5 mg or buccal spray 0.4 mg','Isosorbide dinitrate => S.L. 5 mg or buccal spray 1.25 mg','الطريق المفضل => Sublingual / buccal spray: rapid onset + no first-pass metabolism','التكرار => كل 5 دقايق، max 3 doses؛ لو الألم مستمر → acute MI','Adverse effects of nitrates => Throbbing headache, flushing, dizziness, postural hypotension, reflex tachycardia, tolerance']},
+{t:'⭐ Unstable angina (Case 2)',s:1,l:['الحالة => 63y، ألم صدر في الراحة ساعتين، مش بيروح بالنيتروجلسرين، ST depression، troponin normal','Diagnosis => Unstable angina (rest pain + ST depression, troponin normal = no necrosis)','السبب => ruptured atheromatous plaque + coronary thrombosis','العلاج => Hospitalization + Nitroglycerin S.L./spray → I.V. infusion ثم oral/transdermal','+ Cardioselective β-blocker (atenolol)؛ لو لسه الألم: add nifedipine or nicorandil','Antithrombotics => aspirin + heparin · Statins · Coronary reperfusion','دور الـ β-blocker => ↓ HR و contractility → ↓ myocardial O2 demand']},
+{t:'⭐ Acute MI (Case 3)',s:1,l:['Analgesic => Morphine sulfate 2.5–5 mg I.V. + metoclopramide 10 mg I.V. (للألم الشديد و/أو pulmonary edema)','قبل/أثناء النقل => CPR لو cardiac arrest، oxygen، nitroglycerin S.L./spray (لحد 3 doses كل 5 min)','aspirin 150–300 mg chewed + clopidogrel 300 mg','morphine + metoclopramide','furosemide 20 mg I.V. لو acute pulmonary edema مع BP طبيعي','rapid I.V. saline لو BP بيقع والرئتين free','في ICU/CCU => Thrombolytic خلال أول 6 ساعات: alteplase (rTPA) 0.9 mg/kg، ~10% bolus والباقي infusion']},
+{t:'حالات MCQ في الـ IHD',l:['Case 4: ألم رغم SL nitroglycerin => C: Wait 5 minutes then take another dose if pain persists','Case 5: angina مش متسيطر عليها، maximized β-blocker (HR وBP واطيين)، مش متحمل زيادة isosorbide mononitrate => C: Ranolazine','Case 6: Prinzmetal\'s angina (vasospasm) => B: Amlodipine']},
+{t:'⭐ Heart failure — Case 1 (CHF stage C)',s:1,l:['العلاج => Sodium restriction + diuretics + Quadruple therapy','ARNI (sacubitril/valsartan) preferred (أو ACEI/ARB لو مش متحمل)','+ β-blocker','+ MRA (spironolactone/eplerenone)','+ SGLT2 inhibitor (dapagliflozin/empagliflozin)','Digoxin بنضيفه امتى؟ => HF مع atrial fibrillation (fast ventricular rate) أو الأعراض مستمرة رغم العلاج الأمثل','ليه؟ => ↓ AV conduction (rate control) + positive inotropic','Digoxin contraindicated => Heart block (2nd/3rd-degree AV block) (وكمان ventricular tachycardia/fibrillation)','السبب => digoxin يبطّأ AV conduction أكتر → complete block']},
+{t:'⭐ Digoxin (Case 2 + 3)',s:1,l:['ليه مناسب؟ => AF + HFrEF: ↓ AV node conduction + ↑ contractility من غير ما يوطّي الـ BP','Precautions => narrow therapeutic index + renally excreted: check renal function (↓ dose في المسنين/renal impairment)','صحّح K+ و Mg و Ca (hypokalemia ↑ toxicity)','check ECG لـ heart block/bradycardia','راجع الأدوية المتداخلة (verapamil, amiodarone, quinidine, macrolides) + monitor digoxin level','Toxicity signs => GIT: anorexia, nausea, vomiting, diarrhea · CNS: headache, confusion · Eye: blurred/yellow-green vision, halos · Heart: bradycardia, AV block, arrhythmias','حالة 68y (digoxin + warfarin + thiazide + verapamil، halos، pulse 50، digoxin 2.6 ng/mL) => سبب: verapamil ↑ digoxin level (↓ clearance) + additive AV-node inhibition (bradycardia)؛ و thiazide hypokalemia تزوّد السمّية','Management => stop digoxin (and verapamil، واستبدله بـ non-interacting antihypertensive)، correct hypokalemia (K+)، ECG monitoring','atropine للـ bradycardia · antiarrhythmic (lidocaine/phenytoin) للـ ventricular arrhythmia · digoxin-specific antibody fragments (Fab) في severe toxicity']},
+{t:'⭐ Acute HF: Dobutamine & Milrinone',s:1,l:['Dobutamine — الحالة => ischemic cardiomyopathy + pulmonary edema، BP 85/60، HR 120، SpO2 88%','ليه dobutamine؟ => β1 agonist → strong positive inotropic (↑ CO) مع ↑ HR بسيط؛ مناسب للـ acute HF مع BP واطي','Monitoring => continuous ECG, BP, HR, urine output, SpO2/perfusion','مش للعلاج الطويل => I.V. only (short half-life)، tolerance بعد 48–72 h، ↑ myocardial O2 demand، arrhythmias، ↑ mortality','Milrinone MOA => Phosphodiesterase III inhibition (↑ cAMP → ↑ contractility + vasodilation)','Milrinone risks => Hypotension, arrhythmias, thrombocytopenia, ↑ mortality مع الاستخدام الطويل']},
+{t:'⭐ Hypertension — حسب الحالة',s:1,l:['BP أقل من 140/90 (136/84، BMI 31) => lifestyle modification only (weight reduction, DASH diet, sodium restriction, exercise, stop smoking/alcohol) — بدون أدوية + follow-up','138/88 + type 2 DM => lifestyle + ACE inhibitor (أو ARB)؛ target BP < 130/80','Stage 2 (163/102، مدخن، dyslipidemia) => lifestyle + 2 drugs: ACEI/ARB + CCB (أو thiazide)؛ لو مش متسيطر → triple therapy؛ وعالج dyslipidemia','180/111 + HF with reduced EF => ACEI (أو ARNI) + β-blocker + MRA ± SGLT2i + diuretic للـ congestion + lifestyle + sodium restriction؛ تجنّب verapamil (negative inotropic)','220/130 + papilledema => Hypertensive emergency: hospitalization + parenteral drugs (Na nitroprusside I.V. infusion 1–8 µg/kg/min، أو labetalol I.V. 50 mg، nitroglycerin infusion، hydralazine، fenoldopam)؛ نزّل الـ BP تدريجيًا لحد ~100 diastolic وتجنّب الهبوط السريع (stroke/MI)','150/95 stage-1 => Thiazide diuretic (hydrochlorothiazide) هو المفضّل للبداية']},
+{t:'⭐ أدوية الـ HTN — أسئلة سريعة',s:1,l:['دور ACEIs => ↓ angiotensin II (↓ vasoconstriction → ↓ afterload) و ↓ aldosterone (↓ Na/water retention)؛ first choice في stage 1 (ARBs لو مش متحمل)','β-blockers mechanism => ↓ HR and CO (β1)، ↓ renin release، ↓ central sympathetic outflow','Case 6: كحّة مستمرة بعد ACEI => A: Losartan (ARB: no bradykinin accumulation)','Case 7: أنسب first choice لـ essential HTN => A: ACEI or ARB','Case 8: HTN مع diabetes + bronchial asthma => B: Captopril (propranolol contraindicated in asthma)','لو peripheral vascular disease => CCB (amlodipine/nifedipine): peripheral arterial vasodilation؛ β-blockers contraindicated (↓ peripheral blood flow)','Decongestant مع HTN؟ => No: pseudoephedrine α-sympathomimetic → vasoconstriction → ↑ BP ويعاكس antihypertensives','Hypertensive encephalopathy => Sodium nitroprusside — I.V. infusion · Labetalol — I.V. (وكمان nitroglycerin I.V. infusion, hydralazine I.M./I.V.)','Best antihypertensive in pregnancy => α-Methyldopa (وكمان labetalol, nifedipine, hydralazine)','Non-pharmacological => Weight reduction and DASH diet, sodium restriction, regular aerobic exercise, stop smoking and alcohol']}],
+tables:[
+{t:'⭐ جدول القرارات السريعة',h:['الحالة','الإجابة'],r:[['Stable angina — acute attack','Nitroglycerin S.L. 0.5 mg / spray 0.4 mg (repeat كل 5 min، max 3)'],['Prinzmetal angina','Amlodipine'],['Angina uncontrolled على β-blocker + nitrate headache','Ranolazine'],['Acute MI — thrombolytic','Alteplase (rTPA) 0.9 mg/kg خلال 6 h'],['HF — baseline','ARNI + β-blocker + MRA + SGLT2i'],['HF + AF (fast rate)','Digoxin'],['Digoxin contraindicated','Heart block (2nd/3rd degree)'],['Acute HF مع BP واطي','Dobutamine (β1 agonist)'],['Milrinone','PDE III inhibitor'],['ACEI cough','Losartan'],['HTN + DM + asthma','Captopril'],['HTN + PVD','CCB'],['HTN في الحمل','α-Methyldopa'],['Hypertensive emergency','Na nitroprusside I.V. / labetalol I.V.']]},
+{t:'أرقام لازم تحفظها',h:['الرقم','المعنى'],r:[['0.5 mg / 0.4 mg','Nitroglycerin S.L. / buccal spray'],['5 mg / 1.25 mg','Isosorbide dinitrate S.L. / buccal spray'],['كل 5 min × 3','تكرار الـ nitrate'],['75–150 mg','Aspirin (stable angina)'],['150–300 mg + 300 mg','Aspirin chewed + clopidogrel (acute MI)'],['2.5–5 mg','Morphine sulfate I.V.'],['20 mg','Furosemide I.V. (pulmonary edema مع BP طبيعي)'],['0.9 mg/kg · 6 h','Alteplase'],['<140/90 · <130/80','لا أدوية للـ HTN / target في DM'],['1–8 µg/kg/min','Na nitroprusside infusion'],['2.6 ng/mL','Digoxin level في حالة التسمم']]}],
+warn:['نص سؤال Nitrates relieve the angina pain by… في الملف جزء منه مقطوع/غير واضح (مكتوب 2 demand و cardiac work and O). مش هخمّن — سيبته زي ما هو، والفكرة الظاهرة: venodilation → ↓ preload → ↓ cardiac work + coronary vasodilation → ↑ O2 supply.','الحالة 5 في الـ HTN بتقول thiazide هو اللي بنبدأ بيه في stage-1، وسؤال ACEIs في نفس السلايد بيقول ACEI first choice في stage 1، وCase 7 إجابته ACEI/ARB — اختلاف داخل الملف، سيبته زي ما هو.','في الـ Hypertensive emergency مكتوب BP > 220/120 والحالة 220/130 — سيبتها زي ما هي.','كل الحالات والأسماء (زي Ahmed is a doctor) زي ما هي مكتوبة في الملف.'],
+extra:['الجزء ده في الملف كله حالات سريرية من غير صور — فمفيش رسومات تتقص.','ترتيب استخدام الـ nitrate أثناء الألم الصدري الحاد في الحياة الواقعية لازم يتبع بروتوكول المستشفى (معلومة تنبيهية من خارج الملف).'],
+en2:['Stable angina: rapidly acting nitrates for an attack; long-term prophylaxis with long-acting nitrate, CCB or beta-blocker, plus aspirin.','Unstable angina and acute MI need hospital care: nitroglycerin, beta-blocker, antithrombotics, morphine, aspirin plus clopidogrel and alteplase within 6 hours.','Heart failure: sodium restriction, diuretics and quadruple therapy (ARNI, beta-blocker, MRA, SGLT2 inhibitor); digoxin for atrial fibrillation or persistent symptoms; it is dangerous in heart block.','Acute low-pressure heart failure: dobutamine or milrinone, only short term.','Hypertension: lifestyle only below 140/90; one or two drugs by stage; emergency drugs are given parenterally and BP is lowered gradually.'],
+ex:['النيتروجلسرين زي «فتّاحة كوبري» للقلب: بيوسّع الأوردة فالدم الراجع للقلب يقل (preload↓) فالقلب يتعب أقل، وبيوسّع الشرايين التاجية فالأكسجين يوصل أكتر. ولازم تحت اللسان عشان يشتغل بسرعة من غير ما الكبد يلحقه.','الـ digoxin زي «مدير مرور بيبطّأ الإشارة» عند AV node وبيقوّي الضخ. بس لو الطريق أصلاً مقفول جزئيًا (heart block) يبقى هتقفله خالص! وكمان لو حدّ تاني بيبطّأ المرور (verapamil) والبوتاسيوم واطي (thiazide) يبقى الزحمة تزيد = تسمم.','الـ HTN زي «ضغط المية في الشبكة»: لو شوية فوق الطبيعي (136/84) تظبط الحنفية بالنظام (lifestyle). لو أعلى كتير نزوّد أدوية. ولو انفجار وشيك (220/130 + papilledema) تطفي بالتدريج مش مرة واحدة عشان ماتتكسرش الماسورة.'],
+mech:[{t:'إزاي النيترات بتريّح الألم (حسب الملف)',s:['Nitrates','Venodilation ⟵ ↓ preload ⟵ ↓ cardiac work (↓ O2 demand)','+ Coronary vasodilation ⟵ ↑ O2 supply']},{t:'ليه حصل digoxin toxicity في الحالة (68y)',s:['Verapamil اتضاف','↑ digoxin level (↓ clearance) + additive AV-node inhibition','+ thiazide ⟵ hypokalemia ⟵ تزوّد السمّية','Bradycardia (50 bpm) + nausea + dizziness + halos']}],
+mem:'Quadruple HF = A·B·M·S (ARNI · Beta-blocker · MRA · SGLT2i). Nitrate attack = 5 دقايق × 3 جرعات. Digoxin toxicity = GIT · CNS · Eye · Heart. Stable → Nitrate · Unstable → Hospital · MI → MONA-style: Morphine + Oxygen + Nitrate + Aspirin (+ clopidogrel).',
+joke:'قرص النيتروجلسرين تحت اللسان مش «بونبوني» 😅 — جرعة وانتظر 5 دقايق، مش تاكل العلبة زي اللب! وفي الـ HTN: لو الضغط 136/84 والدكتور قالك lifestyle only يبقى الدواء الوحيد هو… الجري مش الكبسولات 🏃‍♂️',
+slides:['s40','s42','s43','s44','s45','s46','s47','s48','s49','s50','s51','s52','s53']});
+
+MQ('pharma','What is the drug group used for the acute attack of stable angina?','Rapidly acting nitrates',['Long-acting nitrates only','Calcium channel blockers','Nicorandil','Statins'],'Acute attack: rapidly acting nitrates.');
+MQ('pharma','Preferred route of nitrates during acute attack and why?','Sublingual/buccal spray — rapid onset, no first-pass metabolism',['Oral — high bioavailability','Intramuscular — slow release','Transdermal — immediate effect','Rectal — avoids vomiting'],'السلايد: Sublingual / buccal spray.');
+MQ('pharma','Sublingual nitroglycerin dose in an acute attack:','0.5 mg',['5 mg','1.25 mg','50 mg','0.05 mg'],'Nitroglycerin S.L. 0.5 mg (spray 0.4 mg).');
+MQ('pharma','Isosorbide dinitrate sublingual dose in acute attack:','5 mg',['0.5 mg','0.4 mg','1.25 mg spray only','50 mg'],'S.L. 5 mg (buccal spray 1.25 mg).');
+MQ('pharma','How often and how many times can SL nitrate be repeated for an acute attack?','Every 5 minutes, maximum 3 doses',['Every 30 minutes, unlimited','Every 1 minute','Once only','Every 2 hours, 6 doses'],'لو الألم مستمر → acute MI.');
+MQ('pharma','A common adverse effect of nitrates is:','Throbbing headache',['Bradycardia','Hypertension','Yellow-green vision','Thrombocytopenia'],'Throbbing headache, flushing, dizziness, postural hypotension, reflex tachycardia, tolerance.');
+MQ('pharma','Aspirin dose in stable angina long-term prophylaxis:','75–150 mg/day',['300 mg/day','1 g/day','10 mg/day','500 mg twice daily'],'Aspirin 75–150 mg/day.');
+MQ('pharma','If aspirin is not tolerated in stable angina, use:','Clopidogrel 75 mg',['Warfarin','Heparin','Alteplase','Digoxin'],'clopidogrel 75 mg.');
+MQ('pharma','A 63-year-old with rest chest pain, ST depression and normal troponin has:','Unstable angina',['Stable angina','Acute MI with necrosis','Prinzmetal angina','Pericarditis'],'Troponin normal = no necrosis.');
+MQ('pharma','The cause of unstable angina in the case is:','Ruptured atheromatous plaque with coronary thrombosis',['Coronary vasospasm only','Valve stenosis','Heart block','Pulmonary embolism'],'من الإجابة.');
+MQ('pharma','Role of β-blocker in unstable angina:','↓ HR and contractility → ↓ myocardial O2 demand',['↑ preload','Coronary vasospasm','↑ contractility','Platelet lysis'],'↓ demand (↓ cardiac work).');
+MQ('pharma','Cardioselective β-blocker mentioned for unstable angina:','Atenolol',['Propranolol','Labetalol','Nifedipine','Digoxin'],'cardioselective β-blocker (atenolol).');
+MQ('pharma','Analgesic given in acute MI with severe pain:','Morphine sulfate 2.5–5 mg I.V. with metoclopramide 10 mg I.V.',['Aspirin 5 g oral','Paracetamol rectal','Ibuprofen I.M.','Nitroglycerin oral only'],'Morphine + metoclopramide.');
+MQ('pharma','Aspirin and clopidogrel doses in acute MI before transfer:','Aspirin 150–300 mg chewed + clopidogrel 300 mg',['Aspirin 75 mg + clopidogrel 75 mg','Aspirin 1 g + warfarin','Clopidogrel 600 mg alone','Heparin only'],'من خطوات الـ A.');
+MQ('pharma','Thrombolytic therapy in acute MI is given within:','The first 6 hours (alteplase/rTPA)',['24–48 hours','72 hours','1 week','Only after 12 hours'],'Alteplase 0.9 mg/kg.');
+MQ('pharma','Alteplase dose and administration:','0.9 mg/kg, ~10% I.V. bolus and the rest by infusion',['9 mg/kg oral','0.09 mg/kg I.M.','100 mg oral once','2 g I.V. bolus'],'من السلايد.');
+MQ('pharma','Furosemide 20 mg I.V. in acute MI is given for:','Acute pulmonary edema with normal BP',['Hypotension with clear lungs','Bradycardia','Hemopericardium','Hypokalemia'],'furosemide 20 mg I.V. if acute pulmonary edema with normal BP.');
+MQ('pharma','Angina patient on SL nitroglycerin still has chest pain. Best action (Case 4):','Wait 5 minutes then take another dose if pain persists',['Increase to two tablets','Take another dose immediately','Stop and rest only','Take aspirin only'],'Answer: C.');
+MQ('pharma','Uncontrolled angina on maximal β-blocker, low HR/BP, nitrate headache: add','Ranolazine',['Amlodipine','Aspirin','Verapamil','Digoxin'],'Case 5 — Answer C.');
+MQ('pharma','Drug advised for Prinzmetal\'s angina:','Amlodipine',['Atenolol','Propranolol','Bisoprolol','Digoxin'],'Case 6 — Answer B.');
+MQ('pharma','"Quadruple therapy" of HFrEF includes:','ARNI + β-blocker + MRA + SGLT2 inhibitor',['ACEI + ARB + thiazide + digoxin','Nitrate + CCB + β-blocker + aspirin','Digoxin + milrinone + dobutamine + atropine','Diuretic + heparin + statin + clopidogrel'],'Case 1 HF.');
+MQ('pharma','The preferred ARNI is:','Sacubitril/valsartan',['Spironolactone','Dapagliflozin','Empagliflozin','Eplerenone'],'ARNI (sacubitril/valsartan).');
+MQ('pharma','Digoxin is added in heart failure when:','HF is associated with AF (fast ventricular rate) or symptoms persist on optimal therapy',['There is 2nd-degree AV block','Always as first-line','Blood pressure is 85/60 only','There is hypokalemia only'],'السلايد.');
+MQ('pharma','Digoxin is absolutely contraindicated in:','2nd/3rd-degree AV block (heart block)',['Atrial fibrillation with fast rate','HFrEF with AF','Elderly with normal ECG','Hypertension'],'Digoxin يبطّأ AV conduction → complete block.');
+MQ('pharma','Before starting digoxin you should correct:','K+, Mg and Ca (hypokalemia ↑ toxicity)',['Only blood glucose','Only hemoglobin','Platelet count','Cholesterol'],'من precautions.');
+MQ('pharma','Which sign suggests digoxin toxicity?','Yellow-green vision/halos with bradycardia',['Tachycardia with constipation','Hypertension with headache only','Rash with fever','Hyperkalemia with tremor only'],'Eye + Heart.');
+MQ('pharma','In the 68-year-old case, which drug raised digoxin level?','Verapamil',['Warfarin','Thiazide','Aspirin','Atenolol'],'verapamil ↑ digoxin level (↓ clearance).');
+MQ('pharma','Treatment for severe digoxin toxicity:','Digoxin-specific antibody fragments (Fab)',['Alteplase','Morphine','Furosemide','Clopidogrel'],'Fab في severe toxicity.');
+MQ('pharma','Atropine in digoxin toxicity is used for:','Bradycardia',['Hypokalemia','Ventricular arrhythmia','Hypertension','Nausea'],'atropine for bradycardia.');
+MQ('pharma','Dobutamine acts as:','β1 agonist (strong positive inotrope)',['PDE III inhibitor','Calcium channel blocker','α1 antagonist','MRA'],'مناسب للـ acute HF مع low BP.');
+MQ('pharma','Why is dobutamine not used for long-term HF treatment?','I.V. only, tolerance after 48–72 h, ↑ O2 demand, arrhythmias, ↑ mortality',['It causes hyperkalemia only','It is ineffective in acute HF','It is contraindicated in low BP','It is an oral drug'],'Q3 case 4.');
+MQ('pharma','Milrinone mechanism of action:','Phosphodiesterase III inhibition (↑ cAMP)',['β1 agonism','Calcium channel blockade','α1 antagonism','Na/K ATPase inhibition'],'Answer C.');
+MQ('pharma','Major risks of milrinone include:','Hypotension, arrhythmias, thrombocytopenia',['Hyperglycemia only','Bradycardia and halos','Dry cough','Gynecomastia'],'من السلايد.');
+MQ('pharma','Best initial management for BP 136/84, BMI 31, no DM/CKD/CVD:','Lifestyle modification only',['ACEI','Thiazide + CCB','Triple therapy','Nitroprusside'],'BP below 140/90.');
+MQ('pharma','Type 2 diabetic with BP 138/88: best initial management:','Lifestyle + ACEI (or ARB); target <130/80',['Lifestyle only','β-blocker alone','Digoxin','Alteplase'],'Pre-HTN with diabetes.');
+MQ('pharma','Stage 2 HTN (163/102): initial management:','Lifestyle + two drugs (ACEI/ARB + CCB or thiazide)',['Lifestyle only','One drug only','Nitroprusside infusion','No treatment'],'Case 2.');
+MQ('pharma','HTN with HFrEF — which to avoid?','Verapamil (negative inotropic)',['ACEI/ARNI','β-blocker','MRA','SGLT2 inhibitor'],'Case 3.');
+MQ('pharma','BP 220/130 with papilledema — management:','Hospitalization + parenteral drugs (e.g., Na nitroprusside), lowering BP gradually',['Oral thiazide at home','Lifestyle only','Rapid normalization within minutes','β-blocker oral only'],'Hypertensive emergency.');
+MQ('pharma','Preferred diuretic to start treatment of stage-1 HTN (Case 5):','Thiazide (hydrochlorothiazide)',['Furosemide','Spironolactone','Mannitol','Acetazolamide'],'Thiazide diuretic.');
+MQ('pharma','ACE inhibitors lower BP by:','↓ angiotensin II and ↓ aldosterone',['↑ renin release','Blocking β1 receptors','Blocking calcium channels','Stimulating α2'],'دور ACEIs.');
+MQ('pharma','Mechanism of antihypertensive effect of β-blockers:','↓ HR and CO, ↓ renin release, ↓ central sympathetic outflow',['↑ aldosterone','Vasoconstriction','↑ bradykinin','Na retention'],'السلايد.');
+MQ('pharma','Persistent cough on an ACE inhibitor — alternative:','Losartan',['Nifedipine','Prazosin','Propranolol','Captopril'],'ARB: no bradykinin accumulation.');
+MQ('pharma','HTN in a diabetic patient with asthma:','Captopril',['Propranolol','Amlodipine','Hydrochlorothiazide','Atenolol'],'Case 8.');
+MQ('pharma','HTN with peripheral vascular disease: safe drug and why?','CCB — peripheral arterial vasodilation',['β-blocker — ↑ flow','Decongestant — vasodilation','Digoxin — ↑ flow','Thiazide — vasoconstriction'],'β-blockers contraindicated.');
+MQ('pharma','Best antihypertensive drug in pregnancy (Case 9):','α-Methyldopa',['ACE inhibitor','Losartan','Propranolol','Nitroprusside'],'وكمان labetalol, nifedipine, hydralazine.');
+
+W('pharma','Case 1 — Stable angina: how do you manage this patient?',['General measures: stop smoking, weight and salt reduction, avoid stress/exertion/heavy meals/cold; treat HTN, DM and hypercholesterolemia.','Acute attack: rapidly acting nitrates.','Long-term: long-acting nitrate OR CCB (verapamil, diltiazem, nifedipine) OR β-blocker (atenolol, metoprolol, propranolol) ± nicorandil.','With aspirin 75–150 mg/day (clopidogrel 75 mg if not tolerated).']);
+W('pharma','Nitrates in acute angina: preparations, route, mechanism and adverse effects.',['Nitroglycerin S.L. 0.5 mg or buccal spray 0.4 mg; isosorbide dinitrate S.L. 5 mg or spray 1.25 mg.','Route: sublingual/buccal spray — rapid onset, no first-pass metabolism.','Repeat every 5 min, max 3 doses; persistent pain → acute MI.','Mechanism: venodilation → ↓ preload → ↓ cardiac work (↓ demand) + coronary vasodilation → ↑ O2 supply.','Adverse: throbbing headache, flushing, dizziness, postural hypotension, reflex tachycardia, tolerance.']);
+W('pharma','Case 2 — Unstable angina: diagnosis, cause, treatment and role of β-blocker.',['Dx: unstable angina (rest pain + ST depression, troponin normal).','Cause: ruptured atheromatous plaque + coronary thrombosis.','Treatment: hospitalization; nitroglycerin S.L./spray → I.V. → oral/transdermal; atenolol; add nifedipine or nicorandil if needed; aspirin + heparin; statins; reperfusion.','β-blocker: ↓ HR and contractility → ↓ myocardial O2 demand.']);
+W('pharma','Case 3 — Acute MI: enumerate the treatment.',['Analgesic: morphine sulfate 2.5–5 mg I.V. + metoclopramide 10 mg I.V.','Before/during transfer: CPR if arrest, oxygen, nitroglycerin S.L./spray up to 3 doses 5 min apart.','Aspirin 150–300 mg chewed + clopidogrel 300 mg.','Furosemide 20 mg I.V. if acute pulmonary edema with normal BP; rapid I.V. saline if BP falling and lungs free.','ICU/CCU: thrombolytic within 6 h — alteplase (rTPA) 0.9 mg/kg, 10% bolus, rest infusion.']);
+W('pharma','Heart failure (stage C): management and indications/contraindication of digoxin.',['Sodium restriction + diuretics + quadruple therapy: ARNI (or ACEI/ARB) + β-blocker + MRA + SGLT2 inhibitor.','Digoxin: add when HF with AF (fast ventricular rate) or persistent symptoms — ↓ AV conduction + positive inotropic.','Contraindicated in 2nd/3rd-degree AV block (also VT/VF) → complete block.']);
+W('pharma','Digoxin toxicity (68-year-old case): cause and management.',['Cause: verapamil ↑ digoxin level (↓ clearance) + additive AV-node inhibition (bradycardia).','Thiazide-induced hypokalemia potentiates toxicity.','Signs: nausea, dizziness, halos, pulse 50, level 2.6 ng/mL.','Management: stop digoxin and verapamil (replace with non-interacting antihypertensive), correct K+, ECG monitoring.','Atropine for bradycardia; lidocaine/phenytoin for ventricular arrhythmia; Fab in severe toxicity.']);
+W('pharma','Acute decompensated HF: compare dobutamine and milrinone.',['Dobutamine: β1 agonist → ↑ CO with little ↑ HR; suitable with low BP.','Monitoring: continuous ECG, BP, HR, urine output, SpO2/perfusion.','Not long-term: I.V. only, tolerance 48–72 h, ↑ O2 demand, arrhythmias, ↑ mortality.','Milrinone: PDE III inhibitor (↑ cAMP → ↑ contractility + vasodilation).','Risks: hypotension, arrhythmias, thrombocytopenia, ↑ mortality long-term.']);
+W('pharma','Hypertension: management by BP level and comorbidity.',['<140/90 (no comorbidity): lifestyle only (weight, DASH, sodium restriction, exercise, stop smoking/alcohol).','Type 2 DM 138/88: lifestyle + ACEI (ARB if not tolerated); target <130/80.','Stage 2: lifestyle + ACEI/ARB + CCB (or thiazide); then triple therapy; treat dyslipidemia.','HTN + HFrEF: ACEI/ARNI + β-blocker + MRA ± SGLT2i + diuretic; avoid verapamil.','Stage 1: thiazide (hydrochlorothiazide) as preferred diuretic.']);
+W('pharma','Hypertension: emergency and special situations.',['Emergency (220/130 + papilledema): hospitalization + parenteral drugs (Na nitroprusside 1–8 µg/kg/min, labetalol 50 mg I.V., nitroglycerin, hydralazine, fenoldopam); lower BP gradually to ~100 diastolic.','ACEI cough → losartan.','Diabetic + asthma → captopril.','PVD → CCB (β-blockers contraindicated).','Decongestants avoided; pregnancy → α-methyldopa (also labetalol, nifedipine, hydralazine).']);
+F('pharma','Stable angina — acute attack?','Rapidly acting nitrates: NTG S.L. 0.5 mg (spray 0.4 mg) — repeat every 5 min, max 3');
+F('pharma','Prinzmetal angina?','Amlodipine');
+F('pharma','HF quadruple therapy?','ARNI + β-blocker + MRA + SGLT2 inhibitor');
+F('pharma','Digoxin contraindicated in?','2nd/3rd-degree AV block (heart block)');
+F('pharma','Digoxin toxicity signs?','GIT (anorexia, N/V/D) · CNS (headache, confusion) · Eye (halos, yellow-green) · Heart (bradycardia, AV block)');
+F('pharma','Acute HF with low BP?','Dobutamine (β1 agonist)');
+F('pharma','Milrinone?','PDE III inhibitor — risks: hypotension, arrhythmias, thrombocytopenia');
+F('pharma','HTN with ACEI cough?','Losartan (no bradykinin accumulation)');
+F('pharma','HTN in pregnancy?','α-Methyldopa (also labetalol, nifedipine, hydralazine)');
+F('pharma','Hypertensive emergency?','Na nitroprusside I.V. infusion / labetalol I.V.; lower BP gradually');
+F('pharma','Alteplase?','0.9 mg/kg within first 6 h (10% bolus + infusion)');
+CHECK.push('Stable / unstable angina / MI: الأدوية والجرعات','Nitrates: preparations, route, adverse effects','HF quadruple therapy + digoxin indications/contraindications','Digoxin toxicity: signs + interaction + Fab','Dobutamine vs Milrinone','HTN: lifestyle vs drugs vs emergency + special situations');
+SUMMARY.push({sec:'pharma',t:'💊 Pharmacology — High Yield',l:['Acute angina => NTG S.L. 0.5 mg / spray 0.4 mg، كل 5 min × 3','Acute MI => morphine + aspirin 150–300 chewed + clopidogrel 300 + alteplase 0.9 mg/kg خلال 6 h','Prinzmetal => amlodipine · Ranolazine => add-on','HF => ARNI + BB + MRA + SGLT2i · Digoxin لو AF أو أعراض مستمرة · ممنوع في heart block','Dobutamine => β1 · Milrinone => PDE III','HTN <140/90 => lifestyle only · Stage 2 => 2 drugs · Emergency => Na nitroprusside I.V.','ACEI cough => losartan · DM + asthma => captopril · PVD => CCB · Pregnancy => α-methyldopa']});
+
+SECTIONS.push({id:'anat',en:'Anatomy',ar:'الأناتومي',color:'#2e7d32',icon:'🫁',
+map:{root:'Anatomy Practical',br:[
+{t:'Surfaces of the heart',c:['Sternocostal: RV major chamber','Diaphragmatic: LV major chamber','Apex = left ventricle only','Grooves: anterior IV · posterior IV · AV (coronary)']},
+{t:'Right side internal',c:['RA: crista terminalis, musculi pectinati, fossa ovalis, valve of IVC','RV: trabeculae carneae, papillary muscles, chordae, conus arteriosus, moderator band']},
+{t:'Left side internal',c:['LA: mitral valve, interatrial septum, left auricle, pulmonary veins','LV: trabeculae carneae, papillary muscles, chordae, mitral cusps, IV septum']},
+{t:'Aorta',c:['Arch branches + thoracic aorta (T4/T5 → T12)','Abdominal aorta: paired vs single branches + levels']},
+{t:'Venous system + specimens',c:['Brachiocephalic veins, IVC tributaries, T8 / L5','Base · left · posterior · right views','Beginning of lower limb (iliac → femoral)']}]},
+figs:[
+['a01','Sterno costal surface: 1 Right auricle · 2 Right atrium · 3 Right ventricle · 4 Apex · 5 Left ventricle · 6 Left auricle · 7 Anterior interventricular groove · 8 Atrio-ventricular (coronary) groove.'],
+['a02','Diaphragmatic surface: 1 Posterior interventricular groove · 2 Left ventricle · 3 Coronary sinus · 4 Left atrium · 5 Rt & Lt pulmonary veins · 6 Inferior vena cava.'],
+['a03','Right atrium (internal): 1 Crista terminalis · 2 Musculi pectinati · 3 Fossa ovalis · 4 Limbus (annulus) of fossa ovalis · 5 Valve of IVC · 6 Opening of coronary sinus.'],
+['a04','Right ventricle (internal): 1 Trabeculae carneae · 2 Papillary muscles · 3 Chordae tendineae · 4 Cusps of AV/tricuspid valve · 5 Conus arteriosus (infundibulum) · 6 Pulmonary valve · 7 Moderator band of septomarginal septum.'],
+['a05','Left atrium (internal): 1 AV/Mitral valve · 2 Interatrial septum · 3 Left auricle · 4 Pulmonary arteries · 5 Pulmonary veins.'],
+['a06','Left ventricle (internal): 1 Trabeculae carneae · 2 Papillary muscles · 3 Chordae tendineae · 4 Cusps of AV/mitral valve · 5 Coronary sinus · 6 Interventricular septum.'],
+['a07','Aorta overview: arch branches, thyrocervical trunk, internal thoracic artery، descending aorta branches, aortic hiatus (T12).'],
+['a08','Descending abdominal aorta: paired (أزرق) و single (أحمر) branches + مستوياتهم.'],
+['a09','Venous system overview: brachiocephalic veins, IVC tributaries, diaphragm (T8)، L5، iliac veins.'],
+['a10','Base of the heart (1): Arch of aorta · Left auricle · Mitral valve · Left ventricle · Tricuspid valve · Trabeculae carneae · Right ventricle · Anterior interventricular artery · Apex.'],
+['a11','Base of the heart (2): Brachiocephalic artery · Superior vena cava · Ascending aorta · Right auricle · Infundibulum · Tricuspid valve · Right marginal artery · Moderator band · Left common carotid · Left subclavian · Ligamentum arteriosum · Pulmonary trunk · Anterior IV artery · Left ventricle · Apex.'],
+['a12','Base of the heart (3): Left common carotid · Left subclavian · Ascending aorta · Pulmonary trunk · Left coronary artery · Left pulmonary artery · Two left pulmonary veins · Coronary sinus · Circumflex branch of Lt coronary artery · Left ventricle · Apex.'],
+['a13','Left view of the heart: Right & Left brachiocephalic veins · Ascending aorta · Pulmonary trunk · Right auricle · Trabeculae carneae · Anterior IV artery · SVC (+ opening) · Right atrium · Opening of IVC · Right marginal artery · Right ventricle · Apex.'],
+['a14','Posterior view of the heart: Arch of aorta · Ligamentum arteriosum · Left pulmonary artery · Left pulmonary veins · Left atrium · Posterior IV artery · SVC · Right pulmonary artery · Right pulmonary veins · Right atrium · IVC.'],
+['a15','Right view of the heart: Superior vena cava · Inferior vena cava · Right atrium · Posterior interventricular artery · Right ventricle.'],
+['a16','Beginning of lower limb: Abdominal aorta · Common iliac · External iliac · Internal iliac · Femoral artery.']],
+cards:[
+{t:'⭐ Sternocostal surface',s:1,l:['Right atrium => has 3 openings: SVC & IVC & Coronary sinus (حسب سلايد السطح)','Right ventricle => Major chamber في sternocostal surface','Apex of the heart => Formed by Left ventricle only','Anterior interventricular groove => anterior interventricular artery + Great cardiac vein','Atrio-ventricular groove (Coronary groove) => right coronary artery']},
+{t:'⭐ Diaphragmatic surface',s:1,l:['Left ventricle => Major chamber في diaphragmatic surface','Posterior interventricular groove => posterior interventricular artery + Middle cardiac vein','Coronary sinus => has 3 tributaries: Great cardiac vein, Middle cardiac vein, Small cardiac vein','Rt & Lt pulmonary veins => drain into Lt atrium','Inferior vena cava => drains into Rt atrium']},
+{t:'⭐ Right atrium (internal)',s:1,l:['Crista terminalis => بتقسم الـ RA: anterior rough part + posterior smooth part','Musculi pectinati => formation of rough part','Fossa ovalis => في interatrial septum','Limbus (annulus) of fossa ovalis · Valve of IVC · Opening of coronary sinus','الـ RA فيها 4 openings => SVC, IVC (مكتوبة VC), Coronary sinus, Tricuspid valve']},
+{t:'⭐ Right ventricle (internal)',s:1,l:['Trabeculae carneae · Papillary muscles · Chordae tendineae','Cusps of AV/Tricuspid valve','Conus arteriosus => Infundibulum','Pulmonary valve (مكتوب: Semilunar/Tricuspid)','Moderator band of septomarginal septum']},
+{t:'Left atrium + Left ventricle (internal)',l:['LA => AV/Mitral valve · Interatrial septum · Left auricle · Pulmonary arteries · Pulmonary veins','LV => Trabeculae carneae · Papillary muscles · Chordae tendineae · Cusps of AV/Mitral valve · Coronary sinus · Interventricular septum']},
+{t:'Aorta — نظرة عامة',l:['Arch of aorta => منه: Brachiocephalic trunk، Left common carotid، Left subclavian','Right subclavian => vertebral artery + thyrocervical trunk (inferior thyroid، suprascapular، transverse cervical) + internal thoracic artery','Level علامات => T4 lower border (T4/T5) · 2nd right sternocostal junction · 3rd left space','Thoracic/descending aorta => Posterior intercostal aa. (×8)، Bronchial aa.، Esophageal aa.، Pericardial aa.، Mediastinal aa.','Aortic hiatus => T12 (مع الـ diaphragm)']},
+{t:'Venous system — نظرة عامة',l:['Right/Left brachiocephalic veins من internal jugular + subclavian','Diaphragm level => T8','IVC tributaries: Hepatic veins، Rt/Lt suprarenal veins، Rt/Lt renal veins، Lt gonadal vein، Rt gonadal vein، 3rd & 4th lumbar veins','خط L5 في الرسمة، وتحته: Rt/Lt common iliac veins، iliolumbar vein، internal & external iliac veins، median sacral vein']},
+{t:'Specimens — اللي لازم تتعرف عليه',l:['Base of heart => Arch of aorta، Left auricle، Mitral valve، Tricuspid valve، Trabeculae carneae، Anterior IV artery، Apex','Ascending aorta، Pulmonary trunk، Ligamentum arteriosum، Left subclavian، Left common carotid، Brachiocephalic artery','Right marginal artery، Moderator band، Infundibulum','Left coronary artery، Circumflex branch، Coronary sinus، Two left pulmonary veins','Posterior view => Right pulmonary artery، Right/Left pulmonary veins، Posterior IV artery','Lower limb => Abdominal aorta → Common iliac → External iliac / Internal iliac → Femoral artery']}],
+tables:[
+{t:'⭐ Branches of the descending abdominal aorta',h:['الفرع','Single / Paired','المستوى'],r:[['Rt & Lt Phrenic','Paired','L1 upper border'],['Coeliac','Single','L1 upper border'],['Rt & Lt middle Suprarenal','Paired','L1 lower border'],['Superior Mesenteric','Single','L1 lower border'],['Rt & Lt Renal','Paired','L2'],['Rt & Lt Gonadal','Paired','L3'],['Inferior Mesenteric','Single','L3'],['Rt & Lt Common iliac','Paired','L4'],['Median Sacral','Single','L4']]},
+{t:'⭐ الـ Grooves وإيه اللي بيعدي فيها',h:['الـ Groove','اللي بيعدي فيه'],r:[['Anterior interventricular','Anterior IV artery + Great cardiac vein'],['Posterior interventricular','Posterior IV artery + Middle cardiac vein'],['Atrio-ventricular (coronary)','Right coronary artery']]},
+{t:'Major chamber في كل surface',h:['Surface','Major chamber'],r:[['Sternocostal','Right ventricle'],['Diaphragmatic','Left ventricle'],['Apex','Left ventricle only']]}],
+warn:['تناقض في الملف: سلايد الـ sternocostal surface بيقول الـ right atrium عندها 3 openings (SVC & IVC & Coronary sinus)، وسلايد الـ Right atrium internal بيقول 4 openings (بيضيف Tricuspid valve) — سيبتهم زي ما هم.','في سلايد الـ RV مكتوب Pulmonary valve «(Semilunar/ Tricuspid)» — كتابة غريبة سيبتها زي ما هي.','سلايد عنوانه Left View Of The Heart لكن الـ labels جواه (SVC, Right atrium, Opening of IVC, Right marginal artery…) — سيبتهم زي ما هم.','أخطاء إملائية في الملف: Trabeculae carnae، Internet illiac artery، Comon iliac، VC — سيبتهم زي ما هم. وبعض الكتابة داخل صورة الـ aorta overview صغيرة/مقطوعة عند الحافة ومخمّنتش الجزء المقطوع.'],
+extra:['مسار الدم الطبيعي: SVC/IVC/Coronary sinus → Right atrium → Tricuspid → Right ventricle → Pulmonary valve → Pulmonary trunk → Lungs → Pulmonary veins → Left atrium → Mitral → Left ventricle → Aorta (ترتيب عام من خارج الملف).'],
+en2:['The sternocostal surface is mostly the right ventricle, the diaphragmatic surface is mostly the left ventricle, and the apex is formed by the left ventricle only.','Grooves carry coronary vessels: anterior interventricular (anterior IV artery + great cardiac vein), posterior interventricular (posterior IV artery + middle cardiac vein), AV groove (right coronary artery).','The right atrium has the crista terminalis, musculi pectinati, fossa ovalis and the opening of the coronary sinus; the right ventricle has trabeculae carneae, papillary muscles, chordae tendineae, conus arteriosus and the moderator band.','The abdominal aorta gives paired and single branches at defined vertebral levels from L1 to L4.'],
+ex:['القلب زي بيت بدورين: الوش اللي قدامك (sternocostal) أغلبه RV، والقاع اللي على الحجاب (diaphragmatic) أغلبه LV، وطرف القلب الحاد (apex) بتاع LV لوحده.','الـ grooves زي «الشوارع» اللي بتعدي فيها الشرايين والأوردة: anterior IV groove فيها شريان أمامي + وريد great cardiac، وposterior فيها شريان خلفي + middle cardiac، والـ AV groove فيها right coronary artery.','وفروع الـ abdominal aorta زي «عمارة بأدوار»: L1 أول دور (Phrenic وCoeliac فوق، Suprarenal وSMA تحت)، L2 الكلى، L3 الخصية/المبيض + IMA، L4 الـ iliac والـ median sacral.'],
+mech:[{t:'تتبّع تركيب القلب من الداخل (كما في السلايدات)',s:['Right atrium: crista terminalis يقسمها (rough/smooth) → fossa ovalis في الـ interatrial septum','Right ventricle: trabeculae carneae → papillary muscles → chordae tendineae → cusps of tricuspid valve','Conus arteriosus (infundibulum) → pulmonary valve','Left atrium: pulmonary veins → mitral valve','Left ventricle: trabeculae carneae → papillary muscles → chordae → cusps of mitral valve']}],
+mem:'مستويات الـ abdominal aorta: 1·1·2·3·4 — L1: Phrenic + Coeliac (upper) / Suprarenal + SMA (lower) · L2 Renal · L3 Gonadal + IMA · L4 Common iliac + Median sacral. Singles = Coeliac · SMA · IMA · Median sacral (C-S-I-M).',
+joke:'الـ Left ventricle هو «الموظف الشقيان»: الـ apex بتاعه لوحده، وهو major chamber في الـ diaphragmatic surface كمان، ولسه بيقولك «معاك حاجة تانية؟» 😅 — والـ Right ventricle على الوش بس عشان يتصور في الـ sternocostal!',
+slides:['s55','s56','s57','s58','s59','s60','s61','s62','s63','s64','s65','s66','s67','s68','s69','s70']});
+
+MQ('anat','The apex of the heart is formed by:','Left ventricle only',['Right ventricle only','Right atrium','Left atrium','Both ventricles equally'],'Formed by Left ventricle only.');
+MQ('anat','The major chamber of the sternocostal surface is the:','Right ventricle',['Left ventricle','Left atrium','Coronary sinus','Right auricle only'],'Right ventricle.');
+MQ('anat','The major chamber of the diaphragmatic surface is the:','Left ventricle',['Right ventricle','Right atrium','Left auricle','Pulmonary trunk'],'Left ventricle.');
+MQ('anat','The anterior interventricular groove contains:','Anterior interventricular artery and great cardiac vein',['Right coronary artery','Posterior interventricular artery and middle cardiac vein','Coronary sinus only','Small cardiac vein'],'من السلايد.');
+MQ('anat','The atrio-ventricular (coronary) groove contains the:','Right coronary artery',['Anterior interventricular artery','Great cardiac vein only','Middle cardiac vein','Ligamentum arteriosum'],'Right coronary artery.');
+MQ('anat','The posterior interventricular groove contains:','Posterior IV artery and middle cardiac vein',['Anterior IV artery and great cardiac vein','Right coronary artery only','Circumflex artery only','Pulmonary veins'],'من السلايد.');
+MQ('anat','Tributaries of the coronary sinus include:','Great, middle and small cardiac veins',['SVC, IVC and pulmonary veins','Anterior and posterior IV arteries','Brachiocephalic veins','Hepatic veins'],'3 tributaries.');
+MQ('anat','Pulmonary veins drain into the:','Left atrium',['Right atrium','Right ventricle','Left ventricle','Coronary sinus'],'Rt & Lt pulmonary veins drain into Lt atrium.');
+MQ('anat','The inferior vena cava drains into the:','Right atrium',['Left atrium','Right ventricle','Pulmonary trunk','Left ventricle'],'IVC drains into Rt atrium.');
+MQ('anat','The crista terminalis divides the right atrium into:','Anterior rough and posterior smooth parts',['Left and right halves','Upper and lower chambers','Auricle and ventricle','Two equal smooth parts'],'من السلايد.');
+MQ('anat','Musculi pectinati form the:','Rough part of the right atrium',['Smooth part of right atrium','Interatrial septum','Moderator band','Valve of IVC'],'Formation of rough part.');
+MQ('anat','The fossa ovalis is located in the:','Interatrial septum',['Interventricular septum','Right ventricle wall','Left auricle','Coronary groove'],'in interatrial septum.');
+MQ('anat','Which structure is an internal feature of the RIGHT ventricle?','Moderator band of septomarginal septum',['Fossa ovalis','Musculi pectinati','Valve of IVC','Pulmonary veins'],'RV internal features.');
+MQ('anat','The conus arteriosus is also called:','Infundibulum',['Limbus','Annulus','Septomarginal trabecula','Crista terminalis'],'Conus arteriosus (infundibulum).');
+MQ('anat','The AV valve of the left atrium/ventricle is the:','Mitral valve',['Tricuspid valve','Pulmonary valve','Aortic valve','Valve of IVC'],'AV/Mitral valve.');
+MQ('anat','The coeliac artery arises at the level of:','L1 (upper border)',['L2','L3','L4','T12 lower border'],'Coeliac artery (L1 Upper border).');
+MQ('anat','The superior mesenteric artery arises at:','L1 (lower border)',['L1 upper border','L2','L3','L4'],'SMA (L1 Lower border).');
+MQ('anat','The renal arteries arise at:','L2',['L1','L3','L4','T12'],'Rt & Lt Renal arteries (L2).');
+MQ('anat','The gonadal arteries arise at:','L3',['L1','L2','L4','L5'],'(L3).');
+MQ('anat','The inferior mesenteric artery arises at:','L3',['L1','L2','L4','T12'],'(L3).');
+MQ('anat','Which is a SINGLE (unpaired) branch of the abdominal aorta?','Inferior mesenteric artery',['Renal artery','Gonadal artery','Phrenic artery','Middle suprarenal artery'],'Single: coeliac, SMA, IMA, median sacral.');
+MQ('anat','The common iliac arteries and median sacral artery arise at:','L4',['L1','L2','L3','T12'],'(L4).');
+MQ('anat','The aortic hiatus in the diaphragm is at the level of:','T12',['T4','T8','L1','L5'],'Aortic hiatus T12.');
+MQ('anat','The diaphragm level labelled in the venous system overview is:','T8',['T4','T12','L1','L5'],'T8 Diaphragm.');
+MQ('anat','The ligamentum arteriosum is seen between:','Arch of aorta and left pulmonary artery',['Right atrium and SVC','Left ventricle and apex','Coronary sinus and IVC','Femoral and iliac arteries'],'ظاهر في السلايد الخلفي بين الـ arch والـ left pulmonary artery.');
+MQ('anat','In the lower limb specimen, which artery is labelled beside the external and internal iliac arteries?','Femoral artery',['Radial artery','Brachial artery','Carotid artery','Popliteal only'],'Femoral artery.');
+MQ('anat','The circumflex branch belongs to the:','Left coronary artery',['Right coronary artery','Anterior interventricular artery','Posterior IV artery','Right marginal artery'],'Circumflex branch of Lt coronary artery.');
+MQ('anat','Branches of the aortic arch shown in the specimens include:','Left common carotid and left subclavian arteries',['Renal and gonadal arteries','Coeliac artery','Femoral artery','Median sacral artery'],'ظاهرين في الـ base of heart.');
+MQ('anat','The right atrium openings in the internal-features slide are:','SVC, IVC, coronary sinus and tricuspid valve',['Pulmonary veins only','Mitral valve and aortic valve','Pulmonary trunk and aorta','SVC only'],'4 openings (حسب سلايد الـ RA).');
+
+W('anat','Enumerate the internal features of the right atrium and ventricle.',['**Right atrium:** crista terminalis (divides anterior rough/posterior smooth), musculi pectinati (rough part), fossa ovalis in interatrial septum with limbus, valve of IVC, opening of coronary sinus.','**Right ventricle:** trabeculae carneae, papillary muscles, chordae tendineae, cusps of tricuspid valve, conus arteriosus (infundibulum), pulmonary valve, moderator band of septomarginal septum.']);
+W('anat','Mention the grooves of the heart and the structures passing in each.',['Anterior interventricular groove: anterior IV artery + great cardiac vein.','Posterior interventricular groove: posterior IV artery + middle cardiac vein.','Atrio-ventricular (coronary) groove: right coronary artery.','Coronary sinus tributaries: great, middle and small cardiac veins.']);
+W('anat','Enumerate branches of the descending abdominal aorta with levels.',['Paired: phrenic (L1 upper), middle suprarenal (L1 lower), renal (L2), gonadal (L3), common iliac (L4).','Single: coeliac (L1 upper), SMA (L1 lower), IMA (L3), median sacral (L4).','Also lumbar arteries.']);
+F('anat','Apex of the heart formed by?','Left ventricle only');
+F('anat','Major chamber: sternocostal vs diaphragmatic?','Right ventricle vs Left ventricle');
+F('anat','Anterior IV groove contains?','Anterior IV artery + Great cardiac vein');
+F('anat','Coronary sinus tributaries?','Great, Middle, Small cardiac veins');
+F('anat','Crista terminalis?','Divides right atrium into anterior rough (musculi pectinati) and posterior smooth parts');
+F('anat','Conus arteriosus = ?','Infundibulum');
+F('anat','Abdominal aorta levels?','L1 phrenic/coeliac/suprarenal/SMA · L2 renal · L3 gonadal/IMA · L4 common iliac/median sacral');
+CHECK.push('Apex + major chamber لكل surface','الـ 3 grooves وإيه اللي فيها','Coronary sinus tributaries','Internal features: RA / RV / LA / LV','Abdominal aorta: single vs paired + levels','تعرّف على labels الـ specimens');
+SUMMARY.push({sec:'anat',t:'🫁 Anatomy — High Yield',l:['Apex => Left ventricle only · Sternocostal => RV · Diaphragmatic => LV','Anterior IV groove => anterior IV artery + great cardiac vein · Posterior => posterior IV artery + middle cardiac vein · AV groove => right coronary','Coronary sinus => great + middle + small cardiac veins','RA => crista terminalis, musculi pectinati, fossa ovalis · RV => moderator band, conus arteriosus','Abdominal aorta => L1 (phrenic, coeliac, suprarenal, SMA) · L2 renal · L3 gonadal + IMA · L4 common iliac + median sacral','Aortic hiatus T12 · Diaphragm (venous overview) T8']});
+
+SECTIONS.push({id:'micro',en:'Microbiology',ar:'الميكروبيولوجي',color:'#00897b',icon:'🧫',
+map:{root:'Micro Practical',br:[
+{t:'ASO test',c:['Antistreptolysin O','+ve: NO hemolysis · Titer >200 Todd units','Rheumatic fever & acute GN']},
+{t:'Blood culture',c:['Inoculated vs uninoculated bottle','Infective endocarditis','Brucella: diagnosis by blood culture']},
+{t:'Strept. viridans',c:['Gram +ve cocci in chains','Alpha (partial) haemolysis','Cause of SBE']},
+{t:'S. pneumoniae vs S. viridans',c:['Optochin · Bile solubility · Inulin','Animal pathogenicity · Quellung']},
+{t:'Other organisms',c:['Strept. faecalis: Gram +ve diplococci, non-haemolytic','Brucella: Gram −ve coccobacilli','Yersinia pestis: bipolar staining (Leishman)']}]},
+figs:[
+['m01','Identify؟ {{ASO test (Antistreptolysin O)}} — in vitro toxin-antitoxin neutralization · +ve: NO hemolysis · Titer >200 Todd units = diagnostic · Dx: rheumatic fever & acute GN.'],
+['m02','Identify؟ {{Blood culture bottle (inoculated vs uninoculated)}} — Infective endocarditis.'],
+['m03','Identify؟ {{Strept. viridans (Gram stain)}} — Gram +ve cocci in chains · cause of subacute bacterial endocarditis (SBE).'],
+['m04','Identify؟ {{Strept. viridans on blood agar}} — Partial (alpha) haemolysis.'],
+['m05','Identify؟ {{Blood agar: alpha-haemolytic colonies}} → {{Strept. viridans}}'],
+['m06','Identify؟ {{Blood agar: alpha-haemolytic colonies}} → {{Strept. pneumoniae}}'],
+['m07','Identify؟ {{Optochin sensitivity test}} — S. pneumoniae: sensitive (no growth around disk) · S. viridans: resistant.'],
+['m08','Identify؟ {{Bile solubility test}} — +ve: S. pneumoniae · −ve: S. viridans.'],
+['m09','Identify؟ {{Inulin fermentation test}} — +ve: S. pneumoniae · −ve: S. viridans.'],
+['m10','Identify؟ {{Strept. faecalis (Gram stain)}} — Gram +ve diplococci.'],
+['m11','Identify؟ {{Strept. faecalis on blood agar}} — Non-haemolytic colonies.'],
+['m12','Identify؟ {{Brucella (Gram stain)}} — Gram −ve coccobacilli.'],
+['m13','Identify؟ {{Brucella: blood culture bottle}} — Diagnosis by blood culture.'],
+['m14','Identify؟ {{Yersinia pestis in blood}} — Leishman stained film showing bipolar staining.']],
+cards:[
+{t:'⭐ ASO test',s:1,l:['الاسم => Antistreptolysin O','المبدأ => In vitro toxin-antitoxin neutralization','Positive => NO hemolysis','Titer >200 Todd units => diagnostic','بيشخّص => rheumatic fever & acute GN']},
+{t:'⭐ Strept. viridans',s:1,l:['Gram stain => Gram +ve cocci in chains','Blood agar => Partial (alpha) haemolysis','المرض => Subacute bacterial endocarditis (SBE)','Blood culture bottle (inoculated) => Infective endocarditis']},
+{t:'⭐ S. pneumoniae vs S. viridans',s:1,l:['الاتنين => alpha haemolysis على الـ blood agar','Optochin => S. pneumoniae sensitive (no growth around disk) · S. viridans resistant','Bile solubility => +ve S. pneumoniae · −ve S. viridans','Inulin fermentation => +ve S. pneumoniae · −ve S. viridans','Animal pathogenicity + Quellung reaction => + في S. pneumoniae · − في S. viridans']},
+{t:'Strept. faecalis',l:['Gram stain => Gram +ve diplococci','Blood agar => Non-haemolytic colonies']},
+{t:'Brucella / Yersinia pestis',l:['Brucella (Gram) => Gram −ve coccobacilli','Brucella => Diagnosis by blood culture','Yersinia pestis in blood => Leishman stained film showing bipolar staining']}],
+tables:[{t:'⭐ Differential Dx: S. pneumoniae vs S. viridans',h:['Test','S. pneumoniae','S. viridans'],r:[['Blood agar','alpha','alpha'],['Ferment inulin','+','−'],['Bile solubility','+','−'],['Optochin sensitive','+','−'],['Animal pathogenicity','+','−'],['Quellung reaction','+','−']]}],
+warn:['سلايدين فيهم Blood agar: alpha-haemolytic colonies بصورتين مختلفتين: واحدة مكتوب جنبها Strept. viridans والتانية Strept. pneumoniae — التفريق الحقيقي بيتم بالاختبارات (optochin, bile, inulin…) مش بشكل المستعمرات وحده.','في السلايد التالت (Brucella/Yersinia) فاضي باقي الصفحة — مفيش معلومات ناقصة.'],
+extra:['الـ Strept. faecalis اسمه الحديث Enterococcus faecalis (معلومة من خارج الملف).','الـ viridans بتسبب SBE لأنها بتستقر على صمامات تالفة — شرح عام من خارج الملف.'],
+en2:['The ASO test detects antibodies against streptolysin O; a titer above 200 Todd units is diagnostic of rheumatic fever and acute glomerulonephritis.','Strept. viridans is Gram positive cocci in chains, causes subacute bacterial endocarditis and shows alpha haemolysis on blood agar.','S. pneumoniae and S. viridans are both alpha haemolytic, but S. pneumoniae is optochin sensitive, bile soluble, ferments inulin, is pathogenic to animals and gives a positive Quellung reaction.','Strept. faecalis is Gram positive diplococci and non-haemolytic. Brucella is Gram negative coccobacilli diagnosed by blood culture. Yersinia pestis shows bipolar staining.'],
+ex:['فكّر في الـ S. pneumoniae كطالب «شاطر في كل المواد» — بيعدّي كل الاختبارات (+): optochin حسّاس، bile بيدوب، inulin بيتخمّر، Quellung موجب. أما الـ viridans فـ «بيسقط في كلها» (−) رغم إن الاتنين شكلهم متشابه على الـ blood agar (alpha).','وفي الـ blood culture: قزازتين، واحدة اتزرع فيها (بتبقى عكرة/غامقة) وواحدة لا — ولو فيه infective endocarditis بيطلع النمو.','والـ ASO test زي «اختبار تعادل»: لو التيتر عالي (>200 Todd units) يبقى الجسم شاف streptococci قبل كده → rheumatic fever أو acute GN.'],
+mech:[{t:'تفريق S. pneumoniae عن S. viridans',s:['كل واحد على blood agar ⟵ alpha haemolysis (الاتنين)','Optochin disk ⟵ S. pneumoniae: no growth around disk · S. viridans: growth','Bile solubility ⟵ S. pneumoniae يدوب (+)','Inulin ⟵ S. pneumoniae يخمّره (+)','Animal pathogenicity + Quellung ⟵ S. pneumoniae (+)']}],
+mem:'S. pneumoniae = «كل الاختبارات +» : OBI-Q = Optochin · Bile · Inulin · Quellung (+ Animal pathogenicity). الـ viridans = كلها (−). ASO > 200 Todd units.',
+joke:'الـ S. pneumoniae دخل امتحان optochin وbile وinulin وQuellung وجاب (+) في كلهم 🎓 — أما الـ S. viridans فرجع البيت يقول: «الدكتور قال لي: انت alpha زيّه بس مش نفس الشخص!» 😂',
+slides:['s72','s73','s74']});
+
+MQ('micro','The ASO test is used to diagnose:','Rheumatic fever and acute glomerulonephritis',['Brucellosis','Plague','Pneumococcal pneumonia only','Infective endocarditis only'],'Dx: rheumatic fever & acute GN.');
+MQ('micro','A diagnostic ASO titer is:','>200 Todd units',['<20 Todd units','>2000 mg/dL','Exactly 100 Todd units','Any titer'],'Titer >200 Todd units = diagnostic.');
+MQ('micro','In the ASO test a positive result shows:','No hemolysis',['Complete hemolysis','Green discoloration','Bile solubility','Inulin fermentation'],'+ve: NO hemolysis.');
+MQ('micro','The principle of ASO test is:','In vitro toxin-antitoxin neutralization',['Optochin sensitivity','Quellung swelling','Fermentation of inulin','Bipolar staining'],'من السلايد.');
+MQ('micro','A blood culture bottle (inoculated vs uninoculated) is used for diagnosis of:','Infective endocarditis',['Rheumatic arthritis','Atheroma','Monckeberg sclerosis','Chorea'],'من السلايد.');
+MQ('micro','Gram stain: Gram positive cocci in chains is typical of:','Strept. viridans',['Brucella','Yersinia pestis','Strept. faecalis','Cl. tetani'],'Strept. viridans (Gram stain).');
+MQ('micro','Strept. viridans is the cause of:','Subacute bacterial endocarditis',['Plague','Brucellosis','Acute rheumatic arthritis','Atherosclerosis'],'SBE.');
+MQ('micro','Strept. viridans on blood agar shows:','Partial (alpha) haemolysis',['Complete (beta) haemolysis','No haemolysis','Double zone','Bile solubility'],'Partial (alpha).');
+MQ('micro','Optochin disk: S. pneumoniae is:','Sensitive (no growth around the disk)',['Resistant','Beta haemolytic','Gram negative','Non-motile only'],'Optochin sensitive.');
+MQ('micro','Optochin disk: S. viridans is:','Resistant',['Sensitive','Bile soluble','Inulin fermenter','Quellung positive'],'S. viridans: Resistant.');
+MQ('micro','Bile solubility is positive in:','S. pneumoniae',['S. viridans','S. faecalis','Brucella','Yersinia pestis'],'+ve: S. pneumoniae.');
+MQ('micro','Inulin fermentation is positive in:','S. pneumoniae',['S. viridans','S. faecalis','Brucella','Strept. viridans'],'+ve: S. pneumoniae.');
+MQ('micro','Which test does NOT differentiate S. pneumoniae from S. viridans?','Blood agar haemolysis (both alpha)',['Optochin sensitivity','Bile solubility','Quellung reaction','Inulin fermentation'],'الاتنين alpha.');
+MQ('micro','Animal pathogenicity is positive in:','S. pneumoniae',['S. viridans','Strept. faecalis','Both equally','None'],'+ في S. pneumoniae.');
+MQ('micro','Quellung reaction is positive in:','S. pneumoniae',['S. viridans','Brucella','S. faecalis','None'],'Quellung +.');
+MQ('micro','Strept. faecalis on Gram stain appears as:','Gram positive diplococci',['Gram negative coccobacilli','Gram positive cocci in chains only','Gram negative rods','Bipolar rods'],'Gram +ve diplococci.');
+MQ('micro','Strept. faecalis on blood agar is:','Non-haemolytic',['Alpha haemolytic','Beta haemolytic','Bile soluble','Optochin sensitive'],'Non-haemolytic colonies.');
+MQ('micro','Gram negative coccobacilli on Gram stain suggest:','Brucella',['Strept. viridans','Strept. faecalis','S. pneumoniae','Yersinia only'],'Brucella (Gram).');
+MQ('micro','Brucellosis is diagnosed by:','Blood culture',['Optochin test','ASO titer','Bile solubility','Quellung reaction'],'Diagnosis by blood culture.');
+MQ('micro','Bipolar staining in a Leishman-stained blood film is seen in:','Yersinia pestis',['Brucella','Strept. viridans','Strept. faecalis','S. pneumoniae'],'Yersinia pestis in blood.');
+MQ('micro','The plate showing no growth around a white disk next to S. pneumoniae streak represents:','Optochin sensitivity test',['Bile solubility test','Inulin fermentation test','ASO test','Blood culture'],'Optochin.');
+MQ('micro','A tube set with −ve (yellow) and +ve (red/orange) tubes in the slide is the:','Inulin fermentation test',['Bile solubility test','ASO test','Optochin test','Gram stain'],'Inulin fermentation test: −ve/+ve.');
+
+W('micro','Differentiate between S. pneumoniae and S. viridans (practical tests).',['Blood agar: alpha haemolysis for both.','Inulin fermentation: + S. pneumoniae / − S. viridans.','Bile solubility: + / −.','Optochin: sensitive (no growth around disk) / resistant.','Animal pathogenicity: + / −.','Quellung reaction: + / −.']);
+F('micro','ASO test interpretation?','Titer >200 Todd units → rheumatic fever & acute GN');
+F('micro','Strept. viridans?','Gram +ve cocci in chains · alpha haemolysis · cause of SBE');
+F('micro','S. pneumoniae vs S. viridans?','Optochin sensitive, bile soluble, inulin +, animal pathogenic, Quellung + (vs all −)');
+F('micro','Strept. faecalis?','Gram +ve diplococci · non-haemolytic');
+F('micro','Brucella?','Gram −ve coccobacilli · dx by blood culture');
+F('micro','Yersinia pestis?','Bipolar staining (Leishman stained film)');
+CHECK.push('ASO: المبدأ + 200 Todd units + المرض','Strept. viridans: Gram + alpha + SBE','جدول S. pneumoniae vs S. viridans (6 اختبارات)','Brucella / Yersinia / Strept. faecalis');
+SUMMARY.push({sec:'micro',t:'🧫 Microbiology — High Yield',l:['ASO => >200 Todd units · rheumatic fever & acute GN','S. viridans => Gram + cocci in chains · alpha · SBE','S. pneumoniae => optochin sensitive · bile soluble · inulin + · Quellung + · animal pathogenic','S. faecalis => Gram + diplococci · non-haemolytic','Brucella => Gram − coccobacilli · blood culture · Y. pestis => bipolar staining']});
+
+SECTIONS.push({id:'bio',en:'Biochemistry',ar:'الكيمياء الحيوية',color:'#b8860b',icon:'🧪',
+map:{root:'Biochemistry Practical',br:[
+{t:'Lipids',c:['Soluble in organic solvents, insoluble in water','Simple · Complex · Precursor & derived','Functions (5)']},
+{t:'Cholesterol',c:['Synthesized mainly in liver','Transported as lipoproteins','Stored as cholesterol esters','Indications of the test']},
+{t:'Lipoproteins',c:['Chylomicrons · VLDL · LDL · HDL','HDL = good (highest protein)','LDL = bad (highest cholesterol)']},
+{t:'Spectrophotometer + calculation',c:['Measures absorbance','Conc = (A test / A std) × Conc std']},
+{t:'Interpretation',c:['Cholesterol <200 / 200–240 / >240','TC = HDL + LDL + VLDL','VLDL, LDL formulas · LDL/HDL ratio']}]},
+figs:[['b01','Spectrophotometer — جهاز بيقيس absorbance لمادة معينة.']],
+cards:[
+{t:'⭐ Lipids',s:1,l:['Definition => compounds soluble in organic solvents (e.g. alcohol) and insoluble in water','With carbohydrates and proteins => main constituents of plant and animal cells','I. Simple => esters of fatty acids with alcohols; oils & fats (esters with glycerol = triglycerides)','II. Complex => extra groups: phosphate (phospholipids) · carbohydrates (glycolipids) · proteins (lipoproteins)','III. Precursor & derived => fatty acids, cholesterol, steroid hormones, fat-soluble vitamins (A, D, E, K), eicosanoids (prostaglandins, leukotrienes, thromboxanes)']},
+{t:'Biological functions of lipids',l:['1. Energy storage and metabolic fuel','2. Cholesterol = precursor of steroid hormones, bile acids and vitamin D','3. Structural and functional components of the cell membrane','4. Lipoproteins (LDL & HDL) transport lipids in blood','5. Imbalance in lipid metabolism → obesity and atherosclerosis']},
+{t:'⭐ Cholesterol',s:1,l:['Synthesized => in most tissues, mainly in the liver','Transported in blood => as lipoproteins (cholesterol and its esters)','Stored in tissues => as cholesterol esters','Indication 1 => evaluates risk of atherosclerosis, myocardial occlusion and coronary heart disease (CHD)','Indication 2 => elevated levels are a major component of hereditary hyperlipoproteinemias','Indication 3 => often part of thyroid, liver, renal and diabetes mellitus studies']},
+{t:'⭐ Lipoproteins',s:1,l:['كل نوع => له غرض مختلف ويتكسّر ويُخرج بشكل مختلف','بيحتوي على => cholesterol, protein and triglyceride بكميات مميزة لكل particle','الأنواع => Chylomicrons | VLDL (very low density) | LDL (low) | HDL (high)','HDL good => Highest protein content · Protects against heart disease · Moves cholesterol from peripheral tissues to the liver','LDL bad => Highest cholesterol content · Causes heart disease']},
+{t:'Spectrophotometer',l:['Measures the absorbance of a substance','Concentration of substance in sample => (Absorbance of Test ÷ Absorbance of Standard) × Concentration of Standard']}],
+tables:[
+{t:'⭐ Interpretation — adult cholesterol (mg/dL)',h:['','Desirable','Borderline','High risk'],r:[['Cholesterol','< 200','200 – 240','> 240']]},
+{t:'⭐ معادلات الـ lipid profile',h:['الحالة','VLDL','LDL'],r:[['TG < 400 mg/dL','TG ÷ 5','TC − HDL − (TG ÷ 5)'],['TG > 400 mg/dL','TG × 0.16','TC − HDL − (TG × 0.16)'],['Total cholesterol','= HDL + LDL + VLDL','']]},
+{t:'⭐ LDL/HDL ratio (= LDL ÷ HDL، مقياس شائع لخطر أمراض القلب)',h:['القيمة','التفسير'],r:[['< 2.0','Ideal'],['< 5.0','Good'],['> 5.0','Too high']]},
+{t:'مثال محلول',h:['المعطيات','الحل'],r:[['TC = 200 · HDL-C = 40 · TG = 150 mg/dL','LDL-C = 200 − 40 − 150/5 = 130 mg/dL']]}],
+warn:['قيم الـ LDL/HDL ratio في الملف متداخلة (<2.0 Ideal و <5.0 Good) — سيبتها زي ما هي.','معادلة TG>400 مكتوبة في الملف VLDL = TG × 0.16 — سيبتها زي ما هي.'],
+extra:['الـ Friedewald formula هو الاسم المعروف لمعادلة LDL = TC − HDL − TG/5 (معلومة من خارج الملف).'],
+en2:['Lipids dissolve in organic solvents and not in water. They are classified into simple, complex, and precursor/derived lipids.','Cholesterol is made mainly in the liver, carried in blood as lipoproteins and stored as cholesterol esters.','HDL is the good lipoprotein with the highest protein; LDL is the bad lipoprotein with the highest cholesterol.','A spectrophotometer measures absorbance; concentration = absorbance of test ÷ absorbance of standard × concentration of standard.','Total cholesterol = HDL + LDL + VLDL; VLDL = TG ÷ 5 when TG is below 400 mg/dL.'],
+ex:['الدهون زي الزيت: بتدوب في المذيبات العضوية (زي الكحول) ومابتدوبش في المية. والـ cholesterol زي «بضاعة» بيتصنّع في الكبد وبتتنقل في الدم جوه «عربيات» اسمها lipoproteins.','الـ HDL «عامل النضافة»: بيلمّ الكوليسترول من الأنسجة ويوديه للكبد. والـ LDL «اللي بيرمي الزبالة» في الشرايين فيسبب أمراض القلب.','والـ spectrophotometer زي «ميزان ضوء»: بيقيس كام ضوء امتصته العينة، وبنقارنه بعينة معروفة التركيز (standard) عشان نطلع تركيز العينة المجهولة بقانون النسبة والتناسب.'],
+mech:[{t:'خطوات حساب الـ lipid profile (من الملف)',s:['قيس absorbance للـ Test وللـ Standard بالـ spectrophotometer','Concentration = (A test ÷ A standard) × Conc standard','اطلع TC, HDL, TG','لو TG < 400: VLDL = TG ÷ 5 (لو > 400: TG × 0.16)','LDL = TC − HDL − VLDL','LDL/HDL ratio = LDL ÷ HDL ثم فسّر النتيجة']}],
+mem:'HDL = H Healthy = أعلى protein · LDL = L Lousy = أعلى cholesterol. TC = H + L + V. أرقام: 200 · 240 · 400 · ÷5 · ×0.16 · نسبة 2 و 5.',
+joke:'الـ HDL معاه كيس زبالة ويوديه للكبد 🗑️ والـ LDL مش بيعرف يرمي في الزبالة… بيحط الكوليسترول على الجدران! وبعدين تلاقي الشريان بيقولك: «أنا مش ناقص جدران جديدة!» 😂',
+slides:['s76','s77','s78','s79','s80']});
+
+MQ('bio','Lipids are compounds that are:','Soluble in organic solvents and insoluble in water',['Soluble in water only','Insoluble in organic solvents','Always proteins','Always carbohydrates'],'Def.');
+MQ('bio','Simple lipids are:','Esters of fatty acids with alcohols',['Lipids with phosphate','Lipids with proteins','Steroid hormones only','Vitamins only'],'I. Simple.');
+MQ('bio','Triglycerides are esters of fatty acids with:','Glycerol',['Cholesterol','Phosphate','Protein','Carbohydrate'],'esters with glycerol = triglycerides.');
+MQ('bio','Phospholipids contain an extra:','Phosphate group',['Carbohydrate','Protein','Vitamin','Steroid ring only'],'Complex: phosphate.');
+MQ('bio','Glycolipids contain an extra:','Carbohydrate group',['Phosphate','Protein','Glycerol only','Sulfate'],'Complex.');
+MQ('bio','Lipoproteins are complex lipids that contain:','Protein',['Phosphate','Carbohydrate','Only glycerol','Only cholesterol'],'Complex: proteins (lipoproteins).');
+MQ('bio','Which group are fat-soluble vitamins?','A, D, E, K',['B, C only','B12 and folate','C and K only','A and B only'],'Precursor & derived.');
+MQ('bio','Eicosanoids include:','Prostaglandins, leukotrienes, thromboxanes',['Chylomicrons, VLDL','LDL, HDL','Triglycerides only','Bile acids only'],'Eicosanoids.');
+MQ('bio','Cholesterol is a precursor of:','Steroid hormones, bile acids and vitamin D',['Insulin','Hemoglobin','Collagen','Glycogen'],'Functions.');
+MQ('bio','Cholesterol is mainly synthesized in the:','Liver',['Kidney','Lungs','Spleen','Bone marrow only'],'mainly in the liver.');
+MQ('bio','In tissues cholesterol is stored as:','Cholesterol esters',['Free glycerol','Phospholipids','Eicosanoids','Triglycerides'],'Stored as cholesterol esters.');
+MQ('bio','Cholesterol is transported in blood as:','Lipoproteins',['Free fatty acids only','Albumin only','Glycogen','Ketones'],'Transported as lipoproteins.');
+MQ('bio','An indication of the cholesterol test is evaluating the risk of:','Atherosclerosis, myocardial occlusion and CHD',['Thyroid cancer','Hepatitis A','Bone fracture','Anemia'],'Indication 1.');
+MQ('bio','Which is NOT a lipoprotein type listed?','Hemoglobin',['Chylomicrons','VLDL','LDL','HDL'],'Types: Chylomicrons, VLDL, LDL, HDL.');
+MQ('bio','Which lipoprotein has the HIGHEST protein content?','HDL',['LDL','VLDL','Chylomicrons','None'],'HDL — highest protein.');
+MQ('bio','Which lipoprotein has the HIGHEST cholesterol content?','LDL',['HDL','Albumin','Insulin','Glucagon'],'LDL — highest cholesterol.');
+MQ('bio','HDL function:','Moves cholesterol from peripheral tissues to the liver',['Delivers cholesterol to arteries','Synthesizes cholesterol','Digests triglycerides','Stores glycogen'],'من السلايد.');
+MQ('bio','A spectrophotometer measures:','Absorbance of a substance',['Weight of a substance','Temperature','pH only','Viscosity'],'Measures the absorbance.');
+MQ('bio','Concentration of substance in sample =','(Absorbance of test ÷ absorbance of standard) × concentration of standard',['(Absorbance of standard ÷ absorbance of test) × conc of test','Absorbance of test × absorbance of standard','Concentration of standard ÷ absorbance of test','Absorbance of test − absorbance of standard'],'القانون.');
+MQ('bio','Desirable adult cholesterol level is:','< 200 mg/dL',['200–240 mg/dL','> 240 mg/dL','> 400 mg/dL','< 20 mg/dL'],'Desirable.');
+MQ('bio','High-risk cholesterol level is:','> 240 mg/dL',['< 200 mg/dL','200–240 mg/dL','< 100 mg/dL','> 400 mg/dL'],'High risk.');
+MQ('bio','Total cholesterol equals:','HDL + LDL + VLDL',['HDL − LDL','LDL − VLDL','TG ÷ 5','HDL × LDL'],'Total cholesterol = HDL + LDL + VLDL.');
+MQ('bio','When TG < 400 mg/dL, VLDL equals:','TG ÷ 5',['TG × 0.16','TG − HDL','TC ÷ 5','HDL ÷ 5'],'VLDL = TG ÷ 5.');
+MQ('bio','When TG > 400 mg/dL, VLDL equals:','TG × 0.16',['TG ÷ 5','TC × 0.16','HDL × 0.16','TG + 0.16'],'VLDL = TG × 0.16.');
+MQ('bio','Calculate LDL-C: TC = 200, HDL = 40, TG = 150 mg/dL.','130 mg/dL',['110 mg/dL','160 mg/dL','90 mg/dL','170 mg/dL'],'200 − 40 − 150/5 = 130.');
+MQ('bio','An LDL/HDL ratio of less than 2.0 is considered:','Ideal',['Good','Too high','Borderline','Unmeasurable'],'<2.0 Ideal.');
+MQ('bio','An LDL/HDL ratio greater than 5.0 is:','Too high',['Ideal','Good','Desirable','Protective'],'>5.0 Too high.');
+
+W('bio','Calculate the lipid profile: TC = 200, HDL = 40, TG = 150 mg/dL; then interpret.',['TG < 400 → VLDL = TG ÷ 5 = 150 ÷ 5 = 30 mg/dL.','LDL = TC − HDL − (TG ÷ 5) = 200 − 40 − 30 = 130 mg/dL.','LDL/HDL = 130 ÷ 40 = 3.25 → < 5.0 (Good) according to the file.','Cholesterol 200 = at the border between desirable (<200) and borderline (200–240).','Note: concentration from spectrophotometer = (A test ÷ A standard) × conc. standard.']);
+F('bio','Lipids definition?','Soluble in organic solvents, insoluble in water');
+F('bio','Triglycerides?','Simple lipids — esters of fatty acids with glycerol');
+F('bio','HDL vs LDL?','HDL: highest protein, good, cholesterol → liver · LDL: highest cholesterol, bad');
+F('bio','Cholesterol cutoffs?','<200 desirable · 200–240 borderline · >240 high risk');
+F('bio','LDL formula (TG<400)?','TC − HDL − (TG ÷ 5)');
+F('bio','LDL/HDL ratio?','<2 ideal · <5 good · >5 too high');
+F('bio','Spectrophotometer?','Measures absorbance; conc = (A test/A std) × conc std');
+CHECK.push('تعريف وتصنيف الـ lipids','Cholesterol: synthesis / transport / storage / indications','HDL vs LDL','معادلات VLDL و LDL + مثال 130','Cholesterol cutoffs و LDL/HDL ratio');
+SUMMARY.push({sec:'bio',t:'🧪 Biochemistry — High Yield',l:['Lipids => soluble in organic solvents, insoluble in water','Triglycerides => esters with glycerol · phospholipids (phosphate) · glycolipids (carbohydrate) · lipoproteins (protein)','Cholesterol => liver · lipoproteins · stored as esters','HDL good (highest protein) · LDL bad (highest cholesterol)','Cholesterol <200 / 200–240 / >240 · TC = HDL + LDL + VLDL','VLDL = TG÷5 (TG<400) or TG×0.16 (TG>400) · LDL = TC − HDL − VLDL','LDL/HDL <2 ideal · <5 good · >5 too high']});
+SUMMARY.push({t:'🔢 أرقام الامتحان',tbl:{h:['الرقم','المعنى'],r:[['1–2 mm','Aschoff bodies / fatty streaks'],['0.5–2 cm','Rheumatic subcutaneous nodules'],['0.5–1.5 cm','Atheromatous plaque'],['0.5 mg · 0.4 mg','NTG S.L. · spray'],['5 min × 3','تكرار الـ nitrate'],['0.9 mg/kg · 6 h','Alteplase'],['<140/90','لا أدوية (lifestyle only)'],['>200 Todd units','ASO diagnostic'],['L1 · L2 · L3 · L4','Abdominal aorta levels'],['<200 · 200–240 · >240','Cholesterol (mg/dL)']]}});
+
+(function(){
+  const keep={histo:[0,1,2,3],patho:[0,1,2,3,4],pharma:[0,2,3,4,5,7,9],anat:[0,1,3,4],micro:[0,1,2,5],bio:[1,2,3,4,5]};
+  const cnt={};const out=[];
+  FLASH.forEach(f=>{const i=cnt[f.sec]=(cnt[f.sec]==null?0:cnt[f.sec]+1);if((keep[f.sec]||[]).includes(i))out.push(f)});
+  FLASH.length=0;out.forEach(f=>FLASH.push(f));
+})();
+
+(function(){
+  const km={
+    histo:{0:['h03'],1:['h02'],2:['h02'],3:['h01'],6:['h07'],7:['h08'],8:['h08'],9:['h08'],10:['h11'],11:['h12'],12:['h12'],13:['h14'],14:['h15'],15:['h17'],16:['h18'],17:['h19'],18:['h20'],20:['h18','h19','h20']},
+    patho:{0:['p01a'],1:['p01b'],2:['p02'],4:['p03a'],5:['p03b'],7:['p04a'],8:['p04b'],9:['p05a'],11:['p05b'],13:['p06a'],15:['p06b'],16:['p07a'],17:['p07b'],18:['p08'],19:['p11a'],21:['p09b'],22:['p11b'],23:['p12a'],24:['p12b'],25:['p13a'],28:['p14b']},
+    pharma:{0:[],1:[],2:[],5:[],6:[],8:[],10:[],13:[],15:[],17:[],20:[],22:[],23:[],25:[],26:[],30:[],33:[],41:[]},
+    anat:{0:['a01'],1:['a01'],2:['a02'],3:['a01'],4:['a01'],5:['a02'],7:['a02'],9:['a03'],10:['a03'],11:['a03'],12:['a04'],14:['a05','a06'],15:['a08'],16:['a08'],17:['a08'],22:['a07'],24:['a14'],25:['a16']},
+    micro:{0:['m01'],1:['m01'],2:['m01'],4:['m02'],5:['m03'],7:['m04'],8:['m07'],9:['m07'],10:['m08'],11:['m09'],15:['m10'],16:['m11'],18:['m12'],19:['m14']},
+    bio:{1:[],2:[],8:[],10:[],11:[],14:[],15:[],17:['b01'],18:['b01'],21:[],24:[],25:[]}
+  };
+  const cnt={},out=[];
+  MCQ.forEach(q=>{const i=cnt[q.sec]=(cnt[q.sec]==null?0:cnt[q.sec]+1);const m=km[q.sec];if(m&&m[i]){q.img=m[i];out.push(q)}else if(m&&m.hasOwnProperty(i)){q.img=[];out.push(q)}});
+  MCQ.length=0;
+  out.forEach((q,k)=>{const c=q.o[q.a];q.o.splice(q.a,1);const t=k%5;q.o.splice(t,0,c);q.a=t;MCQ.push(q)});
+  const wi=[['h18','h19','h20'],['p01a','p02'],['p04b','p05a'],['p07b','p08','p11a'],['p11b','p12a','p12b'],['p14b','p15'],[],[],[],[],[],[],[],['a03','a04'],['a01','a02'],['a08'],['m07','m08','m09'],['b01']];
+  // map by question text order within WRITTEN
+  const byStart=[['Differentiate between the three types',['h18','h19','h20']],['Describe the Aschoff',['p01a','p02']],['Compare vegetations',['p04b','p05a']],['Describe the recent MI',['p07b','p08','p11a']],['Describe the microscopic stages',['p11b','p12a','p12b']],['Describe the atheromatous',['p14b','p15']],['Enumerate the internal features',['a03','a04']],['Mention the grooves',['a01','a02']],['Enumerate branches of the descending',['a08']],['Differentiate between S. pneumoniae',['m07','m08','m09']],['Calculate the lipid',['b01']]];
+  WRITTEN.forEach(w=>{const b=byStart.find(x=>w.q.indexOf(x[0])===0);w.img=b?b[1]:[]});
+})();
+</script>
+<script>
+"use strict";
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+const LAT=/[A-Za-z0-9][A-Za-z0-9 .,;:\-\/&()+'’%=×÷µ↑↓→±≥≤–—·]*[A-Za-z0-9)%.]|[A-Za-z0-9]/g;
+function fx(s){let h=esc(s).replace(/([A-Za-z0-9)])،\s*(?=[A-Za-z0-9])/g,'$1, ').replace(LAT,m=>'<bdi dir="ltr">'+m+'</bdi>');
+  h=h.replace(/\{\{([\s\S]+?)\}\}/g,'<span class="ans" tabindex="0">$1</span>').replace(/\*\*([\s\S]+?)\*\*/g,'<b>$1</b>');return h}
+function cap(t){const A=/[\u0600-\u06FF]/;let L=[];
+  t=t.replace(/^Identify؟\s*/,'اتعرّف على: ');
+  t.split(' — ').forEach((p,pi)=>{let subs=p.split(' · ');const m=!A.test(subs[0])&&subs[0].match(/^([^:]{3,60}):\s+(.+)$/);
+    if(m){subs=[m[1]].concat([m[2]],subs.slice(1))}
+    else{const m2=A.test(subs[0])&&subs[0].match(/^([^:]{2,40}):\s*(.+)$/);if(m2&&/[A-Za-z]{3}/.test(m2[2])&&pi>0){subs=[m2[1]+':'].concat(m2[2].split(/،\s*|,\s+(?![^(]*\))/),subs.slice(1))}}
+    subs.forEach((x,si)=>L.push([x,pi===0&&si===0]))});
+  return L.map(a=>'<div class="cl '+(A.test(a[0])?'rtl':'ltr')+(a[1]?' t':'')+'">'+fx(a[0])+'</div>').join('')}
+function item(t){const i=t.indexOf(' => ');if(i>0)return '<span class="q">'+fx(t.slice(0,i))+'</span> '+(/^[A-Za-z0-9]/.test(t)?'→':'←')+' <span class="ans" tabindex="0">'+fx(t.slice(i+4))+'</span>';return fx(t)}
+const PAL=['#e53935','#8e24aa','#3949ab','#00897b','#f9a825','#fb8c00','#6d4c41','#43a047','#d81b60','#00acc1'];
+function mindmap(m){
+  const W=320,TR=308;let y=8,o='',lastMid=0;
+  const nl=(t,w,fs)=>Math.max(1,Math.ceil(String(t).length*fs*0.58/(w-14)));
+  const box=(x,yy,w,h,fill,stroke,t,cls)=>'<rect x="'+x+'" y="'+yy+'" width="'+w+'" height="'+h+'" rx="9" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.5"/><foreignObject x="'+x+'" y="'+yy+'" width="'+w+'" height="'+h+'"><div class="mmt '+cls+'">'+fx(t)+'</div></foreignObject>';
+  const line=(x1,y1,x2,y2,c)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="2.5" stroke-linecap="round"/>';
+  const rh=nl(m.root,284,15)*20+14;o+=box(8,y,284,rh,'#37474f','#263238',m.root,'rt');
+  const rm=y+rh/2;o+=line(292,rm,TR,rm,'#37474f');y+=rh+18;lastMid=rm;
+  m.br.forEach((b,i)=>{const c=PAL[i%PAL.length];const bh=nl(b.t,268,13.5)*18+12;
+    o+=box(24,y,268,bh,c,c,b.t,'br');const bm=y+bh/2;o+=line(TR,bm,292,bm,c);lastMid=bm;
+    let cy=y+bh+8,lm=0;
+    if(b.c&&b.c.length){let kids='';b.c.forEach(k=>{const kh=nl(k,260,12.5)*17+10;
+        kids+='<rect x="8" y="'+cy+'" width="260" height="'+kh+'" rx="8" fill="'+c+'" fill-opacity=".14" stroke="'+c+'" stroke-width="1.3"/><foreignObject x="8" y="'+cy+'" width="260" height="'+kh+'"><div class="mmt">'+fx(k)+'</div></foreignObject>'+line(280,cy+kh/2,268,cy+kh/2,c);lm=cy+kh/2;cy+=kh+7});
+      o+=line(280,y+bh,280,lm,c)+kids;}
+    y=cy+10;});
+  o+=line(TR,rm,TR,lastMid,'#37474f');
+  const H=y;
+  return '<div class="mmbox"><div class="mmc"><b>🗺️ خريطة ذهنية</b><button data-mm="-">−</button><input type="range" min="40" max="300" step="10" value="100"><button data-mm="+">+</button><button data-mm="0">100%</button><span class="zv">100%</span></div><div class="mmwrap"><svg viewBox="0 0 '+W+' '+H+'" data-w="'+W+'" style="width:min('+W+'px,100%)" xmlns="http://www.w3.org/2000/svg">'+o+'</svg></div></div>'}
+function tableHtml(t){return (t.t?'<div class="tt">'+fx(t.t)+'</div>':'')+'<div class="tbl"><table><thead><tr>'+t.h.map(x=>'<th>'+fx(x)+'</th>').join('')+'</tr></thead><tbody>'+t.r.map(r=>'<tr>'+r.map(c=>'<td>'+item(String(c))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+const mem=store.get('cvs_mem',{});
+function sectionHtml(s){
+  const noteNoFig=(!s.figs||!s.figs.length)?'<div class="warn"><h4>ℹ️ ملحوظة</h4>الجزء ده في الملف الأصلي نصوص وحالات بس — مفيش رسومات أو صور تتقص منه.</div>':'';
+  return '<section class="panel" id="p-'+s.id+'" style="--c:'+s.color+'"><div class="sec-h"><span class="ic">'+s.icon+'</span><div><h2><bdi dir="ltr">'+s.en+'</bdi> — '+s.ar+'</h2><small>by Mostafa Elshazly</small></div></div>'
+  +'<div class="blk"><h3>1) 🗺️ الخريطة الذهنية</h3>'+mindmap(s.map)+'</div>'
+  +'<div class="blk"><h3>2) 🖼️ الرسومات المقصوصة (دوس عشان تكبّر)</h3>'+(s.figs&&s.figs.length?'<div class="figs">'+s.figs.map(f=>'<figure class="fig sx" data-t="'+esc(s.en)+'"><img loading="lazy" alt="" data-k="'+f[0]+'"><figcaption>'+cap(f[1])+'</figcaption></figure>').join('')+'</div>':noteNoFig)+'</div>'
+  +'<div class="blk"><h3>3) 📚 الشرح</h3>'
+    +s.cards.map(c=>'<div class="card sx'+(c.s?' star':'')+'" data-t="'+esc(c.t)+'"><h4>'+(c.s?'⭐ ':'')+fx(c.t)+'</h4><ul>'+c.l.map(x=>'<li>'+item(x)+'</li>').join('')+'</ul></div>').join('')
+    +(s.tables||[]).map(tableHtml).join('')
+    +(s.warn&&s.warn.length?'<div class="warn"><h4>⚠️ تنبيه (تناقض/خطأ في الملف الأصلي — سيبته زي ما هو)</h4><ul>'+s.warn.map(w=>'<li>'+fx(w)+'</li>').join('')+'</ul></div>':'')
+    +(s.extra&&s.extra.length?'<div class="extra"><h4>💡 Extra Information (من خارج الملف)</h4><ul>'+s.extra.map(w=>'<li>'+fx(w)+'</li>').join('')+'</ul></div>':'')
+  +'</div>'
+  +'<div class="blk"><h3>4) 🇬🇧 Simple English</h3><div class="en">'+s.en2.map(p=>'<p>'+fx(p)+'</p>').join('')+'</div></div>'
+  +'<div class="blk"><h3>5) 🇪🇬 شرح بالمصري بمثال من الحياة</h3>'+s.ex.map(p=>'<p>'+fx(p)+'</p>').join('')+'</div>'
+  +((s.mech&&s.mech.length)?'<div class="blk"><h3>6) ➡️ خطوات الـ mechanism</h3>'+s.mech.map(m=>'<div class="tt">'+fx(m.t)+'</div><div class="steps">'+m.s.map((x,i)=>(i?'<div class="arr">⬇</div>':'')+'<div class="step">'+fx(x)+'</div>').join('')+'</div>').join('<hr>')+'</div>':'<div class="blk"><h3>6) ➡️ خطوات الـ mechanism</h3>مفيش mechanism مكتوب في الجزء ده من الملف.</div>')
+  +'<div class="blk"><h3>7) 🧠 Memory Aid</h3><div class="mem">'+fx(s.mem)+'</div></div>'
+  +'<div class="blk"><h3>8) 😂 تحشيشة مصرية</h3><div class="joke">'+fx(s.joke)+'</div></div>'
+  +'<details><summary>9) 📄 الصفحات الأصلية (اضغط للفتح)</summary><div class="thumbs">'+s.slides.map(k=>'<img loading="lazy" alt="original slide" data-k="'+k+'" data-sl="1">').join('')+'</div></details>'
+  +'<label class="done"><input type="checkbox" data-mem="'+s.id+'"'+(mem[s.id]?' checked':'')+'> ✅ حفظت القسم ده</label>'
+  +'</section>'}
+function overviewHtml(){
+  const root={root:'CVS Practical 2027',br:SECTIONS.map(s=>({t:s.en+' — '+s.ar,c:s.map.br.map(b=>b.t)}))};
+  return '<section class="panel" id="p-ov"><div class="hero"><h1>CVS Practical 2027 🫀</h1><p>Histology · Pathology · Pharmacology · Anatomy · Microbiology · Biochemistry</p><p>مجمّع عملي مديول CVS — ملف تفاعلي للفهم والحفظ</p><div class="by">by Mostafa Elshazly</div></div>'
+  +'<div class="blk" style="--c:#37474f"><h3>📊 عداد الحفظ</h3><div class="kpi"><div><b id="kMem">0/'+SECTIONS.length+'</b>أقسام محفوظة</div><div><b id="kWr">0/'+WRITTEN.length+'</b>Written عرفتها</div><div><b id="kRev">0</b>محتاج مراجعة</div><div><b id="kMcq">0/'+MCQ.length+'</b>MCQ اتجاوب</div></div></div>'
+  +'<div class="blk" style="--c:#37474f"><h3>🗺️ الخريطة العامة</h3>'+mindmap(root)+'</div>'
+  +'</section>'}
+function mcqHtml(){
+  return '<section class="panel" id="p-mcq" style="--c:#6a1b9a"><div class="sec-h"><span class="ic">📝</span><div><h2>MCQ Bank</h2><small>'+MCQ.length+' سؤال — اختيار واحد صح من 5 — تصحيح فوري</small></div></div>'
+  +'<div class="chips" id="mchips"></div><div class="score"><span>✅ <span id="sc1">0</span></span><span>❌ <span id="sc2">0</span></span><span>📌 جاوبت <span id="sc3">0</span>/<span id="sc4">0</span></span><button class="btn" id="mreset">🔄 Reset</button></div><div id="mlist"></div></section>'}
+let mFilter='all';
+function qimgs(a){return a&&a.length?'<div class="qimgs">'+a.map(k=>'<img loading="lazy" alt="" data-k="'+k+'">').join('')+'</div>':''}
+function secHead(sc){return '<div class="sech" style="--c:'+sc.color+'">'+sc.icon+' <bdi dir="ltr">'+esc(sc.en)+'</bdi> — '+esc(sc.ar)+'</div>'}
+function fillImgs(r){(r||document).querySelectorAll('img[data-k]').forEach(im=>{const src=(im.dataset.sl?SL:IMG)[im.dataset.k];if(src&&!im.src)im.src=src})}
+function renderMcq(){
+  const ans=store.get('cvs_mcq',{});const L=$('#mlist');
+  $('#mchips').innerHTML='<button class="chip'+(mFilter==='all'?' on':'')+'" data-f="all">الكل ('+MCQ.length+')</button>'+SECTIONS.map(s=>'<button class="chip'+(mFilter===s.id?' on':'')+'" data-f="'+s.id+'" style="--cc:'+s.color+'">'+s.en+' ('+MCQ.filter(q=>q.sec===s.id).length+')</button>').join('');
+  let lastSec='';
+  L.innerHTML=MCQ.map((q,i)=>{if(mFilter!=='all'&&q.sec!==mFilter)return '';const sc=SECTIONS.find(s=>s.id===q.sec);const a=ans[i];
+    const hd=(mFilter==='all'&&q.sec!==lastSec)?secHead(sc):'';lastSec=q.sec;
+    return hd+'<div class="mq sx'+(a!=null?' done':'')+'" data-i="'+i+'" data-t="'+esc(q.q)+'" style="--c:'+sc.color+'"><div class="qt">'+(i+1)+'. '+esc(q.q)+'</div>'+qimgs(q.img)
+    +q.o.map((o,j)=>'<button class="opt'+(a!=null&&j===q.a?' ok':'')+(a===j&&j!==q.a?' no':'')+'" data-j="'+j+'"'+(a!=null?' disabled':'')+'><b>'+'ABCDE'[j]+'</b><span>'+esc(o)+'</span></button>').join('')
+    +'<div class="expl">'+(a!=null?(a===q.a?'✅ صح. ':'❌ غلط — الصح '+'ABCDE'[q.a]+'. '):'')+fx(q.e)+'</div></div>'}).join('');
+  fillImgs(L);updScore();}
+function updScore(){const ans=store.get('cvs_mcq',{});let ok=0,no=0;Object.keys(ans).forEach(i=>{if(MCQ[i]){ans[i]===MCQ[i].a?ok++:no++}});
+  const el=n=>document.getElementById(n);if(!el('sc1'))return;el('sc1').textContent=ok;el('sc2').textContent=no;el('sc3').textContent=ok+no;el('sc4').textContent=MCQ.length;
+  const k=el('kMcq');if(k)k.textContent=(ok+no)+'/'+MCQ.length}
+function writtenHtml(){
+  const st=store.get('cvs_wr',{}),tx=store.get('cvs_wa',{});
+  return '<section class="panel" id="p-wr" style="--c:#00695c"><div class="sec-h"><span class="ic">✍️</span><div><h2>Written Questions</h2><small>'+WRITTEN.length+' سؤال — اكتب إجابتك الأول وبعدين شوف النموذجية</small></div></div><div class="kpi"><div><b id="wK">0</b>عرفتها</div><div><b id="wR">0</b>محتاج مراجعة</div></div>'
+  +(function(){let last='';return WRITTEN.map((w,i)=>{const sc=SECTIONS.find(s=>s.id===w.sec);const hd=w.sec!==last?secHead(sc):'';last=w.sec;return hd+'<div class="card wcard sx" data-i="'+i+'" data-t="'+esc(w.q)+'" style="--c:'+sc.color+'"><h4><span class="wnum">'+(i+1)+'</span><bdi dir="ltr">'+esc(w.q)+'</bdi></h4>'+qimgs(w.img)+'<textarea placeholder="اكتب إجابتك هنا…">'+esc(tx[i]||'')+'</textarea><div class="row"><button class="btn" data-w="show">👁️ الإجابة النموذجية</button><button class="btn k'+(st[i]==='k'?' on':'')+'" data-w="k">✅ عرفتها</button><button class="btn r'+(st[i]==='r'?' on':'')+'" data-w="r">🔁 محتاج مراجعة</button></div><ol class="model">'+w.a.map(x=>'<li>'+fx(x)+'</li>').join('')+'</ol></div>'}).join('')})()+'</section>'}
+function updWritten(){const st=store.get('cvs_wr',{});let k=0,r=0;Object.values(st).forEach(v=>{v==='k'?k++:v==='r'?r++:0});
+  const s=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};s('wK',k);s('wR',r);s('kWr',k+'/'+WRITTEN.length);s('kRev',r);updProg()}
+function flashHtml(){
+  const ck=store.get('cvs_chk',{});
+  return '<section class="panel" id="p-fc" style="--c:#ef6c00"><div class="sec-h"><span class="ic">🃏</span><div><h2>Flashcards + Checklist</h2><small>دوس على الكارت يتقلب</small></div></div><div class="fgrid">'
+  +FLASH.map(f=>{const sc=SECTIONS.find(s=>s.id===f.sec);return '<div class="fc sx" data-t="'+esc(f.f)+'" style="--c:'+sc.color+'" data-f="'+esc(f.f)+'" data-b="'+esc(f.b)+'"><div><small>'+sc.en+'</small>'+fx(f.f)+'</div></div>'}).join('')
+  +'</div><div class="blk chk" style="--c:#ef6c00"><h3>☑️ Checklist — لازم تكون عارفها</h3>'+CHECK.map((c,i)=>'<label><input type="checkbox" data-ck="'+i+'"'+(ck[i]?' checked':'')+'><span>'+fx(c)+'</span></label>').join('')+'</div></section>'}
+function summaryHtml(){
+  return '<section class="panel" id="p-hy" style="--c:#c62828"><div class="sec-h"><span class="ic">⭐</span><div><h2>High-Yield Summary</h2><small>مراجعة الليلة اللي قبل الامتحان</small></div></div>'+SUMMARY.map(b=>{const sc=b.sec?SECTIONS.find(s=>s.id===b.sec):null;return '<div class="blk" style="--c:'+(sc?sc.color:'#c62828')+'"><h3>'+fx(b.t)+'</h3>'+(b.l?'<ul>'+b.l.map(x=>'<li class="sx" data-t="'+esc(b.t)+'">'+item(x)+'</li>').join('')+'</ul>':'')+(b.tbl?tableHtml(b.tbl):'')+'</div>'}).join('')+'</section>'}
+const TABS=[];
+function build(){
+  TABS.push({id:'ov',l:'Overview',c:'#37474f'});SECTIONS.forEach(s=>TABS.push({id:s.id,l:s.icon+' '+s.en,c:s.color}));
+  TABS.push({id:'mcq',l:'📝 MCQ',c:'#6a1b9a'},{id:'wr',l:'✍️ Written',c:'#00695c'},{id:'fc',l:'🃏 Flashcards',c:'#ef6c00'},{id:'hy',l:'⭐ Summary',c:'#c62828'});
+  $('#tabs').innerHTML=TABS.map(t=>'<button class="tab" data-id="'+t.id+'" style="--tc:'+t.c+'">'+esc(t.l)+'</button>').join('');
+  $('#main').innerHTML=overviewHtml()+SECTIONS.map(sectionHtml).join('')+mcqHtml()+writtenHtml()+flashHtml()+summaryHtml()
+    +'<div class="nav2"><button class="btn" id="bPrev">▶ السابق</button><button class="btn" id="bNext">التالي ◀</button></div><footer>by <b>Mostafa Elshazly</b><br><small>CVS Practical 2027 — Interactive Study File — يشتغل أوفلاين</small></footer>';
+  $$('img[data-k]').forEach(im=>{const k=im.dataset.k;const src=(im.dataset.sl?SL:IMG)[k];if(src)im.src=src});
+  renderMcq();updWritten();updProg();
+  $$('.mmbox').forEach(initMM);
+}
+function initMM(box){const svg=$('svg',box),r=$('input',box),zv=$('.zv',box),w=+svg.dataset.w;
+  const set=v=>{v=Math.max(40,Math.min(300,v));r.value=v;svg.style.width='calc(min('+w+'px,100%) * '+(v/100)+')';zv.textContent=v+'%'};
+  r.addEventListener('input',()=>set(+r.value));
+  $$('button',box).forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.mm;set(a==='0'?100:(+r.value)+(a==='+'?20:-20))}))}
+let cur='ov';
+function go(id,noScroll){cur=id;$$('.panel').forEach(p=>p.classList.toggle('act',p.id==='p-'+id));$$('.tab').forEach(t=>{const a=t.dataset.id===id;t.classList.toggle('act',a);if(a)t.scrollIntoView({inline:'center',block:'nearest'})});if(!noScroll)window.scrollTo(0,0);store.set('cvs_cur',id)}
+function step(d){const i=TABS.findIndex(t=>t.id===cur);const n=TABS[(i+d+TABS.length)%TABS.length];go(n.id)}
+function updProg(){const m=Object.values(mem).filter(Boolean).length;const total=SECTIONS.length;const wr=store.get('cvs_wr',{});const k=Object.values(wr).filter(v=>v==='k').length;
+  const pct=Math.round(((m/total)*0.7+(WRITTEN.length?k/WRITTEN.length:0)*0.3)*100);$('#prog').style.width=pct+'%';const e=document.getElementById('kMem');if(e)e.textContent=m+'/'+total}
+document.addEventListener('click',e=>{const t=e.target;
+  const tab=t.closest('.tab');if(tab){go(tab.dataset.id);return}
+  if(t.closest('#bPrev')){step(-1);return}if(t.closest('#bNext')){step(1);return}
+  if(t.matches('.ans')&&document.body.classList.contains('recall')){t.classList.toggle('show');return}
+  const im=t.closest('.fig img,.thumbs img,.qimgs img');if(im){$('#lb img').src=im.src;$('#lb').classList.remove('z');$('#lb').style.display='block';return}
+  if(t.closest('#lb')){const lb=$('#lb');if(lb.classList.contains('z')||false){lb.style.display='none';lb.classList.remove('z')}else if(t.tagName==='IMG'){lb.classList.add('z')}else{lb.style.display='none'}return}
+  const ch=t.closest('.chip');if(ch){mFilter=ch.dataset.f;renderMcq();return}
+  const op=t.closest('.opt');if(op){const q=op.closest('.mq');const i=+q.dataset.i;const a=store.get('cvs_mcq',{});a[i]=+op.dataset.j;store.set('cvs_mcq',a);renderMcq();const nq=$('.mq[data-i="'+i+'"]');if(nq)nq.scrollIntoView({block:'nearest'});return}
+  if(t.closest('#mreset')){store.set('cvs_mcq',{});renderMcq();return}
+  const wb=t.closest('[data-w]');if(wb){const c=wb.closest('.wcard'),i=c.dataset.i;if(wb.dataset.w==='show'){c.classList.toggle('sh')}else{const st=store.get('cvs_wr',{});st[i]=st[i]===wb.dataset.w?null:wb.dataset.w;store.set('cvs_wr',st);$('.k',c).classList.toggle('on',st[i]==='k');$('.r',c).classList.toggle('on',st[i]==='r');updWritten()}return}
+  const fc=t.closest('.fc');if(fc){const f=fc.classList.toggle('flip');fc.innerHTML=f?'<div>'+fx(fc.dataset.b)+'</div>':'<div>'+fx(fc.dataset.f)+'</div>';return}
+  if(t.id==='bRecall'){document.body.classList.toggle('recall');t.classList.toggle('on');$$('.ans.show').forEach(a=>a.classList.remove('show'));return}
+  if(t.id==='bTheme'){const d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'light':'dark';store.set('cvs_theme',d?'light':'dark');t.textContent=d?'🌙':'☀️';return}
+  if(t.id==='bPrint'){window.print();return}
+  const sr=t.closest('#sres a');if(sr){$('#sres').style.display='none';go(sr.dataset.p,true);const el=sr._el;if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700)}return}
+  if(!t.closest('#sres')&&t.id!=='search')$('#sres').style.display='none'});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.mem){mem[t.dataset.mem]=t.checked;store.set('cvs_mem',mem);updProg()}
+  if(t.dataset.ck!=null){const c=store.get('cvs_chk',{});c[t.dataset.ck]=t.checked;store.set('cvs_chk',c)}});
+document.addEventListener('input',e=>{const t=e.target;if(t.matches('.wcard textarea')){const x=store.get('cvs_wa',{});x[t.closest('.wcard').dataset.i]=t.value;store.set('cvs_wa',x)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#lb').style.display='none'}
+  const tg=e.target;if(tg.tagName==='TEXTAREA'||(tg.tagName==='INPUT'&&tg.type!=='checkbox'))return;if(e.key==='ArrowLeft')step(1);else if(e.key==='ArrowRight')step(-1);
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('ans')&&document.body.classList.contains('recall')){e.preventDefault();e.target.classList.toggle('show')}});
+$('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();const R=$('#sres');if(q.length<2){R.style.display='none';return}
+  const hits=[];$$('.panel').forEach(p=>{$$('.sx,.blk',p).forEach(el=>{if(hits.length>=25)return;const tx=el.textContent.toLowerCase();const i=tx.indexOf(q);if(i<0||el.classList.contains('blk')&&el.querySelector('.sx'))return;
+    const lab=(TABS.find(t=>'p-'+t.id===p.id)||{}).l||'';const h=el.querySelector('h4,h3,.qt,figcaption')||el;hits.push({p:p.id.slice(2),el,l:lab,t:(h.textContent||'').slice(0,90),s:tx.slice(Math.max(0,i-30),i+60)})})});
+  R.innerHTML=hits.length?'':'<a>مفيش نتايج</a>';hits.forEach(h=>{const a=document.createElement('a');a.dataset.p=h.p;a._el=h.el;a.innerHTML=esc(h.t)+'<small>'+esc(h.l)+' — …'+esc(h.s)+'…</small>';R.appendChild(a)});R.style.display='block'});
+(function init(){
+  const th=store.get('cvs_theme',null);const dark=th!=='light';
+  document.documentElement.dataset.theme=dark?'dark':'light';$('#bTheme').textContent=dark?'☀️':'🌙';
+  build();go(store.get('cvs_cur','ov')&&TABS.some(t=>t.id===store.get('cvs_cur','ov'))?store.get('cvs_cur','ov'):'ov',true);
+})();
+</script>
+<script src="../intro.js?v=20261213e20"></script>
+<script src="../askai.js?v=20261213e20" defer></script>
+<script src="../questions.js?v=20261213e20" defer></script>
+</body>
+</html>

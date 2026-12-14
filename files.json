@@ -336,6 +336,28 @@
               ]
             }
           ]
+        },
+        {
+          "id": "practical",
+          "title": "Practical",
+          "icon": "heart",
+          "accent": "#7a3d5e",
+          "items": [
+            {
+              "file": "lectures/CVS_Practical_2027_Interactive.html",
+              "title": "CVS Practical 2027",
+              "desc": "The CVS practical for 2027: slides with questions and answers",
+              "icon": "heart",
+              "dept": "Practical",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "Explanation",
+                "MCQ",
+                "Practical"
+              ]
+            }
+          ]
         }
       ],
       "sub": "Physiology, Biochemistry and Microbiology"
