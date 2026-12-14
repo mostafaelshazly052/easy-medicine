@@ -11,6 +11,7 @@ site.
   python3 .github/scripts/sync.py            # normal run
   SYNC_FORCE=1 python3 .github/scripts/sync.py   # ignore the state, re-port everything
 """
+import base64
 import hashlib
 import json
 import os
@@ -78,6 +79,65 @@ def humanise(name):
     stem = re.sub(r'\.html$', '', name)
     stem = re.sub(r'_Interactive$', '', stem)
     return stem.replace('_', ' ')
+
+
+PRACTICAL = 'CVS_Practical_2027_Interactive.html'
+
+
+def unpack_practical(wrapper, source):
+    """Read the upstream split HTML as data, never execute its JS wrapper."""
+    tags = re.findall(r'<script\b[^>]*>.*?</script>', wrapper, re.I | re.S)
+    if (len(tags) < 3 or tags[0] != '<script>window.__CVSP=[];</script>'
+            or tags[-1] != '<script>document.write(window.__CVSP.join(""));window.__CVSP=null;</script>'):
+        raise SystemExit('CVS Practical: unrecognized split wrapper')
+    parts = []
+    for n, tag in enumerate(tags[1:-1], 1):
+        name = 'CVS_Practical_2027_Part%d.js' % n
+        if tag != '<script src="%s"></script>' % name or n > 80:
+            raise SystemExit('CVS Practical: unexpected sidecar order or count')
+        path = os.path.join(source, name)
+        if not os.path.isfile(path) or os.path.getsize(path) > 512 * 1024:
+            raise SystemExit('CVS Practical: missing or oversized sidecar')
+        if not (m := re.fullmatch(r'window\.__CVSP\.push\(("(?:[^"\\]|\\.)*")\);\s*', read(path), re.S)):
+            raise SystemExit('CVS Practical: sidecar is not a single data string')
+        parts.append(json.loads(m[1]))
+    text = ''.join(parts)
+    if not re.match(r'<!doctype html>\s*<html\b', text, re.I) or not text.rstrip().endswith('</html>'):
+        raise SystemExit('CVS Practical: assembled content is not a complete HTML document')
+
+    # Only the recognized image map gets converted to separate, content-addressed
+    # JPEGs. All actual HTML and JS then go through the normal publishing gates.
+    image_map = re.compile(r'<script>const IMG=(\{[^{}]*\});const SL=(\{[^{}]*\});</script>')
+    assets = {}
+
+    def convert_images(raw_map):
+        images = json.loads(raw_map)
+        for key, value in images.items():
+            if not re.fullmatch(r'[a-z][a-z0-9]{0,15}', key) or not isinstance(value, str):
+                raise SystemExit('CVS Practical: invalid image entry')
+            if not (data := re.fullmatch(r'data:image/jpeg;base64,([A-Za-z0-9+/]+={0,2})', value)):
+                raise SystemExit('CVS Practical: image entry is not a JPEG data URL')
+            b = base64.b64decode(data[1], validate=True)
+            if not b.startswith(b'\xff\xd8\xff') or not b.endswith(b'\xff\xd9') or len(b) > 1024 * 1024:
+                raise SystemExit('CVS Practical: invalid JPEG image')
+            filename = 'cvs-practical-media/' + hashlib.sha256(b).hexdigest()[:24] + '.jpg'
+            assets[filename] = b
+            images[key] = filename
+        return json.dumps(images, separators=(',', ':'))
+
+    def replace_images(match):
+        return '<script>const IMG=%s;const SL=%s;</script>' % (
+            convert_images(match[1]), convert_images(match[2]))
+
+    text, count = image_map.subn(replace_images, text)
+    if count != 1 or not assets:
+        raise SystemExit('CVS Practical: expected exactly one non-empty image map')
+    # Honor the site's dark default, preserving the lecture's theme toggle.
+    text = text.replace("const dark=th?th==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);",
+                        "const dark=th!=='light';", 1)
+    # The duplicate corner credit must not cover the reading area on phones.
+    text = text.replace('</style>', '@media(max-width:640px){#corner{display:none}}\n</style>', 1)
+    return text, assets
 
 
 def transform(old, name, item, version, digest, current=''):
@@ -155,6 +215,14 @@ def transform(old, name, item, version, digest, current=''):
     if '../intro.js' not in s:
         s = s.replace('<script src="../askai.js', '<script src="../intro.js?v=%s"></script>\n<script src="../askai.js' % version, 1)
 
+    # Some upstream lectures have no Ask AI anchor at all. Establish the
+    # canonical tags before the sweep whether upstream supplied one or not.
+    if '<script src="../askai.js?' not in s:
+        tags = ('<script src="../intro.js?v=%s"></script>\n' % version
+                if '../intro.js' not in s else '')
+        tags += '<script src="../askai.js?v=%s" defer></script>\n' % version
+        s = s.replace('</body>', tags + '</body>', 1)
+
     # 5. provenance: which old file this page came from
     s = re.sub(r'\s*<meta name="em-synced"[^>]*>', '', s)
     s = s.replace('</head>', '<meta name="em-synced" content="%s"></head>' % digest[:16], 1)
@@ -201,6 +269,11 @@ def merge_files_json(old_meta, version):
                 for mod in ours.get('modules', []):
                     if mod.get('id') != mod_old.get('id'):
                         continue
+                    if fname == PRACTICAL and mod.get('id') == 'cvs' and sub_old.get('id') == 'practical':
+                        subs = mod.setdefault('subjects', [])
+                        if not any(s.get('id') == 'practical' for s in subs):
+                            subs.append({'id': 'practical', 'title': 'Practical', 'icon': 'heart',
+                                         'accent': '#7a3d5e', 'items': []})
                     for sub in mod.get('subjects', []):
                         if sub.get('id') != sub_old.get('id'):
                             continue
@@ -211,6 +284,16 @@ def merge_files_json(old_meta, version):
                         added.append((fname, mod.get('title'), sub.get('title')))
                 if not placed:
                     added.append((fname, None, None))
+
+    if any(f == PRACTICAL and subject == 'Practical' for f, _, subject in added):
+        route = os.path.join(ROOT, 'cvs', 'practical', 'index.html')
+        if not os.path.exists(route):
+            template = read(os.path.join(ROOT, 'cvs', 'biochemistry', 'index.html'))
+            template = template.replace('Biochemistry · CVS', 'Practical · CVS')
+            template = template.replace('/cvs/biochemistry/', '/cvs/practical/')
+            template = re.sub(r'</script>></script>', '</script>\n', template)
+            os.makedirs(os.path.dirname(route), exist_ok=True)
+            write(route, template)
 
     if added:
         compact = '\n' not in raw
@@ -255,18 +338,29 @@ def main():
         changed, new_pages = [], []
 
         for name in pages:
-            raw = read(os.path.join(tmp, name))
-            digest = sha(raw)
-            target = os.path.join(LECTURES, name)
             if only and only != name:
                 continue
-            if not force and not only and known.get(name) == digest and os.path.exists(target):
+            raw = read(os.path.join(tmp, name))
+            digest = sha(raw)
+            assets = {}
+            if name == PRACTICAL:
+                raw, assets = unpack_practical(raw, tmp)
+                digest = sha(raw)  # includes each image's content-addressed path
+            target = os.path.join(LECTURES, name)
+            media_exists = all(os.path.isfile(os.path.join(LECTURES, rel)) for rel in assets)
+            if not force and not only and known.get(name) == digest and os.path.exists(target) and media_exists:
                 continue
             current = read(target) if os.path.exists(target) else ''
             text = transform(raw, name, old_items.get(name, {}), version, digest, current)
             if not os.path.exists(target):
                 new_pages.append(name)
             write(target, text)
+            for rel, contents in assets.items():
+                media = os.path.join(LECTURES, rel)
+                if not os.path.exists(media):
+                    os.makedirs(os.path.dirname(media), exist_ok=True)
+                    with open(media, 'wb') as f:
+                        f.write(contents)
             known[name] = digest
             changed.append('lectures/' + name)
 
