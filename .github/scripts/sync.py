@@ -136,7 +136,10 @@ def unpack_practical(wrapper, source):
     text = text.replace("const dark=th?th==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);",
                         "const dark=th!=='light';", 1)
     # The duplicate corner credit must not cover the reading area on phones.
-    text = text.replace('</style>', '@media(max-width:640px){#corner{display:none}}\n</style>', 1)
+    # Upstream shares a 'done' class with its flex-row completion control.
+    # Keep answered quiz cards vertical so their choices don't run off-screen.
+    text = text.replace('</style>', '.mq.done{display:block;font-size:inherit}\n'
+                        '@media(max-width:640px){#corner{display:none}}\n</style>', 1)
     return text, assets
 
 
