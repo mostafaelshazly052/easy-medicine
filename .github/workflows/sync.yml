@@ -44,7 +44,10 @@ jobs:
         env:
           SYNC_FORCE: ${{ inputs.force && '1' || '' }}
           SYNC_ONLY: ${{ inputs.only }}
-        run: python3 .github/scripts/sync.py 2>&1 | tee /tmp/sync.log
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 .github/scripts/sync.py 2>&1 | tee /tmp/sync.log
 
       - name: refuse to publish foreign code
         shell: bash
