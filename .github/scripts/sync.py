@@ -82,56 +82,104 @@ def humanise(name):
 
 
 PRACTICAL = 'CVS_Practical_2027_Interactive.html'
+PRACTICAL_MEDIA = 'cvs-practical-media'
+
+SPLIT_OPEN = re.compile(r'<script>window\.__([A-Z0-9_]+)=\[\];</script>')
+SIDECAR_TAG = re.compile(r'<script src="([A-Za-z0-9_]+)_Part(\d+)\.js"></script>')
+SIDECAR_PUSH = re.compile(r'window\.__([A-Z0-9_]+)\.push\(("(?:[^"\\]|\\.)*")\);\s*', re.S)
+DATA_IMAGE = re.compile(r'data:image/(png|jpeg|gif|webp);base64,([A-Za-z0-9+/]+={0,2})')
+IMAGE_MAGIC = {
+    'png': (b'\x89PNG\r\n\x1a\n', None),
+    'jpeg': (b'\xff\xd8\xff', b'\xff\xd9'),
+    'gif': (b'GIF8', None),
+    'webp': (b'RIFF', None),
+}
 
 
-def unpack_practical(wrapper, source):
-    """Read the upstream split HTML as data, never execute its JS wrapper."""
-    tags = re.findall(r'<script\b[^>]*>.*?</script>', wrapper, re.I | re.S)
-    if (len(tags) < 3 or tags[0] != '<script>window.__CVSP=[];</script>'
-            or tags[-1] != '<script>document.write(window.__CVSP.join(""));window.__CVSP=null;</script>'):
-        raise SystemExit('CVS Practical: unrecognized split wrapper')
-    parts = []
-    for n, tag in enumerate(tags[1:-1], 1):
-        name = 'CVS_Practical_2027_Part%d.js' % n
-        if tag != '<script src="%s"></script>' % name or n > 80:
-            raise SystemExit('CVS Practical: unexpected sidecar order or count')
-        path = os.path.join(source, name)
-        if not os.path.isfile(path) or os.path.getsize(path) > 512 * 1024:
-            raise SystemExit('CVS Practical: missing or oversized sidecar')
-        if not (m := re.fullmatch(r'window\.__CVSP\.push\(("(?:[^"\\]|\\.)*")\);\s*', read(path), re.S)):
-            raise SystemExit('CVS Practical: sidecar is not a single data string')
-        parts.append(json.loads(m[1]))
-    text = ''.join(parts)
-    if not re.match(r'<!doctype html>\s*<html\b', text, re.I) or not text.rstrip().endswith('</html>'):
-        raise SystemExit('CVS Practical: assembled content is not a complete HTML document')
+def media_dir(name):
+    """Where a split lecture's separated pictures live, next to its page."""
+    if name == PRACTICAL:
+        return PRACTICAL_MEDIA
+    return re.sub(r'_Interactive\.html$', '', name).lower().replace('_', '-') + '-media'
 
-    # Only the recognized image map gets converted to separate, content-addressed
-    # JPEGs. All actual HTML and JS then go through the normal publishing gates.
-    image_map = re.compile(r'<script>const IMG=(\{[^{}]*\});const SL=(\{[^{}]*\});</script>')
+
+def looks_like_image(kind, blob):
+    head, tail = IMAGE_MAGIC[kind]
+    if not blob.startswith(head) or (tail is not None and not blob.endswith(tail)):
+        return False
+    if kind == 'webp' and blob[8:12] != b'WEBP':
+        return False
+    return True
+
+
+def extract_images(text, folder, label):
+    """Embedded pictures become real, content-addressed files.
+
+    A page that carries megabytes of base64 inside its own markup cannot be
+    read or scanned as content, and a wrapper's sidecars look like packed
+    payloads to the script gate. Separating the pictures leaves plain HTML and
+    plain scripts, which then go through the normal gates.
+    """
     assets = {}
 
-    def convert_images(raw_map):
-        images = json.loads(raw_map)
-        for key, value in images.items():
-            if not re.fullmatch(r'[a-z][a-z0-9]{0,15}', key) or not isinstance(value, str):
-                raise SystemExit('CVS Practical: invalid image entry')
-            if not (data := re.fullmatch(r'data:image/jpeg;base64,([A-Za-z0-9+/]+={0,2})', value)):
-                raise SystemExit('CVS Practical: image entry is not a JPEG data URL')
-            b = base64.b64decode(data[1], validate=True)
-            if not b.startswith(b'\xff\xd8\xff') or not b.endswith(b'\xff\xd9') or len(b) > 1024 * 1024:
-                raise SystemExit('CVS Practical: invalid JPEG image')
-            filename = 'cvs-practical-media/' + hashlib.sha256(b).hexdigest()[:24] + '.jpg'
-            assets[filename] = b
-            images[key] = filename
-        return json.dumps(images, separators=(',', ':'))
+    def repl(m):
+        kind = m[1].lower()
+        blob = base64.b64decode(m[2], validate=True)
+        if len(blob) > 2 * 1024 * 1024 or not looks_like_image(kind, blob):
+            raise SystemExit('%s: invalid %s image' % (label, kind))
+        rel = '%s/%s.%s' % (folder, hashlib.sha256(blob).hexdigest()[:24],
+                            'jpg' if kind == 'jpeg' else kind)
+        assets[rel] = blob
+        return rel
 
-    def replace_images(match):
-        return '<script>const IMG=%s;const SL=%s;</script>' % (
-            convert_images(match[1]), convert_images(match[2]))
+    text, count = DATA_IMAGE.subn(repl, text)
+    print('  %s: %d embedded image(s) separated' % (label, count))
+    return text, assets
 
-    text, count = image_map.subn(replace_images, text)
-    if count != 1 or not assets:
-        raise SystemExit('CVS Practical: expected exactly one non-empty image map')
+
+def unpack_split(wrapper, source, name):
+    """Assemble a lecture the old site ships as one document split across sidecars.
+
+    The wrapper only concatenates its parts with document.write, so the real
+    page and its scripts stay invisible to the gates unless they are joined
+    here. Returns None for an ordinary page.
+    """
+    tags = re.findall(r'<script\b[^>]*>.*?</script>', wrapper, re.I | re.S)
+    if len(tags) < 3:
+        return None
+    opening = SPLIT_OPEN.fullmatch(tags[0].strip())
+    if not opening:
+        return None
+    array = opening[1]
+    closing = ('<script>document.write(window.__%s.join(""));'
+               'window.__%s=null;</script>' % (array, array))
+    ends = [i for i, t in enumerate(tags) if t.strip() == closing]
+    if len(ends) != 1:
+        raise SystemExit('%s: split wrapper without a single document.write' % name)
+    sidecars = [t.strip() for t in tags[1:ends[0]]]
+    first = SIDECAR_TAG.fullmatch(sidecars[0]) if sidecars else None
+    if not first or first[2] != '1' or len(sidecars) > 80:
+        raise SystemExit('%s: unexpected sidecar list' % name)
+    stem = first[1]
+    parts = []
+    for n, tag in enumerate(sidecars, 1):
+        if tag != '<script src="%s_Part%d.js"></script>' % (stem, n):
+            raise SystemExit('%s: unexpected sidecar %r' % (name, tag[:80]))
+        path = os.path.join(source, '%s_Part%d.js' % (stem, n))
+        if not os.path.isfile(path) or os.path.getsize(path) > 512 * 1024:
+            raise SystemExit('%s: missing or oversized sidecar %d' % (name, n))
+        m = SIDECAR_PUSH.fullmatch(read(path))
+        if not m or m[1] != array:
+            raise SystemExit('%s: sidecar %d is not a single data string' % (name, n))
+        parts.append(json.loads(m[2]))
+    text = ''.join(parts)
+    if not re.match(r'<!doctype html>\s*<html\b', text, re.I) or not text.rstrip().endswith('</html>'):
+        raise SystemExit('%s: assembled content is not a complete HTML document' % name)
+    return extract_images(text, media_dir(name), name)
+
+
+def practical_finish(text):
+    """CVS Practical keeps its own theme default and phone layout."""
     # Honor the site's dark default, preserving the lecture's theme toggle.
     text = text.replace("const dark=th?th==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);",
                         "const dark=th!=='light';", 1)
@@ -140,7 +188,7 @@ def unpack_practical(wrapper, source):
     # Keep answered quiz cards vertical so their choices don't run off-screen.
     text = text.replace('</style>', '.mq.done{display:block;font-size:inherit}\n'
                         '@media(max-width:640px){#corner{display:none}}\n</style>', 1)
-    return text, assets
+    return text
 
 
 def transform(old, name, item, version, digest, current=''):
@@ -346,8 +394,11 @@ def main():
             raw = read(os.path.join(tmp, name))
             digest = sha(raw)
             assets = {}
-            if name == PRACTICAL:
-                raw, assets = unpack_practical(raw, tmp)
+            split = unpack_split(raw, tmp, name)
+            if split is not None:
+                raw, assets = split
+                if name == PRACTICAL:
+                    raw = practical_finish(raw)
                 digest = sha(raw)  # includes each image's content-addressed path
             target = os.path.join(LECTURES, name)
             media_exists = all(os.path.isfile(os.path.join(LECTURES, rel)) for rel in assets)
