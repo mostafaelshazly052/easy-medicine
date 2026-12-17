@@ -255,6 +255,22 @@
                 "Written",
                 "Flashcards"
               ]
+            },
+            {
+              "file": "lectures/Behavioral_Science_Interactive.html",
+              "title": "Behavioral Science 2027",
+              "desc": "The whole behavioral science module in one file: 20 sections, lecture questions, MCQ bank, written questions, flashcards and a high-yield summary",
+              "icon": "bulb",
+              "dept": "Behavioral Science",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "Explanation",
+                "MCQ",
+                "Written",
+                "Flashcards",
+                "Mind map"
+              ]
             }
           ],
           "sub": "Personality, emotion, stress, attention and more"
