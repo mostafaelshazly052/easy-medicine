@@ -302,6 +302,21 @@
                 "Explanation",
                 "MCQ"
               ]
+            },
+            {
+              "file": "lectures/CVS_Physiology_Complete_Revision.html",
+              "title": "CVS Physiology: Complete Revision",
+              "desc": "All 17 cardiovascular physiology lectures in one file: summaries, tables, mind maps, 449 MCQs and 459 written questions with model answers",
+              "icon": "pulse",
+              "dept": "Physiology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "Explanation",
+                "MCQ",
+                "Written",
+                "Mind map"
+              ]
             }
           ]
         },
