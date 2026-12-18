@@ -97,10 +97,12 @@ IMAGE_MAGIC = {
 
 
 def media_dir(name):
-    """Where a split lecture's separated pictures live, next to its page."""
+    """Where a lecture's separated pictures live, next to its page."""
     if name == PRACTICAL:
         return PRACTICAL_MEDIA
-    return re.sub(r'_Interactive\.html$', '', name).lower().replace('_', '-') + '-media'
+    stem = re.sub(r'\.html$', '', name)
+    stem = re.sub(r'_Interactive$', '', stem)
+    return stem.lower().replace('_', '-') + '-media'
 
 
 def looks_like_image(kind, blob):
@@ -133,7 +135,8 @@ def extract_images(text, folder, label):
         return rel
 
     text, count = DATA_IMAGE.subn(repl, text)
-    print('  %s: %d embedded image(s) separated' % (label, count))
+    if count:
+        print('  %s: %d embedded image(s) separated' % (label, count))
     return text, assets
 
 
@@ -228,6 +231,9 @@ def transform(old, name, item, version, digest, current=''):
 
     # drop the old site's icons and manifest, install ours
     s = re.sub(r'\s*<link rel="(?:icon|apple-touch-icon|manifest)"[^>]*>\s*\n?', '\n', s)
+    # drop links that load from another domain (web fonts and preconnects);
+    # our skin ships its own fonts and the gate refuses foreign loads
+    s = re.sub(r'\s*<link\b[^>]*href="https?://[^"]*"[^>]*>\s*\n?', '\n', s)
     icons = ('<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">\n'
              '<link rel="apple-touch-icon" href="../apple-touch-icon.png">\n'
              '<link rel="manifest" href="../manifest.webmanifest">\n')
@@ -385,7 +391,16 @@ def main():
                 for it in sub.get('items', []):
                     old_items[os.path.basename(it.get('file', ''))] = it
 
-        pages = sorted(f for f in os.listdir(tmp) if f.endswith('_Interactive.html'))
+        # The old site's own catalogue decides what a lecture is. Trusting only
+        # the _Interactive.html naming silently skipped anything named otherwise.
+        pages = set(f for f in os.listdir(tmp) if f.endswith('_Interactive.html'))
+        for mod in old_meta.get('modules', []):
+            for sub in mod.get('subjects', []):
+                for it in sub.get('items', []):
+                    fname = os.path.basename(it.get('file', ''))
+                    if fname.endswith('.html') and os.path.isfile(os.path.join(tmp, fname)):
+                        pages.add(fname)
+        pages = sorted(pages)
         changed, new_pages = [], []
 
         for name in pages:
@@ -430,7 +445,14 @@ def main():
                 digest = sha(raw)
                 if not force and known.get(ref) == digest and os.path.exists(os.path.join(LECTURES, ref)):
                     continue
+                raw, images = extract_images(raw, media_dir(name), ref)
                 write(os.path.join(LECTURES, ref), raw)
+                for rel, contents in images.items():
+                    media = os.path.join(LECTURES, rel)
+                    if not os.path.exists(media):
+                        os.makedirs(os.path.dirname(media), exist_ok=True)
+                        with open(media, 'wb') as f:
+                            f.write(contents)
                 known[ref] = digest
                 changed.append('lectures/' + ref)
 
