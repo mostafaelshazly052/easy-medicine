@@ -1,0 +1,51 @@
+name: coverage check
+
+# A lecture can sit on the old site and never arrive here: the sync only imports
+# what its own scan recognises, and a naming or shape surprise leaves it out
+# silently. This compares the old site's catalogue with ours every day and opens
+# an issue once an item has been missing for more than a day.
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: coverage-check
+  cancel-in-progress: false
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: compare the old site's catalogue with ours
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/check_coverage.py
+
+      - name: remember what is missing
+        run: |
+          if [ -z "$(git status --porcelain .github/coverage-state.json)" ]; then
+            echo "nothing to record"
+            exit 0
+          fi
+          git config user.name "easy-medicine sync"
+          git config user.email "mostafaelshazly052@gmail.com"
+          git add .github/coverage-state.json
+          git commit -m "Coverage: record lectures missing from the new site"
+          git pull --rebase --autostash --quiet origin main || true
+          git push
