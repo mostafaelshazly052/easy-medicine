@@ -84,7 +84,7 @@ D.F.forEach(([q,a],n)=>{const b=el('button',`${n+1}. ${q}`,$('#fc'),'opt');let f
 $('#se').oninput=e=>{const v=e.target.value.trim().toLowerCase();$$('mark').forEach(m=>m.replaceWith(m.textContent));if(v.length<2)return;const i=secs.findIndex(s=>s.textContent.toLowerCase().includes(v));if(i<0)return;go(i);
 const w=document.createTreeWalker(secs[i],4);let n;while(n=w.nextNode()){const p=n.data.toLowerCase().indexOf(v);if(p>=0&&!n.parentElement.closest('svg,option,textarea,details:not(.sec)')){const r=document.createRange();r.setStart(n,p);r.setEnd(n,p+v.length);const m=document.createElement('mark');r.surroundContents(m);m.scrollIntoView({block:'center'});break}}};
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const d=document.getElementById(g.dataset.go);d.open=true;d.scrollIntoView({behavior:'smooth'})}});
-go(0);</script><script src="../intro.js?v=20261217e21"></script>
+go(0);</script><script src="../intro.js?v=20261226e22"></script>></script>
 <script src="../askai.js?v=20261217e21" defer></script>
-<script src="../questions.js?v=20261217e21" defer></script>
+<script src="../questions.js?v=20261226e22" defer></script>
 </body></html>
