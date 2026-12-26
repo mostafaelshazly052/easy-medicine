@@ -317,6 +317,22 @@
                 "Written",
                 "Mind map"
               ]
+            },
+            {
+              "file": "lectures/CVS_Physiology_Interactive.html",
+              "title": "CVS Physiology — Lectures & Q&A",
+              "desc": "All 20 CVS physiology lectures, 896 MCQs with explained answers, written questions, flashcards and a mind map",
+              "icon": "pulse",
+              "dept": "Physiology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "Explanation",
+                "MCQ",
+                "Written",
+                "Flashcards",
+                "Mind map"
+              ]
             }
           ]
         },
