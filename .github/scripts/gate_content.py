@@ -21,6 +21,10 @@ Blocks, unless the already-published version of that same file has it:
   - an inline on<event>= handler (the four pages that ship with one are
     grandfathered; anything new is refused)
 
+One narrow, approved exception: ALLOWED_HANDLERS below names a single page and
+the exact handler source it may carry. Each entry pins the literal code, so if
+that page's handler changes at all it is refused again like any other.
+
 Reported, never blocked: inline <script> blocks. Those are the page's own quiz
 and mind-map data, which is the content itself.
 
@@ -33,6 +37,19 @@ import subprocess
 import sys
 
 OUR_SCRIPTS = {'intro.js', 'askai.js', 'questions.js', 'app.js'}
+
+# Narrow, page-scoped allowance (approved). One page ships two inline handlers of
+# its own. Both are page-local UI: a print button that opens the browser's print
+# dialog, and a global arrow-key handler that switches sections. Each entry pins
+# the exact source text and is allowed only once, so a change to the code, or a
+# second copy of it, is refused like everything else.
+ALLOWED_HANDLERS = {
+    'lectures/CVS_Physiology_Interactive.html': (
+        ('click', 'print()', '<button onclick="print()">'),
+        ('keydown', 'e=', 'onkeydown=e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;'
+                          "if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)};"),
+    ),
+}
 SKIP_EXT = ('.png', '.jpg', '.jpeg', '.ico', '.woff2', '.woff', '.svg', '.gif', '.webp')
 
 SCRIPT_SRC = re.compile(r'<script\b[^>]*\bsrc\s*=\s*["\']([^"\']+)["\']', re.I)
@@ -70,6 +87,15 @@ def external(url):
     return None
 
 
+def allowed(rel, key, count, text):
+    if count != 1:
+        return False
+    for name, body, exact in ALLOWED_HANDLERS.get(rel, ()):
+        if key == (name, body) and text.count(exact) == 1:
+            return True
+    return False
+
+
 def check(root):
     blocked, inline_counts = [], []
     for path in sorted(glob.glob(os.path.join(root, '**', '*'), recursive=True)):
@@ -105,6 +131,8 @@ def check(root):
         new_h, old_h = handlers(text), handlers(base)
         for key, count in new_h.items():
             if count > old_h.get(key, 0):
+                if allowed(rel, key, count, text):
+                    continue
                 blocked.append((rel, 'new inline handler: on%s="%s"' % (key[0], key[1][:60])))
 
         inline_counts.append((rel, len(INLINE_SCRIPT.findall(text))))
