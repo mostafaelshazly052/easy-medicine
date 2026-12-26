@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أسئلة الدكاترة وأسئلة سنين سابقة · Easy Medicine</title>
+<style>
+:root{--bg:#f4f7f4;--c:#fff;--tx:#15211d;--mut:#5c6b64;--a:#0f3b36;--g:#f8c020;--ok:#157a3d;--okl:#e3f5e9;--bad:#b3261e;--badl:#fde8e6;--bd:#dbe3dd}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1512;--c:#182220;--tx:#e8efeb;--mut:#9db0a8;--bd:#2a3733;--okl:#12301f;--badl:#3a1a18}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 system-ui,"Segoe UI",Tahoma,sans-serif}
+header.hero{background:linear-gradient(135deg,#0f3b36,#14554c);color:#fffdf6;padding:22px 16px 18px;border-bottom:4px solid var(--g)}
+header.hero h1{margin:0 0 6px;font-size:1.28rem;line-height:1.4}
+header.hero p{margin:0;opacity:.86;font-size:.86rem}
+.pdfbtn{display:inline-block;margin-top:12px;background:var(--g);color:#0f3b36;text-decoration:none;font-weight:800;padding:9px 16px;border-radius:99px;font-size:.85rem}
+.wrap{max-width:860px;margin:auto;padding:12px 12px 60px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--bd);margin-bottom:10px}
+.tab{font:inherit;padding:8px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--c);color:var(--tx);cursor:pointer;font-weight:700;font-size:.86rem}
+.tab.on{background:var(--a);color:#fffdf6;border-color:var(--a)}
+.score{margin-inline-start:auto;font-weight:800;font-size:.85rem;color:var(--mut)}
+.search{flex:1 1 160px;min-width:130px;font:inherit;padding:8px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--c);color:var(--tx)}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(15,59,54,.06)}
+.qhead{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.num{background:var(--a);color:#fffdf6;font-weight:800;font-size:.74rem;padding:2px 9px;border-radius:99px}
+.src{font-size:.72rem;color:var(--mut);background:color-mix(in srgb,var(--a) 8%,transparent);padding:2px 8px;border-radius:99px}
+.qt{margin:0 0 10px;font-weight:600}
+.opts{display:grid;gap:7px}
+.opt{text-align:start;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;line-height:1.5}
+.opt:hover{border-color:var(--a)}
+.opt b{color:var(--a);margin-inline-end:4px}
+.opt.right{background:var(--okl);border-color:var(--ok)}
+.opt.wrong{background:var(--badl);border-color:var(--bad)}
+.fb{display:none;margin-top:10px;border-top:1px dashed var(--bd);padding-top:9px;font-size:.9rem}
+.card.done .fb{display:block}
+.verdict{font-weight:800;margin-bottom:4px}
+.verdict.ok{color:var(--ok)} .verdict.no{color:var(--bad)}
+.exp{color:var(--mut)}
+.en{direction:ltr;text-align:left;display:block;unicode-bidi:isolate}
+.opt{direction:ltr;text-align:left}
+.opt .en{display:inline}
+.ans .en{display:inline}
+.qt .en{font-weight:600}
+.score{direction:ltr}
+.reveal{font:inherit;font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:99px;border:1px solid var(--a);background:transparent;color:var(--a);cursor:pointer}
+.ans{margin-top:10px;border-top:1px dashed var(--bd);padding-top:9px}
+.ans ul{margin:0;direction:ltr;text-align:left;padding-left:20px;padding-right:0}
+.ans li{margin:4px 0}
+.note{display:block;font-size:.75rem;color:#8a6d1f;background:#fdf6e0;border:1px solid #efe0ad;border-radius:8px;padding:5px 8px;margin:6px 0}
+@media (prefers-color-scheme:dark){.note{background:#2c2612;border-color:#5a4a1a;color:#f0d99a}}
+footer{text-align:center;color:var(--mut);font-size:.78rem;padding:18px 0}
+</style>
+<style>
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .reveal{color:#a9d6c4;border-color:#3f6b5d}
+:root:not([data-theme=light]) .reveal:hover{background:#1e2a26}}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="em-lecture.css?v=20261226e22"><meta name="em-synced" content="dab869178e041464"></head>
+<body>
+<header class="hero">
+  <h1>أسئلة الدكاترة وأسئلة سنين سابقة</h1>
+  <p>بيوكيمياء CVS — 41 اختياري و31 مقالي، بالإجابات النموذجية</p>
+  <a class="pdfbtn" href="CVS_Doctors_Questions.pdf" target="_blank" rel="noopener">تحميل الـPDF الأصلي</a>
+</header>
+<div class="wrap">
+  <div class="bar">
+    <button class="tab on" data-v="all">الكل</button>
+    <button class="tab" data-v="mcq">الاختياري (41)</button>
+    <button class="tab" data-v="essay">المقالي (31)</button>
+    <input class="search" id="q" type="search" placeholder="بحث…">
+    <span class="score" id="score">0 / 41</span>
+  </div>
+  <main id="list">
+<article class="card q" data-kind="mcq" data-t="A patient arrives at the emergency department with chest pain and concurrent skeletal muscle trauma following a car accident. Lab results show elevated total CK and elevated CK-MB. According to the CK-MB Index diagnostic rule, which finding strongly indicates myocardial damage rather than skeletal muscle injury? A CK-MB to total CK ratio of less than 3% A CK-MB to total CK ratio greater than 6% An onset of CK-MB elevation within 1 hour of injury Normal total CK levels accompanied by a drop in Myoglobin">
+  <div class="qhead"><span class="num">1</span></div>
+  <p class="qt"><span class="en">A patient arrives at the emergency department with chest pain and concurrent skeletal muscle trauma following a car accident. Lab results show elevated total CK and elevated CK-MB. According to the CK-MB Index diagnostic rule, which finding strongly indicates myocardial damage rather than skeletal muscle injury?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">A CK-MB to total CK ratio of less than 3%</span></button><button class="opt" data-l="B" data-c="1"><b>B</b> <span class="en">A CK-MB to total CK ratio greater than 6%</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">An onset of CK-MB elevation within 1 hour of injury</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Normal total CK levels accompanied by a drop in Myoglobin</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">B) A CK-MB to total CK ratio greater than 6%</span></b><br>نسبة CK-MB لإجمالي CK أكبر من 6% هي اللي بتفرّق القلب عن العضلة الهيكلية: إصابة العضلة بترفع الـCK الكلي فالنسبة تفضل واطية.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="A laboratory report reveals significantly elevated total LDH with a predominance of the LD5 isoenzyme. Which condition is most strongly associated with this specific isoenzyme elevation? Acute Myocardial Infarction Acute Viral Hepatitis (liver disease) Chronic Heart Failure Coronary Artery Disease">
+  <div class="qhead"><span class="num">2</span></div>
+  <p class="qt"><span class="en">A laboratory report reveals significantly elevated total LDH with a predominance of the LD5 isoenzyme. Which condition is most strongly associated with this specific isoenzyme elevation?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Acute Myocardial Infarction</span></button><button class="opt" data-l="B" data-c="1"><b>B</b> <span class="en">Acute Viral Hepatitis (liver disease)</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Chronic Heart Failure</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Coronary Artery Disease</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">B) Acute Viral Hepatitis (liver disease)</span></b><br>LD5 سائدة في الكبد والعضلة الهيكلية، والقلب غني بـLD1.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Which enzyme is produced in macrophages, hydrolyzes phosphatidylcholines to oxidize LDL, and is highly correlated with ruptured atherosclerotic lesions and future strokes? Creatine Kinase-MB (CK-MB) Lactate Dehydrogenase (LDH) Lipoprotein-associated phospholipase A2 (LP-PLA2) Pentameric C-Reactive Protein (pCRP)">
+  <div class="qhead"><span class="num">3</span></div>
+  <p class="qt"><span class="en">Which enzyme is produced in macrophages, hydrolyzes phosphatidylcholines to oxidize LDL, and is highly correlated with ruptured atherosclerotic lesions and future strokes?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Creatine Kinase-MB (CK-MB)</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Lactate Dehydrogenase (LDH)</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">Lipoprotein-associated phospholipase A2 (LP-PLA2)</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Pentameric C-Reactive Protein (pCRP)</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) Lipoprotein-associated phospholipase A2 (LP-PLA2)</span></b><br>Lp-PLA2 بتفرزها الماكروفاجات، بتحلل الدهون المتأكسدة على LDL، وبتتربط بالـplaques المتفجرة والسكتات.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Which of the following hormones is not used in the hydrolysis of triacylglycerol into fatty acids in adipose tissue? Epinephrine Norepinephrine Glucagon Insulin">
+  <div class="qhead"><span class="num">28</span><span class="src">End 2025 (Q65)</span></div>
+  <p class="qt"><span class="en">Which of the following hormones is not used in the hydrolysis of triacylglycerol into fatty acids in adipose tissue?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Epinephrine</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Norepinephrine</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Glucagon</span></button><button class="opt" data-l="D" data-c="1"><b>D</b> <span class="en">Insulin</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">D) Insulin</span></b><br>الأنسولين مضاد للـlipolysis؛ اللي بيحفّز hormone-sensitive lipase هو الإبينفرين والنورإبينفرين والجلوكاجون.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="How is glycerol-3-phosphate formed in adipose tissue? Via DHAP (dihydroxyacetone phosphate) NADPH Glycerol kinase enzyme Both B and C">
+  <div class="qhead"><span class="num">29</span><span class="src">Final 2025 (Q8)</span></div>
+  <p class="qt"><span class="en">How is glycerol-3-phosphate formed in adipose tissue?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="1"><b>A</b> <span class="en">Via DHAP (dihydroxyacetone phosphate)</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">NADPH</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Glycerol kinase enzyme</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Both B and C</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">A) Via DHAP (dihydroxyacetone phosphate)</span></b><br>الأنسجة الدهنية فقيرة في glycerokinase، فالـglycerol-3-phosphate بييجي من DHAP الناتج من الجلوكوز.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="The dihydroxyacetone phosphate precursor of glycerol 3-phosphate is derived from: Glycerol Triacylglycerol Glycerol 3-phosphate Pyruvate">
+  <div class="qhead"><span class="num">30</span><span class="src">Final 2022 (Q13)</span></div>
+  <p class="qt"><span class="en">The dihydroxyacetone phosphate precursor of glycerol 3-phosphate is derived from:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="1"><b>A</b> <span class="en">Glycerol</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Triacylglycerol</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Glycerol 3-phosphate</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Pyruvate</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">A) Glycerol</span></b><br>في الكبد الجليسرول بيتحول مباشرة لـG3P بالـglycerokinase، وفي الدهن الـDHAP أصله من الجلوكوز. (الإجابة المطبوعة في الورقة هي glycerol.)</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Free glycerol cannot be used for triglyceride synthesis in: Liver Kidney Intestine Adipose tissue">
+  <div class="qhead"><span class="num">31</span><span class="src">End 2023 (Q71)</span></div>
+  <p class="qt"><span class="en">Free glycerol cannot be used for triglyceride synthesis in:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Liver</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Kidney</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Intestine</span></button><button class="opt" data-l="D" data-c="1"><b>D</b> <span class="en">Adipose tissue</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">D) Adipose tissue</span></b><br>الأديبوز ماعندهوش glycerokinase، فالجليسرول الحر مايتستخدمش فيه لتصنيع الـtriglycerides.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Which of the following regulates lipolysis in adipocytes? Activation of fatty acid synthesis mediated by cAMP Glycerol phosphorylation to prevent futile esterification of fatty acids Activation of triglyceride lipase as a result of hormone-stimulated increases in cAMP levels Activation of cAMP production by insulin">
+  <div class="qhead"><span class="num">32</span><span class="src">End 2023 (Q72)</span></div>
+  <p class="qt"><span class="en">Which of the following regulates lipolysis in adipocytes?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Activation of fatty acid synthesis mediated by cAMP</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Glycerol phosphorylation to prevent futile esterification of fatty acids</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">Activation of triglyceride lipase as a result of hormone-stimulated increases in cAMP levels</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Activation of cAMP production by insulin</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) Activation of triglyceride lipase as a result of hormone-stimulated increases in cAMP levels</span></b><br>cAMP يرتفع → protein kinase → phosphorylation → تنشيط hormone-sensitive lipase.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Action of insulin on lipid metabolism is: Increase in lipolysis and triglyceride synthesis Decrease in lipolysis and increase in triglyceride synthesis Decrease in lipolysis and triglyceride synthesis Increase in synthesis of triglyceride and ketones">
+  <div class="qhead"><span class="num">33</span><span class="src">End 2021 (Q13) · End 2024 (Q63)</span></div>
+  <p class="qt"><span class="en">Action of insulin on lipid metabolism is:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Increase in lipolysis and triglyceride synthesis</span></button><button class="opt" data-l="B" data-c="1"><b>B</b> <span class="en">Decrease in lipolysis and increase in triglyceride synthesis</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Decrease in lipolysis and triglyceride synthesis</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Increase in synthesis of triglyceride and ketones</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">B) Decrease in lipolysis and increase in triglyceride synthesis</span></b><br>الأنسولين بيقلل الـlipolysis وبيزود تصنيع الـTG.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="The rate-limiting (regulatory) enzyme in cholesterol biosynthesis is: HMG-CoA synthase HMG-CoA reductase Mevalonate kinase Squalene synthetase">
+  <div class="qhead"><span class="num">34</span><span class="src">End 2024 (Q64)</span></div>
+  <p class="qt"><span class="en">The rate-limiting (regulatory) enzyme in cholesterol biosynthesis is:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">HMG-CoA synthase</span></button><button class="opt" data-l="B" data-c="1"><b>B</b> <span class="en">HMG-CoA reductase</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Mevalonate kinase</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Squalene synthetase</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">B) HMG-CoA reductase</span></b><br>HMG-CoA reductase هي الإنزيم المحدد لسرعة تصنيع الكوليسترول.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Which enzyme catalyzes the conversion of acetyl-CoA to acetoacetyl-CoA? Mitochondrial thiolase Hydratase Cytosolic thiolase Mitochondrial and cytosolic thiolase">
+  <div class="qhead"><span class="num">35</span><span class="src">End 2026 (Q56)</span></div>
+  <p class="qt"><span class="en">Which enzyme catalyzes the conversion of acetyl-CoA to acetoacetyl-CoA?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Mitochondrial thiolase</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Hydratase</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">Cytosolic thiolase</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Mitochondrial and cytosolic thiolase</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) Cytosolic thiolase</span></b><br>في السيتوزول: acetyl-CoA → acetoacetyl-CoA بواسطة cytosolic thiolase.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Which molecule serves as the carbon source for cholesterol biosynthesis? Pyruvate Acetyl-CoA Oxaloacetate Citrate">
+  <div class="qhead"><span class="num">36</span><span class="src">End 2023 (Q70)</span></div>
+  <p class="qt"><span class="en">Which molecule serves as the carbon source for cholesterol biosynthesis?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Pyruvate</span></button><button class="opt" data-l="B" data-c="1"><b>B</b> <span class="en">Acetyl-CoA</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Oxaloacetate</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Citrate</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">B) Acetyl-CoA</span></b><br>كل كربونات الكوليسترول جاية من acetyl-CoA.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Requirements for cholesterol synthesis are: Acetyl-CoA, NADPH and ATP Acetyl-CoA, NADPH and cAMP Acetyl-CoA, FADH2 and ATP Fatty acid, NADPH and ATP">
+  <div class="qhead"><span class="num">37</span><span class="src">Final 2024 (Q60) · End 2023 (Q69)</span></div>
+  <p class="qt"><span class="en">Requirements for cholesterol synthesis are:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="1"><b>A</b> <span class="en">Acetyl-CoA, NADPH and ATP</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Acetyl-CoA, NADPH and cAMP</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Acetyl-CoA, FADH2 and ATP</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Fatty acid, NADPH and ATP</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">A) Acetyl-CoA, NADPH and ATP</span></b><br>محتاج acetyl-CoA + NADPH + ATP.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Hormonal regulation of HMG-CoA reductase includes: Insulin activation by dephosphorylation of the enzyme Insulin activation by phosphorylation of the enzyme Glucagon activation by dephosphorylation of the enzyme Glucagon activation by phosphorylation of the enzyme">
+  <div class="qhead"><span class="num">38</span><span class="src">Final 2024 (Q36)</span></div>
+  <p class="qt"><span class="en">Hormonal regulation of HMG-CoA reductase includes:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="1"><b>A</b> <span class="en">Insulin activation by dephosphorylation of the enzyme</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Insulin activation by phosphorylation of the enzyme</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Glucagon activation by dephosphorylation of the enzyme</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Glucagon activation by phosphorylation of the enzyme</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">A) Insulin activation by dephosphorylation of the enzyme</span></b><br>الأنسولين بينشّط phosphatase → dephosphorylation → تنشيط الإنزيم.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Insulin and glucagon regulate HMG-CoA reductase by phosphorylation and dephosphorylation. Phosphorylation decreases enzyme activity. Identify the correct statement: Insulin inhibits the kinase that phosphorylates HMG-CoA reductase Insulin activates the kinase that phosphorylates HMG-CoA reductase Insulin activates the phosphatase that removes a phosphate group from HMG-CoA reductase Insulin inhibits the kinase that phosphorylates HMG-CoA reductase">
+  <div class="qhead"><span class="num">39</span><span class="src">End 2026 (Q54)</span></div>
+  <p class="qt"><span class="en">Insulin and glucagon regulate HMG-CoA reductase by phosphorylation and dephosphorylation. Phosphorylation decreases enzyme activity. Identify the correct statement:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Insulin inhibits the kinase that phosphorylates HMG-CoA reductase</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Insulin activates the kinase that phosphorylates HMG-CoA reductase</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">Insulin activates the phosphatase that removes a phosphate group from HMG-CoA reductase</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Insulin inhibits the kinase that phosphorylates HMG-CoA reductase</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) Insulin activates the phosphatase that removes a phosphate group from HMG-CoA reductase</span></b><br>الأنسولين بينشّط الفوسفاتيز اللي بيشيل الفوسفات، فينشّط الإنزيم.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="What is the role of glucagon in the regulation of cholesterol synthesis? It activates HMG-CoA reductase via phosphorylation It inhibits HMG-CoA reductase via phosphorylation It increases transcription of the HMG-CoA reductase gene It has no effect on cholesterol synthesis">
+  <div class="qhead"><span class="num">40</span><span class="src">End 2025 (Q70)</span></div>
+  <p class="qt"><span class="en">What is the role of glucagon in the regulation of cholesterol synthesis?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">It activates HMG-CoA reductase via phosphorylation</span></button><button class="opt" data-l="B" data-c="1"><b>B</b> <span class="en">It inhibits HMG-CoA reductase via phosphorylation</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">It increases transcription of the HMG-CoA reductase gene</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">It has no effect on cholesterol synthesis</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">B) It inhibits HMG-CoA reductase via phosphorylation</span></b><br>الجلوكاجون → cAMP → protein kinase → phosphorylation → تثبيط الإنزيم.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="HMG-CoA reductase is deactivated by: Sterol regulatory element-binding protein Phosphoprotein phosphatase Protein kinase HMG-CoA">
+  <div class="qhead"><span class="num">41</span><span class="src">Final 2025 (Q7)</span></div>
+  <p class="qt"><span class="en">HMG-CoA reductase is deactivated by:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Sterol regulatory element-binding protein</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Phosphoprotein phosphatase</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">Protein kinase</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">HMG-CoA</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) Protein kinase</span></b><br>protein kinase (AMP-activated kinase) بتفسفر الإنزيم فتوقفه.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Which of the following factors increases HMG-CoA reductase activity? Glucagon Insulin Fasting Hypothyroidism">
+  <div class="qhead"><span class="num">42</span><span class="src">Final 2024 (Q35)</span></div>
+  <p class="qt"><span class="en">Which of the following factors increases HMG-CoA reductase activity?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Glucagon</span></button><button class="opt" data-l="B" data-c="1"><b>B</b> <span class="en">Insulin</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Fasting</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Hypothyroidism</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">B) Insulin</span></b><br>الأنسولين بيزود نشاط الإنزيم، والصيام والجلوكاجون وقصور الغدة الدرقية بيقللوه.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="SREBP binds DNA at the sterol regulatory element to increase the expression of HMG-CoA reductase. What happens in the presence of a high cellular concentration of cholesterol? Increases the proteolytic cleavage and shuttling of SREBP into the nucleus Decreases the proteolytic cleavage and release of SREBP from the endoplasmic reticulum Activates SREBP by inducing a conformational change Inhibits SREBP by competitively binding to its DNA binding site">
+  <div class="qhead"><span class="num">43</span><span class="src">End 2026 (Q55)</span></div>
+  <p class="qt"><span class="en">SREBP binds DNA at the sterol regulatory element to increase the expression of HMG-CoA reductase. What happens in the presence of a high cellular concentration of cholesterol?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Increases the proteolytic cleavage and shuttling of SREBP into the nucleus</span></button><button class="opt" data-l="B" data-c="1"><b>B</b> <span class="en">Decreases the proteolytic cleavage and release of SREBP from the endoplasmic reticulum</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Activates SREBP by inducing a conformational change</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Inhibits SREBP by competitively binding to its DNA binding site</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">B) Decreases the proteolytic cleavage and release of SREBP from the endoplasmic reticulum</span></b><br>كوليسترول عالي → cleavage أقل وSREBP مايطلعش للنواة → تعبير أقل عن الإنزيم.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Which of the following conditions increases plasma cholesterol levels? Prolonged fasting Regular exercise Hypothyroidism Hyperthyroidism">
+  <div class="qhead"><span class="num">44</span><span class="src">End 2025 (Q72)</span></div>
+  <p class="qt"><span class="en">Which of the following conditions increases plasma cholesterol levels?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Prolonged fasting</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Regular exercise</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">Hypothyroidism</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Hyperthyroidism</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) Hypothyroidism</span></b><br>قصور الغدة الدرقية بيقلل تكسير الكوليسترول → ارتفاعه في الدم. (الإجابة مش مطبوعة في الورقة الأصلية.)<br><span class="note">الإجابة مش مطبوعة في الورقة الأصلية — اتحددت من المادة</span></div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Hypocholesterolaemia can occur in: Hyperthyroidism Nephrotic syndrome Obstructive jaundice Diabetes mellitus">
+  <div class="qhead"><span class="num">45</span><span class="src">Final 2026 — Question 3D1</span></div>
+  <p class="qt"><span class="en">Hypocholesterolaemia can occur in:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="1"><b>A</b> <span class="en">Hyperthyroidism</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Nephrotic syndrome</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Obstructive jaundice</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Diabetes mellitus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">A) Hyperthyroidism</span></b><br>فرط نشاط الغدة الدرقية بيزود تكسير الكوليسترول → انخفاضه في الدم. (الإجابة مش مطبوعة في الورقة الأصلية.)<br><span class="note">الإجابة مش مطبوعة في الورقة الأصلية — اتحددت من المادة</span></div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Which of the following enzymes is the rate-limiting enzyme of bile acid synthesis? 7-alpha-hydroxylase 12-alpha-hydroxylase 12-beta-hydroxylase 5-beta isomerase">
+  <div class="qhead"><span class="num">46</span><span class="src">End 2024 (Q66)</span></div>
+  <p class="qt"><span class="en">Which of the following enzymes is the rate-limiting enzyme of bile acid synthesis?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="1"><b>A</b> <span class="en">7-alpha-hydroxylase</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">12-alpha-hydroxylase</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">12-beta-hydroxylase</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">5-beta isomerase</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">A) 7-alpha-hydroxylase</span></b><br>7-alpha-hydroxylase هي الإنزيم المحدد لسرعة تصنيع أحماض الصفراء.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Bile acids are conjugated to amino acids or taurine to form bile salts. Which amino acid is used for conjugation? Alanine Glycine Valine Leucine">
+  <div class="qhead"><span class="num">47</span><span class="src">End 2023 (Q68)</span></div>
+  <p class="qt"><span class="en">Bile acids are conjugated to amino acids or taurine to form bile salts. Which amino acid is used for conjugation?</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Alanine</span></button><button class="opt" data-l="B" data-c="1"><b>B</b> <span class="en">Glycine</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Valine</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Leucine</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">B) Glycine</span></b><br>الأحماض الصفراوية بتتقترن بالجليسين أو التورين لتكوين bile salts.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Statins lead to muscular pain due to: Increased elimination of bile Increased synthesis of farnesyl pyrophosphate Increased intestinal motility Decreased synthesis of coenzyme Q">
+  <div class="qhead"><span class="num">48</span><span class="src">End 2025 (Q67) · End 2023 (Q66)</span></div>
+  <p class="qt"><span class="en">Statins lead to muscular pain due to:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Increased elimination of bile</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Increased synthesis of farnesyl pyrophosphate</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Increased intestinal motility</span></button><button class="opt" data-l="D" data-c="1"><b>D</b> <span class="en">Decreased synthesis of coenzyme Q</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">D) Decreased synthesis of coenzyme Q</span></b><br>الستاتينات بتقلل تصنيع الـubiquinone (CoQ10) → ألم عضلي.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="The protein moiety of lipoprotein is known as: Apoprotein Pre-protein Post-protein Glycoprotein">
+  <div class="qhead"><span class="num">49</span><span class="src">End 2023 (Q65)</span></div>
+  <p class="qt"><span class="en">The protein moiety of lipoprotein is known as:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="1"><b>A</b> <span class="en">Apoprotein</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Pre-protein</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Post-protein</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Glycoprotein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">A) Apoprotein</span></b><br>الجزء البروتيني في الليبوبروتين اسمه apoprotein.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Dietary fats after absorption appear in the circulation as: VLDL LDL Chylomicron IDL">
+  <div class="qhead"><span class="num">50</span><span class="src">End 2025 (Q68) · End 2023 (Q67) · End 2021 (Q17)</span></div>
+  <p class="qt"><span class="en">Dietary fats after absorption appear in the circulation as:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">VLDL</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">LDL</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">Chylomicron</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">IDL</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) Chylomicron</span></b><br>الدهون الغذائية بعد الامتصاص بتظهر في الدم كـchylomicrons.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="VLDL is synthesized in ____ and secreted in the ____. Intestine, blood Nucleus, cytosol Liver, blood Intestine, stool">
+  <div class="qhead"><span class="num">51</span><span class="src">End 2024 (Q68) · Final 2022 (Q12)</span></div>
+  <p class="qt"><span class="en">VLDL is synthesized in ____ and secreted in the ____.</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Intestine, blood</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Nucleus, cytosol</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">Liver, blood</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Intestine, stool</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) Liver, blood</span></b><br>VLDL بتتصنع في الكبد وبتتفرز في الدم.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Apo-CII is necessary on the chylomicron to: Inactivate HDL cascade Activate VLDL cascade Activate lipoprotein lipase Inactivate lipoprotein kinase">
+  <div class="qhead"><span class="num">52</span><span class="src">End 2024 (Q67)</span></div>
+  <p class="qt"><span class="en">Apo-CII is necessary on the chylomicron to:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Inactivate HDL cascade</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Activate VLDL cascade</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">Activate lipoprotein lipase</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Inactivate lipoprotein kinase</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) Activate lipoprotein lipase</span></b><br>Apo C-II بتنشّط lipoprotein lipase.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Receptors for chylomicron remnants are: Apo A specific Apo B-48 specific Apo C specific Apo E specific">
+  <div class="qhead"><span class="num">53</span><span class="src">Final 2026 — Question 3D2 · Final 2024 (Q61)</span></div>
+  <p class="qt"><span class="en">Receptors for chylomicron remnants are:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Apo A specific</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Apo B-48 specific</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Apo C specific</span></button><button class="opt" data-l="D" data-c="1"><b>D</b> <span class="en">Apo E specific</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">D) Apo E specific</span></b><br>بقايا الكيلوميكرون بتتاخد بمستقبلات Apo E.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Low density lipoproteins (LDL) are ______ carrying proteins. Triglycerides Protein Cholesterol 50% cholesterol and 50% protein">
+  <div class="qhead"><span class="num">54</span><span class="src">End 2024 (Q65)</span></div>
+  <p class="qt"><span class="en">Low density lipoproteins (LDL) are ______ carrying proteins.</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Triglycerides</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Protein</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">Cholesterol</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">50% cholesterol and 50% protein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) Cholesterol</span></b><br>LDL غنية بالكوليسترول.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="The highest cholesterol content is found in: Chylomicrons VLDL LDL HDL">
+  <div class="qhead"><span class="num">55</span><span class="src">Final 2022 (Q11)</span></div>
+  <p class="qt"><span class="en">The highest cholesterol content is found in:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Chylomicrons</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">VLDL</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">LDL</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">HDL</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) LDL</span></b><br>أعلى محتوى كوليسترول في LDL.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="This lipoprotein removes cholesterol from the body: VLDL IDL Chylomicrons HDL">
+  <div class="qhead"><span class="num">56</span><span class="src">End 2021 (Q14)</span></div>
+  <p class="qt"><span class="en">This lipoprotein removes cholesterol from the body:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">VLDL</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">IDL</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Chylomicrons</span></button><button class="opt" data-l="D" data-c="1"><b>D</b> <span class="en">HDL</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">D) HDL</span></b><br>HDL بترجع الكوليسترول للكبد (reverse cholesterol transport).</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="The class of lipoproteins that is protective against atherosclerosis is: Low-density lipoproteins Very low-density lipoproteins High-density lipoproteins Chylomicrons">
+  <div class="qhead"><span class="num">57</span><span class="src">End 2025 (Q71)</span></div>
+  <p class="qt"><span class="en">The class of lipoproteins that is protective against atherosclerosis is:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Low-density lipoproteins</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Very low-density lipoproteins</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">High-density lipoproteins</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Chylomicrons</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) High-density lipoproteins</span></b><br>HDL هي الواقية من الـatherosclerosis.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="The anti-atherogenic lipoprotein is: LDL HDL VLDL Chylomicrons">
+  <div class="qhead"><span class="num">58</span><span class="src">End 2026 (Q57)</span></div>
+  <p class="qt"><span class="en">The anti-atherogenic lipoprotein is:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">LDL</span></button><button class="opt" data-l="B" data-c="1"><b>B</b> <span class="en">HDL</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">VLDL</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Chylomicrons</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">B) HDL</span></b><br>HDL هي الـanti-atherogenic lipoprotein.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="One of the following is a good factor for protection against atherosclerosis: Increased serum cholesterol level Increased serum triglyceride Increased LDL-cholesterol level Increased HDL-cholesterol level">
+  <div class="qhead"><span class="num">59</span><span class="src">End 2023 (Q43)</span></div>
+  <p class="qt"><span class="en">One of the following is a good factor for protection against atherosclerosis:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Increased serum cholesterol level</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Increased serum triglyceride</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Increased LDL-cholesterol level</span></button><button class="opt" data-l="D" data-c="1"><b>D</b> <span class="en">Increased HDL-cholesterol level</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">D) Increased HDL-cholesterol level</span></b><br>زيادة HDL-cholesterol عامل حماية.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="The ideal cardiac biomarker is characterized by all the following except: Tissue specific Easily measured Expensive Rapidly released into the blood after infarction">
+  <div class="qhead"><span class="num">60</span><span class="src">End 2023 (Q44)</span></div>
+  <p class="qt"><span class="en">The ideal cardiac biomarker is characterized by all the following except:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Tissue specific</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Easily measured</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">Expensive</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Rapidly released into the blood after infarction</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) Expensive</span></b><br>الماركر المثالي لازم يكون رخيص وسهل القياس، مش غالي.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="The test that is most specific for myocardial damage is: Creatine kinase Troponin I Lactate dehydrogenase Myoglobin">
+  <div class="qhead"><span class="num">61</span><span class="src">End 2021 (Q47)</span></div>
+  <p class="qt"><span class="en">The test that is most specific for myocardial damage is:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Creatine kinase</span></button><button class="opt" data-l="B" data-c="1"><b>B</b> <span class="en">Troponin I</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Lactate dehydrogenase</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Myoglobin</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">B) Troponin I</span></b><br>Troponin I هو الأكثر تخصصية لضرر عضلة القلب.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="The most specific and sensitive cardiac biomarker for detection of myocardial infarction is: Creatine kinase (CK) Troponin Myoglobin Lactate dehydrogenase (LDH)">
+  <div class="qhead"><span class="num">62</span><span class="src">Final 2026 — Question 8 (1) · End 2021 (Q50)</span></div>
+  <p class="qt"><span class="en">The most specific and sensitive cardiac biomarker for detection of myocardial infarction is:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Creatine kinase (CK)</span></button><button class="opt" data-l="B" data-c="1"><b>B</b> <span class="en">Troponin</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Myoglobin</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Lactate dehydrogenase (LDH)</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">B) Troponin</span></b><br>التروبونين هو الأكثر حساسية وتخصصية لتشخيص الـMI.</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="The best biomarker for early diagnosis of myocardial infarction is: Lactate dehydrogenase Aspartate transaminase Troponin Creatinine">
+  <div class="qhead"><span class="num">63</span><span class="src">End 2024 (Q69)</span></div>
+  <p class="qt"><span class="en">The best biomarker for early diagnosis of myocardial infarction is:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Lactate dehydrogenase</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Aspartate transaminase</span></button><button class="opt" data-l="C" data-c="1"><b>C</b> <span class="en">Troponin</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Creatinine</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">C) Troponin</span></b><br>من الاختيارات المتاحة التروبونين أفضل للتشخيص المبكر (الميوجلوبين أسرع بس مش موجود في الاختيارات).</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="LDH1 and LDH2 are elevated in: Myocardial infarction Liver disease Kidney disease Brain disease">
+  <div class="qhead"><span class="num">64</span><span class="src">Final 2026 — Question 8 (2)</span></div>
+  <p class="qt"><span class="en">LDH1 and LDH2 are elevated in:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="1"><b>A</b> <span class="en">Myocardial infarction</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Liver disease</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Kidney disease</span></button><button class="opt" data-l="D" data-c="0"><b>D</b> <span class="en">Brain disease</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">A) Myocardial infarction</span></b><br>LDH1 وLDH2 بيرتفعوا في الـMI (فلب النسبة).</div></div>
+</article>
+<article class="card q" data-kind="mcq" data-t="Brain natriuretic peptide (BNP) is the best biomarker for diagnosis of: Renal failure Liver failure Bronchial asthma Heart failure">
+  <div class="qhead"><span class="num">65</span><span class="src">Final 2026 — Question 3B</span></div>
+  <p class="qt"><span class="en">Brain natriuretic peptide (BNP) is the best biomarker for diagnosis of:</span></p>
+  <div class="opts"><button class="opt" data-l="A" data-c="0"><b>A</b> <span class="en">Renal failure</span></button><button class="opt" data-l="B" data-c="0"><b>B</b> <span class="en">Liver failure</span></button><button class="opt" data-l="C" data-c="0"><b>C</b> <span class="en">Bronchial asthma</span></button><button class="opt" data-l="D" data-c="1"><b>D</b> <span class="en">Heart failure</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: <span class="en">D) Heart failure</span></b><br>BNP / proBNP هو ماركر فشل القلب.</div></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Define lipogenesis and mention its steps. Definition: synthesis of triacylglycerols from fatty acids (acyl-CoA) and glycerol (glycerol-3-phosphate). Activation of fatty acids into fatty acyl-CoA. Synthesis of glycerol phosphate. Synthesis of triacylglycerol.">
+  <div class="qhead"><span class="num">4</span></div>
+  <p class="qt"><span class="en">Define lipogenesis and mention its steps.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Definition: synthesis of triacylglycerols from fatty acids (acyl-CoA) and glycerol (glycerol-3-phosphate).</span></li><li><span class="en">Activation of fatty acids into fatty acyl-CoA.</span></li><li><span class="en">Synthesis of glycerol phosphate.</span></li><li><span class="en">Synthesis of triacylglycerol.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="How is glycerol phosphate formed in different tissues? Liver, kidney, intestine and lactating mammary glands: from glycerol by glycerokinase or from glucose through glycolysis. Muscle and adipose tissue: glycerokinase is deficient, so glycerol phosphate is formed from glucose through glycolysis.">
+  <div class="qhead"><span class="num">5</span></div>
+  <p class="qt"><span class="en">How is glycerol phosphate formed in different tissues?</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Liver, kidney, intestine and lactating mammary glands: from glycerol by glycerokinase or from glucose through</span></li><li><span class="en">glycolysis.</span></li><li><span class="en">Muscle and adipose tissue: glycerokinase is deficient, so glycerol phosphate is formed from glucose through</span></li><li><span class="en">glycolysis.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Define lipolysis. Mention its site and enzymes. Hydrolysis of triacylglycerols into glycerol and fatty acids. Site: cytosol of adipose tissue cells. Enzymes: hormone-sensitive triacylglycerol lipase, diacylglycerol lipase, monoacylglycerol lipase.">
+  <div class="qhead"><span class="num">6</span></div>
+  <p class="qt"><span class="en">Define lipolysis. Mention its site and enzymes.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Hydrolysis of triacylglycerols into glycerol and fatty acids.</span></li><li><span class="en">Site: cytosol of adipose tissue cells.</span></li><li><span class="en">Enzymes: hormone-sensitive triacylglycerol lipase, diacylglycerol lipase, monoacylglycerol lipase.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Explain hormonal regulation of lipolysis during fasting. Epinephrine, norepinephrine and glucagon are secreted. They stimulate adenylyl cyclase → ↑ cAMP. Activation of protein kinase. Phosphorylation of hormone-sensitive triacylglycerol lipase. Lipase becomes active → stimulation of lipolysis.">
+  <div class="qhead"><span class="num">7</span></div>
+  <p class="qt"><span class="en">Explain hormonal regulation of lipolysis during fasting.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Epinephrine, norepinephrine and glucagon are secreted.</span></li><li><span class="en">They stimulate adenylyl cyclase → ↑ cAMP.</span></li><li><span class="en">Activation of protein kinase.</span></li><li><span class="en">Phosphorylation of hormone-sensitive triacylglycerol lipase.</span></li><li><span class="en">Lipase becomes active → stimulation of lipolysis.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Explain regulation of lipolysis after a meal. Insulin is secreted. Insulin stimulates phosphodiesterase and lipase phosphatase. Dephosphorylation and inactivation of hormone-sensitive triacylglycerol lipase. Inhibition of lipolysis.">
+  <div class="qhead"><span class="num">8</span></div>
+  <p class="qt"><span class="en">Explain regulation of lipolysis after a meal.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Insulin is secreted.</span></li><li><span class="en">Insulin stimulates phosphodiesterase and lipase phosphatase.</span></li><li><span class="en">Dephosphorylation and inactivation of hormone-sensitive triacylglycerol lipase.</span></li><li><span class="en">Inhibition of lipolysis.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Compare between fasting and after meal regarding lipolysis. Fasting: epinephrine/norepinephrine/glucagon ↑ → cAMP ↑ → phosphorylation → lipase active → lipolysis ↑. After meal: insulin ↑ → phosphodiesterase + lipase phosphatase → dephosphorylation → lipase inactive → lipolysis ↓.">
+  <div class="qhead"><span class="num">9</span></div>
+  <p class="qt"><span class="en">Compare between fasting and after meal regarding lipolysis.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Fasting: epinephrine/norepinephrine/glucagon ↑ → cAMP ↑ → phosphorylation → lipase active → lipolysis ↑.</span></li><li><span class="en">After meal: insulin ↑ → phosphodiesterase + lipase phosphatase → dephosphorylation → lipase inactive →</span></li><li><span class="en">lipolysis ↓.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Describe glycerol metabolism. One glycerol is formed for each TAG hydrolyzed. Glycerol enters the bloodstream and goes to the liver or kidneys. It is converted in two steps to DHAP. DHAP can enter glycolysis or gluconeogenesis.">
+  <div class="qhead"><span class="num">10</span></div>
+  <p class="qt"><span class="en">Describe glycerol metabolism.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">One glycerol is formed for each TAG hydrolyzed.</span></li><li><span class="en">Glycerol enters the bloodstream and goes to the liver or kidneys.</span></li><li><span class="en">It is converted in two steps to DHAP.</span></li><li><span class="en">DHAP can enter glycolysis or gluconeogenesis.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Explain the connection between lipid and carbohydrate metabolism through glycerol. Glycerol is converted to DHAP. DHAP is an intermediate of glycolysis and can also be used in gluconeogenesis. Therefore, lipid metabolism and carbohydrate metabolism are connected.">
+  <div class="qhead"><span class="num">11</span></div>
+  <p class="qt"><span class="en">Explain the connection between lipid and carbohydrate metabolism through glycerol.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Glycerol is converted to DHAP.</span></li><li><span class="en">DHAP is an intermediate of glycolysis and can also be used in gluconeogenesis.</span></li><li><span class="en">Therefore, lipid metabolism and carbohydrate metabolism are connected.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Mention causes of excessive lipolysis. Starvation. Diabetes mellitus. Low carbohydrate diet. Hypercatabolic states such as fever and hyperthyroidism.">
+  <div class="qhead"><span class="num">12</span></div>
+  <p class="qt"><span class="en">Mention causes of excessive lipolysis.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Starvation.</span></li><li><span class="en">Diabetes mellitus.</span></li><li><span class="en">Low carbohydrate diet.</span></li><li><span class="en">Hypercatabolic states such as fever and hyperthyroidism.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Mention the classification of serum triglycerides. Normal: &lt;150 mg/dL. Borderline high: 150–199 mg/dL. High: 200–499 mg/dL. Very high: ≥500 mg/dL.">
+  <div class="qhead"><span class="num">13</span></div>
+  <p class="qt"><span class="en">Mention the classification of serum triglycerides.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Normal: &lt;150 mg/dL.</span></li><li><span class="en">Borderline high: 150–199 mg/dL.</span></li><li><span class="en">High: 200–499 mg/dL.</span></li><li><span class="en">Very high: ≥500 mg/dL.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Mention causes of high triglycerides. Overweight and obesity. Physical inactivity. Cigarette smoking. Excess alcohol intake. Very high carbohydrate diet (&gt;60% of energy). Diabetes, renal failure, nephrosis. Drugs such as steroids, protease inhibitors and estrogen. Genetic factors.">
+  <div class="qhead"><span class="num">14</span></div>
+  <p class="qt"><span class="en">Mention causes of high triglycerides.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Overweight and obesity.</span></li><li><span class="en">Physical inactivity.</span></li><li><span class="en">Cigarette smoking.</span></li><li><span class="en">Excess alcohol intake.</span></li><li><span class="en">Very high carbohydrate diet (&gt;60% of energy).</span></li><li><span class="en">Diabetes, renal failure, nephrosis.</span></li><li><span class="en">Drugs such as steroids, protease inhibitors and estrogen.</span></li><li><span class="en">Genetic factors.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="What is the significance of very high serum triglycerides? At ≥500 mg/dL, attention turns first to prevention of acute pancreatitis. Acute pancreatitis is more likely when triglycerides are &gt;1000 mg/dL.">
+  <div class="qhead"><span class="num">15</span></div>
+  <p class="qt"><span class="en">What is the significance of very high serum triglycerides?</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">At ≥500 mg/dL, attention turns first to prevention of acute pancreatitis.</span></li><li><span class="en">Acute pancreatitis is more likely when triglycerides are &gt;1000 mg/dL.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="In glycerol conversion to DHAP, where will the phosphate be attached? To a primary hydroxyl group (C3), forming glycerol-3-phosphate, using one ATP (glycerol kinase).">
+  <div class="qhead"><span class="num">16</span></div>
+  <p class="qt"><span class="en">In glycerol conversion to DHAP, where will the phosphate be attached?</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">To a primary hydroxyl group (C3), forming glycerol-3-phosphate, using one ATP (glycerol kinase).</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Define lipoproteins and explain the rationale of their formation in blood. Lipids associated with proteins (apolipoproteins) that transport them in blood. Structure: core of TAG and cholesteryl esters; surface of phospholipids, some cholesterol and apoproteins. Apoproteins also give recognition sites for cell-surface receptors and act as activators or coenzymes for enzymes of lipoprotein metabolism.">
+  <div class="qhead"><span class="num">17</span></div>
+  <p class="qt"><span class="en">Define lipoproteins and explain the rationale of their formation in blood.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Lipids associated with proteins (apolipoproteins) that transport them in blood.</span></li><li><span class="en">Structure: core of TAG and cholesteryl esters; surface of phospholipids, some cholesterol and apoproteins.</span></li><li><span class="en">Apoproteins also give recognition sites for cell-surface receptors and act as activators or coenzymes for enzymes of</span></li><li><span class="en">lipoprotein metabolism.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="List the types of plasma lipoproteins and describe their composition and features. The more lipid, the lower the density; the more protein, the higher the density. Chylomicrons: intestine; mainly dietary TAG; protein 1–2%; apo B-48, receives apo C-II and E from HDL. VLDL: liver; mainly endogenous TAG; protein 7–10%; apo B-100, receives apo C-II and E. IDL: from VLDL; mainly cholesteryl esters; protein 15%; apo B-100, C, E. LDL: from VLDL in circulation; mainly cholesterol; protein 21%; apo B-100; delivers cholesterol to cells. HDL: liver and intestine; protein 50%; lipid mainly PL, then CE, then TAG; apo A-I, A-II, C, E; reverse cholesterol transport.">
+  <div class="qhead"><span class="num">18</span></div>
+  <p class="qt"><span class="en">List the types of plasma lipoproteins and describe their composition and features.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">The more lipid, the lower the density; the more protein, the higher the density.</span></li><li><span class="en">Chylomicrons: intestine; mainly dietary TAG; protein 1–2%; apo B-48, receives apo C-II and E from HDL.</span></li><li><span class="en">VLDL: liver; mainly endogenous TAG; protein 7–10%; apo B-100, receives apo C-II and E.</span></li><li><span class="en">IDL: from VLDL; mainly cholesteryl esters; protein 15%; apo B-100, C, E.</span></li><li><span class="en">LDL: from VLDL in circulation; mainly cholesterol; protein 21%; apo B-100; delivers cholesterol to cells.</span></li><li><span class="en">HDL: liver and intestine; protein 50%; lipid mainly PL, then CE, then TAG; apo A-I, A-II, C, E; reverse cholesterol</span></li><li><span class="en">transport.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Explain the metabolism of individual lipoproteins. Chylomicrons: nascent (apo B-48) → mature (apo C-II, E from HDL) → lipoprotein lipase (activated by apo C-II) releases FFA and glycerol → remnants taken up by liver through apo E receptors. VLDL: nascent VLDL (apo B-100) → mature VLDL (apo C, E) → lipoprotein lipase → IDL (apo C returns to HDL) → LDL (further TAG hydrolysis, apo E returns to HDL). LDL: binds LDL receptors (apo B-100) → endocytosis → lysosomal degradation → free cholesterol; excess cholesterol inhibits HMG-CoA reductase and LDL receptor synthesis and activates ACAT. HDL: nascent discoidal HDL takes free cholesterol from tissues → LCAT (activated by apo A-I) esterifies it → HDL3 → HDL2 → cholesterol delivered to liver (also gives CE to other lipoproteins in exchange for TAG by CETP).">
+  <div class="qhead"><span class="num">19</span></div>
+  <p class="qt"><span class="en">Explain the metabolism of individual lipoproteins.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Chylomicrons: nascent (apo B-48) → mature (apo C-II, E from HDL) → lipoprotein lipase (activated by apo C-II)</span></li><li><span class="en">releases FFA and glycerol → remnants taken up by liver through apo E receptors.</span></li><li><span class="en">VLDL: nascent VLDL (apo B-100) → mature VLDL (apo C, E) → lipoprotein lipase → IDL (apo C returns to HDL) →</span></li><li><span class="en">LDL (further TAG hydrolysis, apo E returns to HDL).</span></li><li><span class="en">LDL: binds LDL receptors (apo B-100) → endocytosis → lysosomal degradation → free cholesterol; excess</span></li><li><span class="en">cholesterol inhibits HMG-CoA reductase and LDL receptor synthesis and activates ACAT.</span></li><li><span class="en">HDL: nascent discoidal HDL takes free cholesterol from tissues → LCAT (activated by apo A-I) esterifies it → HDL3 →</span></li><li><span class="en">HDL2 → cholesterol delivered to liver (also gives CE to other lipoproteins in exchange for TAG by CETP).</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Define biomarker (cardiac biomarker). A biochemical substance released into circulation from cardiac tissue in response to a disease condition.">
+  <div class="qhead"><span class="num">20</span></div>
+  <p class="qt"><span class="en">Define biomarker (cardiac biomarker).</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">A biochemical substance released into circulation from cardiac tissue in response to a disease condition.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="List the ideal criteria for cardiac biomarkers. Tissue specific: high concentration in myocardium, absent elsewhere. Rapid release into blood upon injury. Levels correlate with the extent of damage. Sufficient persistence (viable diagnostic window). Rapid and easy measurement. Cost-effective.">
+  <div class="qhead"><span class="num">21</span></div>
+  <p class="qt"><span class="en">List the ideal criteria for cardiac biomarkers.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Tissue specific: high concentration in myocardium, absent elsewhere.</span></li><li><span class="en">Rapid release into blood upon injury.</span></li><li><span class="en">Levels correlate with the extent of damage.</span></li><li><span class="en">Sufficient persistence (viable diagnostic window).</span></li><li><span class="en">Rapid and easy measurement.</span></li><li><span class="en">Cost-effective.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Recognize the types of cardiac biomarkers. Acute MI: Myoglobin, CK-MB, Troponin I, LDH. Atherosclerosis and inflammation: Cholesterol, CRP, LP-PLA2, Ceramides. Hemodynamic stress: BNP, AVP.">
+  <div class="qhead"><span class="num">22</span></div>
+  <p class="qt"><span class="en">Recognize the types of cardiac biomarkers.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Acute MI: Myoglobin, CK-MB, Troponin I, LDH.</span></li><li><span class="en">Atherosclerosis and inflammation: Cholesterol, CRP, LP-PLA2, Ceramides.</span></li><li><span class="en">Hemodynamic stress: BNP, AVP.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Describe the time course of different cardiac markers. Myoglobin: starts to rise at 1–2 h (earliest). CK-MB: starts to rise at 3–6 h. Troponin I: rises at 4–8 h, peaks at 12 h, returns to normal in 7–10 days. LDH: starts to rise late, at 12–24 h.">
+  <div class="qhead"><span class="num">23</span></div>
+  <p class="qt"><span class="en">Describe the time course of different cardiac markers.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Myoglobin: starts to rise at 1–2 h (earliest).</span></li><li><span class="en">CK-MB: starts to rise at 3–6 h.</span></li><li><span class="en">Troponin I: rises at 4–8 h, peaks at 12 h, returns to normal in 7–10 days.</span></li><li><span class="en">LDH: starts to rise late, at 12–24 h.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Explain the clinical significance of cardiac markers. Myoglobin: high early sensitivity for MI. CK-MB: CK-MB/total CK ratio &gt; 6% favours heart damage over skeletal muscle. Troponin I: unmatched specificity for cardiac tissue death. LDH: late, non-specific; LD1 in heart disease, LD5 in liver disease. CRP: predictor of CVD. LP-PLA2: ruptured lesions and future strokes. Ceramides: atherosclerosis, hypertension, heart failure, insulin resistance. BNP: lowers blood pressure; used to rule out heart failure. AVP: raises blood pressure; associated with hypertension.">
+  <div class="qhead"><span class="num">24</span></div>
+  <p class="qt"><span class="en">Explain the clinical significance of cardiac markers.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Myoglobin: high early sensitivity for MI.</span></li><li><span class="en">CK-MB: CK-MB/total CK ratio &gt; 6% favours heart damage over skeletal muscle.</span></li><li><span class="en">Troponin I: unmatched specificity for cardiac tissue death.</span></li><li><span class="en">LDH: late, non-specific; LD1 in heart disease, LD5 in liver disease.</span></li><li><span class="en">CRP: predictor of CVD. LP-PLA2: ruptured lesions and future strokes.</span></li><li><span class="en">Ceramides: atherosclerosis, hypertension, heart failure, insulin resistance.</span></li><li><span class="en">BNP: lowers blood pressure; used to rule out heart failure. AVP: raises blood pressure; associated with</span></li><li><span class="en">hypertension.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Interpret the laboratory report of a cardiac patient. MI diagnosis uses the triad: clinical symptoms, ECG and laboratory markers. Raised Troponin I indicates myocardial necrosis. Raised CK-MB with CK-MB/total CK &gt; 6% indicates heart damage. LD1 predominance points to the heart, LD5 to the liver.">
+  <div class="qhead"><span class="num">25</span></div>
+  <p class="qt"><span class="en">Interpret the laboratory report of a cardiac patient.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">MI diagnosis uses the triad: clinical symptoms, ECG and laboratory markers.</span></li><li><span class="en">Raised Troponin I indicates myocardial necrosis.</span></li><li><span class="en">Raised CK-MB with CK-MB/total CK &gt; 6% indicates heart damage.</span></li><li><span class="en">LD1 predominance points to the heart, LD5 to the liver.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Describe the temporal dynamics of Troponin I within cardiac muscle (onset of rise, peak level, and return to normal) following a myocardial infarction. Begins to rise at 4 to 8 hours, peaks at 12 hours, and returns to normal in 7 to 10 days.">
+  <div class="qhead"><span class="num">26</span></div>
+  <p class="qt"><span class="en">Describe the temporal dynamics of Troponin I within cardiac muscle (onset of rise, peak level, and return to</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">normal) following a myocardial infarction.</span></li><li><span class="en">Begins to rise at 4 to 8 hours, peaks at 12 hours, and returns to normal in 7 to 10 days.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Compare Myoglobin and LDH regarding their onset times after an acute MI and the primary clinical value or limitation of each. Myoglobin: earliest onset (1–2 hours); high early sensitivity for detecting MI within the first few hours. LDH: late indicator (starts 12–24 hours); non-specific and lacks sensitivity for early MI diagnosis. أسئلة السنين السابقة االختياري:أوًال">
+  <div class="qhead"><span class="num">27</span><span class="src">End 2025 (Q66) · End 2021 (Q15)</span></div>
+  <p class="qt"><span class="en">Compare Myoglobin and LDH regarding their onset times after an acute MI and the primary clinical value</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">or limitation of each.</span></li><li><span class="en">Myoglobin: earliest onset (1–2 hours); high early sensitivity for detecting MI within the first few hours.</span></li><li><span class="en">LDH: late indicator (starts 12–24 hours); non-specific and lacks sensitivity for early MI diagnosis.</span></li><li>أسئلة السنين السابقة</li><li>االختياري:أوًال</li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Explain: lipolysis can be inhibited by insulin. Insulin is secreted after meals. It stimulates phosphodiesterase (↓ cAMP) and lipase phosphatase. Hormone-sensitive triacylglycerol lipase is dephosphorylated and inactivated → lipolysis is inhibited.">
+  <div class="qhead"><span class="num">66</span><span class="src">Final 2026 — Question 3A</span></div>
+  <p class="qt"><span class="en">Explain: lipolysis can be inhibited by insulin.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Insulin is secreted after meals.</span></li><li><span class="en">It stimulates phosphodiesterase (↓ cAMP) and lipase phosphatase.</span></li><li><span class="en">Hormone-sensitive triacylglycerol lipase is dephosphorylated and inactivated → lipolysis is inhibited.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Explain: HMG-CoA reductase can be regulated by a sterol-independent mechanism. Covalent modification (reversible phosphorylation): dephosphorylated = active; phosphorylated (by AMP-activated kinase) = inactive. Insulin stimulates a phosphatase → dephosphorylation → activates cholesterol synthesis. Glucagon stimulates cAMP and protein kinase → phosphorylation → inhibits synthesis. Thyroxine induces enzyme gene expression (and stimulates cholesterol conversion to bile).">
+  <div class="qhead"><span class="num">67</span><span class="src">Final 2025 (Q36)</span></div>
+  <p class="qt"><span class="en">Explain: HMG-CoA reductase can be regulated by a sterol-independent mechanism.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Covalent modification (reversible phosphorylation): dephosphorylated = active; phosphorylated (by AMP-activated</span></li><li><span class="en">kinase) = inactive.</span></li><li><span class="en">Insulin stimulates a phosphatase → dephosphorylation → activates cholesterol synthesis.</span></li><li><span class="en">Glucagon stimulates cAMP and protein kinase → phosphorylation → inhibits synthesis.</span></li><li><span class="en">Thyroxine induces enzyme gene expression (and stimulates cholesterol conversion to bile).</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Enumerate three biological functions of cholesterol. Component of cell membranes (fluidity, stability, permeability). Structural component of lipoproteins. Precursor of bile acids and bile salts. Precursor of steroid hormones and vitamin D3.">
+  <div class="qhead"><span class="num">68</span><span class="src">Final 2022 (Q31)</span></div>
+  <p class="qt"><span class="en">Enumerate three biological functions of cholesterol.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Component of cell membranes (fluidity, stability, permeability).</span></li><li><span class="en">Structural component of lipoproteins.</span></li><li><span class="en">Precursor of bile acids and bile salts.</span></li><li><span class="en">Precursor of steroid hormones and vitamin D3.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Explain on a biochemical basis how vegetable oils and polyunsaturated fatty acids (PUFA) protect against atherosclerosis.">
+  <div class="qhead"><span class="num">69</span><span class="src">Final 2026 — Question 3C</span></div>
+  <p class="qt"><span class="en">Explain on a biochemical basis how vegetable oils and polyunsaturated fatty acids (PUFA) protect against</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">atherosclerosis.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Enumerate two functions of apoproteins. Transport of lipids in blood (as lipoproteins). Provide recognition sites for cell-surface receptors. Act as activators or coenzymes for enzymes of lipoprotein metabolism.">
+  <div class="qhead"><span class="num">70</span><span class="src">Final 2025 (Q37)</span></div>
+  <p class="qt"><span class="en">Enumerate two functions of apoproteins.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Transport of lipids in blood (as lipoproteins).</span></li><li><span class="en">Provide recognition sites for cell-surface receptors.</span></li><li><span class="en">Act as activators or coenzymes for enzymes of lipoprotein metabolism.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="Explain why lipoprotein(a) has a significant role in coronary heart disease. Lp(a) = one LDL + one apo(a). Apo(a) is highly homologous to plasminogen and competes with it, preventing fibrinolysis. Familial Lp(a) excess → premature coronary heart disease, atherosclerosis and thrombosis.">
+  <div class="qhead"><span class="num">71</span><span class="src">Final 2025</span></div>
+  <p class="qt"><span class="en">Explain why lipoprotein(a) has a significant role in coronary heart disease.</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Lp(a) = one LDL + one apo(a).</span></li><li><span class="en">Apo(a) is highly homologous to plasminogen and competes with it, preventing fibrinolysis.</span></li><li><span class="en">Familial Lp(a) excess → premature coronary heart disease, atherosclerosis and thrombosis.</span></li></ul></div>
+</article>
+<article class="card w" data-kind="essay" data-t="A high proBNP level in a cardiac patient should trigger concern for a diagnosis of: Heart failure.">
+  <div class="qhead"><span class="num">72</span></div>
+  <p class="qt"><span class="en">A high proBNP level in a cardiac patient should trigger concern for a diagnosis of:</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden><ul><li><span class="en">Heart failure.</span></li></ul></div>
+</article>
+  </main>
+  <footer>إعداد يحيى علي</footer>
+</div>
+<script>
+(function(){
+  var list=document.getElementById('list'), scoreEl=document.getElementById('score');
+  var total=41, right=0, answered={};
+  function upd(){ scoreEl.textContent=right+' / '+total; }
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b){
+      var card=b.closest('.card'); if(card.classList.contains('done')) return;
+      var ok=b.dataset.c==='1';
+      card.querySelectorAll('.opt').forEach(function(o){ if(o.dataset.c==='1') o.classList.add('right'); });
+      if(!ok) b.classList.add('wrong');
+      var v=card.querySelector('.verdict');
+      v.textContent=ok?'إجابة صحيحة ✓':'إجابة غلط — شوف الصح فوق';
+      v.className='verdict '+(ok?'ok':'no');
+      card.classList.add('done');
+      if(ok){ right++; upd(); }
+      return;
+    }
+    var r=e.target.closest('.reveal');
+    if(r){ var a=r.parentElement.querySelector('.ans'); a.hidden=!a.hidden; r.textContent=a.hidden?'إظهار الإجابة النموذجية':'إخفاء الإجابة'; }
+  });
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on');
+      var v=t.dataset.v;
+      list.querySelectorAll('.card').forEach(function(c){
+        c.style.display=(v==='all'||c.dataset.kind===v)?'':'none';
+      });
+    });
+  });
+  document.getElementById('q').addEventListener('input',function(e){
+    var s=e.target.value.trim().toLowerCase();
+    list.querySelectorAll('.card').forEach(function(c){
+      c.style.display=(!s||(c.dataset.t||'').toLowerCase().indexOf(s)>=0)?'':'none';
+    });
+  });
+})();
+</script>
+<script>
+/* local progress save: remembers the tab, answered MCQs, revealed answers, checkboxes and theme */
+(function () {
+  try {
+    var KEY = 'easymedicine:progress:' + location.pathname.split('/').pop();
+    var store = JSON.parse(localStorage.getItem(KEY) || '{}');
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+    function pathOf(el) {
+      var parts = [];
+      while (el && el !== document.body && parts.length < 8) {
+        var i = 1, s = el;
+        while ((s = s.previousElementSibling)) { if (s.tagName === el.tagName) i++; }
+        parts.unshift(el.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
+        el = el.parentElement;
+      }
+      return parts.join('>');
+    }
+    function byPath(p) { try { return document.querySelector(p); } catch (e) { return null; } }
+    var clicked = store.clicked || [];
+    clicked.forEach(function (p) { var el = byPath(p); if (el && !el.disabled) { try { el.click(); } catch (e) {} } });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('.opt,.reveal,.tab,.key,button,input[type=checkbox]');
+      if (!t || t.id === 'yn-reset-progress') return;
+      var p = pathOf(t);
+      if (clicked.indexOf(p) < 0) { clicked.push(p); store.clicked = clicked; save(); }
+    }, true);
+    var cbState = store.checks || {};
+    Object.keys(cbState).forEach(function (p) { var el = byPath(p); if (el && el.type === 'checkbox') el.checked = cbState[p]; });
+    document.addEventListener('change', function (e) {
+      var t = e.target; if (t.type !== 'checkbox') return;
+      cbState[pathOf(t)] = t.checked; store.checks = cbState; save();
+    }, true);
+    var bar = document.querySelector('.bar') || document.querySelector('#topbar .bar-row') || document.body;
+    var btn = document.createElement('button');
+    btn.id = 'yn-reset-progress'; btn.type = 'button'; btn.textContent = 'Reset progress';
+    btn.style.cssText = 'font:inherit;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.8';
+    btn.addEventListener('click', function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      location.reload();
+    });
+    bar.appendChild(btn);
+  } catch (e) {}
+})();
+
+</script>
+<script>
+/* wrong-answers tab: lists the MCQs you answered wrong, drills them alone, and remembers what you fixed */
+(function () {
+  try {
+    var page = location.pathname.split('/').pop();
+    var WKEY = 'easymedicine:wrong:' + page;
+    var PKEY = 'easymedicine:progress:' + page;
+    var wstore = JSON.parse(localStorage.getItem(WKEY) || '{}');
+    var cleared = wstore.cleared || {};
+    function wsave() { wstore.cleared = cleared; try { localStorage.setItem(WKEY, JSON.stringify(wstore)); } catch (e) {} }
+
+    var cards = [].slice.call(document.querySelectorAll('.card'));
+    var mcqTotal = cards.filter(function (c) { return !!c.querySelector('.opt'); }).length;
+    if (!cards.length) return;
+    cards.forEach(function (c, i) { c.setAttribute('data-wid', i); });
+
+    function pathOf(el) {
+      var parts = [];
+      while (el && el !== document.body && parts.length < 8) {
+        var i = 1, s = el;
+        while ((s = s.previousElementSibling)) { if (s.tagName === el.tagName) i++; }
+        parts.unshift(el.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
+        el = el.parentElement;
+      }
+      return parts.join('>');
+    }
+    function txt(el) { return el ? (el.innerText || el.textContent || '').trim() : ''; }
+    function correctOpt(c) { return c.querySelector('.opt[data-c="1"]'); }
+    function chosenOpt(c) { return c.querySelector('.opt.wrong'); }
+    function isDone(c) { return c.classList.contains('done'); }
+    function isWrong(c) { return isDone(c) && !!chosenOpt(c); }
+    function wrongList() { return cards.filter(function (c) { return isWrong(c) && !cleared[c.getAttribute('data-wid')]; }); }
+
+    /* cleared cards come back as fresh questions */
+    cards.forEach(function (c) {
+      if (!cleared[c.getAttribute('data-wid')]) return;
+      c.classList.remove('done');
+      c.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('wrong', 'right'); });
+      var v = c.querySelector('.verdict'); if (v) { v.textContent = ''; v.className = 'verdict'; }
+    });
+
+    var bar = document.querySelector('.bar');
+    if (!bar) { bar = document.createElement('div'); bar.className = 'bar'; var m = document.getElementById('list'); m.parentNode.insertBefore(bar, m); }
+    var tab = document.createElement('button');
+    tab.type = 'button'; tab.id = 'yn-wrong-tab'; tab.className = 'tab';
+    bar.appendChild(tab);
+
+    var panel = document.createElement('section');
+    panel.id = 'yn-wrong-panel';
+    panel.style.display = 'none';
+    var list = document.getElementById('list');
+    list.parentNode.insertBefore(panel, list);
+
+    var reviewing = false, reviewIds = [];
+    function count() { return reviewing ? reviewIds.length : wrongList().length; }
+    function renderTab() {
+      var n = count();
+      tab.innerHTML = 'الأسئلة الغلط <span style="display:inline-block;min-width:22px;padding:1px 7px;margin-inline-start:6px;border-radius:999px;background:' + (n ? '#c0392b' : '#e6ece8') + ';color:' + (n ? '#fff' : '#4a5a53') + ';font-size:12.5px;font-weight:700">' + n + '</span>';
+    }
+    function item(c) {
+      var w = chosenOpt(c), r = correctOpt(c);
+      var q = txt(c.querySelector('.qt'));
+      var exp = txt(c.querySelector('.exp'));
+      var el = document.createElement('div');
+      el.className = 'yn-wrow';
+      el.innerHTML = '<div class="yn-q"></div>' +
+        '<div class="yn-a"><b dir="rtl">اختيارك</b> <span class="yn-your"></span></div>' +
+        '<div class="yn-a"><b dir="rtl">الصح</b> <span class="yn-right"></span></div>' +
+        (exp ? '<div class="yn-exp"></div>' : '');
+      el.querySelector('.yn-q').textContent = 'Q' + (c.querySelector('.num') ? txt(c.querySelector('.num')) : '') + ' — ' + q;
+      el.querySelector('.yn-your').textContent = txt(w);
+      el.querySelector('.yn-right').textContent = txt(r);
+      if (exp) el.querySelector('.yn-exp').textContent = exp;
+      return el;
+    }
+    function renderPanel() {
+      var ws = reviewing ? cards.filter(function (c) { return reviewIds.indexOf(c.getAttribute('data-wid')) >= 0; }) : wrongList();
+      panel.innerHTML = '';
+      var head = document.createElement('div');
+      head.className = 'yn-head';
+      head.innerHTML = '<div class="yn-count">' + (reviewing ? (ws.length + ' فاضل من وضع المراجعة') : (ws.length + ' غلط من ' + mcqTotal)) + '</div>';
+      var drill = document.createElement('button');
+      drill.type = 'button'; drill.className = 'yn-drill';
+      drill.textContent = reviewing ? 'خروج من وضع المراجعة' : 'حل الغلط لوحده';
+      drill.addEventListener('click', function () { reviewing ? stopReview() : startReview(); });
+      head.appendChild(drill);
+      panel.appendChild(head);
+      if (!ws.length) {
+        var e = document.createElement('p'); e.className = 'yn-empty';
+        e.textContent = 'مفيش أسئلة غلط — كل حاجة صح ✓';
+        panel.appendChild(e);
+      } else {
+        ws.forEach(function (c) { panel.appendChild(item(c)); });
+      }
+    }
+    function applyFilter() {
+      var ws = reviewing ? reviewIds : wrongList().map(function (c) { return c.getAttribute('data-wid'); });
+      cards.forEach(function (c) {
+        var on = ws.indexOf(c.getAttribute('data-wid')) >= 0;
+        c.style.display = (reviewing && !on) ? 'none' : '';
+      });
+      if (!reviewing) {
+        var q = document.getElementById('q');
+        var v = q ? q.value.trim().toLowerCase() : '';
+        if (v) cards.forEach(function (c) {
+          if (c.style.display !== 'none') c.style.display = ((c.dataset.t || '').toLowerCase().indexOf(v) >= 0) ? '' : 'none';
+        });
+      }
+    }
+    function startReview() {
+      reviewing = true;
+      reviewIds = wrongList().map(function (c) { return c.getAttribute('data-wid'); });
+      wrongList().forEach(function (c) {
+        c.classList.remove('done');
+        c.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('wrong', 'right'); });
+        var v = c.querySelector('.verdict'); if (v) { v.textContent = ''; v.className = 'verdict'; }
+      });
+      applyFilter(); renderPanel(); renderTab();
+      var first = cards.filter(function (c) { return reviewIds.indexOf(c.getAttribute('data-wid')) >= 0; })[0];
+      if (first) first.scrollIntoView({ block: 'start' });
+    }
+    function stopReview() {
+      reviewing = false; reviewIds = [];
+      cards.forEach(function (c) { c.style.display = ''; });
+      applyFilter(); renderPanel(); renderTab();
+    }
+    function pruneProgress(card) {
+      try {
+        var st = JSON.parse(localStorage.getItem(PKEY) || '{}');
+        var pre = pathOf(card) + '>';
+        st.clicked = (st.clicked || []).filter(function (p) { return p.indexOf(pre) !== 0; });
+        localStorage.setItem(PKEY, JSON.stringify(st));
+      } catch (e) {}
+    }
+    function remember(card, btn) {
+      try {
+        var st = JSON.parse(localStorage.getItem(PKEY) || '{}');
+        st.clicked = st.clicked || [];
+        var pre = pathOf(card) + '>';
+        st.clicked = st.clicked.filter(function (p) { return p.indexOf(pre) !== 0; });
+        st.clicked.push(pathOf(btn));
+        localStorage.setItem(PKEY, JSON.stringify(st));
+      } catch (e) {}
+    }
+
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('.opt'); if (!b) return;
+      var card = b.closest('.card'); if (!card) return;
+      setTimeout(function () {
+        var wid = card.getAttribute('data-wid');
+        if (reviewing && isDone(card) && !isWrong(card)) {
+          cleared[wid] = true; wsave();
+          remember(card, b);
+          reviewIds = reviewIds.filter(function (x) { return x !== wid; });
+          card.style.display = 'none';
+          renderPanel(); renderTab();
+          var next = cards.filter(function (c) { return reviewIds.indexOf(c.getAttribute('data-wid')) >= 0 && c.style.display !== 'none'; })[0];
+          if (next) next.scrollIntoView({ block: 'start' });
+        } else if (reviewing && isWrong(card)) {
+          renderPanel(); renderTab();
+        } else if (!reviewing) {
+          renderPanel(); renderTab();
+        }
+      }, 0);
+    }, true);
+
+    tab.addEventListener('click', function () {
+      var open = panel.style.display !== 'none';
+      panel.style.display = open ? 'none' : '';
+      tab.classList.toggle('on', !open);
+      if (!open) { if (reviewing) stopReview(); renderPanel(); }
+    });
+
+    var css = document.createElement('style');
+    css.textContent =
+      '#yn-wrong-panel{padding:4px 0 8px}' +
+      '.yn-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}' +
+      '.yn-count{font-weight:800;font-size:16px}' +
+      '.yn-drill{border:1px solid #0d3a33;background:#0d3a33;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:10px;cursor:pointer}' +
+      '.yn-wrow{background:var(--c,#fff);border:1px solid var(--bd,#d3ded7);border-radius:12px;padding:12px 14px;margin:0 0 10px;text-align:left;direction:ltr}' +
+      '.yn-q{font-weight:700;margin:0 0 8px}' +
+      '.yn-a{font-size:14px;margin:0 0 4px}' +
+      '.yn-a b{font-weight:700;color:var(--mut,#4a5a53);margin-inline-end:4px}' +
+      '.yn-exp{font-size:13.5px;color:var(--mut,#4a5a53);margin:6px 0 0;border-top:1px dashed var(--bd,#d3ded7);padding-top:6px}' +
+      '.yn-empty{font-weight:700;color:var(--mut,#4a5a53);padding:10px 0}' +
+      '#yn-wrong-tab.on{background:#0d3a33;color:#fff;border-color:#0d3a33}';
+    document.head.appendChild(css);
+
+    renderTab(); renderPanel();
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('.opt,.tab,.reveal');
+      if (!t) return;
+      setTimeout(function () { renderTab(); if (panel.style.display !== 'none' && !reviewing) renderPanel(); }, 30);
+    }, true);
+  } catch (err) {}
+})();
+
+</script>
+<script src="../intro.js?v=20261226e22"></script>
+<script src="../askai.js?v=20261226e22"></script>
+<script src="../questions.js?v=20261226e22" defer></script>
+</body>
+</html>

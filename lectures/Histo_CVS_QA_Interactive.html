@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="easymedicine-version" content="20261226x5">
+<title>Histo CVS — Q&A · Easy Medicine</title>
+<style>
+:root{--bg:#f2f6f3;--c:#fff;--tx:#101b17;--mut:#4a5a53;--a:#0d3a33;--g:#f5b91c;--bd:#d3ded7;--chip:#eaf1ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1411;--c:#161f1c;--tx:#eaf1ed;--mut:#a8bab2;--bd:#2b3833;--chip:#1d2723}}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.8 system-ui,"Segoe UI",Tahoma,sans-serif}
+header.top{background:var(--a);color:#fff;padding:26px 18px 22px}
+header.top h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+header.top p{margin:0 0 14px;color:#d7e6df;font-size:15px}
+.pdfbtn{display:inline-block;background:var(--g);color:#20180a;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:10px;font-size:15px}
+.wrap{max-width:900px;margin:0 auto;padding:16px 14px 60px}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--bd);margin-bottom:14px}
+.tab{border:1px solid var(--bd);background:var(--c);color:var(--tx);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.tab.on{background:var(--a);color:#fff;border-color:var(--a)}
+.search{flex:1;min-width:150px;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--c);color:var(--tx);font:inherit;font-size:15px}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:14px;padding:16px 16px 14px;margin:0 0 14px}
+.qhead{margin-bottom:8px}
+.num{display:inline-block;background:var(--chip);color:var(--a);border:1px solid var(--bd);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:700}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .num{color:#cfe6da}}
+.qt{margin:0 0 12px;font-weight:700;font-size:17px;color:var(--tx);text-align:left}
+.reveal{border:1px solid var(--a);background:transparent;color:var(--a);font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:10px;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .reveal{color:#a9d6c4;border-color:#3f6b5d}}
+.ans{margin:12px 0 0;padding:12px 14px;background:var(--chip);border-radius:10px;border:1px solid var(--bd)}
+.ans ul{margin:0;padding-inline-start:20px;text-align:left}
+.ans li{margin:0 0 8px}
+.ans li:last-child{margin:0}
+.tw{overflow-x:auto}
+.ans table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+.ans th,.ans td{border:1px solid var(--bd);padding:7px 9px;text-align:start;vertical-align:top}
+.ans th{background:var(--c);font-weight:700}
+.pts{margin:14px 0 0;border-top:1px dashed var(--bd);padding-top:12px}
+.plabel{font-size:12.5px;font-weight:700;color:var(--mut);letter-spacing:.4px;margin-bottom:8px}
+.pts ol{list-style:none;margin:0;padding:0}
+.pts li{font-size:14.5px;text-align:left;padding:6px 0 6px 0;border-bottom:1px solid var(--bd)}
+.pts li:last-child{border-bottom:0}
+.pts li b{display:inline-block;min-width:26px;color:var(--a);font-size:13px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pts li b{color:#a9d6c4}}
+.en{font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="em-lecture.css?v=20261226e22"><meta name="em-synced" content="3f5928e3c3d47810"></head>
+<body>
+<header class="top">
+  <h1>Histo CVS — Q&amp;A</h1>
+  <p>18 سؤال مقالي بإجاباتهم النموذجية، ومعاهم نقاط الـMCQ بتاعة كل سؤال</p>
+  <a class="pdfbtn" href="Histo_CVS_QnA.pdf" target="_blank" rel="noopener">تحميل الـPDF</a>
+</header>
+<div class="wrap">
+  <div class="bar">
+    <button class="tab on" data-v="all">الكل</button>
+    <button class="tab" data-v="se">المقالي</button>
+    <button class="tab" data-v="mcq">نقاط MCQ</button>
+    <input class="search" id="q" type="search" placeholder="بحث…">
+  </div>
+  <main id="list">
+<article class="card" data-t="Describe the histological layers of the heart wall? Endocardium: simple squamous endothelium + subendothelial C.T. + subendocardial layer (contains Purkinje fibres). Myocardium: the thickest middle layer — branched, striated, involuntary cardiac muscle fibres + dense capillaries. Epicardium: visceral serous pericardium (mesothelium) + subepicardial loose C.T. with coronary vessels, nerves and fat. epicardium = simple squamous mesothelium on loose C.T. carrying coronary vessels, nerves and adipose tissue. myocardium = the layer forming the main bulk and the thickest portion of the heart wall.">
+  <div class="qhead"><span class="num">SE 1</span></div>
+  <p class="qt" dir="ltr"><span class="en">Describe the histological layers of the heart wall?</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">Endocardium: simple squamous endothelium + subendothelial C.T. + subendocardial layer (contains Purkinje fibres).</span></li><li><span class="en">Myocardium: the thickest middle layer — branched, striated, involuntary cardiac muscle fibres + dense capillaries.</span></li><li><span class="en">Epicardium: visceral serous pericardium (mesothelium) + subepicardial loose C.T. with coronary vessels, nerves and fat.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 1</div><ol class="plain"><li dir="ltr"><b>1</b> <span class="en">epicardium = simple squamous mesothelium on loose C.T. carrying coronary vessels, nerves and adipose tissue.</span></li><li dir="ltr"><b>2</b> <span class="en">myocardium = the layer forming the main bulk and the thickest portion of the heart wall.</span></li></ol></div>
+</article>
+<article class="card" data-t="Describe the histological structure of a heart valve? Core: dense fibroelastic C.T. (lamina fibrosa rich in collagen and elastic fibres). Covering: both surfaces covered by endocardium (simple squamous endothelium). Ventricular side: thicker, with prominent elastic fibres. Atrial side: contains scattered smooth muscle cells. a fold covered by simple squamous endothelium, with a dense C.T. core rich in elastic fibres = heart valve.">
+  <div class="qhead"><span class="num">SE 2</span></div>
+  <p class="qt" dir="ltr"><span class="en">Describe the histological structure of a heart valve?</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">Core: dense fibroelastic C.T. (lamina fibrosa rich in collagen and elastic fibres).</span></li><li><span class="en">Covering: both surfaces covered by endocardium (simple squamous endothelium).</span></li><li><span class="en">Ventricular side: thicker, with prominent elastic fibres.</span></li><li><span class="en">Atrial side: contains scattered smooth muscle cells.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 2</div><ol class="plain"><li dir="ltr"><b>4</b> <span class="en">a fold covered by simple squamous endothelium, with a dense C.T. core rich in elastic fibres = heart valve.</span></li></ol></div>
+</article>
+<article class="card" data-t="Why does cardiac muscle have faint, irregular striations? Because of the spiral arrangement of cardiac muscle fibres around the heart chambers, so they are cut in different planes (L.S., T.S. and oblique) — giving faint, irregular striations. The myofibrils are also fewer than in skeletal muscle, and the sarcomeres are not in register. branched cylindrical striated cells, central oval nuclei, dark transverse lines between adjacent cells = cardiac muscle. one central oval nucleus, occasionally two = cardiac muscle (not skeletal, smooth or myoepithelial). the unique histological feature of cardiac muscle = intercalated discs.">
+  <div class="qhead"><span class="num">SE 3</span></div>
+  <p class="qt" dir="ltr"><span class="en">Why does cardiac muscle have faint, irregular striations?</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">Because of the spiral arrangement of cardiac muscle fibres around the heart chambers, so they are cut in different planes (L.S., T.S. and oblique) — giving faint, irregular striations. The myofibrils are also fewer than in skeletal muscle, and the sarcomeres are not in register.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 3</div><ol class="plain"><li dir="ltr"><b>5</b> <span class="en">branched cylindrical striated cells, central oval nuclei, dark transverse lines between adjacent cells = cardiac muscle.</span></li><li dir="ltr"><b>6</b> <span class="en">one central oval nucleus, occasionally two = cardiac muscle (not skeletal, smooth or myoepithelial).</span></li><li dir="ltr"><b>28</b> <span class="en">the unique histological feature of cardiac muscle = intercalated discs.</span></li></ol></div>
+</article>
+<article class="card" data-t="Explain the ultrastructure of the intercalated disc A junctional complex between two adjacent cardiac muscle cells, formed of two portions: Transverse portion: fascia adherens + macula adherens (desmosomes) — strong adhesion, prevents separation during contraction. intercalated disc = the darkly stained, serrated transverse line crossing the fibres and dividing them into short cells at the Z line. rapid spread of impulses between adjacent cardiomyocytes = gap junctions. affected. the junction anchoring actin filaments of the terminal sarcomere at the Z line = fascia adherens. cells separate on contraction = macula adherens. the junction anchoring desmin filaments, giving strong mechanical attachment = macula adherens. junction. the most abundant junction in the lateral (longitudinal) portion = gap junction. defective cell-to-cell communication = gap junction the strongest mechanical junction, whose defect lets main junction of the longitudinal portion = gap">
+  <div class="qhead"><span class="num">SE 4</span></div>
+  <p class="qt" dir="ltr"><span class="en">Explain the ultrastructure of the intercalated disc</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">A junctional complex between two adjacent cardiac muscle cells, formed of two portions:</span></li><li><span class="en">Transverse portion: fascia adherens + macula adherens (desmosomes) — strong adhesion, prevents separation during contraction.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 4</div><ol class="plain"><li dir="ltr"><b>7</b> <span class="en">intercalated disc = the darkly stained, serrated transverse line crossing the fibres and dividing them into short cells at the Z line.</span></li><li dir="ltr"><b>8</b> <span class="en">rapid spread of impulses between adjacent cardiomyocytes = gap junctions. affected.</span></li><li dir="ltr"><b>9</b> <span class="en">the junction anchoring actin filaments of the terminal sarcomere at the Z line = fascia adherens. cells separate on contraction = macula adherens.</span></li><li dir="ltr"><b>10</b> <span class="en">the junction anchoring desmin filaments, giving strong mechanical attachment = macula adherens. junction.</span></li><li dir="ltr"><b>11</b> <span class="en">the most abundant junction in the lateral (longitudinal) portion = gap junction.</span></li><li dir="ltr"><b>12</b> <span class="en">defective cell-to-cell communication = gap junction</span></li><li dir="ltr"><b>24</b> <span class="en">the strongest mechanical junction, whose defect lets</span></li><li dir="ltr"><b>30</b> <span class="en">main junction of the longitudinal portion = gap</span></li></ol></div>
+</article>
+<article class="card" data-t="Describe the ultrastructure of the sarcolemma and T-tubules of cardiac muscle Sarcolemma: very thin, covered by a thin external lamina, with no satellite cells. T-tubules: tubular invaginations of the sarcolemma, lined by external lamina, at the level of the Z line (one T-tubule per sarcomere); wider and more numerous in ventricular than in skeletal muscle, but smaller and fewer in atrial myocytes; their cavity is continuous with the exterior. T-tubules at the Z line = one T-tubule per sarcomere. one T-tubule + one small transverse SR cisterna = a diad. severe hypocalcaemia stops cardiac contraction because intracellular cardiac Ca²⁺ is insufficient to initiate it. cardiac muscle has no satellite cells and is a static cell population — after infarction the damaged area is replaced by fibrous C.T. chronic increased workload → hypertrophy of the cells with more myofibrils (not hyperplasia, metaplasia or regeneration). cardiac T-tubules lie at the Z line (skeletal ones at the A-I junction).">
+  <div class="qhead"><span class="num">SE 5</span></div>
+  <p class="qt" dir="ltr"><span class="en">Describe the ultrastructure of the sarcolemma and T-tubules of cardiac muscle</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">Sarcolemma: very thin, covered by a thin external lamina, with no satellite cells.</span></li><li><span class="en">T-tubules: tubular invaginations of the sarcolemma, lined by external lamina, at the level of the Z line (one T-tubule per sarcomere); wider and more numerous in ventricular than in skeletal muscle, but smaller and fewer in atrial myocytes; their cavity is continuous with the exterior.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 5</div><ol class="plain"><li dir="ltr"><b>13</b> <span class="en">T-tubules at the Z line = one T-tubule per sarcomere.</span></li><li dir="ltr"><b>14</b> <span class="en">one T-tubule + one small transverse SR cisterna = a diad.</span></li><li dir="ltr"><b>15</b> <span class="en">severe hypocalcaemia stops cardiac contraction because intracellular cardiac Ca²⁺ is insufficient to initiate it.</span></li><li dir="ltr"><b>25</b> <span class="en">cardiac muscle has no satellite cells and is a static cell population — after infarction the damaged area is replaced by fibrous C.T.</span></li><li dir="ltr"><b>26</b> <span class="en">chronic increased workload → hypertrophy of the cells with more myofibrils (not hyperplasia, metaplasia or regeneration).</span></li><li dir="ltr"><b>29</b> <span class="en">cardiac T-tubules lie at the Z line (skeletal ones at the A-I junction).</span></li></ol></div>
+</article>
+<article class="card" data-t="Describe the ultrastructure (E.M) of cardiac muscle fibres Myofibrils: fewer than skeletal muscle, faint irregular striations, sarcomeres not in register. SR &amp; T-tubules: poorly developed SR, forming single diads at the Z lines. Mitochondria: numerous — more than 50% of the sarcoplasm — with well-developed cristae. Other organelles: small Golgi apparatus, few rER and free ribosomes. Inclusions: myoglobin, lipofuscin, glycogen and fat droplets. ANP granules are present only in atrial myocytes. about 50% of the sarcoplasm is mitochondria → abundant ATP for continuous contraction. melanin is NOT one of the inclusions — the list is glycogen, fat droplets, myoglobin, lipofuscin.">
+  <div class="qhead"><span class="num">SE 6</span></div>
+  <p class="qt" dir="ltr"><span class="en">Describe the ultrastructure (E.M) of cardiac muscle fibres</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">Myofibrils: fewer than skeletal muscle, faint irregular striations, sarcomeres not in register.</span></li><li><span class="en">SR &amp; T-tubules: poorly developed SR, forming single diads at the Z lines.</span></li><li><span class="en">Mitochondria: numerous — more than 50% of the sarcoplasm — with well-developed cristae.</span></li><li><span class="en">Other organelles: small Golgi apparatus, few rER and free ribosomes.</span></li><li><span class="en">Inclusions: myoglobin, lipofuscin, glycogen and fat droplets. ANP granules are present only in atrial myocytes.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 6</div><ol class="plain"><li dir="ltr"><b>16</b> <span class="en">about 50% of the sarcoplasm is mitochondria → abundant ATP for continuous contraction.</span></li><li dir="ltr"><b>17</b> <span class="en">melanin is NOT one of the inclusions — the list is glycogen, fat droplets, myoglobin, lipofuscin.</span></li></ol></div>
+</article>
+<article class="card" data-t="Discuss the types of cardiac muscle fibres Contractile myocytes: working ventricular and atrial fibres (continuous pumping). Endocrine myocytes: in the atria, with dense granules releasing ANP/ANF (decreases blood pressure). Nodal cells: in the SAN and AVN — smaller, few myofibrils, no typical intercalated discs, pacemaker. Purkinje fibres: conducting fibres — large, pale, glycogen-rich, fast impulse transmission. small atrial cell with fewer T-tubules and hormone- containing granules → ANP. ventricular cells are larger and have more T-tubules, and contain no ANP. increased blood volume → the atrial dense granules secrete ANP. pacemaker cells (small, few myofibrils, no typical intercalated discs) = SAN, AVN and bundle of His. the substance stored in the atrial dense granules = ANP. the greatest concentration of endocrine cardiomyocytes = atria, especially the right atrium. defective initiation of contraction = nodal cells affected. the three populations in order: nodal → Purkinje → endocrine.">
+  <div class="qhead"><span class="num">SE 7</span></div>
+  <p class="qt" dir="ltr"><span class="en">Discuss the types of cardiac muscle fibres</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">Contractile myocytes: working ventricular and atrial fibres (continuous pumping).</span></li><li><span class="en">Endocrine myocytes: in the atria, with dense granules releasing ANP/ANF (decreases blood pressure).</span></li><li><span class="en">Nodal cells: in the SAN and AVN — smaller, few myofibrils, no typical intercalated discs, pacemaker.</span></li><li><span class="en">Purkinje fibres: conducting fibres — large, pale, glycogen-rich, fast impulse transmission.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 7</div><ol class="plain"><li dir="ltr"><b>18</b> <span class="en">small atrial cell with fewer T-tubules and hormone- containing granules → ANP.</span></li><li dir="ltr"><b>19</b> <span class="en">ventricular cells are larger and have more T-tubules, and contain no ANP.</span></li><li dir="ltr"><b>20</b> <span class="en">increased blood volume → the atrial dense granules secrete ANP.</span></li><li dir="ltr"><b>21</b> <span class="en">pacemaker cells (small, few myofibrils, no typical intercalated discs) = SAN, AVN and bundle of His.</span></li><li dir="ltr"><b>31</b> <span class="en">the substance stored in the atrial dense granules = ANP.</span></li><li dir="ltr"><b>32</b> <span class="en">the greatest concentration of endocrine cardiomyocytes = atria, especially the right atrium.</span></li><li dir="ltr"><b>33</b> <span class="en">defective initiation of contraction = nodal cells affected.</span></li><li dir="ltr"><b>55</b> <span class="en">the three populations in order: nodal → Purkinje → endocrine.</span></li></ol></div>
+</article>
+<article class="card" data-t="Describe Purkinje fibres under the light and electron microscope L.M.: larger diameter than working myocytes, pale staining (abundant glycogen, PAS +ve), 1–2 central nuclei, sparse peripheral myofibrils. E.M.: no T-tubules, no diads, sparse SR, abundant gap junctions and desmosomes along the boundaries. large pale conducting cells in loose C.T. beneath the endocardium = Purkinje fibres. large pale vacuolated cells, glycogen-rich, conducting rapidly = Purkinje fibres. no T-tubules, no diads, abundant gap junctions = Purkinje fibre. large pale vacuolated cells in bundles in the ventricular wall = Purkinje fibres. the PAS-positive material in these cells = glycogen. thin irregular sarcolemma, no T-tubules or diads, numerous gap junctions = Purkinje fibre. myofibrils mainly peripheral with a star-shaped central arrangement = Purkinje fibre. the pale bundle crossing the right ventricular cavity toward the lateral wall = moderator band. the pale subendocardial area of the right ventricle with conducting fibres in vascular loose C.T. = moderator band.">
+  <div class="qhead"><span class="num">SE 8</span></div>
+  <p class="qt" dir="ltr"><span class="en">Describe Purkinje fibres under the light and electron microscope</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">L.M.: larger diameter than working myocytes, pale staining (abundant glycogen, PAS +ve), 1–2 central nuclei, sparse peripheral myofibrils.</span></li><li><span class="en">E.M.: no T-tubules, no diads, sparse SR, abundant gap junctions and desmosomes along the boundaries.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 8</div><ol class="plain"><li dir="ltr"><b>3</b> <span class="en">large pale conducting cells in loose C.T. beneath the endocardium = Purkinje fibres.</span></li><li dir="ltr"><b>22</b> <span class="en">large pale vacuolated cells, glycogen-rich, conducting rapidly = Purkinje fibres.</span></li><li dir="ltr"><b>23</b> <span class="en">no T-tubules, no diads, abundant gap junctions = Purkinje fibre.</span></li><li dir="ltr"><b>34</b> <span class="en">large pale vacuolated cells in bundles in the ventricular wall = Purkinje fibres.</span></li><li dir="ltr"><b>35</b> <span class="en">the PAS-positive material in these cells = glycogen.</span></li><li dir="ltr"><b>36</b> <span class="en">thin irregular sarcolemma, no T-tubules or diads, numerous gap junctions = Purkinje fibre.</span></li><li dir="ltr"><b>37</b> <span class="en">myofibrils mainly peripheral with a star-shaped central arrangement = Purkinje fibre.</span></li><li dir="ltr"><b>38</b> <span class="en">the pale bundle crossing the right ventricular cavity toward the lateral wall = moderator band.</span></li><li dir="ltr"><b>39</b> <span class="en">the pale subendocardial area of the right ventricle with conducting fibres in vascular loose C.T. = moderator band.</span></li></ol></div>
+</article>
+<article class="card" data-t="Classify arteries and describe the structure of elastic arteries Classification: 1. elastic (conducting) arteries · 2. muscular (distributing) arteries · 3. arterioles. Structure of elastic arteries (aorta): Tunica intima: endothelium + subendothelial layer; IEL indistinct (blends with the media). Tunica media: the predominant layer (~70%), 40–70 concentric fenestrated elastic laminae + smooth muscle. Tunica adventitia: thin fibroelastic layer containing vasa vasorum and nervi vasorum. a very wide lumen with 40–70 concentric, wavy, fenestrated elastic lamellae in the media = elastic artery. the yellowish colour of a fresh large artery is due to elastin. the IEL of the aorta cannot be seen separately because it blends with the abundant elastic membranes of the media. the apparently non-folded aortic intima is explained by a non-prominent IEL.">
+  <div class="qhead"><span class="num">SE 9</span></div>
+  <p class="qt" dir="ltr"><span class="en">Classify arteries and describe the structure of elastic arteries</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">Classification: 1. elastic (conducting) arteries · 2. muscular (distributing) arteries · 3. arterioles.</span></li><li><span class="en">Structure of elastic arteries (aorta):</span></li><li><span class="en">Tunica intima: endothelium + subendothelial layer; IEL indistinct (blends with the media).</span></li><li><span class="en">Tunica media: the predominant layer (~70%), 40–70 concentric fenestrated elastic laminae + smooth muscle.</span></li><li><span class="en">Tunica adventitia: thin fibroelastic layer containing vasa vasorum and nervi vasorum.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 9</div><ol class="plain"><li dir="ltr"><b>56</b> <span class="en">a very wide lumen with 40–70 concentric, wavy, fenestrated elastic lamellae in the media = elastic artery.</span></li><li dir="ltr"><b>57</b> <span class="en">the yellowish colour of a fresh large artery is due to elastin.</span></li><li dir="ltr"><b>59</b> <span class="en">the IEL of the aorta cannot be seen separately because it blends with the abundant elastic membranes of the media.</span></li><li dir="ltr"><b>60</b> <span class="en">the apparently non-folded aortic intima is explained by a non-prominent IEL.</span></li></ol></div>
+</article>
+<article class="card" data-t="Explain the general structure of the wall of blood vessels Tunica intima: endothelium + subendothelial C.T. + internal elastic lamina (IEL). Tunica media: circular smooth muscle + elastic/collagen fibres + external elastic lamina (EEL). Tunica adventitia: outer fibroelastic C.T. + vasa vasorum and nervi vasorum. the order from inside out = intima → media → adventitia. the cells predominating in the concentric layers of a muscular artery = smooth muscle cells. the artery is the vessel whose tunica media is particularly prominent. the vein is the vessel whose tunica adventitia is particularly prominent.">
+  <div class="qhead"><span class="num">SE 10</span></div>
+  <p class="qt" dir="ltr"><span class="en">Explain the general structure of the wall of blood vessels</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">Tunica intima: endothelium + subendothelial C.T. + internal elastic lamina (IEL).</span></li><li><span class="en">Tunica media: circular smooth muscle + elastic/collagen fibres + external elastic lamina (EEL).</span></li><li><span class="en">Tunica adventitia: outer fibroelastic C.T. + vasa vasorum and nervi vasorum.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 10</div><ol class="plain"><li dir="ltr"><b>40</b> <span class="en">the order from inside out = intima → media → adventitia.</span></li><li dir="ltr"><b>45</b> <span class="en">the cells predominating in the concentric layers of a muscular artery = smooth muscle cells.</span></li><li dir="ltr"><b>51</b> <span class="en">the artery is the vessel whose tunica media is particularly prominent.</span></li><li dir="ltr"><b>52</b> <span class="en">the vein is the vessel whose tunica adventitia is particularly prominent.</span></li></ol></div>
+</article>
+<article class="card" data-t="Describe the tunica intima The innermost layer, in contact with the blood stream. Endothelium: a single layer of flat squamous cells (contains Weibel-Palade granules → Factor VIII / vWF). Basement membrane: continuous basal lamina; cells joined by occluding junctions. Subendothelial layer: loose C.T., fibroblasts and few smooth muscle cells. IEL: a condensation of elastic fibres forming a sheet encircling the whole circumference; fenestrated to nourish the deeper part of the wall; absent in veins and small arterioles, well developed in muscular arteries. a single layer of flattened cells on a basement membrane lining the lumen = endothelium. Weibel-Palade granules = endothelial cell. the fenestrated elastic sheet between intima and media = internal elastic lamina. the fenestrations let substances diffuse to nourish the deeper parts of the vessel wall.">
+  <div class="qhead"><span class="num">SE 11</span></div>
+  <p class="qt" dir="ltr"><span class="en">Describe the tunica intima</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">The innermost layer, in contact with the blood stream.</span></li><li><span class="en">Endothelium: a single layer of flat squamous cells (contains Weibel-Palade granules → Factor VIII / vWF).</span></li><li><span class="en">Basement membrane: continuous basal lamina; cells joined by occluding junctions.</span></li><li><span class="en">Subendothelial layer: loose C.T., fibroblasts and few smooth muscle cells.</span></li><li><span class="en">IEL: a condensation of elastic fibres forming a sheet encircling the whole circumference; fenestrated to nourish the deeper part of the wall; absent in veins and small arterioles, well developed in muscular arteries.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 11</div><ol class="plain"><li dir="ltr"><b>41</b> <span class="en">a single layer of flattened cells on a basement membrane lining the lumen = endothelium.</span></li><li dir="ltr"><b>42</b> <span class="en">Weibel-Palade granules = endothelial cell.</span></li><li dir="ltr"><b>43</b> <span class="en">the fenestrated elastic sheet between intima and media = internal elastic lamina.</span></li><li dir="ltr"><b>44</b> <span class="en">the fenestrations let substances diffuse to nourish the deeper parts of the vessel wall.</span></li></ol></div>
+</article>
+<article class="card" data-t="Describe the tunica adventitia The outermost layer, thicker in veins. Formed of loose C.T., fibroblasts and other C.T. cells; continuous and fused with the stroma of organs; prevents over-distension. Contains vasa vasorum and nervi vasorum. ">
+  <div class="qhead"><span class="num">SE 12</span></div>
+  <p class="qt" dir="ltr"><span class="en">Describe the tunica adventitia</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">The outermost layer, thicker in veins. Formed of loose C.T., fibroblasts and other C.T. cells; continuous and fused with the stroma of organs; prevents over-distension.</span></li><li><span class="en">Contains vasa vasorum and nervi vasorum.</span></li></ul></div>
+  
+</article>
+<article class="card" data-t="Describe the tunica media The middle layer, thicker in arteries. Formed of: Concentric layers of circularly arranged smooth muscle fibres. Variable amounts of wavy fenestrated elastic membranes. Elastic and fine collagen fibres. Extracellular matrix of proteoglycans. All extracellular components are secreted by smooth muscle — there are no fibroblasts. In many muscular arteries the elastic fibres may form the external elastic lamina (EEL). the elastic layer between media and adventitia = EEL. the aortic media (~70% of the wall) = mainly 40–70 elastic laminae with few smooth muscle cells between them. the elastic layer between media and adventitia in a muscular artery = EEL. vessel A with 50 elastic laminae = elastic; vessel B with 20 smooth muscle layers = muscular.">
+  <div class="qhead"><span class="num">SE 13</span></div>
+  <p class="qt" dir="ltr"><span class="en">Describe the tunica media</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">The middle layer, thicker in arteries. Formed of:</span></li><li><span class="en">Concentric layers of circularly arranged smooth muscle fibres.</span></li><li><span class="en">Variable amounts of wavy fenestrated elastic membranes.</span></li><li><span class="en">Elastic and fine collagen fibres.</span></li><li><span class="en">Extracellular matrix of proteoglycans.</span></li><li><span class="en">All extracellular components are secreted by smooth muscle — there are no fibroblasts.</span></li><li><span class="en">In many muscular arteries the elastic fibres may form the external elastic lamina (EEL).</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 13</div><ol class="plain"><li dir="ltr"><b>46</b> <span class="en">the elastic layer between media and adventitia = EEL.</span></li><li dir="ltr"><b>58</b> <span class="en">the aortic media (~70% of the wall) = mainly 40–70 elastic laminae with few smooth muscle cells between them.</span></li><li dir="ltr"><b>64</b> <span class="en">the elastic layer between media and adventitia in a muscular artery = EEL.</span></li><li dir="ltr"><b>65</b> <span class="en">vessel A with 50 elastic laminae = elastic; vessel B with 20 smooth muscle layers = muscular.</span></li></ol></div>
+</article>
+<article class="card" data-t="Write notes on vasa vasorum and nervi vasorum Vasa vasorum: small blood vessels (blood vessels of blood vessels); provide nutrition to the adventitia and outer half of the media; especially present in large-sized veins and arteries. Nervi vasorum: vasomotor autonomic nerves. the small vessels supplying the outer half of the aortic wall = vasa vasorum.">
+  <div class="qhead"><span class="num">SE 14</span></div>
+  <p class="qt" dir="ltr"><span class="en">Write notes on vasa vasorum and nervi vasorum</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">Vasa vasorum: small blood vessels (blood vessels of blood vessels); provide nutrition to the adventitia and outer half of the media; especially present in large-sized veins and arteries.</span></li><li><span class="en">Nervi vasorum: vasomotor autonomic nerves.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 14</div><ol class="plain"><li dir="ltr"><b>61</b> <span class="en">the small vessels supplying the outer half of the aortic wall = vasa vasorum.</span></li></ol></div>
+</article>
+<article class="card" data-t="Discuss the structural organization of connective tissue in cardiac muscle Epimysium: highly vascularized, formed of collagen and elastic fibres, present between bundles of cardiac muscle fibres. Endomysium: a network of reticular fibres surrounding each muscle fibre. the highly vascularized C.T. between bundles, with collagen and elastic fibres = perimysium (his text names this layer epimysium). Short essay questions 9–19 and the comparison tables, with their MCQ points.">
+  <div class="qhead"><span class="num">SE 15</span></div>
+  <p class="qt" dir="ltr"><span class="en">Discuss the structural organization of connective tissue in cardiac muscle</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">Epimysium: highly vascularized, formed of collagen and elastic fibres, present between bundles of cardiac muscle fibres.</span></li><li><span class="en">Endomysium: a network of reticular fibres surrounding each muscle fibre.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 15</div><ol class="plain"><li dir="ltr"><b>27</b> <span class="en">the highly vascularized C.T. between bundles, with collagen and elastic fibres = perimysium (his text names this layer epimysium). Short essay questions 9–19 and the comparison tables, with their MCQ points.</span></li></ol></div>
+</article>
+<article class="card" data-t="Discuss the structural differences between muscular arteries and elastic arteries  narrower lumen than the aorta, prominent wavy IEL, folded intima, 4–40 smooth muscle layers = muscular artery. in the muscular artery the IEL is prominent and appears as a wavy refractile line. a cerebral (basilar) artery = prominent thick IEL with a thin media and poor elastic tissue.">
+  <div class="qhead"><span class="num">SE 17</span></div>
+  <p class="qt" dir="ltr"><span class="en">Discuss the structural differences between muscular arteries and elastic arteries</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><div class="tw" dir="ltr"><table><thead><tr><th><span class="en">Feature</span></th><th><span class="en">Muscular arteries</span></th><th><span class="en">Elastic arteries</span></th></tr></thead><tbody><tr><td><span class="en">Examples</span></td><td><span class="en">Most named arteries</span></td><td><span class="en">Aorta, large branches and pulmonary trunk</span></td></tr><tr><td><span class="en">Tunica intima</span></td><td><span class="en">Thinner; prominent IEL; folded</span></td><td><span class="en">Thicker; IEL not prominent; non-folded</span></td></tr><tr><td><span class="en">Tunica media</span></td><td><span class="en">4–40 smooth muscle layers; few elastic membranes</span></td><td><span class="en">40–70 elastic laminae; few smooth muscles</span></td></tr><tr><td><span class="en">EEL</span></td><td><span class="en">Prominent in large arteries</span></td><td><span class="en">Not clear</span></td></tr><tr><td><span class="en">Tunica adventitia</span></td><td><span class="en">Vasa vasorum only in large arteries</span></td><td><span class="en">Vasa vasorum present</span></td></tr></tbody></table></div></div>
+  <div class="pts"><div class="plabel">MCQ · SE 17</div><ol class="plain"><li dir="ltr"><b>62</b> <span class="en">narrower lumen than the aorta, prominent wavy IEL, folded intima, 4–40 smooth muscle layers = muscular artery.</span></li><li dir="ltr"><b>63</b> <span class="en">in the muscular artery the IEL is prominent and appears as a wavy refractile line.</span></li><li dir="ltr"><b>68</b> <span class="en">a cerebral (basilar) artery = prominent thick IEL with a thin media and poor elastic tissue.</span></li></ol></div>
+</article>
+<article class="card" data-t="Continuous, fenestrated and sinusoidal capillaries — structure, sites and function  in the smallest arteriole the smooth muscle is gradually replaced by pericytes. the smallest channel between arterioles and post- capillary venules, one endothelial layer = capillary. a capillary wall = a single layer of simple squamous endothelial cells (no tunics). a cell enclosed by the basal lamina, joined to the endothelium by gap junctions and contractile = pericyte. capillary. continuous endothelium, no fenestrations, thick basal lamina, pericytes, tight junctions = continuous capillary. brain tissue → continuous capillary. the blood-brain barrier = continuous capillary. pinocytotic vesicles and transcytosis = continuous renal and intestinal biopsies → fenestrated capillary. A continuous, B fenestrated, C sinusoidal. A continuous (brain), B fenestrated (endocrine), C sinusoidal (liver).">
+  <div class="qhead"><span class="num">SE 18</span></div>
+  <p class="qt" dir="ltr"><span class="en">Continuous, fenestrated and sinusoidal capillaries — structure, sites and function</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><div class="tw" dir="ltr"><table><thead><tr><th><span class="en">Feature</span></th><th><span class="en">Continuous</span></th><th><span class="en">Fenestrated</span></th><th><span class="en">Sinusoidal (discontinuous)</span></th></tr></thead><tbody><tr><td><span class="en">Lumen</span></td><td><span class="en">Regular, narrow, uniform (8 µm)</span></td><td><span class="en">Regular, narrow, uniform (8 µm)</span></td><td><span class="en">Irregular, tortuous, wide, variable (30–40 µm); slows blood flow</span></td></tr><tr><td><span class="en">Endothelial cells</span></td><td><span class="en">No fenestrations; tight junctions sealing the intercellular clefts</span></td><td><span class="en">Small fenestrations (80 nm) covered by diaphragms, except in the kidney</span></td><td><span class="en">Large fenestrations (&gt;80 nm) without diaphragms; wide intercellular gaps</span></td></tr><tr><td><span class="en">Basal lamina</span></td><td><span class="en">Continuous and thick</span></td><td><span class="en">Continuous and thin, except in the kidney (thick, to compensate for absent diaphragms)</span></td><td><span class="en">Discontinuous or absent; interrupted thin lamina supported by reticular fibres</span></td></tr><tr><td><span class="en">Associated cells</span></td><td><span class="en">Pericytes enclosed in the basal lamina</span></td><td><span class="en">Pericytes enclosed in the basal lamina</span></td><td><span class="en">Macrophages within or around the sinusoids, pseudopodia into the lumen for phagocytosis</span></td></tr><tr><td><span class="en">Sites</span></td><td><span class="en">All over the body, e.g. C.T., muscle, lung, bone, skin, exocrine glands, brain (body barriers)</span></td><td><span class="en">Endocrine glands (secretion), small intestine (absorption), kidney glomeruli (filtration)</span></td><td><span class="en">Liver, bone marrow, spleen and adrenal gland</span></td></tr><tr><td><span class="en">Function</span></td><td><span class="en">Minimal fluid leakage: small molecules by diffusion, large by transcytosis (pinocytosis both ways); isolation in the barrier</span></td><td><span class="en">Rapid and massive exchange of macromolecules between tissues and blood</span></td><td><span class="en">Maximal exchange and movement of macromolecules and cells: spleen, liver, bone marrow; phagocytosis of old RBCs and storage of iron</span></td></tr></tbody></table></div></div>
+  <div class="pts"><div class="plabel">MCQ · SE 18</div><ol class="plain"><li dir="ltr"><b>69</b> <span class="en">in the smallest arteriole the smooth muscle is gradually replaced by pericytes.</span></li><li dir="ltr"><b>70</b> <span class="en">the smallest channel between arterioles and post- capillary venules, one endothelial layer = capillary.</span></li><li dir="ltr"><b>71</b> <span class="en">a capillary wall = a single layer of simple squamous endothelial cells (no tunics).</span></li><li dir="ltr"><b>72</b> <span class="en">a cell enclosed by the basal lamina, joined to the endothelium by gap junctions and contractile = pericyte. capillary.</span></li><li dir="ltr"><b>73</b> <span class="en">continuous endothelium, no fenestrations, thick basal lamina, pericytes, tight junctions = continuous capillary.</span></li><li dir="ltr"><b>74</b> <span class="en">brain tissue → continuous capillary.</span></li><li dir="ltr"><b>75</b> <span class="en">the blood-brain barrier = continuous capillary.</span></li><li dir="ltr"><b>76</b> <span class="en">pinocytotic vesicles and transcytosis = continuous</span></li><li dir="ltr"><b>77</b> <span class="en">renal and intestinal biopsies → fenestrated capillary.</span></li><li dir="ltr"><b>80</b> <span class="en">A continuous, B fenestrated, C sinusoidal.</span></li><li dir="ltr"><b>87</b> <span class="en">A continuous (brain), B fenestrated (endocrine), C sinusoidal (liver).</span></li></ol></div>
+</article>
+<article class="card" data-t="Differences in basal lamina among the three capillaries, and their functional implications Continuous capillaries: continuous and thick basal lamina → minimal fluid leakage and a barrier function. Fenestrated capillaries: continuous and thin basal lamina, except in kidney glomeruli where it is thick → allows rapid exchange. Sinusoidal capillaries: discontinuous and thin basal lamina, or sometimes absent → allows maximal exchange of macromolecules and cells. in the kidney the fenestrations lack diaphragms; the thick basal lamina compensates. wide tortuous 30–40 µm channels, large fenestrations, wide gaps, discontinuous lamina = sinusoidal (liver). maximum movement of macromolecules and cells = sinusoidal capillary. in bone marrow, cells pass into the circulation through the large fenestrations and intercellular gaps.">
+  <div class="qhead"><span class="num">SE 19</span></div>
+  <p class="qt" dir="ltr"><span class="en">Differences in basal lamina among the three capillaries, and their functional implications</span></p>
+  <button class="reveal">إظهار الإجابة النموذجية</button>
+  <div class="ans" hidden dir="ltr"><ul><li><span class="en">Continuous capillaries: continuous and thick basal lamina → minimal fluid leakage and a barrier function.</span></li><li><span class="en">Fenestrated capillaries: continuous and thin basal lamina, except in kidney glomeruli where it is thick → allows rapid exchange.</span></li><li><span class="en">Sinusoidal capillaries: discontinuous and thin basal lamina, or sometimes absent → allows maximal exchange of macromolecules and cells.</span></li></ul></div>
+  <div class="pts"><div class="plabel">MCQ · SE 19</div><ol class="plain"><li dir="ltr"><b>78</b> <span class="en">in the kidney the fenestrations lack diaphragms; the thick basal lamina compensates.</span></li><li dir="ltr"><b>79</b> <span class="en">wide tortuous 30–40 µm channels, large fenestrations, wide gaps, discontinuous lamina = sinusoidal (liver).</span></li><li dir="ltr"><b>81</b> <span class="en">maximum movement of macromolecules and cells = sinusoidal capillary.</span></li><li dir="ltr"><b>88</b> <span class="en">in bone marrow, cells pass into the circulation through the large fenestrations and intercellular gaps.</span></li></ol></div>
+</article>
+  </main>
+</div>
+<script>
+(function(){
+  var list=document.getElementById('list');
+  list.addEventListener('click',function(e){
+    var r=e.target.closest('.reveal'); if(!r)return;
+    var a=r.parentElement.querySelector('.ans'); a.hidden=!a.hidden;
+    r.textContent=a.hidden?'إظهار الإجابة النموذجية':'إخفاء الإجابة';
+  });
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on'); var v=t.dataset.v;
+      list.querySelectorAll('.card').forEach(function(c){
+        var pts=c.querySelector('.pts'), ans=c.querySelector('.ans'), btn=c.querySelector('.reveal');
+        if(v==='all'){ c.style.display=''; pts&&(pts.style.display=''); ans.style.display=''; btn.style.display=''; }
+        else if(v==='se'){ c.style.display=''; pts&&(pts.style.display='none'); ans.style.display=''; btn.style.display=''; }
+        else { c.style.display=''; pts&&(pts.style.display=''); ans.style.display='none'; btn.style.display='none'; }
+      });
+    });
+  });
+  document.getElementById('q').addEventListener('input',function(e){
+    var v=e.target.value.trim().toLowerCase();
+    list.querySelectorAll('.card').forEach(function(c){
+      c.style.display=(!v||(c.dataset.t||'').toLowerCase().indexOf(v)>=0)?'':'none';
+    });
+  });
+})();
+</script>
+<script>
+/* local progress save: remembers the tab, answered MCQs, revealed answers, checkboxes and theme */
+(function () {
+  try {
+    var KEY = 'easymedicine:progress:' + location.pathname.split('/').pop();
+    var store = JSON.parse(localStorage.getItem(KEY) || '{}');
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+    function pathOf(el) {
+      var parts = [];
+      while (el && el !== document.body && parts.length < 8) {
+        var i = 1, s = el;
+        while ((s = s.previousElementSibling)) { if (s.tagName === el.tagName) i++; }
+        parts.unshift(el.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
+        el = el.parentElement;
+      }
+      return parts.join('>');
+    }
+    function byPath(p) { try { return document.querySelector(p); } catch (e) { return null; } }
+    var clicked = store.clicked || [];
+    clicked.forEach(function (p) { var el = byPath(p); if (el && !el.disabled) { try { el.click(); } catch (e) {} } });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('.opt,.reveal,.tab,.key,button,input[type=checkbox]');
+      if (!t || t.id === 'yn-reset-progress') return;
+      var p = pathOf(t);
+      if (clicked.indexOf(p) < 0) { clicked.push(p); store.clicked = clicked; save(); }
+    }, true);
+    var cbState = store.checks || {};
+    Object.keys(cbState).forEach(function (p) { var el = byPath(p); if (el && el.type === 'checkbox') el.checked = cbState[p]; });
+    document.addEventListener('change', function (e) {
+      var t = e.target; if (t.type !== 'checkbox') return;
+      cbState[pathOf(t)] = t.checked; store.checks = cbState; save();
+    }, true);
+    var bar = document.querySelector('.bar') || document.querySelector('#topbar .bar-row') || document.body;
+    var btn = document.createElement('button');
+    btn.id = 'yn-reset-progress'; btn.type = 'button'; btn.textContent = 'Reset progress';
+    btn.style.cssText = 'font:inherit;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.8';
+    btn.addEventListener('click', function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      location.reload();
+    });
+    bar.appendChild(btn);
+  } catch (e) {}
+})();
+
+</script>
+<script>
+/* "مش عارفها" per MCQ point: builds a wrong list you can drill, remembers what you fixed */
+(function () {
+  try {
+    var page = location.pathname.split('/').pop();
+    var KEY = 'easymedicine:wrong:' + page;
+    var st = JSON.parse(localStorage.getItem(KEY) || '{}');
+    var marked = st.marked || {};
+    function save() { st.marked = marked; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+    var cards = [].slice.call(document.querySelectorAll('.card'));
+    var points = [];
+    cards.forEach(function (c, ci) {
+      [].slice.call(c.querySelectorAll('.pts li')).forEach(function (li) {
+        var numEl = li.querySelector('b');
+        var clone = li.cloneNode(true);
+        var cb = clone.querySelector('b'); if (cb) cb.parentNode.removeChild(cb);
+        points.push({ key: ci + ':' + (numEl ? numEl.textContent.trim() : points.length), ci: ci, li: li, num: numEl ? numEl.textContent.trim() : '', text: (clone.textContent || '').trim(), card: c });
+      });
+    });
+    if (!points.length) return;
+
+    function btnFor(p) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'yn-mark';
+      b.setAttribute('aria-pressed', marked[p.key] ? 'true' : 'false');
+      b.textContent = marked[p.key] ? 'عرفتها ✓' : 'مش عارفها';
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        if (marked[p.key]) { delete marked[p.key]; } else { marked[p.key] = true; }
+        save(); paint(p); refresh();
+      });
+      return b;
+    }
+    function paint(p) {
+      var b = p.li.querySelector('.yn-mark');
+      if (!b) return;
+      b.setAttribute('aria-pressed', marked[p.key] ? 'true' : 'false');
+      b.textContent = marked[p.key] ? 'عرفتها ✓' : 'مش عارفها';
+      p.li.classList.toggle('yn-off', !!marked[p.key]);
+    }
+    points.forEach(function (p) { p.li.appendChild(btnFor(p)); paint(p); });
+
+    var bar = document.querySelector('.bar');
+    var tab = document.createElement('button');
+    tab.type = 'button'; tab.id = 'yn-wrong-tab'; tab.className = 'tab';
+    bar.appendChild(tab);
+
+    var panel = document.createElement('section');
+    panel.id = 'yn-wrong-panel'; panel.style.display = 'none';
+    var list = document.getElementById('list');
+    list.parentNode.insertBefore(panel, list);
+
+    var reviewing = false, reviewKeys = [];
+    function markedPoints() { return points.filter(function (p) { return marked[p.key]; }); }
+    function refresh() {
+      var n = reviewing ? reviewKeys.length : markedPoints().length;
+      tab.innerHTML = 'الأسئلة الغلط <span style="display:inline-block;min-width:22px;padding:1px 7px;margin-inline-start:6px;border-radius:999px;background:' + (n ? '#c0392b' : '#e6ece8') + ';color:' + (n ? '#fff' : '#4a5a53') + ';font-size:12.5px;font-weight:700">' + n + '</span>';
+      renderPanel();
+    }
+    function renderPanel() {
+      panel.innerHTML = '';
+      var head = document.createElement('div'); head.className = 'yn-head';
+      var src = reviewing ? points.filter(function (p) { return reviewKeys.indexOf(p.key) >= 0; }) : markedPoints();
+      head.innerHTML = '<div class="yn-count">' + (reviewing ? (src.length + ' فاضل من وضع المراجعة') : (src.length + ' نقطة مش عارفها من ' + points.length)) + '</div>';
+      var drill = document.createElement('button');
+      drill.type = 'button'; drill.className = 'yn-drill';
+      drill.textContent = reviewing ? 'خروج من وضع المراجعة' : 'راجع الغلط لوحده';
+      drill.addEventListener('click', function () { reviewing ? stop() : start(); });
+      head.appendChild(drill); panel.appendChild(head);
+      if (!src.length) {
+        var e = document.createElement('p'); e.className = 'yn-empty';
+        e.textContent = 'مفيش نقطة متعلمة «مش عارفها» — تمام ✓';
+        panel.appendChild(e); return;
+      }
+      src.forEach(function (p) {
+        var row = document.createElement('div'); row.className = 'yn-wrow';
+        var q = p.card.querySelector('.qt');
+        row.innerHTML = '<div class="yn-q"></div><div class="yn-a"><b dir="rtl">السؤال</b> <span class="yn-se"></span></div>';
+        row.querySelector('.yn-q').textContent = (p.num ? '#' + p.num + ' — ' : '') + p.text;
+        row.querySelector('.yn-se').textContent = q ? (q.innerText || q.textContent || '').trim() : '';
+        var ok = document.createElement('button');
+        ok.type = 'button'; ok.className = 'yn-ok'; ok.textContent = 'عرفتها ✓';
+        ok.addEventListener('click', function () {
+          delete marked[p.key]; save(); paint(p);
+          if (reviewing) { reviewKeys = reviewKeys.filter(function (k) { return k !== p.key; }); p.card.style.display = 'none'; }
+          refresh();
+        });
+        row.appendChild(ok);
+        panel.appendChild(row);
+      });
+    }
+    function applyFilter() {
+      var keys = reviewing ? reviewKeys : [];
+      var shown = {};
+      points.forEach(function (p) { if (keys.indexOf(p.key) >= 0) shown[p.ci] = true; });
+      cards.forEach(function (c, i) { c.style.display = (reviewing && !shown[i]) ? 'none' : ''; });
+    }
+    function start() {
+      reviewing = true;
+      reviewKeys = markedPoints().map(function (p) { return p.key; });
+      applyFilter(); refresh();
+      var first = cards.filter(function (c, i) { return c.style.display !== 'none'; })[0];
+      if (first) first.scrollIntoView({ block: 'start' });
+    }
+    function stop() { reviewing = false; reviewKeys = []; cards.forEach(function (c) { c.style.display = ''; }); refresh(); }
+
+    tab.addEventListener('click', function () {
+      var open = panel.style.display !== 'none';
+      panel.style.display = open ? 'none' : '';
+      tab.classList.toggle('on', !open);
+      if (open && reviewing) stop(); else refresh();
+    });
+
+    var css = document.createElement('style');
+    css.textContent =
+      '.yn-mark{margin-inline-start:8px;border:1px solid #c9d5cf;background:#fff;color:#2c4a41;font:inherit;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}' +
+      '.yn-mark[aria-pressed="true"]{background:#fdecea;border-color:#c0392b;color:#a5281a}' +
+      '.pts li.yn-off{opacity:.72}' +
+      '#yn-wrong-panel{padding:4px 0 8px}' +
+      '.yn-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}' +
+      '.yn-count{font-weight:800;font-size:16px}' +
+      '.yn-drill{border:1px solid #0d3a33;background:#0d3a33;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:10px;cursor:pointer}' +
+      '.yn-wrow{background:var(--c,#fff);border:1px solid var(--bd,#d3ded7);border-radius:12px;padding:12px 14px;margin:0 0 10px;text-align:left;direction:ltr}' +
+      '.yn-q{font-weight:700;margin:0 0 6px}' +
+      '.yn-a{font-size:13px;color:var(--mut,#4a5a53);margin:0 0 8px}' +
+      '.yn-ok{border:1px solid #0d3a33;background:#eef5f1;color:#0d3a33;font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border-radius:9px;cursor:pointer}' +
+      '.yn-empty{font-weight:700;color:var(--mut,#4a5a53);padding:10px 0}' +
+      '#yn-wrong-tab.on{background:#0d3a33;color:#fff;border-color:#0d3a33}';
+    document.head.appendChild(css);
+    refresh();
+  } catch (err) {}
+})();
+
+</script>
+<script src="../intro.js?v=20261226e22"></script>
+<script src="../askai.js?v=20261226e22"></script>
+<script src="../questions.js?v=20261226e22" defer></script>
+</body>
+</html>

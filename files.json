@@ -357,6 +357,28 @@
                 "Written",
                 "Mind map"
               ]
+            },
+            {
+              "file": "lectures/CVS_Doctors_Questions_Interactive.html",
+              "title": "أسئلة الدكاترة وأسئلة سنين سابقة",
+              "desc": "",
+              "icon": "doc",
+              "dept": "Biochemistry",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "MCQ",
+                "Written"
+              ]
+            },
+            {
+              "file": "lectures/CVS_Doctors_Questions.pdf",
+              "title": "أسئلة الدكاترة وأسئلة سنين سابقة",
+              "desc": "",
+              "icon": "pdf",
+              "dept": "Biochemistry",
+              "type": "pdf",
+              "color": "#2e6f66"
             }
           ]
         },
@@ -381,6 +403,28 @@
                 "Written",
                 "Mind map"
               ]
+            },
+            {
+              "file": "lectures/CVS_Micro_Summary_QA.html",
+              "title": "كل ما تحتاجه في ميكرو CVS في 4 ورقات",
+              "desc": "كل ما تحتاجه في ميكرو CVS في 4 ورقات",
+              "icon": "doc",
+              "dept": "Microbiology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "Explanation",
+                "MCQ"
+              ]
+            },
+            {
+              "file": "lectures/CVS_Micro_Summary.pdf",
+              "title": "كل ما تحتاجه في ميكرو CVS في 4 ورقات",
+              "desc": "كل ما تحتاجه في ميكرو CVS في 4 ورقات",
+              "icon": "pdf",
+              "dept": "Microbiology",
+              "type": "pdf",
+              "color": "#2e6f66"
             }
           ]
         },
@@ -402,6 +446,58 @@
                 "Explanation",
                 "MCQ",
                 "Practical"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "histology",
+          "title": "Histology",
+          "icon": "layers",
+          "accent": "#3d7a63",
+          "items": [
+            {
+              "file": "lectures/Histo_CVS_QnA.pdf",
+              "title": "Histo CVS — Q&A",
+              "desc": "",
+              "icon": "pdf",
+              "dept": "Histology",
+              "type": "pdf",
+              "color": "#2e6f66"
+            },
+            {
+              "file": "lectures/Histo_CVS_2027_QA.html",
+              "title": "Histo CVS 2027 — Book Q&A",
+              "desc": "",
+              "icon": "doc",
+              "dept": "Histology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "MCQ",
+                "Written"
+              ]
+            },
+            {
+              "file": "lectures/Histo_CVS_2027.pdf",
+              "title": "Histo CVS 2027 — Book Q&A",
+              "desc": "",
+              "icon": "pdf",
+              "dept": "Histology",
+              "type": "pdf",
+              "color": "#2e6f66"
+            },
+            {
+              "file": "lectures/Histo_CVS_QA_Interactive.html",
+              "title": "Histo CVS — Q&A",
+              "desc": "",
+              "icon": "doc",
+              "dept": "Histology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "Written",
+                "MCQ"
               ]
             }
           ]
@@ -457,6 +553,36 @@
                 "Written",
                 "Mind map"
               ]
+            }
+          ]
+        },
+        {
+          "id": "histology",
+          "title": "Histology",
+          "icon": "layers",
+          "accent": "#3d7a63",
+          "items": [
+            {
+              "file": "lectures/Histo_Renal_2027_QA.html",
+              "title": "Histo Renal 2027 — Book Q&A",
+              "desc": "",
+              "icon": "doc",
+              "dept": "Histology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "MCQ",
+                "Written"
+              ]
+            },
+            {
+              "file": "lectures/Histo_Renal_2027.pdf",
+              "title": "Histo Renal 2027 — Book Q&A",
+              "desc": "",
+              "icon": "pdf",
+              "dept": "Histology",
+              "type": "pdf",
+              "color": "#2e6f66"
             }
           ]
         }
