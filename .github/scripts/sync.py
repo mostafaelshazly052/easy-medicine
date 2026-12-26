@@ -43,6 +43,21 @@ def read(path):
         return f.read()
 
 
+def read_bytes(path):
+    with open(path, 'rb') as f:
+        return f.read()
+
+
+def is_text(path):
+    """True when the file decodes as UTF-8, so we can rewrite it as text."""
+    try:
+        with open(path, encoding='utf-8') as f:
+            f.read()
+        return True
+    except UnicodeDecodeError:
+        return False
+
+
 def write(path, text):
     with open(path, 'w', encoding='utf-8') as f:
         f.write(text)
@@ -267,6 +282,11 @@ def transform(old, name, item, version, digest, current=''):
 
     s = re.sub(r'(\b(?:store|safeGet|safeSet|getItem|setItem)\s*\(\s*)(["\'])([A-Za-z0-9_-]{1,40})\2', map_key, s)
 
+    # the old site's name never ships, not even inside a storage key or a meta
+    # tag: newer pages namespace their saved progress as 'medicosis:...'
+    s = s.replace('medicosis:', 'easymedicine:')
+    s = s.replace('medicosis-version', 'easymedicine-version')
+
     # 4. our scripts
     s = re.sub(r'<script src="(?:\.\./)?askai\.js\?v=[^"]*"', '<script src="../askai.js?v=%s"' % version, s)
     if '../intro.js' not in s:
@@ -302,6 +322,46 @@ def references(html):
 
 # ---------------------------------------------------------------- files.json
 
+mirrored = []
+
+
+def mirror_subject(mod_old, sub_old):
+    """A subject the old site has and ours does not: copy its shape, no items."""
+    subject = {k: sub_old[k] for k in ('id', 'title', 'icon', 'accent') if k in sub_old}
+    if 'id' not in subject or 'title' not in subject:
+        return None
+    subject.setdefault('icon', 'heart')
+    subject.setdefault('accent', '#2e6f66')
+    subject['items'] = []
+    mirrored.append((mod_old.get('id'), subject))
+    return subject
+
+
+def make_subject_route(mod_id, sub):
+    """Give a new subject its own real path, the way every other one has."""
+    mod_dir = os.path.join(ROOT, mod_id)
+    route = os.path.join(mod_dir, sub['id'], 'index.html')
+    if os.path.exists(route):
+        return
+    siblings = sorted(d for d in os.listdir(mod_dir)
+                      if os.path.isdir(os.path.join(mod_dir, d))
+                      and os.path.isfile(os.path.join(mod_dir, d, 'index.html'))) if os.path.isdir(mod_dir) else []
+    if not siblings:
+        return
+    mod = next((m for m in json.loads(read(os.path.join(ROOT, 'files.json'))).get('modules', [])
+                if m.get('id') == mod_id), {})
+    mod_title = mod.get('title') or mod_id.title()
+    template_sub = siblings[0]
+    template = read(os.path.join(mod_dir, template_sub, 'index.html'))
+    template_title = template_sub.replace('-', ' ').title()
+    template = template.replace('%s · %s' % (template_title, mod_title),
+                                '%s · %s' % (sub['title'], mod_title))
+    template = template.replace('/%s/%s/' % (mod_id, template_sub), '/%s/%s/' % (mod_id, sub['id']))
+    os.makedirs(os.path.dirname(route), exist_ok=True)
+    write(route, template)
+    print('  route: %s/%s/' % (mod_id, sub['id']))
+
+
 def merge_files_json(old_meta, version):
     """Add lecture files that the old site has and we do not list yet."""
     path = os.path.join(ROOT, 'files.json')
@@ -331,6 +391,11 @@ def merge_files_json(old_meta, version):
                         if not any(s.get('id') == 'practical' for s in subs):
                             subs.append({'id': 'practical', 'title': 'Practical', 'icon': 'heart',
                                          'accent': '#7a3d5e', 'items': []})
+                    if not any(sub.get('id') == sub_old.get('id') for sub in mod.get('subjects', [])):
+                        # the old site opened a subject we do not have yet; mirror it
+                        sub = mirror_subject(mod_old, sub_old)
+                        if sub is not None:
+                            mod.setdefault('subjects', []).append(sub)
                     for sub in mod.get('subjects', []):
                         if sub.get('id') != sub_old.get('id'):
                             continue
@@ -341,6 +406,9 @@ def merge_files_json(old_meta, version):
                         added.append((fname, mod.get('title'), sub.get('title')))
                 if not placed:
                     added.append((fname, None, None))
+
+    for mod_id, sub in mirrored:
+        make_subject_route(mod_id, sub)
 
     if any(f == PRACTICAL and subject == 'Practical' for f, _, subject in added):
         route = os.path.join(ROOT, 'cvs', 'practical', 'index.html')
@@ -440,6 +508,21 @@ def main():
             for ref in references(read(os.path.join(LECTURES, name))):
                 src = os.path.join(tmp, ref)
                 if not os.path.isfile(src):
+                    continue
+                if not is_text(src):
+                    # A binary the page links to (a PDF download, say) is carried
+                    # over byte for byte: there is no text to rewrite, and a
+                    # missing file would leave the page's own link dead.
+                    data = read_bytes(src)
+                    digest = hashlib.sha256(data).hexdigest()
+                    dst = os.path.join(LECTURES, ref)
+                    if not force and known.get(ref) == digest and os.path.exists(dst):
+                        continue
+                    os.makedirs(os.path.dirname(dst) or LECTURES, exist_ok=True)
+                    with open(dst, 'wb') as f:
+                        f.write(data)
+                    known[ref] = digest
+                    changed.append('lectures/' + ref)
                     continue
                 raw = read(src)
                 digest = sha(raw)
