@@ -5,40 +5,56 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Histo CVS 2027 — Book Q&A · Easy Medicine</title>
 <style>
-:root{--bg:#f4f7f4;--c:#fff;--tx:#0d1a16;--mut:#3f4f47;--a:#0f3b36;--g:#f8c020;--ok:#157a3d;--okl:#e3f5e9;--bad:#b3261e;--badl:#fde8e6;--bd:#c9d6ce;--chip:#eaf2ec}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b100e;--c:#16211d;--tx:#f2f8f4;--mut:#b9c9c1;--bd:#33443d;--okl:#12301f;--badl:#3a1a18}}
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--bg:#faf4ec;--c:#ffffff;--tx:#2b211a;--mut:#6b5a4b;--a:#1d4a3c;--a2:#143a2e;--t:#2f7a5f;--gold:#c99a4b;--ok:#2f6b4f;--bad:#a63a2f;--bd:#e7dccd;--chip:#f6ecdf}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#241d19;--c:#2f2721;--tx:#f7efe3;--mut:#d6c3ae;--a:#9fd6bd;--a2:#6ba88d;--t:#7fc2a2;--gold:#e2be7f;--ok:#8fd0a9;--bad:#f0a094;--bd:#4a3d33;--chip:#3a2f28}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 system-ui,"Segoe UI",Tahoma,sans-serif}
-header.hero{background:linear-gradient(135deg,#0f3b36,#14554c);color:#fffdf6;padding:22px 16px 18px;border-bottom:4px solid var(--g)}
-header.hero h1{margin:0 0 6px;font-size:1.25rem}
-header.hero p{margin:0;opacity:.9;font-size:.85rem}
-.pdfbtn{display:inline-block;margin-top:12px;background:var(--g);color:#0f3b36;text-decoration:none;font-weight:800;padding:9px 16px;border-radius:99px;font-size:.85rem}
-.wrap{width:100%;max-width:900px;margin:0 auto;padding:12px 12px 60px;box-sizing:border-box}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--bd);margin-bottom:10px}
-.search{flex:1 1 160px;font:inherit;padding:8px 12px;border-radius:99px;border:1px solid var(--bd);background:var(--c);color:var(--tx)}
-.score{font-weight:800;font-size:.85rem;color:var(--mut);direction:ltr}
-.card{background:var(--c);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
-.qhead{display:flex;gap:8px;align-items:center;margin-bottom:6px}
-.num{background:var(--a);color:#fffdf6;font-weight:800;font-size:.74rem;padding:2px 9px;border-radius:99px}
-.qt{margin:0 0 10px;font-weight:600}
-.en{direction:ltr;text-align:left;display:block;unicode-bidi:isolate}
-.opts{display:grid;gap:7px}
-.opt{text-align:left;direction:ltr;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;line-height:1.5}
-.opt b{color:var(--a);margin-inline-end:4px}
-.opt .en{display:inline}
-.opt.right{background:var(--okl);border-color:var(--ok)}
-.opt.wrong{background:var(--badl);border-color:var(--bad)}
-.fb{display:none;margin-top:10px;border-top:1px dashed var(--bd);padding-top:9px;font-size:.9rem}
-.card.done .fb{display:block}
-.verdict{font-weight:800;margin-bottom:4px}
-.verdict.ok{color:var(--ok)} .verdict.no{color:var(--bad)}
-.exp{color:var(--mut)}
-footer{text-align:center;color:var(--mut);font-size:.78rem;padding:18px 0}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+header.top{position:relative;background:linear-gradient(150deg,var(--a) 0%,var(--a2) 70%,var(--a2) 100%);color:#fdf6ec;padding:34px 20px 26px;border-bottom:3px solid var(--gold);overflow:hidden}
+header.top h1{margin:0 0 10px;font-family:"Amiri","Playfair Display",serif;font-size:30px;line-height:1.5;font-weight:700;color:#fff8ee}
+header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(201,154,75,.55);color:#f6e6cf;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.badge svg{width:15px;height:15px;fill:none;stroke:#e2be7f;stroke-width:1.7}
+.pdfbtn{display:inline-block;background:var(--t);color:#fff;text-decoration:none;font-weight:800;padding:11px 20px;border-radius:14px;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bg);padding:12px 0 14px;margin-bottom:8px;border-bottom:1px solid var(--bd)}
+.tab{border:1px solid var(--bd);background:var(--c);color:var(--tx);padding:9px 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tab.on{background:var(--t) !important;color:#fff !important;border-color:var(--t) !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tab.on{color:#221812 !important}}
+.search{flex:1;min-width:140px;padding:11px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--c);color:var(--tx);font:inherit;font-size:15px}
+.score{font-weight:800;font-size:14px;color:var(--mut);background:var(--chip);padding:6px 12px;border-radius:999px}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:16px;padding:20px 18px;margin:0 0 18px;box-shadow:0 2px 10px rgba(43,33,26,.05)}
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;background:var(--chip);color:var(--a);border:1px solid var(--bd);border-radius:11px;font-size:13.5px;font-weight:800}
+.src{font-size:11.5px;color:var(--mut);border:1px dashed var(--bd);border-radius:999px;padding:3px 10px}
+.qt{margin:0 0 16px;font-weight:700;font-size:16.5px;line-height:1.6;text-align:left;direction:ltr;font-family:"Playfair Display",Georgia,serif}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:var(--c);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:13px 15px;font:inherit;font-size:15px;line-height:1.6;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--t)}
+.opt b{display:inline-block;min-width:20px;color:var(--t);font-weight:800}
+.opt.right{border-color:var(--ok);background:rgba(47,107,79,.09);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.wrong{border-color:var(--bad);background:rgba(166,58,47,.09);box-shadow:inset 0 0 0 1px var(--bad)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .opt.right{background:rgba(143,208,169,.13)}:root:not([data-theme=light]) .opt.wrong{background:rgba(240,160,148,.13)}}
+.card.done .opt{cursor:default}
+.card:not(.done) .exp,.card:not(.done) .verdict{display:none}
+.verdict{font-weight:800;font-size:14.5px;margin:14px 0 0;text-align:left;direction:ltr}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.exp{margin:10px 0 0;font-size:14.5px;color:var(--mut);border-top:1px dashed var(--bd);padding-top:10px;text-align:left;direction:ltr;line-height:1.7}
+.exp b{color:var(--tx)}
+.en{font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+#yn-reset-progress{border:1px solid var(--bd) !important;background:var(--c) !important;color:var(--mut) !important;border-radius:999px !important;padding:9px 14px !important;font:inherit !important;font-size:13.5px !important;font-weight:700 !important;box-shadow:none !important}
+#yn-wrong-panel .yn-wrow,#yn-wrong-panel .yn-head{text-align:left}
+.yn-drill{background:var(--t) !important;border-color:var(--t) !important;border-radius:14px !important}
+#yn-wrong-tab.on{background:var(--t) !important;border-color:var(--t) !important;color:#fff !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #yn-wrong-tab.on{color:#221812 !important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pdfbtn,:root:not([data-theme=light]) .yn-drill{color:#241a13 !important}}
+/*--pdfbtn-dark*/
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="em-lecture.css?v=20261226e22"><meta name="em-synced" content="ccbe6dcb8ac4762a"></head>
+<link rel="stylesheet" href="em-lecture.css?v=20261226e23"><meta name="em-synced" content="de17d85ca7ee21fc"></head>
 <body>
 <header class="hero">
   <h1>Histo CVS 2027 — Book Q&amp;A</h1>
@@ -55,541 +71,541 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;padding:18px 0}
   <div class="qhead"><span class="num">1</span></div>
   <p class="qt"><span class="en">A 25-year-old patient undergoes a cardiac biopsy. Histological examination shows a layer composed of simple squamous mesothelium supported by loose connective tissue containing coronary vessels, nerves, and adipose tissue. Which layer is being examined?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Endocardium</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Myocardium</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Epicardium</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Subendocardium</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="During histological examination of the heart, the pathologist identifies the layer forming the main bulk and thickest portion of the heart wall. Which layer is this? Endocardium Myocardium Epicardium Pericardium">
   <div class="qhead"><span class="num">2</span></div>
   <p class="qt"><span class="en">During histological examination of the heart, the pathologist identifies the layer forming the main bulk and thickest portion of the heart wall. Which layer is this?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Endocardium</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Myocardium</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Epicardium</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Pericardium</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histological section is taken from the inner part of the ventricular wall. Large, pale-staining conducting cells are found within loose connective tissue beneath the endocardium. Which structure is most likely present? Endothelial cells Purkinje fibers Smooth muscle cells Fibroblasts">
   <div class="qhead"><span class="num">3</span></div>
   <p class="qt"><span class="en">A histological section is taken from the inner part of the ventricular wall. Large, pale-staining conducting cells are found within loose connective tissue beneath the endocardium. Which structure is most likely present?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Endothelial cells</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Purkinje fibers</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Smooth muscle cells</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Fibroblasts</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient has a stenotic heart valve. Histological examination demonstrates a fold covered by simple squamous endothelium with a dense connective tissue core rich in elastic fibers. What is the structure? Epicardium Heart valve Myocardium Perimysium">
   <div class="qhead"><span class="num">4</span></div>
   <p class="qt"><span class="en">A patient has a stenotic heart valve. Histological examination demonstrates a fold covered by simple squamous endothelium with a dense connective tissue core rich in elastic fibers. What is the structure?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Epicardium</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Heart valve</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Myocardium</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Perimysium</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histology student examines a cardiac muscle section. The cells are branched, cylindrical, striated, and contain centrally located oval nuclei. Dark transverse lines are seen between adjacent cells. What tissue is being examined? Skeletal muscle Smooth muscle Cardiac muscle Dense connective tissue">
   <div class="qhead"><span class="num">5</span></div>
   <p class="qt"><span class="en">A histology student examines a cardiac muscle section. The cells are branched, cylindrical, striated, and contain centrally located oval nuclei. Dark transverse lines are seen between adjacent cells. What tissue is being examined?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Skeletal muscle</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Smooth muscle</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Cardiac muscle</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Dense connective tissue</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A biopsy of cardiac muscle shows cells containing a single central oval nucleus, although occasional cells contain two nuclei. Which muscle type is this? Skeletal Cardiac Smooth Myoepithelial">
   <div class="qhead"><span class="num">6</span></div>
   <p class="qt"><span class="en">A biopsy of cardiac muscle shows cells containing a single central oval nucleus, although occasional cells contain two nuclei. Which muscle type is this?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Skeletal</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Cardiac</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Smooth</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Myoepithelial</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histology slide shows a darkly stained, serrated transverse line crossing cardiac muscle fibers and dividing them into short cellular segments. What is this structure? Z line M line Intercalated disc T-tubule">
   <div class="qhead"><span class="num">7</span></div>
   <p class="qt"><span class="en">A histology slide shows a darkly stained, serrated transverse line crossing cardiac muscle fibers and dividing them into short cellular segments. What is this structure?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Z line</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">M line</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Intercalated disc</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">T-tubule</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A researcher states that a cardiac muscle fiber is not a single cell but is formed by many cardiac myocytes joined together. However, the cells behave as a coordinated functional unit. Which structure is mainly responsible for the rapid spread of impulses between adjacent cardiomyocytes? Desmosomes Fascia adherens Gap junctions Hemidesmosomes">
   <div class="qhead"><span class="num">8</span></div>
   <p class="qt"><span class="en">A researcher states that a cardiac muscle fiber is not a single cell but is formed by many cardiac myocytes joined together. However, the cells behave as a coordinated functional unit. Which structure is mainly responsible for the rapid spread of impulses between adjacent cardiomyocytes?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Desmosomes</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Fascia adherens</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Gap junctions</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Hemidesmosomes</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="Electron microscopy of an intercalated disc demonstrates a junction that anchors actin filaments of the terminal sarcomere at the Z line. Which junction is responsible? Gap junction Fascia adherens Macula adherens Tight junction">
   <div class="qhead"><span class="num">9</span></div>
   <p class="qt"><span class="en">Electron microscopy of an intercalated disc demonstrates a junction that anchors actin filaments of the terminal sarcomere at the Z line. Which junction is responsible?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Gap junction</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Fascia adherens</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Macula adherens</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Tight junction</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient has a genetic defect affecting a junction that normally provides strong, mechanical attachment between cardiac cells by anchoring desmin filaments. Which junction is affected? Gap junction Fascia adherens Macula adherens Tight junction">
   <div class="qhead"><span class="num">10</span></div>
   <p class="qt"><span class="en">A patient has a genetic defect affecting a junction that normally provides strong, mechanical attachment between cardiac cells by anchoring desmin filaments. Which junction is affected?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Gap junction</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Fascia adherens</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Macula adherens</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Tight junction</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="Electron microscopy of cardiac muscle reveals a junction located in the lateral portion of the intercalated disc, running parallel to the myofilaments. Which junction is most abundant here? Fascia adherens Gap junction Tight junction Hemidesmosome">
   <div class="qhead"><span class="num">11</span></div>
   <p class="qt"><span class="en">Electron microscopy of cardiac muscle reveals a junction located in the lateral portion of the intercalated disc, running parallel to the myofilaments. Which junction is most abundant here?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Fascia adherens</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Gap junction</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Tight junction</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Hemidesmosome</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient suffers from a cardiac conduction abnormality due to defective cell-to-cell communication. The affected structure normally allows rapid movement of ions between adjacent cardiac cells. What is most likely affected? Macula adherens Fascia adherens Gap junction Basement membrane">
   <div class="qhead"><span class="num">12</span></div>
   <p class="qt"><span class="en">A patient suffers from a cardiac conduction abnormality due to defective cell-to-cell communication. The affected structure normally allows rapid movement of ions between adjacent cardiac cells. What is most likely affected?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Macula adherens</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Fascia adherens</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Gap junction</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Basement membrane</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="If a cardiac myocyte is examined by electron microscopy. Its T-tubules are found at the level of the Z line. Which statement is correct? There are two T-tubules per sarcomere There is one T-tubule per sarcomere T-tubules are absent T-tubules occur at the A-I junction">
   <div class="qhead"><span class="num">13</span></div>
   <p class="qt"><span class="en">If a cardiac myocyte is examined by electron microscopy. Its T-tubules are found at the level of the Z line. Which statement is correct?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">There are two T-tubules per sarcomere</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">There is one T-tubule per sarcomere</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">T-tubules are absent</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">T-tubules occur at the A-I junction</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A cardiac muscle cell is examined by EM. A single T-tubule is closely associated with one small transverse cisterna of the sarcoplasmic reticulum. What is this arrangement called? Triad Diad Dyad of skeletal muscle Terminal web">
   <div class="qhead"><span class="num">14</span></div>
   <p class="qt"><span class="en">A cardiac muscle cell is examined by EM. A single T-tubule is closely associated with one small transverse cisterna of the sarcoplasmic reticulum. What is this arrangement called?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Triad</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Diad</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Dyad of skeletal muscle</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Terminal web</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient develops severe hypocalcemia. Cardiac muscle contraction rapidly stops. Which feature best explains this finding? Cardiac muscle has no T-tubules Intracellular cardiac Ca2+ is insufficient to initiate contraction Cardiac muscle lacks actin Cardiac muscle lacks mitochondria">
   <div class="qhead"><span class="num">15</span></div>
   <p class="qt"><span class="en">A patient develops severe hypocalcemia. Cardiac muscle contraction rapidly stops. Which feature best explains this finding?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Cardiac muscle has no T-tubules</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Intracellular cardiac Ca2+ is insufficient to initiate contraction</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Cardiac muscle lacks actin</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Cardiac muscle lacks mitochondria</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histologist observes that approximately 50% of the sarcoplasm of a cardiac muscle cell is occupied by mitochondria. What is the main significance of this finding? Cardiac muscle has low energy requirements Cardiac muscle requires abundant ATP for continuous contraction Cardiac muscle is non-contractile Mitochondria store calcium only">
   <div class="qhead"><span class="num">16</span></div>
   <p class="qt"><span class="en">A histologist observes that approximately 50% of the sarcoplasm of a cardiac muscle cell is occupied by mitochondria. What is the main significance of this finding?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Cardiac muscle has low energy requirements</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Cardiac muscle requires abundant ATP for continuous contraction</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Cardiac muscle is non-contractile</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Mitochondria store calcium only</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A cardiac muscle cell contains glycogen, lipid droplets, myoglobin, and lipofuscin. Which of the following is NOT listed as an inclusion in your notes? Glycogen Fat droplets Lipofuscin Melanin">
   <div class="qhead"><span class="num">17</span></div>
   <p class="qt"><span class="en">A cardiac muscle cell contains glycogen, lipid droplets, myoglobin, and lipofuscin. Which of the following is NOT listed as an inclusion in your notes?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Glycogen</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Fat droplets</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Lipofuscin</span></button><button class="opt" data-c="1"><b>D</b> <span class="en">Melanin</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: D</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A researcher examines a cardiomyocyte from the atrium. The cell is relatively small and contains fewer T-tubules. It also contains specialized granules related to hormone secretion. Which hormone is associated with these cells? Insulin ANP Thyroxine ADH">
   <div class="qhead"><span class="num">18</span></div>
   <p class="qt"><span class="en">A researcher examines a cardiomyocyte from the atrium. The cell is relatively small and contains fewer T-tubules. It also contains specialized granules related to hormone secretion. Which hormone is associated with these cells?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Insulin</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">ANP</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Thyroxine</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">ADH</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histologist compares atrial and ventricular cardiac muscle. The ventricular cells are larger and possess more T-tubules. Which additional finding is expected? Abundant ANP granules No ANP Absence of mitochondria Absence of myofibrils">
   <div class="qhead"><span class="num">19</span></div>
   <p class="qt"><span class="en">A histologist compares atrial and ventricular cardiac muscle. The ventricular cells are larger and possess more T-tubules. Which additional finding is expected?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Abundant ANP granules</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">No ANP</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Absence of mitochondria</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Absence of myofibrils</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient has increased blood volume. Examination of atrial tissue identifies modified cardiac cells containing numerous electron-dense granules. What do these cells secrete? Renin ANP Aldosterone Insulin">
   <div class="qhead"><span class="num">20</span></div>
   <p class="qt"><span class="en">A patient has increased blood volume. Examination of atrial tissue identifies modified cardiac cells containing numerous electron-dense granules. What do these cells secrete?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Renin</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">ANP</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Aldosterone</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Insulin</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient develops a defect in the cardiac pacemaker region. Histology shows small modified cardiac muscle cells with fewer myofibrils and lacking typical intercalated discs. Where are these cells found? Purkinje system only SAN, AVN and bundle of His Ventricular endocardium only Epicardium">
   <div class="qhead"><span class="num">21</span></div>
   <p class="qt"><span class="en">A patient develops a defect in the cardiac pacemaker region. Histology shows small modified cardiac muscle cells with fewer myofibrils and lacking typical intercalated discs. Where are these cells found?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Purkinje system only</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">SAN, AVN and bundle of His</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Ventricular endocardium only</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Epicardium</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A cardiac biopsy shows large, pale, vacuolated cells containing abundant glycogen and relatively few myofibrils. These cells conduct impulses rapidly. What are they? Nodal cells Purkinje fibers Endocrine cardiomyocytes Fibroblasts">
   <div class="qhead"><span class="num">22</span></div>
   <p class="qt"><span class="en">A cardiac biopsy shows large, pale, vacuolated cells containing abundant glycogen and relatively few myofibrils. These cells conduct impulses rapidly. What are they?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Nodal cells</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Purkinje fibers</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Endocrine cardiomyocytes</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Fibroblasts</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="Electron microscopy of a conducting cardiac fiber shows no T-tubules, no diads, and abundant gap junctions. Which cell is being examined? Contractile cardiomyocyte Purkinje fiber Endocrine cardiomyocyte Skeletal muscle fiber">
   <div class="qhead"><span class="num">23</span></div>
   <p class="qt"><span class="en">Electron microscopy of a conducting cardiac fiber shows no T-tubules, no diads, and abundant gap junctions. Which cell is being examined?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Contractile cardiomyocyte</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Purkinje fiber</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Endocrine cardiomyocyte</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Skeletal muscle fiber</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient has a defect in cardiac cell adhesion. During contraction, adjacent cardiomyocytes tend to separate because their strongest mechanical junction is defective. Which junction is involved? Gap junction Macula adherens Tight junction Fascia adherens only">
   <div class="qhead"><span class="num">24</span></div>
   <p class="qt"><span class="en">A patient has a defect in cardiac cell adhesion. During contraction, adjacent cardiomyocytes tend to separate because their strongest mechanical junction is defective. Which junction is involved?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Gap junction</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Macula adherens</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Tight junction</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Fascia adherens only</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="Following myocardial injury, a cardiac muscle biopsy is examined months later. The damaged region has been replaced by fibrous connective tissue. Which property of cardiac muscle explains the finding? Presence of numerous satellite cells Ability to regenerate by mitosis Absence of satellite cells and static cell population Presence of stem cells within the myocardium">
   <div class="qhead"><span class="num">25</span></div>
   <p class="qt"><span class="en">Following myocardial injury, a cardiac muscle biopsy is examined months later. The damaged region has been replaced by fibrous connective tissue. Which property of cardiac muscle explains the finding?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Presence of numerous satellite cells</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Ability to regenerate by mitosis</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Absence of satellite cells and static cell population</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Presence of stem cells within the myocardium</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient has chronically increased cardiac workload. Histology demonstrates enlargement of cardiac muscle cells with increased numbers of myofibrils. What mechanism is responsible? Hyperplasia Hypertrophy Metaplasia Regeneration">
   <div class="qhead"><span class="num">26</span></div>
   <p class="qt"><span class="en">A patient has chronically increased cardiac workload. Histology demonstrates enlargement of cardiac muscle cells with increased numbers of myofibrils. What mechanism is responsible?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Hyperplasia</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Hypertrophy</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Metaplasia</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Regeneration</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="The connective tissue between bundles of cardiac muscle fibers is highly vascularized and contains collagen and elastic fibers. What is it? Endomysium Perimysium Epimysium Subendocardium">
   <div class="qhead"><span class="num">27</span></div>
   <p class="qt"><span class="en">The connective tissue between bundles of cardiac muscle fibers is highly vascularized and contains collagen and elastic fibers. What is it?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Endomysium</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Perimysium</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Epimysium</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Subendocardium</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="Which structure is the unique histological feature of cardiac muscle? T-tubules Sarcomeres Intercalated discs Mitochondria">
   <div class="qhead"><span class="num">28</span></div>
   <p class="qt"><span class="en">Which structure is the unique histological feature of cardiac muscle?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">T-tubules</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Sarcomeres</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Intercalated discs</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Mitochondria</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A cardiac muscle cell has T-tubules at the level of the: A-I junction M line Z line H zone">
   <div class="qhead"><span class="num">29</span></div>
   <p class="qt"><span class="en">A cardiac muscle cell has T-tubules at the level of the:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">A-I junction</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">M line</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Z line</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">H zone</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="The main junction in the longitudinal portion of the intercalated disc is: Gap junction Fascia adherens Tight junction Hemidesmosome">
   <div class="qhead"><span class="num">30</span></div>
   <p class="qt"><span class="en">The main junction in the longitudinal portion of the intercalated disc is:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Gap junction</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Fascia adherens</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Tight junction</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Hemidesmosome</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A 58-year-old patient has increased blood volume. A biopsy from the atrial myocardium shows modified cardiac muscle cells containing fewer myofibrils and numerous electron-dense granules. Which substance is most likely stored in these granules? Renin ANP Aldosterone ADH">
   <div class="qhead"><span class="num">31</span></div>
   <p class="qt"><span class="en">A 58-year-old patient has increased blood volume. A biopsy from the atrial myocardium shows modified cardiac muscle cells containing fewer myofibrils and numerous electron-dense granules. Which substance is most likely stored in these granules?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Renin</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">ANP</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Aldosterone</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">ADH</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histological specimen is obtained from different chambers of the heart. In which location would you expect to find the greatest concentration of endocrine cardiomyocytes? Left ventricle Right ventricle Atria, especially right atrium Interventricular septum">
   <div class="qhead"><span class="num">32</span></div>
   <p class="qt"><span class="en">A histological specimen is obtained from different chambers of the heart. In which location would you expect to find the greatest concentration of endocrine cardiomyocytes?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Left ventricle</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Right ventricle</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Atria, especially right atrium</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Interventricular septum</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient develops a defect in the normal initiation of cardiac contraction. Histology reveals small modified cardiac muscle cells with fewer myofibrils and no typical intercalated discs. Which cells are most likely affected? Purkinje fibers Nodal cells Endocrine cardiomyocytes Contractile ventricular myocytes">
   <div class="qhead"><span class="num">33</span></div>
   <p class="qt"><span class="en">A patient develops a defect in the normal initiation of cardiac contraction. Histology reveals small modified cardiac muscle cells with fewer myofibrils and no typical intercalated discs. Which cells are most likely affected?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Purkinje fibers</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Nodal cells</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Endocrine cardiomyocytes</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Contractile ventricular myocytes</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A ventricular histological section shows large, pale, vacuolated cells arranged in bundles. The cells contain abundant glycogen and relatively few myofibrils. What are these cells? Nodal cells Purkinje fibers Endocrine cardiomyocytes Smooth muscle cells">
   <div class="qhead"><span class="num">34</span></div>
   <p class="qt"><span class="en">A ventricular histological section shows large, pale, vacuolated cells arranged in bundles. The cells contain abundant glycogen and relatively few myofibrils. What are these cells?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Nodal cells</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Purkinje fibers</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Endocrine cardiomyocytes</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Smooth muscle cells</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A cardiac biopsy is stained with PAS. Large pale cells in the ventricular myocardium show strong PAS positivity. Which substance accounts mainly for this finding? Lipofuscin Glycogen Collagen Elastin">
   <div class="qhead"><span class="num">35</span></div>
   <p class="qt"><span class="en">A cardiac biopsy is stained with PAS. Large pale cells in the ventricular myocardium show strong PAS positivity. Which substance accounts mainly for this finding?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Lipofuscin</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Glycogen</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Collagen</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Elastin</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="Electron microscopy of a conducting cardiac cell reveals: No T-tubules, No diads, Numerous gap junctions, Thin irregular sarcolemma. Which cell is being examined? Contractile cardiac myocyte Purkinje fiber Nodal cell Endocrine cardiomyocyte">
   <div class="qhead"><span class="num">36</span></div>
   <p class="qt"><span class="en">Electron microscopy of a conducting cardiac cell reveals: No T-tubules, No diads, Numerous gap junctions, Thin irregular sarcolemma. Which cell is being examined?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Contractile cardiac myocyte</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Purkinje fiber</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Nodal cell</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Endocrine cardiomyocyte</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A large pale conducting cardiac cell is examined by EM. Its myofibrils are found mainly at the periphery, with some forming a star-shaped arrangement centrally. Which cell is this? Purkinje fiber Nodal cell Ventricular contractile cell Endocrine cardiomyocyte">
   <div class="qhead"><span class="num">37</span></div>
   <p class="qt"><span class="en">A large pale conducting cardiac cell is examined by EM. Its myofibrils are found mainly at the periphery, with some forming a star-shaped arrangement centrally. Which cell is this?</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Purkinje fiber</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Nodal cell</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Ventricular contractile cell</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Endocrine cardiomyocyte</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="During examination of the right ventricle, a pale bundle is observed crossing the ventricular cavity toward the lateral wall. It lies beneath the endocardium and contains many Purkinje fibers. What is this structure? Crista terminalis Moderator band Interatrial septum Trabeculae carneae">
   <div class="qhead"><span class="num">38</span></div>
   <p class="qt"><span class="en">During examination of the right ventricle, a pale bundle is observed crossing the ventricular cavity toward the lateral wall. It lies beneath the endocardium and contains many Purkinje fibers. What is this structure?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Crista terminalis</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Moderator band</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Interatrial septum</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Trabeculae carneae</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A pale area beneath the endocardium of the right ventricle contains large conducting fibers separated by highly vascular loose connective tissue containing capillaries, nerves, and fat. Which structure is most likely? Heart valve Moderator band Endocardium Epicardium">
   <div class="qhead"><span class="num">39</span></div>
   <p class="qt"><span class="en">A pale area beneath the endocardium of the right ventricle contains large conducting fibers separated by highly vascular loose connective tissue containing capillaries, nerves, and fat. Which structure is most likely?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Heart valve</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Moderator band</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Endocardium</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Epicardium</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histologist examines a medium-sized blood vessel and identifies three concentric layers from inside outward. Which sequence is correct? Adventitia → media → intima Media → intima → adventitia Intima → media → adventitia Intima → adventitia → media">
   <div class="qhead"><span class="num">40</span></div>
   <p class="qt"><span class="en">A histologist examines a medium-sized blood vessel and identifies three concentric layers from inside outward. Which sequence is correct?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Adventitia → media → intima</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Media → intima → adventitia</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Intima → media → adventitia</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Intima → adventitia → media</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A vascular biopsy shows a single layer of flattened cells resting on a basement membrane and lining the lumen. What is this layer? Tunica media Endothelium Adventitia Internal elastic lamina">
   <div class="qhead"><span class="num">41</span></div>
   <p class="qt"><span class="en">A vascular biopsy shows a single layer of flattened cells resting on a basement membrane and lining the lumen. What is this layer?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Tunica media</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Endothelium</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Adventitia</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Internal elastic lamina</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A vascular endothelial cell is examined by EM and contains characteristic Weibel-Palade granules. Which cell is being examined? Smooth muscle cell Endothelial cell Fibroblast Pericyte">
   <div class="qhead"><span class="num">42</span></div>
   <p class="qt"><span class="en">A vascular endothelial cell is examined by EM and contains characteristic Weibel-Palade granules. Which cell is being examined?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Smooth muscle cell</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Endothelial cell</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Fibroblast</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Pericyte</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histological section of a muscular artery shows a prominent, fenestrated elastic sheet separating the tunica intima from the tunica media. What is this structure? External elastic lamina Internal elastic lamina Elastic fibers of adventitia Basement membrane">
   <div class="qhead"><span class="num">43</span></div>
   <p class="qt"><span class="en">A histological section of a muscular artery shows a prominent, fenestrated elastic sheet separating the tunica intima from the tunica media. What is this structure?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">External elastic lamina</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Internal elastic lamina</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Elastic fibers of adventitia</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Basement membrane</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A researcher asks why the internal elastic lamina contains fenestrations. What is the best answer according to the notes? To allow blood to enter the media To allow diffusion of substances to nourish deeper parts of the vessel wall To allow smooth muscle contraction To permit formation of valves">
   <div class="qhead"><span class="num">44</span></div>
   <p class="qt"><span class="en">A researcher asks why the internal elastic lamina contains fenestrations. What is the best answer according to the notes?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">To allow blood to enter the media</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">To allow diffusion of substances to nourish deeper parts of the vessel wall</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">To allow smooth muscle contraction</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">To permit formation of valves</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A biopsy of a muscular artery shows multiple concentric layers of cells arranged circumferentially around the lumen. Which cells predominate? Fibroblasts Smooth muscle cells Endothelial cells Chondrocytes">
   <div class="qhead"><span class="num">45</span></div>
   <p class="qt"><span class="en">A biopsy of a muscular artery shows multiple concentric layers of cells arranged circumferentially around the lumen. Which cells predominate?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Fibroblasts</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Smooth muscle cells</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Endothelial cells</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Chondrocytes</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A medium-sized muscular artery shows an elastic layer separating the tunica media from the adventitia. What is this layer? IEL EEL Basement membrane Subendothelial layer">
   <div class="qhead"><span class="num">46</span></div>
   <p class="qt"><span class="en">A medium-sized muscular artery shows an elastic layer separating the tunica media from the adventitia. What is this layer?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">IEL</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">EEL</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Basement membrane</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Subendothelial layer</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A large blood vessel has a thick wall. Small blood vessels are found within its outer wall and supply the adventitia and outer portion of the media. What are these vessels called? Nervi vasorum Vasa vasorum Sinusoids Arteriovenous anastomoses">
   <div class="qhead"><span class="num">47</span></div>
   <p class="qt"><span class="en">A large blood vessel has a thick wall. Small blood vessels are found within its outer wall and supply the adventitia and outer portion of the media. What are these vessels called?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Nervi vasorum</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Vasa vasorum</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Sinusoids</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Arteriovenous anastomoses</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histological section shows: Narrow, regular, round lumen; Thick wall; Prominent IEL; Thick tunica media; Numerous closely packed circular smooth muscle layers; Thin adventitia. What vessel is this? Medium-sized vein Medium-sized artery Venule Capillary">
   <div class="qhead"><span class="num">48</span></div>
   <p class="qt"><span class="en">A histological section shows: Narrow, regular, round lumen; Thick wall; Prominent IEL; Thick tunica media; Numerous closely packed circular smooth muscle layers; Thin adventitia. What vessel is this?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Medium-sized vein</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Medium-sized artery</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Venule</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Capillary</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A vessel has a wide irregular lumen, a relatively thin wall, and a thick adventitia. The lumen is partially collapsed. Which vessel is most likely? Medium-sized artery Medium-sized vein Arteriole Capillary">
   <div class="qhead"><span class="num">49</span></div>
   <p class="qt"><span class="en">A vessel has a wide irregular lumen, a relatively thin wall, and a thick adventitia. The lumen is partially collapsed. Which vessel is most likely?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Medium-sized artery</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Medium-sized vein</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Arteriole</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Capillary</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histological examination of a blood vessel reveals folds of the tunica intima projecting into the lumen. Which vessel is most likely to contain these valves? Medium-sized artery Medium-sized vein Large artery Arteriole">
   <div class="qhead"><span class="num">50</span></div>
   <p class="qt"><span class="en">A histological examination of a blood vessel reveals folds of the tunica intima projecting into the lumen. Which vessel is most likely to contain these valves?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Medium-sized artery</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Medium-sized vein</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Large artery</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Arteriole</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A pathologist wants to distinguish an artery from a vein. One vessel has a very prominent layer consisting mainly of multiple concentric layers of smooth muscle. Which tunic is particularly prominent? Tunica intima Tunica media Tunica adventitia Endothelium">
   <div class="qhead"><span class="num">51</span></div>
   <p class="qt"><span class="en">A pathologist wants to distinguish an artery from a vein. One vessel has a very prominent layer consisting mainly of multiple concentric layers of smooth muscle. Which tunic is particularly prominent?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Tunica intima</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Tunica media</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Tunica adventitia</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Endothelium</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A second vessel has a relatively thin muscular layer but a very prominent outer layer rich in collagen fibers. Which tunic is most prominent? Tunica intima Tunica media Tunica adventitia IEL">
   <div class="qhead"><span class="num">52</span></div>
   <p class="qt"><span class="en">A second vessel has a relatively thin muscular layer but a very prominent outer layer rich in collagen fibers. Which tunic is most prominent?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Tunica intima</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Tunica media</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Tunica adventitia</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">IEL</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A 45-year-old patient undergoes vascular biopsy. Microscopy shows: Narrow, round, regular lumen; Thick tunica media; 20 layers of closely packed circular smooth muscle; Wavy elastic membranes between smooth muscle cells; Prominent IEL; Relatively thin adventitia. What is the most likely vessel? Medium-sized vein Medium-sized artery Venule Capillary">
   <div class="qhead"><span class="num">53</span></div>
   <p class="qt"><span class="en">A 45-year-old patient undergoes vascular biopsy. Microscopy shows: Narrow, round, regular lumen; Thick tunica media; 20 layers of closely packed circular smooth muscle; Wavy elastic membranes between smooth muscle cells; Prominent IEL; Relatively thin adventitia. What is the most likely vessel?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Medium-sized vein</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Medium-sized artery</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Venule</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Capillary</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A vessel is found with a wide, irregular lumen that is partially collapsed. Its media contains only a few loosely arranged smooth muscle layers, while the adventitia is thick and collagen-rich. Which additional finding is expected? Prominent IEL EEL Valves Numerous elastic membranes in media">
   <div class="qhead"><span class="num">54</span></div>
   <p class="qt"><span class="en">A vessel is found with a wide, irregular lumen that is partially collapsed. Its media contains only a few loosely arranged smooth muscle layers, while the adventitia is thick and collagen-rich. Which additional finding is expected?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Prominent IEL</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">EEL</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Valves</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Numerous elastic membranes in media</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient develops severe cardiac dysfunction. Histology shows three populations of specialized myocardial cells: Population 1 (small cells, fewer myofibrils, initiate impulses), Population 2 (large, pale, glycogen-rich cells, rapidly conduct impulses), Population 3 (atrial cells with fewer myofibrils and numerous electron-dense granules). Which sequence correctly identifies them? Purkinje → nodal → endocrine Nodal → Purkinje → endocrine Endocrine → nodal → Purkinje Nodal → endocrine → Purkinje">
   <div class="qhead"><span class="num">55</span></div>
   <p class="qt"><span class="en">A patient develops severe cardiac dysfunction. Histology shows three populations of specialized myocardial cells: Population 1 (small cells, fewer myofibrils, initiate impulses), Population 2 (large, pale, glycogen-rich cells, rapidly conduct impulses), Population 3 (atrial cells with fewer myofibrils and numerous electron-dense granules). Which sequence correctly identifies them?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Purkinje → nodal → endocrine</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Nodal → Purkinje → endocrine</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Endocrine → nodal → Purkinje</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Nodal → endocrine → Purkinje</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A 62-year-old man undergoes surgery involving the ascending aorta. Histological examination shows a vessel with a very wide lumen and a wall containing numerous concentric, wavy, fenestrated elastic lamellae. Approximately 40-70 elastic laminae are present in the tunica media. Which type of artery is being examined? Muscular artery Arteriole Elastic artery Venule">
   <div class="qhead"><span class="num">56</span></div>
   <p class="qt"><span class="en">A 62-year-old man undergoes surgery involving the ascending aorta. Histological examination shows a vessel with a very wide lumen and a wall containing numerous concentric, wavy, fenestrated elastic lamellae. Approximately 40-70 elastic laminae are present in the tunica media. Which type of artery is being examined?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Muscular artery</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Arteriole</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Elastic artery</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Venule</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A fresh section of a large artery appears yellowish to the naked eye. Which component is mainly responsible for this appearance? Collagen Smooth muscle Elastin Reticular fibers">
   <div class="qhead"><span class="num">57</span></div>
   <p class="qt"><span class="en">A fresh section of a large artery appears yellowish to the naked eye. Which component is mainly responsible for this appearance?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Collagen</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Smooth muscle</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Elastin</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Reticular fibers</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histology student examines the wall of the aorta. The tunica media represents approximately 70% of the wall. Which description best matches this layer? Mainly collagen fibers with few smooth muscle cells Mainly 40-70 elastic laminae with few smooth muscle cells between them Mainly 1-2 layers of smooth muscle Mainly longitudinal bundles of smooth muscle">
   <div class="qhead"><span class="num">58</span></div>
   <p class="qt"><span class="en">A histology student examines the wall of the aorta. The tunica media represents approximately 70% of the wall. Which description best matches this layer?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Mainly collagen fibers with few smooth muscle cells</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Mainly 40-70 elastic laminae with few smooth muscle cells between them</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Mainly 1-2 layers of smooth muscle</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Mainly longitudinal bundles of smooth muscle</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A section of the aorta is examined under H&amp;E. The student cannot clearly identify the internal elastic lamina as a distinct structure. What is the best explanation? The aorta lacks an IEL The IEL is replaced by collagen The IEL blends with the abundant elastic membranes of the media The IEL is located in the adventitia">
   <div class="qhead"><span class="num">59</span></div>
   <p class="qt"><span class="en">A section of the aorta is examined under H&amp;E. The student cannot clearly identify the internal elastic lamina as a distinct structure. What is the best explanation?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">The aorta lacks an IEL</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">The IEL is replaced by collagen</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">The IEL blends with the abundant elastic membranes of the media</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">The IEL is located in the adventitia</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histological section of the aorta shows an apparently non-folded tunica intima. Which feature explains this appearance? Absence of endothelium Non-prominent IEL Absence of elastic tissue Thick venous adventitia">
   <div class="qhead"><span class="num">60</span></div>
   <p class="qt"><span class="en">A histological section of the aorta shows an apparently non-folded tunica intima. Which feature explains this appearance?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Absence of endothelium</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Non-prominent IEL</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Absence of elastic tissue</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Thick venous adventitia</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient has a disease affecting the outer portion of the aortic wall. Histology reveals numerous small vessels supplying the outer half of the vessel wall. What are these vessels? Metarterioles Vasa vasorum Precapillary sphincters Nervi vasorum">
   <div class="qhead"><span class="num">61</span></div>
   <p class="qt"><span class="en">A patient has a disease affecting the outer portion of the aortic wall. Histology reveals numerous small vessels supplying the outer half of the vessel wall. What are these vessels?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Metarterioles</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Vasa vasorum</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Precapillary sphincters</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Nervi vasorum</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histological section of a named artery shows: Narrower lumen than the aorta; Prominent wavy IEL; Folded intima; Tunica media containing 4-40 layers of closely packed smooth muscle; Elastic membranes between smooth muscle cells. Which vessel is most likely? Elastic artery Muscular artery Arteriole Large vein">
   <div class="qhead"><span class="num">62</span></div>
   <p class="qt"><span class="en">A histological section of a named artery shows: Narrower lumen than the aorta; Prominent wavy IEL; Folded intima; Tunica media containing 4-40 layers of closely packed smooth muscle; Elastic membranes between smooth muscle cells. Which vessel is most likely?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Elastic artery</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Muscular artery</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Arteriole</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Large vein</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A student compares an aorta with a medium- sized muscular artery. Which finding is expected in the muscular artery? IEL is difficult to distinguish IEL is prominent and appears as a wavy refractile line IEL is absent IEL is replaced by the EEL">
   <div class="qhead"><span class="num">63</span></div>
   <p class="qt"><span class="en">A student compares an aorta with a medium- sized muscular artery. Which finding is expected in the muscular artery?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">IEL is difficult to distinguish</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">IEL is prominent and appears as a wavy refractile line</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">IEL is absent</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">IEL is replaced by the EEL</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A medium-sized muscular artery is examined microscopically. An elastic layer is identified between the tunica media and adventitia. Which structure is this? IEL EEL Basement membrane Internal elastic fibers">
   <div class="qhead"><span class="num">64</span></div>
   <p class="qt"><span class="en">A medium-sized muscular artery is examined microscopically. An elastic layer is identified between the tunica media and adventitia. Which structure is this?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">IEL</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">EEL</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Basement membrane</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Internal elastic fibers</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A pathology specimen contains two arteries. Vessel A: media mainly composed of 50 elastic laminae. Vessel B: media mainly composed of 20 layers of smooth muscle. Which statement is correct? A is muscular and B is elastic A is elastic and B is muscular Both are elastic arteries Both are muscular arteries">
   <div class="qhead"><span class="num">65</span></div>
   <p class="qt"><span class="en">A pathology specimen contains two arteries. Vessel A: media mainly composed of 50 elastic laminae. Vessel B: media mainly composed of 20 layers of smooth muscle. Which statement is correct?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">A is muscular and B is elastic</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">A is elastic and B is muscular</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Both are elastic arteries</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Both are muscular arteries</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="Coronary artery demonstrates an adventitia with a high collagen-to-elastic fiber ratio. What does this feature primarily reflect? High stretchability High tensile strength and relatively low stretchability Rapid impulse conduction High contractility">
   <div class="qhead"><span class="num">66</span></div>
   <p class="qt"><span class="en">Coronary artery demonstrates an adventitia with a high collagen-to-elastic fiber ratio. What does this feature primarily reflect?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">High stretchability</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">High tensile strength and relatively low stretchability</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Rapid impulse conduction</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">High contractility</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A student is asked why coronary arteries have specialized intima and adventitia. Which is the best explanation? To secrete ANP To absorb high-pressure shock and permit shortening/elongation during the cardiac cycle To prevent all blood flow To produce elastic membranes in the myocardium">
   <div class="qhead"><span class="num">67</span></div>
   <p class="qt"><span class="en">A student is asked why coronary arteries have specialized intima and adventitia. Which is the best explanation?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">To secrete ANP</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">To absorb high-pressure shock and permit shortening/elongation during the cardiac cycle</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">To prevent all blood flow</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">To produce elastic membranes in the myocardium</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A basilar artery is examined histologically. Which feature would most strongly support its identification as a cerebral artery? Prominent EEL Media rich in elastic membranes Prominent thick IEL with thin media and poor elastic tissue Media containing 40-70 elastic laminae">
   <div class="qhead"><span class="num">68</span></div>
   <p class="qt"><span class="en">A basilar artery is examined histologically. Which feature would most strongly support its identification as a cerebral artery?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Prominent EEL</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Media rich in elastic membranes</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Prominent thick IEL with thin media and poor elastic tissue</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Media containing 40-70 elastic laminae</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A very small arteriole is examined and the smooth muscle layer is becoming indistinct. The smooth muscle cells are gradually replaced by another cell type. Which cells replace them? Fibroblasts Endothelial cells Pericytes Chondrocytes">
   <div class="qhead"><span class="num">69</span></div>
   <p class="qt"><span class="en">A very small arteriole is examined and the smooth muscle layer is becoming indistinct. The smooth muscle cells are gradually replaced by another cell type. Which cells replace them?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Fibroblasts</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Endothelial cells</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Pericytes</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Chondrocytes</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histologist examines the smallest vascular channel connecting arterioles to post-capillary venules. Its wall consists of a single layer of simple squamous endothelial cells surrounding a narrow lumen. Which vessel is this? Arteriole Capillary Medium-sized vein Metarteriole">
   <div class="qhead"><span class="num">70</span></div>
   <p class="qt"><span class="en">A histologist examines the smallest vascular channel connecting arterioles to post-capillary venules. Its wall consists of a single layer of simple squamous endothelial cells surrounding a narrow lumen. Which vessel is this?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Arteriole</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Capillary</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Medium-sized vein</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Metarteriole</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A student is asked why capillaries differ structurally from arteries and veins. Which statement is correct? They contain three complete tunics They contain two tunics Their wall is formed by a single layer of simple squamous endothelial cells Their wall is mainly smooth muscle">
   <div class="qhead"><span class="num">71</span></div>
   <p class="qt"><span class="en">A student is asked why capillaries differ structurally from arteries and veins. Which statement is correct?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">They contain three complete tunics</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">They contain two tunics</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Their wall is formed by a single layer of simple squamous endothelial cells</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Their wall is mainly smooth muscle</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="Electron microscopy reveals a capillary endothelial cell surrounded by a basal lamina that also encloses a contractile-associated cell connected to the endothelial cell by gap junctions. Which cell is this? Fibroblast Pericyte Smooth-muscle cell Macrophage">
   <div class="qhead"><span class="num">72</span></div>
   <p class="qt"><span class="en">Electron microscopy reveals a capillary endothelial cell surrounded by a basal lamina that also encloses a contractile-associated cell connected to the endothelial cell by gap junctions. Which cell is this?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Fibroblast</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Pericyte</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Smooth-muscle cell</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Macrophage</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A biopsy from skeletal muscle shows capillaries with: Continuous endothelial cells; No fenestrations; Continuous thick basal lamina; Pericytes; Tight/occluding junctions. Which type of capillary is present? Fenestrated Sinusoidal Continuous Metarteriole">
   <div class="qhead"><span class="num">73</span></div>
   <p class="qt"><span class="en">A biopsy from skeletal muscle shows capillaries with: Continuous endothelial cells; No fenestrations; Continuous thick basal lamina; Pericytes; Tight/occluding junctions. Which type of capillary is present?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Fenestrated</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Sinusoidal</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Continuous</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Metarteriole</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histological specimen is taken from the brain. Which capillary type would you expect? Continuous capillary Fenestrated capillary Sinusoidal capillary AV shunt">
   <div class="qhead"><span class="num">74</span></div>
   <p class="qt"><span class="en">A histological specimen is taken from the brain. Which capillary type would you expect?</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Continuous capillary</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Fenestrated capillary</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Sinusoidal capillary</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">AV shunt</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A researcher investigates a vascular barrier in the brain. The capillaries show continuous endothelial cells, tight junctions, and a continuous basal lamina, limiting movement of substances between blood and tissue. Which type of capillary is responsible? Continuous capillary Fenestrated capillary Sinusoidal capillary Metarteriole">
   <div class="qhead"><span class="num">75</span></div>
   <p class="qt"><span class="en">A researcher investigates a vascular barrier in the brain. The capillaries show continuous endothelial cells, tight junctions, and a continuous basal lamina, limiting movement of substances between blood and tissue. Which type of capillary is responsible?</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Continuous capillary</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Fenestrated capillary</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Sinusoidal capillary</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Metarteriole</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A capillary endothelial cell contains numerous pinocytotic vesicles. Large molecules cross the endothelial cells by transcytosis. Which capillary type is most likely? Continuous capillary Fenestrated capillary Sinusoidal capillary Arteriole">
   <div class="qhead"><span class="num">76</span></div>
   <p class="qt"><span class="en">A capillary endothelial cell contains numerous pinocytotic vesicles. Large molecules cross the endothelial cells by transcytosis. Which capillary type is most likely?</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Continuous capillary</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Fenestrated capillary</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Sinusoidal capillary</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Arteriole</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient undergoes renal and intestinal biopsies. Which vascular structure would be expected in both tissues? Continuous capillary only Fenestrated capillary Sinusoidal capillary AV anastomosis">
   <div class="qhead"><span class="num">77</span></div>
   <p class="qt"><span class="en">A patient undergoes renal and intestinal biopsies. Which vascular structure would be expected in both tissues?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Continuous capillary only</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Fenestrated capillary</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Sinusoidal capillary</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">AV anastomosis</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A renal biopsy shows fenestrated capillaries. Unlike most fenestrated capillaries, the endothelial fenestrations lack diaphragms. What other feature compensates for this? Absent basal lamina Thick basal lamina Thick smooth-muscle layer Thick adventitia">
   <div class="qhead"><span class="num">78</span></div>
   <p class="qt"><span class="en">A renal biopsy shows fenestrated capillaries. Unlike most fenestrated capillaries, the endothelial fenestrations lack diaphragms. What other feature compensates for this?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Absent basal lamina</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Thick basal lamina</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Thick smooth-muscle layer</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Thick adventitia</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A liver biopsy shows vascular channels with: Wide, irregular, tortuous lumina; Diameter around 30-40 μm; Large endothelial fenestrations; Wide intercellular gaps; Discontinuous basal lamina. Which type of vessel is this? Continuous capillary Fenestrated capillary Sinusoidal capillary Arteriole">
   <div class="qhead"><span class="num">79</span></div>
   <p class="qt"><span class="en">A liver biopsy shows vascular channels with: Wide, irregular, tortuous lumina; Diameter around 30-40 μm; Large endothelial fenestrations; Wide intercellular gaps; Discontinuous basal lamina. Which type of vessel is this?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Continuous capillary</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Fenestrated capillary</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Sinusoidal capillary</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Arteriole</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A laboratory provides three unknown capillary specimens: Specimen A: continuous endothelium, continuous thick basal lamina; Specimen B: small 80- nm fenestrations with diaphragms; Specimen C: large fenestrations, wide intercellular gaps, discontinuous basal lamina. Which sequence is correct? A = sinusoidal, B = continuous, C = fenestrated A = continuous, B = fenestrated, C = sinusoidal A = fenestrated, B = sinusoidal, C = continuous A = continuous, B = sinusoidal, C = fenestrated">
   <div class="qhead"><span class="num">80</span></div>
   <p class="qt"><span class="en">A laboratory provides three unknown capillary specimens: Specimen A: continuous endothelium, continuous thick basal lamina; Specimen B: small 80- nm fenestrations with diaphragms; Specimen C: large fenestrations, wide intercellular gaps, discontinuous basal lamina. Which sequence is correct?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">A = sinusoidal, B = continuous, C = fenestrated</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">A = continuous, B = fenestrated, C = sinusoidal</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">A = fenestrated, B = sinusoidal, C = continuous</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">A = continuous, B = sinusoidal, C = fenestrated</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A capillary must allow the maximum movement of macromolecules and cells between blood and tissue. Which capillary is best suited? Continuous Fenestrated Sinusoidal Arteriole">
   <div class="qhead"><span class="num">81</span></div>
   <p class="qt"><span class="en">A capillary must allow the maximum movement of macromolecules and cells between blood and tissue. Which capillary is best suited?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Continuous</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Fenestrated</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Sinusoidal</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Arteriole</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient has a specialized vascular channel that connects an arteriole directly to a venule, allowing blood to bypass the capillary bed. What is this structure? Portal system Arteriovenous anastomosis Sinusoid Metarteriole">
   <div class="qhead"><span class="num">82</span></div>
   <p class="qt"><span class="en">A patient has a specialized vascular channel that connects an arteriole directly to a venule, allowing blood to bypass the capillary bed. What is this structure?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Portal system</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Arteriovenous anastomosis</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Sinusoid</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Metarteriole</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histologist examines the tip of a finger, external ear and nose. What specialized vascular structure would be particularly expected? Sinusoidal capillary Arteriovenous anastomosis Portal vein Continuous capillary only">
   <div class="qhead"><span class="num">83</span></div>
   <p class="qt"><span class="en">A histologist examines the tip of a finger, external ear and nose. What specialized vascular structure would be particularly expected?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Sinusoidal capillary</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Arteriovenous anastomosis</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Portal vein</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Continuous capillary only</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A histological section from the ear pinna shows an organized, highly convoluted vascular channel enclosed by a connective tissue capsule and richly innervated by autonomic nerves. What is it? Simple AV connection Glomus-type AV anastomosis Sinusoid Metarteriole">
   <div class="qhead"><span class="num">84</span></div>
   <p class="qt"><span class="en">A histological section from the ear pinna shows an organized, highly convoluted vascular channel enclosed by a connective tissue capsule and richly innervated by autonomic nerves. What is it?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Simple AV connection</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Glomus-type AV anastomosis</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Sinusoid</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Metarteriole</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient has a vascular abnormality in the nail bed. Histology reveals a specialized encapsulated AV shunt. Which structure is most likely? Glomus AV anastomosis Continuous capillary Venule Portal system">
   <div class="qhead"><span class="num">85</span></div>
   <p class="qt"><span class="en">A patient has a vascular abnormality in the nail bed. Histology reveals a specialized encapsulated AV shunt. Which structure is most likely?</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Glomus AV anastomosis</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Continuous capillary</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Venule</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Portal system</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A vascular arrangement is identified in which blood passes through two successive capillary beds before returning to the heart. What is this arrangement called? AV anastomosis Portal system Metarteriole Sinusoidal system">
   <div class="qhead"><span class="num">86</span></div>
   <p class="qt"><span class="en">A vascular arrangement is identified in which blood passes through two successive capillary beds before returning to the heart. What is this arrangement called?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">AV anastomosis</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Portal system</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Metarteriole</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Sinusoidal system</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="Three patients undergo tissue biopsies: Patient A: brain tissue — continuous endothelial wall and continuous basal lamina; Patient B: endocrine tissue — numerous 80-nm fenestrations with diaphragms; Patient C: liver — wide irregular channels, large fenestrations, intercellular gaps and discontinuous basal lamina. Which sequence is correct? A = fenestrated, B = continuous, C = sinusoidal A = continuous, B = fenestrated, C = sinusoidal A = sinusoidal, B = fenestrated, C = continuous A = continuous, B = sinusoidal, C = fenestrated">
   <div class="qhead"><span class="num">87</span></div>
   <p class="qt"><span class="en">Three patients undergo tissue biopsies: Patient A: brain tissue — continuous endothelial wall and continuous basal lamina; Patient B: endocrine tissue — numerous 80-nm fenestrations with diaphragms; Patient C: liver — wide irregular channels, large fenestrations, intercellular gaps and discontinuous basal lamina. Which sequence is correct?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">A = fenestrated, B = continuous, C = sinusoidal</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">A = continuous, B = fenestrated, C = sinusoidal</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">A = sinusoidal, B = fenestrated, C = continuous</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">A = continuous, B = sinusoidal, C = fenestrated</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A bone marrow biopsy demonstrates a vascular channel with a wide irregular lumen and discontinuous endothelium. Newly formed blood cells are observed passing into the circulation. Which feature makes this possible? Thick continuous basal lamina Large fenestrations and intercellular gaps Tight endothelial junctions with no pores Thick smooth-muscle media">
   <div class="qhead"><span class="num">88</span></div>
   <p class="qt"><span class="en">A bone marrow biopsy demonstrates a vascular channel with a wide irregular lumen and discontinuous endothelium. Newly formed blood cells are observed passing into the circulation. Which feature makes this possible?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Thick continuous basal lamina</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Large fenestrations and intercellular gaps</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Tight endothelial junctions with no pores</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Thick smooth-muscle media</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A patient has chronic venous insufficiency in the lower limb. Histology shows failure of semilunar folds of the intima. Which vessel most likely contains these structures? Aorta Medium-sized muscular artery Medium-sized vein Large vein">
   <div class="qhead"><span class="num">89</span></div>
   <p class="qt"><span class="en">A patient has chronic venous insufficiency in the lower limb. Histology shows failure of semilunar folds of the intima. Which vessel most likely contains these structures?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Aorta</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Medium-sized muscular artery</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Medium-sized vein</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Large vein</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
 <article class="card" data-t="A vessel has a wide collapsed lumen, thin wall, and thick adventitia. It contains valves and only 2-3 layers of smooth muscle in the media. Which vessel is this? Sinusoidal capillary Medium-sized vein Large vein Ve Short Essay &amp; Explain">
   <div class="qhead"><span class="num">90</span></div>
   <p class="qt"><span class="en">A vessel has a wide collapsed lumen, thin wall, and thick adventitia. It contains valves and only 2-3 layers of smooth muscle in the media. Which vessel is this?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Sinusoidal capillary</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Medium-sized vein</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Large vein</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Ve Short Essay &amp; Explain</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
 </article>
   </main>
 </div>
@@ -605,7 +621,10 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;padding:18px 0}
     card.querySelectorAll('.opt').forEach(function(o){ if(o.dataset.c==='1') o.classList.add('right'); });
     if(!ok) b.classList.add('wrong');
     var v=card.querySelector('.verdict');
-    v.textContent=ok?'إجابة صحيحة ✓':'إجابة غلط — شوف الصح فوق';
+    var ro=card.querySelector('.opt[data-c="1"]');
+    var rk=ro&&ro.querySelector('b')?ro.querySelector('b').textContent.trim():'';
+    var rt=ro?(ro.textContent||'').replace(rk,'').trim():'';
+    v.textContent='الإجابة الصح: ('+rk+') '+rt;
     v.className='verdict '+(ok?'ok':'no');
     card.classList.add('done');
     if(ok){ right++; upd(); }
@@ -862,8 +881,8 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;padding:18px 0}
 })();
 
 </script>
-<script src="../intro.js?v=20261226e22"></script>
-<script src="../askai.js?v=20261226e22"></script>
-<script src="../questions.js?v=20261226e22" defer></script>
+<script src="../intro.js?v=20261226e23"></script>
+<script src="../askai.js?v=20261226e23"></script>
+<script src="../questions.js?v=20261226e23" defer></script>
 </body>
 </html>

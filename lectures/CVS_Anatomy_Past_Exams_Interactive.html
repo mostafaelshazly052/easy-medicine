@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="easymedicine-version" content="20261226x6">
+<title>أسئلة الدكاترة واللي ركزوا عليه وسنين سابقة كاملة ما عدا الإمبريو · Easy Medicine</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--bg:#faf4ec;--c:#ffffff;--tx:#2b211a;--mut:#6b5a4b;--a:#6d1f2c;--a2:#571622;--t:#b4552d;--gold:#c99a4b;--ok:#2f6b4f;--bad:#a63a2f;--bd:#e7dccd;--chip:#f6ecdf}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#241d19;--c:#2f2721;--tx:#f7efe3;--mut:#d6c3ae;--a:#e9a3ae;--a2:#c9848f;--t:#e0a06f;--gold:#e2be7f;--ok:#8fd0a9;--bad:#f0a094;--bd:#4a3d33;--chip:#3a2f28}}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+header.top{position:relative;background:linear-gradient(150deg,var(--a) 0%,var(--a2) 70%,var(--a2) 100%);color:#fdf6ec;padding:34px 20px 26px;border-bottom:3px solid var(--gold);overflow:hidden}
+header.top h1{margin:0 0 10px;font-family:"Amiri","Playfair Display",serif;font-size:30px;line-height:1.5;font-weight:700;color:#fff8ee}
+header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(201,154,75,.55);color:#f6e6cf;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.badge svg{width:15px;height:15px;fill:none;stroke:#e2be7f;stroke-width:1.7}
+.pdfbtn{display:inline-block;background:var(--t);color:#fff;text-decoration:none;font-weight:800;padding:11px 20px;border-radius:14px;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bg);padding:12px 0 14px;margin-bottom:8px;border-bottom:1px solid var(--bd)}
+.tab{border:1px solid var(--bd);background:var(--c);color:var(--tx);padding:9px 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tab.on{background:var(--t) !important;color:#fff !important;border-color:var(--t) !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tab.on{color:#221812 !important}}
+.search{flex:1;min-width:140px;padding:11px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--c);color:var(--tx);font:inherit;font-size:15px}
+.score{font-weight:800;font-size:14px;color:var(--mut);background:var(--chip);padding:6px 12px;border-radius:999px}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:16px;padding:20px 18px;margin:0 0 18px;box-shadow:0 2px 10px rgba(43,33,26,.05)}
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;background:var(--chip);color:var(--a);border:1px solid var(--bd);border-radius:11px;font-size:13.5px;font-weight:800}
+.src{font-size:11.5px;color:var(--mut);border:1px dashed var(--bd);border-radius:999px;padding:3px 10px}
+.qt{margin:0 0 16px;font-weight:700;font-size:16.5px;line-height:1.6;text-align:left;direction:ltr;font-family:"Playfair Display",Georgia,serif}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:var(--c);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:13px 15px;font:inherit;font-size:15px;line-height:1.6;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--t)}
+.opt b{display:inline-block;min-width:20px;color:var(--t);font-weight:800}
+.opt.right{border-color:var(--ok);background:rgba(47,107,79,.09);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.wrong{border-color:var(--bad);background:rgba(166,58,47,.09);box-shadow:inset 0 0 0 1px var(--bad)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .opt.right{background:rgba(143,208,169,.13)}:root:not([data-theme=light]) .opt.wrong{background:rgba(240,160,148,.13)}}
+.card.done .opt{cursor:default}
+.card:not(.done) .exp,.card:not(.done) .verdict{display:none}
+.verdict{font-weight:800;font-size:14.5px;margin:14px 0 0;text-align:left;direction:ltr}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.exp{margin:10px 0 0;font-size:14.5px;color:var(--mut);border-top:1px dashed var(--bd);padding-top:10px;text-align:left;direction:ltr;line-height:1.7}
+.exp b{color:var(--tx)}
+.en{font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+#yn-reset-progress{border:1px solid var(--bd) !important;background:var(--c) !important;color:var(--mut) !important;border-radius:999px !important;padding:9px 14px !important;font:inherit !important;font-size:13.5px !important;font-weight:700 !important;box-shadow:none !important}
+#yn-wrong-panel .yn-wrow,#yn-wrong-panel .yn-head{text-align:left}
+.yn-drill{background:var(--t) !important;border-color:var(--t) !important;border-radius:14px !important}
+#yn-wrong-tab.on{background:var(--t) !important;border-color:var(--t) !important;color:#fff !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #yn-wrong-tab.on{color:#221812 !important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pdfbtn,:root:not([data-theme=light]) .yn-drill{color:#241a13 !important}}
+/*--pdfbtn-dark*/
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="em-lecture.css?v=20261226e23"><meta name="em-synced" content="4687f8aca05c0301"></head>
+<body>
+<header class="top">
+  <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20z"/><path d="M12 7v9"/></svg>Anatomy · CVS</div>
+  <h1>أسئلة الدكاترة واللي ركزوا عليه وسنين سابقة كاملة ما عدا الإمبريو</h1>
+  <p>CVS Anatomy — 52 سؤال اختيار من متعدد من امتحانات السنين، و18 سؤال اتكرر في أكتر من سنة</p>
+  <a class="pdfbtn" href="CVS_Anatomy_Past_Exams.pdf" target="_blank" rel="noopener">تحميل <span dir="ltr">PDF</span></a>
+</header>
+<div class="wrap">
+  <div class="bar">
+    <button class="tab on" data-v="mcq">MCQ (52)</button>
+    <button class="tab" data-v="focus">اللي ركزوا عليه (18)</button>
+    <input class="search" id="q" type="search" placeholder="بحث…">
+    <span class="score" id="score">0 / 52</span>
+  </div>
+  <main id="list">
+<article class="card" data-t="The cardiac apex:">
+  <div class="qhead"><span class="num">1</span><span class="src">FINAL CVS 2026 - Q2 ANATOMY - C2</span></div>
+  <p class="qt"><span class="en">The cardiac apex:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Located in the 5th left intercostal space 9 cm from middle line.</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Formed mainly by Rt ventricle</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Lies to the RT 9 cm from middle line.</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">The best place for hearing sounds transmitted from the aortic valves.</span></button><button class="opt" data-c="0"><b>e</b> <span class="en">Located in the 6th left intercostal space 9 cm from middle line</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Thebezian valve for:">
+  <div class="qhead"><span class="num">2</span><span class="src">FINAL CVS 2026 - Q2 ANATOMY - C3</span></div>
+  <p class="qt"><span class="en">Thebezian valve for:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">I V C</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">S V C</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Coronary sinus</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">RT ventricle.</span></button><button class="opt" data-c="0"><b>e</b> <span class="en">Foramine ovalle</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The following is not Tributaries of Inferior vena cava:">
+  <div class="qhead"><span class="num">3</span><span class="src">FINAL CVS 2026 - Q2 ANATOMY - C4</span></div>
+  <p class="qt"><span class="en">The following is not Tributaries of Inferior vena cava:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">2 common iliac veins.</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">2 pairs of lumber veins (RT&amp;LT 3RD &amp; 4TH).</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">RT suprarenal v.</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">2 renal veins (RT&amp;LT).</span></button><button class="opt" data-c="1"><b>e</b> <span class="en">LT suprarenal v.</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The base of the heart lies">
+  <div class="qhead"><span class="num">4</span><span class="src">FINAL CVS 2025 - Q13</span></div>
+  <p class="qt"><span class="en">The base of the heart lies</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Anterior</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Posterior</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Superior</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Inferior</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The walls of the ventricles possess thick muscular projections, they are known as">
+  <div class="qhead"><span class="num">5</span><span class="src">FINAL CVS 2025 - Q14</span></div>
+  <p class="qt"><span class="en">The walls of the ventricles possess thick muscular projections, they are known as</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Conus arteriosus</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Truncus arterosus</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Chordae tendineae</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">trabeculae carneae</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="As regarding to the Sioatrial node">
+  <div class="qhead"><span class="num">6</span><span class="src">FINAL CVS 2024 - Q1</span></div>
+  <p class="qt"><span class="en">As regarding to the Sioatrial node</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Lies in the right atrium near the orifice of the inferior vena cava</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Is the pacemaker of the heart</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Is connected to atrioventricular node by nodal (purkinje) fibers</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Is not supplied by both sympathetic and parasympathetic nerve supply</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Concerning the oblique sinus of serous pericardium">
+  <div class="qhead"><span class="num">7</span><span class="src">FINAL CVS 2024 - Q2</span></div>
+  <p class="qt"><span class="en">Concerning the oblique sinus of serous pericardium</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Situated in front of left atrium</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Behind left atrium and is bounded by the 4 pulmonary vein and IVC</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Behind left atrium and bounded by the pulmonary veins and both SVC and IVC</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">It lodges the greater cardiac vein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The artery that originated from the aortic sinus and gives branches to supply anterior 2/3 of interventricular septum is">
+  <div class="qhead"><span class="num">8</span><span class="src">FINAL CVS 2024 - Q6</span></div>
+  <p class="qt"><span class="en">The artery that originated from the aortic sinus and gives branches to supply anterior 2/3 of interventricular septum is</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Right coronary artery</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Left coronary artery</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Right marginal artery</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Left conus artery</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The apex of the heart is normally located at">
+  <div class="qhead"><span class="num">9</span><span class="src">FINAL CVS 2024 - Q7</span></div>
+  <p class="qt"><span class="en">The apex of the heart is normally located at</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Left 5th intercostal space at the anterior axillary line</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Left 5th intercostal space 1cm from midline</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Left 5th intercostal space at the mid-axillary line</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">Left 5th intercostal space 9cm from midline</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Which group of structures empties directly into the right atrium">
+  <div class="qhead"><span class="num">10</span><span class="src">FINAL CVS 2024 - Q8</span></div>
+  <p class="qt"><span class="en">Which group of structures empties directly into the right atrium</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">SVC, coronary sinus and hemoazygose</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Coronary sinus and pulmonary veins</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Bronchial veins and IVC</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">SVC, IVC and coronary sinus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="As pathologist, you are examine the heart of a victim with fetal trauma and note a tear at junction of superior vena cava and right atrium, this tear would likely damage which of the following structure:">
+  <div class="qhead"><span class="num">11</span><span class="src">FINAL CVS 2024 - Q9</span></div>
+  <p class="qt"><span class="en">As pathologist, you are examine the heart of a victim with fetal trauma and note a tear at junction of superior vena cava and right atrium, this tear would likely damage which of the following structure:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Left bundle branch</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Right bundle branch</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">SA-Nodes</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">AV-node</span></button><button class="opt" data-c="0"><b>e</b> <span class="en">Bundle of His</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="where does the subclavian vein begin ?">
+  <div class="qhead"><span class="num">12</span><span class="src">FINAL CVS 2024 - Q12</span></div>
+  <p class="qt"><span class="en">where does the subclavian vein begin ?</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">At the outer border of the first rib</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">At the sterno-clavicular joint</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">As a direct continuation of the radial vein</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Behind the scalenus anterior muscle</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The left coronary artery arises from">
+  <div class="qhead"><span class="num">13</span><span class="src">FINAL CVS 2024 - Q14</span></div>
+  <p class="qt"><span class="en">The left coronary artery arises from</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Anterior aortic sinus</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Left posterior aortic sinus</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Right posterior aortic sinus</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Carotid sinus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="A 19-year-old man came to the ER, his angiogram exhibited that he was bleeding the vein that is accompanied by the . Which of this veins is most likely to be ruptured?">
+  <div class="qhead"><span class="num">14</span><span class="src">FINAL 2022 - Q25</span></div>
+  <p class="qt"><span class="en">A 19-year-old man came to the ER, his angiogram exhibited that he was bleeding the vein that is accompanied by the . Which of this veins is most likely to be ruptured?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Great cardiac vein</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Middle cardiac vein</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Anterior cardiac vein</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Small cardiac vein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Which nerve is most closely associated with the fibrous pericardium and provides its sensory innervation?">
+  <div class="qhead"><span class="num">15</span><span class="src">END CVS 2026 - Q66</span></div>
+  <p class="qt"><span class="en">Which nerve is most closely associated with the fibrous pericardium and provides its sensory innervation?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Vagus nerve</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Sympathetic trunk</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Phrenic nerve</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Intercostal nerves</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The oblique pericardial sinus lies posterior to which of the following structures?">
+  <div class="qhead"><span class="num">16</span><span class="src">END CVS 2026 - Q67</span></div>
+  <p class="qt"><span class="en">The oblique pericardial sinus lies posterior to which of the following structures?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Pulmonary trunk</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Ascending aorta</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Left atrium</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Right atrium</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Which layer of the pericardium is directly adherent to the heart surface?">
+  <div class="qhead"><span class="num">17</span><span class="src">END CVS 2026 - Q68</span></div>
+  <p class="qt"><span class="en">Which layer of the pericardium is directly adherent to the heart surface?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Fibrous pericardium</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Parietal serous pericardium</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Visceral serous pericardium</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Epicardium</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The internal jugular vein begins at the:">
+  <div class="qhead"><span class="num">18</span><span class="src">END CVS 2026 - Q69</span></div>
+  <p class="qt"><span class="en">The internal jugular vein begins at the:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Jugular foramen as a continuation of the sigmoid sinus</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Base of the skull at the carotid canal</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Confluence of the facial and retromandibular veins</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Inferior border of the cricoid cartilage</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The internal jugular vein drains directly into the:">
+  <div class="qhead"><span class="num">19</span><span class="src">END CVS 2026 - Q70</span></div>
+  <p class="qt"><span class="en">The internal jugular vein drains directly into the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Superior vena cava</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Subclavian vein</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">External jugular vein</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">Brachiocephalic vein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Which of the following structures lies medial to the internal jugular vein in the carotid sheath?">
+  <div class="qhead"><span class="num">20</span><span class="src">END CVS 2026 - Q71</span></div>
+  <p class="qt"><span class="en">Which of the following structures lies medial to the internal jugular vein in the carotid sheath?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Vagus nerve</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">External jugular vein</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Internal carotid artery</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Subclavian artery</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="As a cardiologist, you need to block the artery for AV node in a patient. this artery typically arises from">
+  <div class="qhead"><span class="num">21</span><span class="src">END CVS 2025 - Q27</span></div>
+  <p class="qt"><span class="en">As a cardiologist, you need to block the artery for AV node in a patient. this artery typically arises from</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Left coronary artery</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Left marginal artery</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Anterior interventricular artery</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">Right coronary artery</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="As a cardiologist, a diagnosed myocardial infarction. after clinical examination and ECC, you diagnosed occluded the anterior interventricular branch of left coronary artery by thrombus, select the most likely involves areas of the following">
+  <div class="qhead"><span class="num">22</span><span class="src">END CVS 2025 - Q28</span></div>
+  <p class="qt"><span class="en">As a cardiologist, a diagnosed myocardial infarction. after clinical examination and ECC, you diagnosed occluded the anterior interventricular branch of left coronary artery by thrombus, select the most likely involves areas of the following</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Anterior 2/3 of interventricular septum and anterior papillary muscle of left ventricle</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Right atrium</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">AV bundle</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Diaphragmatic surface of the left ventricle</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Contents of posterior mediastinum included">
+  <div class="qhead"><span class="num">23</span><span class="src">END CVS 2025 - Q30</span></div>
+  <p class="qt"><span class="en">Contents of posterior mediastinum included</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Arch of aorta</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Right pulmonary artery</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Left pulmonary artery</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">Esophagus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="A directed branch of the arch of aorta included">
+  <div class="qhead"><span class="num">24</span><span class="src">END CVS 2025 - Q31</span></div>
+  <p class="qt"><span class="en">A directed branch of the arch of aorta included</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">bronchial artery</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Right common carotid artery</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Right subclavian artery</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">Left subclavian artery</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="A stab wound through left 5th intercostal space 9cm from middle line would fist puncture the">
+  <div class="qhead"><span class="num">25</span><span class="src">END CVS 2025 - Q32</span></div>
+  <p class="qt"><span class="en">A stab wound through left 5th intercostal space 9cm from middle line would fist puncture the</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Right atrium</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Base of the heart</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Apex of the heart</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Diaphragmatic surface of the heart</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="As regard the right coronary artery">
+  <div class="qhead"><span class="num">26</span><span class="src">END CVS 2025 - Q33</span></div>
+  <p class="qt"><span class="en">As regard the right coronary artery</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Is branch of the descending aorta</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Is accompanied in part of its course by the greater cardiac vein</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Has posterior interventricular artery</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Supply SAN in 20% of people</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Chamber of the heart that has rough anterior part and smooth posterior part and contain an orifice guarded by 3 cusps is">
+  <div class="qhead"><span class="num">27</span><span class="src">END CVS 2025 - Q34</span></div>
+  <p class="qt"><span class="en">Chamber of the heart that has rough anterior part and smooth posterior part and contain an orifice guarded by 3 cusps is</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Right atrium</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Left atrium</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Right ventricle</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Left ventricle</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="the azygos vein terminate on the superior vena cava at the level of">
+  <div class="qhead"><span class="num">28</span><span class="src">END CVS 2025 - Q35</span></div>
+  <p class="qt"><span class="en">the azygos vein terminate on the superior vena cava at the level of</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">1st right costal cartilage</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">2nd right costal cartilage</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">3rd right costal cartilage</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">5th right costal cartilage</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="While attempting to suture the distal end of a coronary bypass onto the anterior interventricular artery, the surgeon accidentally passed the needle through the adjacent vein. Which vein was damaged?">
+  <div class="qhead"><span class="num">29</span><span class="src">END CVS 2025 - Q36</span></div>
+  <p class="qt"><span class="en">While attempting to suture the distal end of a coronary bypass onto the anterior interventricular artery, the surgeon accidentally passed the needle through the adjacent vein. Which vein was damaged?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Middle cardiac vein</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Anterior cardiac vein</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Great cardiac vein</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Small cardiac</span></button><button class="opt" data-c="0"><b>e</b> <span class="en">Coronary sinus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The reflection of the serous pericardium around the superior vena cava, inferior vena cava and pulmonary veins defines the:">
+  <div class="qhead"><span class="num">30</span><span class="src">END CVS 2025 - Q37</span></div>
+  <p class="qt"><span class="en">The reflection of the serous pericardium around the superior vena cava, inferior vena cava and pulmonary veins defines the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Transverse pericardial sinus</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Oblique pericardial sinus</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Costodiaphragmatic recess</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Anterior costomediastinal recess</span></button><button class="opt" data-c="0"><b>e</b> <span class="en">Venous compartment of superior mediastinum</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Coronary angiography shows a blockage of the blood flow to the apex of the heart. What artery is most likely affected?">
+  <div class="qhead"><span class="num">31</span><span class="src">END CVS 2025 - Q38</span></div>
+  <p class="qt"><span class="en">Coronary angiography shows a blockage of the blood flow to the apex of the heart. What artery is most likely affected?</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Anterior interventricular</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Left oblique</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Circumflex</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Posterior interventricular</span></button><button class="opt" data-c="0"><b>e</b> <span class="en">Coronary sinus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Crista terminalis is a feature of">
+  <div class="qhead"><span class="num">32</span><span class="src">END CVS 2025 - Q39</span></div>
+  <p class="qt"><span class="en">Crista terminalis is a feature of</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Right ventricle</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Left ventricle</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Right atrium</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Left atrium</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The apex of the heart lies at the level of....... Intercostal space">
+  <div class="qhead"><span class="num">33</span><span class="src">END CVS 2025 - Q40</span></div>
+  <p class="qt"><span class="en">The apex of the heart lies at the level of....... Intercostal space</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">3rd</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">4th</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">5th</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">6th</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Which anatomical landmark is used to identify the location of the subclavian vein?">
+  <div class="qhead"><span class="num">34</span><span class="src">END CVS 2024 - Q9</span></div>
+  <p class="qt"><span class="en">Which anatomical landmark is used to identify the location of the subclavian vein?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Acromion process</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Medial epicondyle</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Medial third of the clavicle</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Lateral malleolus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Where does the external jugular vein terminate?">
+  <div class="qhead"><span class="num">35</span><span class="src">END CVS 2024 - Q10</span></div>
+  <p class="qt"><span class="en">Where does the external jugular vein terminate?</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Subclavian vein</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Internal jugular vein</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Brachiocephalic vein</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Axillary vein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="chorda tendinea attach to">
+  <div class="qhead"><span class="num">36</span><span class="src">END CVS 2024 - Q11</span></div>
+  <p class="qt"><span class="en">chorda tendinea attach to</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">cusps of mitral valve and tricuspid valves</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">papillary muscles and aortic cusps</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">cusps of aortic valve</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">cusps of pulmonary valve</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Regarding the arch of the aorta, the incorrect statements is:">
+  <div class="qhead"><span class="num">37</span><span class="src">END CVS 2024 - Q12</span></div>
+  <p class="qt"><span class="en">Regarding the arch of the aorta, the incorrect statements is:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">located in superior mediastinum</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">connected to the pulmonary trunk by ligamentum arteriosum</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">it arches over the left main bronchus</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">the right recurrent laryngeal nerve hooks around it</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="inside the right atrium">
+  <div class="qhead"><span class="num">38</span><span class="src">END CVS 2024 - Q13</span></div>
+  <p class="qt"><span class="en">inside the right atrium</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">the wall is rigid anteriorly and smooth posteriorly</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">the wall of the auricle is smoot</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">the opening of the coronary sinus has no valve</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">the fossa ovalis can be seen belew the per of the coronary sinus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="As a cardiologist. In one of your procedures you are in need to block the SA node for a patient. the artery supplying SA node arises from which of the following arteries?">
+  <div class="qhead"><span class="num">39</span><span class="src">END CVS 2024 - Q72</span></div>
+  <p class="qt"><span class="en">As a cardiologist. In one of your procedures you are in need to block the SA node for a patient. the artery supplying SA node arises from which of the following arteries?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Right marginal artery</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Anterior interventricular artery</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Right coronary artery</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Posterior interventricular artery</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="About the transverse sinus of the serous pericardium mark one correct statement:">
+  <div class="qhead"><span class="num">40</span><span class="src">END CVS 2024 - Q73</span></div>
+  <p class="qt"><span class="en">About the transverse sinus of the serous pericardium mark one correct statement:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Situated between ascending aorta and SVC.</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Present between anterior wall of left atrium and both of ascending aorta and pulmonary trunk</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Transmits the right coronary artery.</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Contains the coronary sinus.</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="As regarding relations of the heart and greater vessels">
+  <div class="qhead"><span class="num">41</span><span class="src">END CVS 2024 - Q75</span></div>
+  <p class="qt"><span class="en">As regarding relations of the heart and greater vessels</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">The base is formed by the ventricles</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">The apex is in the 4th left intercostal space</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Pulmonary orifice is at the 2nd left intercostal space</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">The aortic oritise is at the 2nd left intercostal space</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The vein that accompanied circumflex artery of the heart and ends in the right atrium is:">
+  <div class="qhead"><span class="num">42</span><span class="src">END CVS 2024 - Q76</span></div>
+  <p class="qt"><span class="en">The vein that accompanied circumflex artery of the heart and ends in the right atrium is:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Great cardiac vein</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Middle cardic vein</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Coronary sinus</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Anterior cardiac vein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="which of the following structures lies in posterior &amp; superior mediastinum:">
+  <div class="qhead"><span class="num">43</span><span class="src">END CVS 2023 - Q2</span></div>
+  <p class="qt"><span class="en">which of the following structures lies in posterior &amp; superior mediastinum:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Esophagus</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Descending thoracic aorta</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">innominate veins</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Ascending aorta</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Regarding the surface anatomy of the heart choose the best answer:">
+  <div class="qhead"><span class="num">44</span><span class="src">END CVS 2023 - Q3</span></div>
+  <p class="qt"><span class="en">Regarding the surface anatomy of the heart choose the best answer:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">RT border extends from RT 3nd to RT 6th ribs</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">The apex lies at LT 5th rib</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">LT border extends from LT 5th to LT 2nd ribs</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Pulmonary valve lies at LT 3rd space</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="All of the following is a branch of the anterior division of internal iliac artery:">
+  <div class="qhead"><span class="num">45</span><span class="src">END CVS 2023 - Q5</span></div>
+  <p class="qt"><span class="en">All of the following is a branch of the anterior division of internal iliac artery:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Iliolumbar artery:</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Lateral sacral arteries:</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Superior gluteal artery</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">Inferior gluteal artery</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The right coronary artery arise from">
+  <div class="qhead"><span class="num">46</span><span class="src">END CVS 2023 - Q7</span></div>
+  <p class="qt"><span class="en">The right coronary artery arise from</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Anterior aortic sinus</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Left posterior aortic sinus</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Right posterior aortic sinus</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Carotid sinus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Inferior epigastric artery is branch from">
+  <div class="qhead"><span class="num">47</span><span class="src">END CVS 2023 - Q13</span></div>
+  <p class="qt"><span class="en">Inferior epigastric artery is branch from</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Anterior division of internal iliac a</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Posterior division of the internal iliac a</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">External iliac a</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Femoral a</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Regarding the IVC choose the best answer:">
+  <div class="qhead"><span class="num">48</span><span class="src">END CVS 2023 - Q15</span></div>
+  <p class="qt"><span class="en">Regarding the IVC choose the best answer:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">it begins at sacroiliac joint</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">it pierces the diaphragm at the level of T12</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">both renal veins drain in to IVC</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">it is developed from a single segment</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Regarding veins of the upper body, choose the best answer:">
+  <div class="qhead"><span class="num">49</span><span class="src">END CVS 2023 - Q77</span></div>
+  <p class="qt"><span class="en">Regarding veins of the upper body, choose the best answer:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">union of external jugular &amp; subclavian veins ﬁ innominate veins</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">The only tributary of subclavian vein is external jugular</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">azygos vein ends at RT 1st rib</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">common facial vein ends in subclavian vein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The only tributary of subclavian vein is:">
+  <div class="qhead"><span class="num">50</span><span class="src">END CVS 2021 - Q4</span></div>
+  <p class="qt"><span class="en">The only tributary of subclavian vein is:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">external jagular vein</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">internal jagular vein</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">anterior jagular vein</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">suprascapular vein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Which of the following veins not drains in IVC:">
+  <div class="qhead"><span class="num">51</span><span class="src">END CVS 2021 - Q8</span></div>
+  <p class="qt"><span class="en">Which of the following veins not drains in IVC:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">RT supra renal vein</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">RT Renal vein</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">LT supra renal vein</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Hepatic veins</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The following is direct branch of arch of aorta except:">
+  <div class="qhead"><span class="num">52</span><span class="src">END CVS 2021 - Q9</span></div>
+  <p class="qt"><span class="en">The following is direct branch of arch of aorta except:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">left subclavian artery</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">brachiocephalic artery</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">left common carotid artery</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">right subclavian artery</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card focus" data-t="The following is not Tributaries of Inferior vena cava:">
+  <div class="qhead"><span class="src">اتكرر في: 2024 · 2025 · 2026</span></div>
+  <p class="qt"><span class="en">The following is not Tributaries of Inferior vena cava:</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="The artery that originated from the aortic sinus and gives branches to supply anterior 2/3 of interventricular septum is">
+  <div class="qhead"><span class="src">اتكرر في: 2024 · 2025</span></div>
+  <p class="qt"><span class="en">The artery that originated from the aortic sinus and gives branches to supply anterior 2/3 of interventricular septum is</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="As pathologist, you are examine the heart of a victim with fetal trauma and note a tear at junction of superior vena cava and right atrium, this tear would likely damage which of the following structure:">
+  <div class="qhead"><span class="src">اتكرر في: 2024 · 2025 · 2026</span></div>
+  <p class="qt"><span class="en">As pathologist, you are examine the heart of a victim with fetal trauma and note a tear at junction of superior vena cava and right atrium, this tear would likely damage which of the following structure:</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="The left coronary artery arises from">
+  <div class="qhead"><span class="src">اتكرر في: 2024 · 2025</span></div>
+  <p class="qt"><span class="en">The left coronary artery arises from</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="The oblique pericardial sinus lies posterior to which of the following structures?">
+  <div class="qhead"><span class="src">اتكرر في: 2023 · 2026</span></div>
+  <p class="qt"><span class="en">The oblique pericardial sinus lies posterior to which of the following structures?</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="Which of the following structures lies medial to the internal jugular vein in the carotid sheath?">
+  <div class="qhead"><span class="src">اتكرر في: 2023 · 2026</span></div>
+  <p class="qt"><span class="en">Which of the following structures lies medial to the internal jugular vein in the carotid sheath?</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="As a cardiologist, you need to block the artery for AV node in a patient. this artery typically arises from">
+  <div class="qhead"><span class="src">اتكرر في: 2024 · 2025</span></div>
+  <p class="qt"><span class="en">As a cardiologist, you need to block the artery for AV node in a patient. this artery typically arises from</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="As a cardiologist, a diagnosed myocardial infarction. after clinical examination and ECC, you diagnosed occluded the anterior interventricular branch of left coronary artery by thrombus, select the most likely involves areas of the following">
+  <div class="qhead"><span class="src">اتكرر في: 2023 · 2024 · 2025</span></div>
+  <p class="qt"><span class="en">As a cardiologist, a diagnosed myocardial infarction. after clinical examination and ECC, you diagnosed occluded the anterior interventricular branch of left coronary artery by thrombus, select the most likely involves areas of the following</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="A directed branch of the arch of aorta included">
+  <div class="qhead"><span class="src">اتكرر في: 2021 · 2025</span></div>
+  <p class="qt"><span class="en">A directed branch of the arch of aorta included</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="As regard the right coronary artery">
+  <div class="qhead"><span class="src">اتكرر في: 2023 · 2025</span></div>
+  <p class="qt"><span class="en">As regard the right coronary artery</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="the azygos vein terminate on the superior vena cava at the level of">
+  <div class="qhead"><span class="src">اتكرر في: 2024 · 2025</span></div>
+  <p class="qt"><span class="en">the azygos vein terminate on the superior vena cava at the level of</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="While attempting to suture the distal end of a coronary bypass onto the anterior interventricular artery, the surgeon accidentally passed the needle through the adjacent vein. Which vein was damaged?">
+  <div class="qhead"><span class="src">اتكرر في: 2024 · 2025</span></div>
+  <p class="qt"><span class="en">While attempting to suture the distal end of a coronary bypass onto the anterior interventricular artery, the surgeon accidentally passed the needle through the adjacent vein. Which vein was damaged?</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="The reflection of the serous pericardium around the superior vena cava, inferior vena cava and pulmonary veins defines the:">
+  <div class="qhead"><span class="src">اتكرر في: 2024 · 2025 · 2026</span></div>
+  <p class="qt"><span class="en">The reflection of the serous pericardium around the superior vena cava, inferior vena cava and pulmonary veins defines the:</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="As a cardiologist. In one of your procedures you are in need to block the SA node for a patient. the artery supplying SA node arises from which of the following arteries?">
+  <div class="qhead"><span class="src">اتكرر في: 2024 · 2025</span></div>
+  <p class="qt"><span class="en">As a cardiologist. In one of your procedures you are in need to block the SA node for a patient. the artery supplying SA node arises from which of the following arteries?</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="which of the following structures lies in posterior &amp; superior mediastinum:">
+  <div class="qhead"><span class="src">اتكرر في: 2023 · 2026</span></div>
+  <p class="qt"><span class="en">which of the following structures lies in posterior &amp; superior mediastinum:</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="All of the following is a branch of the anterior division of internal iliac artery:">
+  <div class="qhead"><span class="src">اتكرر في: 2023 · 2025</span></div>
+  <p class="qt"><span class="en">All of the following is a branch of the anterior division of internal iliac artery:</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="The right coronary artery arise from">
+  <div class="qhead"><span class="src">اتكرر في: 2023 · 2025</span></div>
+  <p class="qt"><span class="en">The right coronary artery arise from</span></p>
+  <div class="exp"></div>
+</article>
+<article class="card focus" data-t="The following is direct branch of arch of aorta except:">
+  <div class="qhead"><span class="src">اتكرر في: 2021 · 2025</span></div>
+  <p class="qt"><span class="en">The following is direct branch of arch of aorta except:</span></p>
+  <div class="exp"></div>
+</article>
+  </main>
+</div>
+<script>
+(function(){
+  var list=document.getElementById('list'), scoreEl=document.getElementById('score'), total=52, right=0, mode='mcq';
+  function upd(){ scoreEl.textContent=right+' / '+total; }
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('.opt'); if(!b) return;
+    var card=b.closest('.card'); if(card.classList.contains('done')) return;
+    var ok=b.dataset.c==='1';
+    card.querySelectorAll('.opt').forEach(function(o){ if(o.dataset.c==='1') o.classList.add('right'); });
+    if(!ok) b.classList.add('wrong');
+    var v=card.querySelector('.verdict');
+    var ro=card.querySelector('.opt[data-c="1"]');
+    var rk=ro&&ro.querySelector('b')?ro.querySelector('b').textContent.trim():'';
+    var rt=ro?(ro.textContent||'').replace(rk,'').trim():'';
+    v.textContent='الإجابة الصح: ('+rk+') '+rt;
+    v.className='verdict '+(ok?'ok':'no');
+    card.classList.add('done');
+    if(ok){ right++; upd(); }
+  });
+  function apply(){
+    var v=(document.getElementById('q').value||'').trim().toLowerCase();
+    list.querySelectorAll('.card').forEach(function(c){
+      var isFocus=c.classList.contains('focus');
+      var show = mode==='focus' ? isFocus : !isFocus;
+      if(v) show = show && (c.dataset.t||'').toLowerCase().indexOf(v)>=0;
+      c.style.display = show?'':'none';
+    });
+    scoreEl.style.display = mode==='focus' ? 'none' : '';
+  }
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on'); mode=t.dataset.v; apply();
+    });
+  });
+  document.getElementById('q').addEventListener('input',apply);
+  upd(); apply();
+})();
+</script>
+<script>
+/* local progress save: remembers the tab, answered MCQs, revealed answers, checkboxes and theme */
+(function () {
+  try {
+    var KEY = 'easymedicine:progress:' + location.pathname.split('/').pop();
+    var store = JSON.parse(localStorage.getItem(KEY) || '{}');
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+    function pathOf(el) {
+      var parts = [];
+      while (el && el !== document.body && parts.length < 8) {
+        var i = 1, s = el;
+        while ((s = s.previousElementSibling)) { if (s.tagName === el.tagName) i++; }
+        parts.unshift(el.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
+        el = el.parentElement;
+      }
+      return parts.join('>');
+    }
+    function byPath(p) { try { return document.querySelector(p); } catch (e) { return null; } }
+    var clicked = store.clicked || [];
+    clicked.forEach(function (p) { var el = byPath(p); if (el && !el.disabled) { try { el.click(); } catch (e) {} } });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('.opt,.reveal,.tab,.key,button,input[type=checkbox]');
+      if (!t || t.id === 'yn-reset-progress') return;
+      var p = pathOf(t);
+      if (clicked.indexOf(p) < 0) { clicked.push(p); store.clicked = clicked; save(); }
+    }, true);
+    var cbState = store.checks || {};
+    Object.keys(cbState).forEach(function (p) { var el = byPath(p); if (el && el.type === 'checkbox') el.checked = cbState[p]; });
+    document.addEventListener('change', function (e) {
+      var t = e.target; if (t.type !== 'checkbox') return;
+      cbState[pathOf(t)] = t.checked; store.checks = cbState; save();
+    }, true);
+    var bar = document.querySelector('.bar') || document.querySelector('#topbar .bar-row') || document.body;
+    var btn = document.createElement('button');
+    btn.id = 'yn-reset-progress'; btn.type = 'button'; btn.textContent = 'Reset progress';
+    btn.style.cssText = 'font:inherit;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.8';
+    btn.addEventListener('click', function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      location.reload();
+    });
+    bar.appendChild(btn);
+  } catch (e) {}
+})();
+
+</script>
+<script>
+/* wrong-answers tab: lists the MCQs you answered wrong, drills them alone, and remembers what you fixed */
+(function () {
+  try {
+    var page = location.pathname.split('/').pop();
+    var WKEY = 'easymedicine:wrong:' + page;
+    var PKEY = 'easymedicine:progress:' + page;
+    var wstore = JSON.parse(localStorage.getItem(WKEY) || '{}');
+    var cleared = wstore.cleared || {};
+    function wsave() { wstore.cleared = cleared; try { localStorage.setItem(WKEY, JSON.stringify(wstore)); } catch (e) {} }
+
+    var cards = [].slice.call(document.querySelectorAll('.card'));
+    var mcqTotal = cards.filter(function (c) { return !!c.querySelector('.opt'); }).length;
+    if (!cards.length) return;
+    cards.forEach(function (c, i) { c.setAttribute('data-wid', i); });
+
+    function pathOf(el) {
+      var parts = [];
+      while (el && el !== document.body && parts.length < 8) {
+        var i = 1, s = el;
+        while ((s = s.previousElementSibling)) { if (s.tagName === el.tagName) i++; }
+        parts.unshift(el.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
+        el = el.parentElement;
+      }
+      return parts.join('>');
+    }
+    function txt(el) { return el ? (el.innerText || el.textContent || '').trim() : ''; }
+    function correctOpt(c) { return c.querySelector('.opt[data-c="1"]'); }
+    function chosenOpt(c) { return c.querySelector('.opt.wrong'); }
+    function isDone(c) { return c.classList.contains('done'); }
+    function isWrong(c) { return isDone(c) && !!chosenOpt(c); }
+    function wrongList() { return cards.filter(function (c) { return isWrong(c) && !cleared[c.getAttribute('data-wid')]; }); }
+
+    /* cleared cards come back as fresh questions */
+    cards.forEach(function (c) {
+      if (!cleared[c.getAttribute('data-wid')]) return;
+      c.classList.remove('done');
+      c.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('wrong', 'right'); });
+      var v = c.querySelector('.verdict'); if (v) { v.textContent = ''; v.className = 'verdict'; }
+    });
+
+    var bar = document.querySelector('.bar');
+    if (!bar) { bar = document.createElement('div'); bar.className = 'bar'; var m = document.getElementById('list'); m.parentNode.insertBefore(bar, m); }
+    var tab = document.createElement('button');
+    tab.type = 'button'; tab.id = 'yn-wrong-tab'; tab.className = 'tab';
+    bar.appendChild(tab);
+
+    var panel = document.createElement('section');
+    panel.id = 'yn-wrong-panel';
+    panel.style.display = 'none';
+    var list = document.getElementById('list');
+    list.parentNode.insertBefore(panel, list);
+
+    var reviewing = false, reviewIds = [];
+    function count() { return reviewing ? reviewIds.length : wrongList().length; }
+    function renderTab() {
+      var n = count();
+      tab.innerHTML = 'الأسئلة الغلط <span style="display:inline-block;min-width:22px;padding:1px 7px;margin-inline-start:6px;border-radius:999px;background:' + (n ? '#c0392b' : '#e6ece8') + ';color:' + (n ? '#fff' : '#4a5a53') + ';font-size:12.5px;font-weight:700">' + n + '</span>';
+    }
+    function item(c) {
+      var w = chosenOpt(c), r = correctOpt(c);
+      var q = txt(c.querySelector('.qt'));
+      var exp = txt(c.querySelector('.exp'));
+      var el = document.createElement('div');
+      el.className = 'yn-wrow';
+      el.innerHTML = '<div class="yn-q"></div>' +
+        '<div class="yn-a"><b dir="rtl">اختيارك</b> <span class="yn-your"></span></div>' +
+        '<div class="yn-a"><b dir="rtl">الصح</b> <span class="yn-right"></span></div>' +
+        (exp ? '<div class="yn-exp"></div>' : '');
+      el.querySelector('.yn-q').textContent = 'Q' + (c.querySelector('.num') ? txt(c.querySelector('.num')) : '') + ' — ' + q;
+      el.querySelector('.yn-your').textContent = txt(w);
+      el.querySelector('.yn-right').textContent = txt(r);
+      if (exp) el.querySelector('.yn-exp').textContent = exp;
+      return el;
+    }
+    function renderPanel() {
+      var ws = reviewing ? cards.filter(function (c) { return reviewIds.indexOf(c.getAttribute('data-wid')) >= 0; }) : wrongList();
+      panel.innerHTML = '';
+      var head = document.createElement('div');
+      head.className = 'yn-head';
+      head.innerHTML = '<div class="yn-count">' + (reviewing ? (ws.length + ' فاضل من وضع المراجعة') : (ws.length + ' غلط من ' + mcqTotal)) + '</div>';
+      var drill = document.createElement('button');
+      drill.type = 'button'; drill.className = 'yn-drill';
+      drill.textContent = reviewing ? 'خروج من وضع المراجعة' : 'حل الغلط لوحده';
+      drill.addEventListener('click', function () { reviewing ? stopReview() : startReview(); });
+      head.appendChild(drill);
+      panel.appendChild(head);
+      if (!ws.length) {
+        var e = document.createElement('p'); e.className = 'yn-empty';
+        e.textContent = 'مفيش أسئلة غلط — كل حاجة صح ✓';
+        panel.appendChild(e);
+      } else {
+        ws.forEach(function (c) { panel.appendChild(item(c)); });
+      }
+    }
+    function applyFilter() {
+      var ws = reviewing ? reviewIds : wrongList().map(function (c) { return c.getAttribute('data-wid'); });
+      cards.forEach(function (c) {
+        var on = ws.indexOf(c.getAttribute('data-wid')) >= 0;
+        c.style.display = (reviewing && !on) ? 'none' : '';
+      });
+      if (!reviewing) {
+        var q = document.getElementById('q');
+        var v = q ? q.value.trim().toLowerCase() : '';
+        if (v) cards.forEach(function (c) {
+          if (c.style.display !== 'none') c.style.display = ((c.dataset.t || '').toLowerCase().indexOf(v) >= 0) ? '' : 'none';
+        });
+      }
+    }
+    function startReview() {
+      reviewing = true;
+      reviewIds = wrongList().map(function (c) { return c.getAttribute('data-wid'); });
+      wrongList().forEach(function (c) {
+        c.classList.remove('done');
+        c.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('wrong', 'right'); });
+        var v = c.querySelector('.verdict'); if (v) { v.textContent = ''; v.className = 'verdict'; }
+      });
+      applyFilter(); renderPanel(); renderTab();
+      var first = cards.filter(function (c) { return reviewIds.indexOf(c.getAttribute('data-wid')) >= 0; })[0];
+      if (first) first.scrollIntoView({ block: 'start' });
+    }
+    function stopReview() {
+      reviewing = false; reviewIds = [];
+      cards.forEach(function (c) { c.style.display = ''; });
+      applyFilter(); renderPanel(); renderTab();
+    }
+    function pruneProgress(card) {
+      try {
+        var st = JSON.parse(localStorage.getItem(PKEY) || '{}');
+        var pre = pathOf(card) + '>';
+        st.clicked = (st.clicked || []).filter(function (p) { return p.indexOf(pre) !== 0; });
+        localStorage.setItem(PKEY, JSON.stringify(st));
+      } catch (e) {}
+    }
+    function remember(card, btn) {
+      try {
+        var st = JSON.parse(localStorage.getItem(PKEY) || '{}');
+        st.clicked = st.clicked || [];
+        var pre = pathOf(card) + '>';
+        st.clicked = st.clicked.filter(function (p) { return p.indexOf(pre) !== 0; });
+        st.clicked.push(pathOf(btn));
+        localStorage.setItem(PKEY, JSON.stringify(st));
+      } catch (e) {}
+    }
+
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('.opt'); if (!b) return;
+      var card = b.closest('.card'); if (!card) return;
+      setTimeout(function () {
+        var wid = card.getAttribute('data-wid');
+        if (reviewing && isDone(card) && !isWrong(card)) {
+          cleared[wid] = true; wsave();
+          remember(card, b);
+          reviewIds = reviewIds.filter(function (x) { return x !== wid; });
+          card.style.display = 'none';
+          renderPanel(); renderTab();
+          var next = cards.filter(function (c) { return reviewIds.indexOf(c.getAttribute('data-wid')) >= 0 && c.style.display !== 'none'; })[0];
+          if (next) next.scrollIntoView({ block: 'start' });
+        } else if (reviewing && isWrong(card)) {
+          renderPanel(); renderTab();
+        } else if (!reviewing) {
+          renderPanel(); renderTab();
+        }
+      }, 0);
+    }, true);
+
+    tab.addEventListener('click', function () {
+      var open = panel.style.display !== 'none';
+      panel.style.display = open ? 'none' : '';
+      tab.classList.toggle('on', !open);
+      if (!open) { if (reviewing) stopReview(); renderPanel(); }
+    });
+
+    var css = document.createElement('style');
+    css.textContent =
+      '#yn-wrong-panel{padding:4px 0 8px}' +
+      '.yn-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}' +
+      '.yn-count{font-weight:800;font-size:16px}' +
+      '.yn-drill{border:1px solid #0d3a33;background:#0d3a33;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:10px;cursor:pointer}' +
+      '.yn-wrow{background:var(--c,#fff);border:1px solid var(--bd,#d3ded7);border-radius:12px;padding:12px 14px;margin:0 0 10px;text-align:left;direction:ltr}' +
+      '.yn-q{font-weight:700;margin:0 0 8px}' +
+      '.yn-a{font-size:14px;margin:0 0 4px}' +
+      '.yn-a b{font-weight:700;color:var(--mut,#4a5a53);margin-inline-end:4px}' +
+      '.yn-exp{font-size:13.5px;color:var(--mut,#4a5a53);margin:6px 0 0;border-top:1px dashed var(--bd,#d3ded7);padding-top:6px}' +
+      '.yn-empty{font-weight:700;color:var(--mut,#4a5a53);padding:10px 0}' +
+      '#yn-wrong-tab.on{background:#0d3a33;color:#fff;border-color:#0d3a33}';
+    document.head.appendChild(css);
+
+    renderTab(); renderPanel();
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('.opt,.tab,.reveal');
+      if (!t) return;
+      setTimeout(function () { renderTab(); if (panel.style.display !== 'none' && !reviewing) renderPanel(); }, 30);
+    }, true);
+  } catch (err) {}
+})();
+
+</script>
+<script src="../intro.js?v=20261226e23"></script>
+<script src="../askai.js?v=20261226e23"></script>
+<script src="../questions.js?v=20261226e23" defer></script>
+</body>
+</html>

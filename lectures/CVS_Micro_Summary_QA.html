@@ -5,42 +5,51 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كل ما تحتاجه في ميكرو CVS في 4 ورقات · Easy Medicine</title>
 <style>
-:root{--bg:#f4f7f4;--c:#fff;--tx:#0d1a16;--mut:#3f4f47;--a:#0f3b36;--g:#f8c020;--bd:#c9d6ce;--chip:#eaf2ec}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b100e;--c:#16211d;--tx:#f2f8f4;--mut:#b9c9c1;--bd:#33443d;--chip:#1d2a25}}
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--bg:#faf4ec;--c:#ffffff;--tx:#2b211a;--mut:#6b5a4b;--a:#0f3f42;--a2:#0a2f31;--t:#16707a;--gold:#c99a4b;--ok:#2f6b4f;--bad:#a63a2f;--bd:#e7dccd;--chip:#f6ecdf}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#241d19;--c:#2f2721;--tx:#f7efe3;--mut:#d6c3ae;--a:#8fd0d6;--a2:#5fa8b0;--t:#6fc7cf;--gold:#e2be7f;--ok:#8fd0a9;--bad:#f0a094;--bd:#4a3d33;--chip:#3a2f28}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 system-ui,"Segoe UI",Tahoma,sans-serif}
-header.hero{background:linear-gradient(135deg,#0f3b36,#14554c);color:#fffdf6;padding:22px 16px 18px;border-bottom:4px solid var(--g)}
-header.hero h1{margin:0 0 6px;font-size:1.2rem;line-height:1.5}
-header.hero p{margin:0;opacity:.86;font-size:.84rem}
-.pdfbtn{display:inline-block;margin-top:12px;background:var(--g);color:#0f3b36;text-decoration:none;font-weight:800;padding:9px 16px;border-radius:99px;font-size:.85rem}
-.wrap{width:100%;max-width:900px;margin:0 auto;padding:12px 12px 60px;box-sizing:border-box}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--bd);margin-bottom:10px}
-.search{width:100%;font:inherit;padding:9px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--c);color:var(--tx)}
-.card{background:var(--c);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 1px 3px rgba(15,59,54,.06)}
-.card h2{margin:0 0 10px;font-size:1.02rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.num{background:var(--a);color:#fffdf6;font-weight:800;font-size:.74rem;padding:2px 9px;border-radius:99px}
-p{margin:7px 0}
-ul{margin:7px 0;padding-inline-start:20px}
-li{margin:3px 0}
-.en{direction:ltr;text-align:left;display:inline;unicode-bidi:isolate}
-.card p,.card li{direction:ltr;text-align:left}
-table{direction:ltr}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) th{background:#0d2b27;color:#f2fbf7;border-color:#2b4a43}}
-p>.en,li>.en,td>.en,th>.en{display:inline}
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
-table{border-collapse:collapse;min-width:100%;font-size:.9rem}
-th,td{border:1px solid var(--bd);padding:7px 9px;text-align:start;vertical-align:top}
-th{background:#0f3b36;color:#fffdf6;font-weight:800;border-color:#0f3b36}
-td .en,th .en{display:block}
-.keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 2px;padding-top:8px;border-top:1px dashed var(--bd)}
-.klabel{font-size:.74rem;color:var(--mut);font-weight:800}
-.key{font:inherit;font-size:.8rem;font-weight:700;padding:4px 9px;border-radius:99px;border:1px solid #b9cbbf;background:#eaf2ec;color:#0d1a16;cursor:pointer}
-.key b{margin-inline-end:3px}
-.key .ltr{color:var(--mut)}
-.key.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,transparent)}
-.key i{font-style:normal;color:#c9871a;margin-inline-start:3px}
-.key.raw{cursor:default;font-weight:500}
-footer{text-align:center;color:var(--mut);font-size:.78rem;padding:18px 0}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+header.top{position:relative;background:linear-gradient(150deg,var(--a) 0%,var(--a2) 70%,var(--a2) 100%);color:#fdf6ec;padding:34px 20px 26px;border-bottom:3px solid var(--gold);overflow:hidden}
+header.top h1{margin:0 0 10px;font-family:"Amiri","Playfair Display",serif;font-size:30px;line-height:1.5;font-weight:700;color:#fff8ee}
+header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(201,154,75,.55);color:#f6e6cf;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.badge svg{width:15px;height:15px;fill:none;stroke:#e2be7f;stroke-width:1.7}
+.pdfbtn{display:inline-block;background:var(--t);color:#fff;text-decoration:none;font-weight:800;padding:11px 20px;border-radius:14px;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bg);padding:12px 0 14px;margin-bottom:8px;border-bottom:1px solid var(--bd)}
+.tab{border:1px solid var(--bd);background:var(--c);color:var(--tx);padding:9px 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tab.on{background:var(--t) !important;color:#fff !important;border-color:var(--t) !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tab.on{color:#221812 !important}}
+.search{flex:1;min-width:140px;padding:11px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--c);color:var(--tx);font:inherit;font-size:15px}
+.score{font-weight:800;font-size:14px;color:var(--mut);background:var(--chip);padding:6px 12px;border-radius:999px}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:16px;padding:20px 18px;margin:0 0 18px;box-shadow:0 2px 10px rgba(43,33,26,.05)}
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;background:var(--chip);color:var(--a);border:1px solid var(--bd);border-radius:11px;font-size:13.5px;font-weight:800}
+.src{font-size:11.5px;color:var(--mut);border:1px dashed var(--bd);border-radius:999px;padding:3px 10px}
+.qt{margin:0 0 16px;font-weight:700;font-size:16.5px;line-height:1.6;text-align:left;direction:ltr;font-family:"Playfair Display",Georgia,serif}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:var(--c);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:13px 15px;font:inherit;font-size:15px;line-height:1.6;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--t)}
+.opt b{display:inline-block;min-width:20px;color:var(--t);font-weight:800}
+.opt.right{border-color:var(--ok);background:rgba(47,107,79,.09);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.wrong{border-color:var(--bad);background:rgba(166,58,47,.09);box-shadow:inset 0 0 0 1px var(--bad)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .opt.right{background:rgba(143,208,169,.13)}:root:not([data-theme=light]) .opt.wrong{background:rgba(240,160,148,.13)}}
+.card.done .opt{cursor:default}
+.card:not(.done) .exp,.card:not(.done) .verdict{display:none}
+.verdict{font-weight:800;font-size:14.5px;margin:14px 0 0;text-align:left;direction:ltr}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.exp{margin:10px 0 0;font-size:14.5px;color:var(--mut);border-top:1px dashed var(--bd);padding-top:10px;text-align:left;direction:ltr;line-height:1.7}
+.exp b{color:var(--tx)}
+.en{font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+#yn-reset-progress{border:1px solid var(--bd) !important;background:var(--c) !important;color:var(--mut) !important;border-radius:999px !important;padding:9px 14px !important;font:inherit !important;font-size:13.5px !important;font-weight:700 !important;box-shadow:none !important}
+#yn-wrong-panel .yn-wrow,#yn-wrong-panel .yn-head{text-align:left}
+.yn-drill{background:var(--t) !important;border-color:var(--t) !important;border-radius:14px !important}
+#yn-wrong-tab.on{background:var(--t) !important;border-color:var(--t) !important;color:#fff !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #yn-wrong-tab.on{color:#221812 !important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pdfbtn,:root:not([data-theme=light]) .yn-drill{color:#241a13 !important}}
+/*--pdfbtn-dark*/
 </style>
 <style>
 #mcq-head h2{margin:0 0 6px;font-size:20px}
@@ -67,11 +76,13 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;padding:18px 0}
 :root:not([data-theme=light]) .num{color:#bfe6d5 !important;background:#1d2723;border-color:#2b3833}
 :root:not([data-theme=light]) .plabel{color:#a8bab2}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .opt.right{background:#12301f;color:#bfe6cd}:root:not([data-theme=light]) .opt.wrong{background:#33110f;color:#f4c7c2}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pdfbtn,:root:not([data-theme=light]) .yn-drill{color:#241a13 !important}}
+/*--pdfbtn-dark*/
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="em-lecture.css?v=20261226e22"><meta name="em-synced" content="9705ba88cb696270"></head>
+<link rel="stylesheet" href="em-lecture.css?v=20261226e23"><meta name="em-synced" content="28525321681ea3fc"></head>
 <body>
 <header class="hero">
   <h1>كل ما تحتاجه في ميكرو CVS في 4 ورقات</h1>
@@ -188,349 +199,349 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;padding:18px 0}
   <div class="qhead"><span class="num">1</span></div>
   <p class="qt"><span class="en">Viable bacteria in the blood without multiplication or symptoms is called:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Septicemia</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Bacteremia</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Toxemia</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Septic shock</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Bacteremia = viable bacteria in blood; transient (tooth brushing) or continuous (risk of IE).</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Bacteremia = viable bacteria in blood; transient (tooth brushing) or continuous (risk of IE).</span></div></div>
 </article>
 <article class="card" data-t="MCQ Bacteremia, Sepsis, Septic Shock Sepsis with persistent hypotension and organ failure is:">
   <div class="qhead"><span class="num">2</span></div>
   <p class="qt"><span class="en">Sepsis with persistent hypotension and organ failure is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Bacteremia</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Toxemia</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Septic shock</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Septicemia</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b> — <span class="en">Septic shock = sepsis + persistent hypotension + organ failure.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Septic shock = sepsis + persistent hypotension + organ failure.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Bacteremia, Sepsis, Septic Shock Endotoxin causing septic shock is chemically:">
   <div class="qhead"><span class="num">3</span></div>
   <p class="qt"><span class="en">Endotoxin causing septic shock is chemically:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Lipopolysaccharide of Gram-negative bacilli</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Teichoic acid of S. aureus</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">TSST-1</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Peptidoglycan</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Endotoxin = LPS, Gram-negative. TSST-1 is a staphylococcal superantigen.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Endotoxin = LPS, Gram-negative. TSST-1 is a staphylococcal superantigen.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Bacteremia, Sepsis, Septic Shock The best time to draw a blood culture is:">
   <div class="qhead"><span class="num">4</span></div>
   <p class="qt"><span class="en">The best time to draw a blood culture is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">After 48 h of antibiotics</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">At the peak of fever after antibiotics</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Before antibiotics, as the fever starts rising</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Only after two negative cultures</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b> — <span class="en">Draw before antibiotics, as fever rises; blood film is not the diagnostic method.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Draw before antibiotics, as fever rises; blood film is not the diagnostic method.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Bacteremia, Sepsis, Septic Shock Neonatal septicemia is classically caused by:">
   <div class="qhead"><span class="num">5</span></div>
   <p class="qt"><span class="en">Neonatal septicemia is classically caused by:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Group B streptococci and E. coli</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">S. pneumoniae and H. influenzae</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Vibrio cholerae</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Bacteroides fragilis</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Neonatal septicemia: Group B streptococci and E. coli.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Neonatal septicemia: Group B streptococci and E. coli.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Bacteremia, Sepsis, Septic Shock In a nursery outbreak of S. aureus infection, the source is usually:">
   <div class="qhead"><span class="num">6</span></div>
   <p class="qt"><span class="en">In a nursery outbreak of S. aureus infection, the source is usually:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">The milk supply</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">The nose of a carrier</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">The air-conditioning filter</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">The floor</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Nursery S. aureus outbreak: the source is the nose of a carrier.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Nursery S. aureus outbreak: the source is the nose of a carrier.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Bacteremia, Sepsis, Septic Shock Toxic shock syndrome toxin-1 (TSST-1) acts as:">
   <div class="qhead"><span class="num">7</span></div>
   <p class="qt"><span class="en">Toxic shock syndrome toxin-1 (TSST-1) acts as:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">An endotoxin</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">A superantigen</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">A cytotoxin that kills neutrophils</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">An exfoliative toxin</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">TSST-1 (S. aureus) and pyrogenic exotoxins (S. pyogenes) are superantigens.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">TSST-1 (S. aureus) and pyrogenic exotoxins (S. pyogenes) are superantigens.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Streptococci Lancefield grouping of streptococci depends on:">
   <div class="qhead"><span class="num">8</span></div>
   <p class="qt"><span class="en">Lancefield grouping of streptococci depends on:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">M protein</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">C carbohydrate</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Protein A</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Peptidoglycan thickness</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Lancefield groups depend on the C carbohydrate; M protein is a virulence factor of S. pyogenes.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Lancefield groups depend on the C carbohydrate; M protein is a virulence factor of S. pyogenes.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Streptococci M protein is the virulence protein of:">
   <div class="qhead"><span class="num">9</span></div>
   <p class="qt"><span class="en">M protein is the virulence protein of:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">S. aureus</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">S. epidermidis</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">S. pyogenes</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">S. pneumoniae</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b> — <span class="en">M protein belongs to S. pyogenes; protein A belongs to S. aureus.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">M protein belongs to S. pyogenes; protein A belongs to S. aureus.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Streptococci The commonest cause of bacterial pharyngitis is:">
   <div class="qhead"><span class="num">10</span></div>
   <p class="qt"><span class="en">The commonest cause of bacterial pharyngitis is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">S. pneumoniae</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">S. pyogenes</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">S. agalactiae</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Viridans streptococci</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">S. pyogenes is the commonest bacterial cause of pharyngitis.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">S. pyogenes is the commonest bacterial cause of pharyngitis.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Streptococci The toxin responsible for the rash of scarlet fever is:">
   <div class="qhead"><span class="num">11</span></div>
   <p class="qt"><span class="en">The toxin responsible for the rash of scarlet fever is:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Erythrogenic toxin</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">TSST-1</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Exfoliative toxin</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Streptolysin O</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Scarlet fever rash is due to the erythrogenic (pyrogenic) toxin of S. pyogenes.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Scarlet fever rash is due to the erythrogenic (pyrogenic) toxin of S. pyogenes.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Streptococci Catalase test in staphylococci versus streptococci:">
   <div class="qhead"><span class="num">12</span></div>
   <p class="qt"><span class="en">Catalase test in staphylococci versus streptococci:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Both positive</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Staph negative, strep positive</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Staph positive, strep negative</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Both negative</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b> — <span class="en">Catalase: Staph +, Strep −.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Catalase: Staph +, Strep −.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Streptococci Coagulase is positive in:">
   <div class="qhead"><span class="num">13</span></div>
   <p class="qt"><span class="en">Coagulase is positive in:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">S. epidermidis</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">S. saprophyticus</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">S. aureus</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">S. pyogenes</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b> — <span class="en">Coagulase: S. aureus +; S. epidermidis and S. saprophyticus −.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Coagulase: S. aureus +; S. epidermidis and S. saprophyticus −.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Streptococci Novobiocin resistance is characteristic of:">
   <div class="qhead"><span class="num">14</span></div>
   <p class="qt"><span class="en">Novobiocin resistance is characteristic of:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">S. epidermidis</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">S. saprophyticus</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">S. aureus</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">S. agalactiae</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">S. epidermidis is novobiocin sensitive; S. saprophyticus is resistant.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">S. epidermidis is novobiocin sensitive; S. saprophyticus is resistant.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Streptococci A beta-hemolytic streptococcus sensitive to bacitracin is most likely:">
   <div class="qhead"><span class="num">15</span></div>
   <p class="qt"><span class="en">A beta-hemolytic streptococcus sensitive to bacitracin is most likely:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">S. agalactiae</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">S. pyogenes</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">S. pneumoniae</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Viridans streptococci</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Bacitracin: S. pyogenes sensitive, S. agalactiae resistant.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Bacitracin: S. pyogenes sensitive, S. agalactiae resistant.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Streptococci An alpha-hemolytic coccus sensitive to optochin is:">
   <div class="qhead"><span class="num">16</span></div>
   <p class="qt"><span class="en">An alpha-hemolytic coccus sensitive to optochin is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Viridans streptococci</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">S. pneumoniae</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Enterococcus</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">S. agalactiae</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Optochin: S. pneumoniae sensitive, viridans resistant.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Optochin: S. pneumoniae sensitive, viridans resistant.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Rheumatic Fever Acute rheumatic fever follows:">
   <div class="qhead"><span class="num">17</span></div>
   <p class="qt"><span class="en">Acute rheumatic fever follows:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">S. pyogenes skin infection</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">S. pyogenes pharyngitis 2–3 weeks earlier</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">S. aureus bacteremia</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Group B streptococcal sepsis</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">A sterile autoimmune sequela 2–3 weeks after pharyngitis, not after skin infection.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">A sterile autoimmune sequela 2–3 weeks after pharyngitis, not after skin infection.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Rheumatic Fever Rheumatic fever typically affects the age group:">
   <div class="qhead"><span class="num">18</span></div>
   <p class="qt"><span class="en">Rheumatic fever typically affects the age group:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Under 2 years</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">5–15 years</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">25–40 years</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Over 60 years</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Peak age is 5–15 years.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Peak age is 5–15 years.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Rheumatic Fever The mechanism of rheumatic carditis is:">
   <div class="qhead"><span class="num">19</span></div>
   <p class="qt"><span class="en">The mechanism of rheumatic carditis is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Direct bacterial invasion of the valve</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Molecular mimicry with type II hypersensitivity</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Type IV hypersensitivity to streptolysin</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Immune complex deposition only</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Molecular mimicry of M protein with heart and joint tissue; type II hypersensitivity. The latent period is the time needed to form antibodies.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Molecular mimicry of M protein with heart and joint tissue; type II hypersensitivity. The latent period is the time needed to form antibodies.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Rheumatic Fever The Jones criteria require:">
   <div class="qhead"><span class="num">20</span></div>
   <p class="qt"><span class="en">The Jones criteria require:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">One major criterion alone</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Two major, or one major plus two minor, with evidence of streptococcal infection</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Three minor criteria</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Positive blood culture plus one major</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">2 major, or 1 major + 2 minor, plus evidence of streptococcal infection.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">2 major, or 1 major + 2 minor, plus evidence of streptococcal infection.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Rheumatic Fever Which of the following is a MINOR Jones criterion?">
   <div class="qhead"><span class="num">21</span></div>
   <p class="qt"><span class="en">Which of the following is a MINOR Jones criterion?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Carditis</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Chorea</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Fever</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Subcutaneous nodules</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b> — <span class="en">Minor: fever, arthralgia, high ESR/CRP, long PR interval. Carditis, chorea and nodules are major.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Minor: fever, arthralgia, high ESR/CRP, long PR interval. Carditis, chorea and nodules are major.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Rheumatic Fever An ASO titre above 200 Todd units indicates:">
   <div class="qhead"><span class="num">22</span></div>
   <p class="qt"><span class="en">An ASO titre above 200 Todd units indicates:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Active carditis</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Recent streptococcal infection, not diagnostic alone</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Past rheumatic fever only</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Endocarditis</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">ASO &gt; 200 Todd units indicates recent infection; it is not enough alone for diagnosis.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">ASO &gt; 200 Todd units indicates recent infection; it is not enough alone for diagnosis.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Rheumatic Fever Blood culture in acute rheumatic fever is:">
   <div class="qhead"><span class="num">23</span></div>
   <p class="qt"><span class="en">Blood culture in acute rheumatic fever is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Positive for S. pyogenes</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Positive for viridans streptococci</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Negative and has no role</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Positive only in carditis</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b> — <span class="en">Blood culture is negative and has no role in diagnosis.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Blood culture is negative and has no role in diagnosis.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Rheumatic Fever Primary prevention of rheumatic fever is:">
   <div class="qhead"><span class="num">24</span></div>
   <p class="qt"><span class="en">Primary prevention of rheumatic fever is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Benzathine penicillin every 3–4 weeks</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Penicillin for 10 days for the pharyngitis</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Amoxicillin 1 hour before dental work</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">No prophylaxis needed</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Primary prevention: penicillin for 10 days for streptococcal pharyngitis.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Primary prevention: penicillin for 10 days for streptococcal pharyngitis.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Rheumatic Fever Secondary prevention of rheumatic fever is:">
   <div class="qhead"><span class="num">25</span></div>
   <p class="qt"><span class="en">Secondary prevention of rheumatic fever is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">A single dose of penicillin at diagnosis</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Benzathine penicillin every 3–4 weeks</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Daily oral doxycycline</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Vancomycin for 2 weeks</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Secondary prophylaxis: benzathine penicillin every 3–4 weeks, to prevent recurrence, new carditis and SABE.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Secondary prophylaxis: benzathine penicillin every 3–4 weeks, to prevent recurrence, new carditis and SABE.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Infective Endocarditis Acute bacterial endocarditis usually affects:">
   <div class="qhead"><span class="num">26</span></div>
   <p class="qt"><span class="en">Acute bacterial endocarditis usually affects:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Previously damaged valves</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Normal valves, in under 2 weeks</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Prosthetic valves only</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">The tricuspid valve in all cases</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">ABE: normal valve, under 2 weeks, toxic and destructive; S. aureus, S. pyogenes, S. pneumoniae.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">ABE: normal valve, under 2 weeks, toxic and destructive; S. aureus, S. pyogenes, S. pneumoniae.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Infective Endocarditis Subacute endocarditis is typically caused by:">
   <div class="qhead"><span class="num">27</span></div>
   <p class="qt"><span class="en">Subacute endocarditis is typically caused by:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">S. aureus</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Viridans streptococci on a damaged valve</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">S. pyogenes</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Yersinia pestis</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">SABE: damaged valve (rheumatic, congenital, prosthetic); viridans, Enterococcus, S. epidermidis.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">SABE: damaged valve (rheumatic, congenital, prosthetic); viridans, Enterococcus, S. epidermidis.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Infective Endocarditis Endocarditis after a dental procedure is most likely due to:">
   <div class="qhead"><span class="num">28</span></div>
   <p class="qt"><span class="en">Endocarditis after a dental procedure is most likely due to:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Enterococcus faecalis</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Viridans streptococci</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">S. epidermidis</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Coxiella burnetii</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Dental or oral procedure: viridans streptococci (oropharyngeal flora).</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Dental or oral procedure: viridans streptococci (oropharyngeal flora).</span></div></div>
 </article>
 <article class="card" data-t="MCQ Infective Endocarditis Endocarditis after GIT or urinary surgery is most likely due to:">
   <div class="qhead"><span class="num">29</span></div>
   <p class="qt"><span class="en">Endocarditis after GIT or urinary surgery is most likely due to:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Viridans streptococci</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Enterococcus faecalis or faecium</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">S. aureus</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Brucella melitensis</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">GIT or urinary surgery, group D catalase-negative: Enterococcus.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">GIT or urinary surgery, group D catalase-negative: Enterococcus.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Infective Endocarditis Endocarditis of a prosthetic valve with a novobiocin-sensitive organism suggests:">
   <div class="qhead"><span class="num">30</span></div>
   <p class="qt"><span class="en">Endocarditis of a prosthetic valve with a novobiocin-sensitive organism suggests:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">S. aureus</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">S. epidermidis</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">S. pyogenes</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Enterococcus</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Prosthetic valve, catheter, novobiocin sensitive: S. epidermidis with biofilm.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Prosthetic valve, catheter, novobiocin sensitive: S. epidermidis with biofilm.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Infective Endocarditis Endocarditis of the tricuspid valve in an IV drug user is usually caused by:">
   <div class="qhead"><span class="num">31</span></div>
   <p class="qt"><span class="en">Endocarditis of the tricuspid valve in an IV drug user is usually caused by:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Viridans streptococci</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">S. aureus</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">S. epidermidis</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">E. coli</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">IV drug user, tricuspid valve: S. aureus.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">IV drug user, tricuspid valve: S. aureus.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Infective Endocarditis Culture-negative endocarditis is typically caused by:">
   <div class="qhead"><span class="num">32</span></div>
   <p class="qt"><span class="en">Culture-negative endocarditis is typically caused by:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Prior antibiotics, Coxiella or Chlamydia</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">S. aureus only</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Viridans streptococci</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Candida only</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Culture negative: prior antibiotics, Coxiella, Chlamydia.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Culture negative: prior antibiotics, Coxiella, Chlamydia.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Infective Endocarditis Blood culture in infective endocarditis uses:">
   <div class="qhead"><span class="num">33</span></div>
   <p class="qt"><span class="en">Blood culture in infective endocarditis uses:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">1 mL into 5 mL broth for 24 hours</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">5–10 mL into 50–100 mL broth for 10–15 days</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">A single agar plate</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Blood film only</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">5–10 mL into 50–100 mL broth, incubated 10–15 days, plus echocardiography.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">5–10 mL into 50–100 mL broth, incubated 10–15 days, plus echocardiography.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Infective Endocarditis Prophylaxis before a dental procedure is:">
   <div class="qhead"><span class="num">34</span></div>
   <p class="qt"><span class="en">Prophylaxis before a dental procedure is:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Amoxicillin 1 hour before, or azithromycin/clarithromycin if allergic</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Vancomycin for 5 days</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Benzathine penicillin every 3 weeks</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">No prophylaxis is ever needed</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Amoxicillin 1 hour before; azithromycin or clarithromycin if penicillin-allergic; oral hygiene.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Amoxicillin 1 hour before; azithromycin or clarithromycin if penicillin-allergic; oral hygiene.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Brucellosis Brucella organisms are:">
   <div class="qhead"><span class="num">35</span></div>
   <p class="qt"><span class="en">Brucella organisms are:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Large Gram-positive bacilli</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Small Gram-negative coccobacilli, facultative intracellular</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Gram-negative cocci in pairs</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Spore-forming anaerobes</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Small Gram-negative coccobacilli, non-motile, non-sporing, non-capsulated; facultative intracellular.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Small Gram-negative coccobacilli, non-motile, non-sporing, non-capsulated; facultative intracellular.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Brucellosis The most pathogenic Brucella species, hosted by sheep and goats, is:">
   <div class="qhead"><span class="num">36</span></div>
   <p class="qt"><span class="en">The most pathogenic Brucella species, hosted by sheep and goats, is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">B. abortus</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">B. melitensis</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">B. suis</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">B. canis</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">B. melitensis (sheep, goats) is the most pathogenic; B. abortus needs 10% CO2 and infects cattle.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">B. melitensis (sheep, goats) is the most pathogenic; B. abortus needs 10% CO2 and infects cattle.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Brucellosis The commonest route of human brucellosis is:">
   <div class="qhead"><span class="num">37</span></div>
   <p class="qt"><span class="en">The commonest route of human brucellosis is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Tick bite</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Unpasteurized milk and contact with animal tissues</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Inhalation of spores</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Sexual contact</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Unpasteurized milk, contact with animal tissues, inhalation.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Unpasteurized milk, contact with animal tissues, inhalation.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Brucellosis Treatment of brucellosis is:">
   <div class="qhead"><span class="num">38</span></div>
   <p class="qt"><span class="en">Treatment of brucellosis is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Penicillin alone for 5 days</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Doxycycline + streptomycin or rifampicin for 3–6 weeks</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Amoxicillin for 10 days</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Vancomycin + gentamicin</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Doxycycline with streptomycin or rifampicin, 3–6 weeks; not penicillin.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Doxycycline with streptomycin or rifampicin, 3–6 weeks; not penicillin.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Plague and Other Yersinia The vector of plague is:">
   <div class="qhead"><span class="num">39</span></div>
   <p class="qt"><span class="en">The vector of plague is:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">The rat flea Xenopsylla cheopis</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Ixodes tick</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Sandfly</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Body louse</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Reservoir rodents; vector the rat flea Xenopsylla cheopis.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Reservoir rodents; vector the rat flea Xenopsylla cheopis.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Plague and Other Yersinia The commonest form of plague is:">
   <div class="qhead"><span class="num">40</span></div>
   <p class="qt"><span class="en">The commonest form of plague is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Pneumonic</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Bubonic</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Septicemic</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Meningeal</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Bubonic is the commonest, from a flea bite, with painful buboes.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Bubonic is the commonest, from a flea bite, with painful buboes.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Plague and Other Yersinia Person-to-person transmission of plague occurs in:">
   <div class="qhead"><span class="num">41</span></div>
   <p class="qt"><span class="en">Person-to-person transmission of plague occurs in:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Bubonic plague</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Septicemic plague</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Pneumonic plague</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">All forms equally</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: C</b> — <span class="en">Pneumonic plague spreads by droplets, person to person.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Pneumonic plague spreads by droplets, person to person.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Plague and Other Yersinia Y. pestis cultures best at about:">
   <div class="qhead"><span class="num">42</span></div>
   <p class="qt"><span class="en">Y. pestis cultures best at about:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">28 °C</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">37 °C</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">4 °C</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">42 °C</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Best at about 28 °C, on blood and MacConkey agar (non-lactose fermenter).</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Best at about 28 °C, on blood and MacConkey agar (non-lactose fermenter).</span></div></div>
 </article>
 <article class="card" data-t="MCQ Lyme, Tularemia, Bartonella Lyme disease is caused by:">
   <div class="qhead"><span class="num">43</span></div>
   <p class="qt"><span class="en">Lyme disease is caused by:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Borrelia burgdorferi, transmitted by Ixodes ticks</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Francisella tularensis, transmitted by flies</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Bartonella henselae, transmitted by cats</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Yersinia pestis, transmitted by fleas</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Borrelia burgdorferi, spirochete, Ixodes hard tick with 24–36 h attachment.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Borrelia burgdorferi, spirochete, Ixodes hard tick with 24–36 h attachment.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Lyme, Tularemia, Bartonella Stage 1 of Lyme disease is:">
   <div class="qhead"><span class="num">44</span></div>
   <p class="qt"><span class="en">Stage 1 of Lyme disease is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Arthritis</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Erythema migrans</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">AV block</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Facial palsy</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Stage 1: erythema migrans; stage 2: myocarditis, AV block, facial palsy, meningitis; stage 3: arthritis.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Stage 1: erythema migrans; stage 2: myocarditis, AV block, facial palsy, meningitis; stage 3: arthritis.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Lyme, Tularemia, Bartonella Treatment of early Lyme disease is:">
   <div class="qhead"><span class="num">45</span></div>
   <p class="qt"><span class="en">Treatment of early Lyme disease is:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Doxycycline (amoxicillin in children and pregnancy)</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Penicillin for 10 days</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Streptomycin</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Ganciclovir</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Doxycycline; amoxicillin in children and pregnancy; ceftriaxone if severe.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Doxycycline; amoxicillin in children and pregnancy; ceftriaxone if severe.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Lyme, Tularemia, Bartonella The commonest form of tularemia is:">
   <div class="qhead"><span class="num">46</span></div>
   <p class="qt"><span class="en">The commonest form of tularemia is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Pneumonic</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Ulceroglandular</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Typhoidal</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Oculoglandular</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Ulceroglandular is the commonest form of tularemia.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Ulceroglandular is the commonest form of tularemia.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Lyme, Tularemia, Bartonella Cat-scratch disease is caused by:">
   <div class="qhead"><span class="num">47</span></div>
   <p class="qt"><span class="en">Cat-scratch disease is caused by:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Bartonella henselae</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Bartonella quintana</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Francisella tularensis</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Borrelia burgdorferi</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">B. henselae causes cat-scratch disease and bacillary angiomatosis in AIDS; B. quintana causes trench fever.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">B. henselae causes cat-scratch disease and bacillary angiomatosis in AIDS; B. quintana causes trench fever.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Myocarditis and Virology The commonest viral cause of myocarditis is:">
   <div class="qhead"><span class="num">48</span></div>
   <p class="qt"><span class="en">The commonest viral cause of myocarditis is:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Coxsackie B</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Epstein-Barr virus</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Influenza A</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Cytomegalovirus</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Viral myocarditis: Coxsackie B is the commonest.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Viral myocarditis: Coxsackie B is the commonest.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Enteroviruses Enteroviruses belong to:">
   <div class="qhead"><span class="num">49</span></div>
   <p class="qt"><span class="en">Enteroviruses belong to:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Picornaviridae, naked ssRNA, acid stable</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Herpesviridae, enveloped dsDNA</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Orthomyxoviridae, segmented RNA</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Retroviridae, diploid RNA</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Picornaviridae: naked, ssRNA, icosahedral, acid stable (pH 3); feco-oral and droplets.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Picornaviridae: naked, ssRNA, icosahedral, acid stable (pH 3); feco-oral and droplets.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Enteroviruses Hand-foot-and-mouth disease is caused by:">
   <div class="qhead"><span class="num">50</span></div>
   <p class="qt"><span class="en">Hand-foot-and-mouth disease is caused by:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Coxsackie A16 (and EV71)</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Coxsackie B</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Echovirus</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Aphthovirus</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Coxsackie A16 (also EV71) causes hand-foot-and-mouth; herpangina also Coxsackie A.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Coxsackie A16 (also EV71) causes hand-foot-and-mouth; herpangina also Coxsackie A.</span></div></div>
 </article>
 <article class="card" data-t="MCQ EBV EBV binds to which receptor?">
   <div class="qhead"><span class="num">51</span></div>
   <p class="qt"><span class="en">EBV binds to which receptor?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">CD4 on T cells</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">CD21 on B lymphocytes</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Sialic acid on red cells</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">CD8 on cytotoxic T cells</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">EBV binds CD21 and becomes latent in B lymphocytes.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">EBV binds CD21 and becomes latent in B lymphocytes.</span></div></div>
 </article>
 <article class="card" data-t="MCQ EBV The atypical lymphocytes of infectious mononucleosis are:">
   <div class="qhead"><span class="num">52</span></div>
   <p class="qt"><span class="en">The atypical lymphocytes of infectious mononucleosis are:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Infected B cells</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Reactive cytotoxic T cells</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Neutrophils</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Plasma cells</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Atypical lymphocytes = reactive cytotoxic T cells.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Atypical lymphocytes = reactive cytotoxic T cells.</span></div></div>
 </article>
 <article class="card" data-t="MCQ EBV The heterophile antibody test used in infectious mononucleosis is:">
   <div class="qhead"><span class="num">53</span></div>
   <p class="qt"><span class="en">The heterophile antibody test used in infectious mononucleosis is:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Paul-Bunnell or Monospot</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Widal test</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Weil-Felix test</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Rose-Waaler test</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Heterophile positive: Paul-Bunnell or Monospot; specific test is VCA IgM.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Heterophile positive: Paul-Bunnell or Monospot; specific test is VCA IgM.</span></div></div>
 </article>
 <article class="card" data-t="MCQ CMV Congenital CMV characteristically causes:">
   <div class="qhead"><span class="num">54</span></div>
   <p class="qt"><span class="en">Congenital CMV characteristically causes:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Microcephaly, chorioretinitis and deafness</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Hydrocephalus only</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Limb defects</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Cataract and heart disease</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Congenital CMV: microcephaly, chorioretinitis, deafness, jaundice, hepatosplenomegaly, mental retardation.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Congenital CMV: microcephaly, chorioretinitis, deafness, jaundice, hepatosplenomegaly, mental retardation.</span></div></div>
 </article>
 <article class="card" data-t="MCQ CMV The characteristic inclusion of CMV is:">
   <div class="qhead"><span class="num">55</span></div>
   <p class="qt"><span class="en">The characteristic inclusion of CMV is:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Owl-eye inclusion</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Negri body</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Cowdry A body only</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Guarnieri body</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Owl-eye inclusions; diagnosis also by PCR, antigen, IgM or rising IgG.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Owl-eye inclusions; diagnosis also by PCR, antigen, IgM or rising IgG.</span></div></div>
 </article>
 <article class="card" data-t="MCQ CMV Which drug is useful against CMV?">
   <div class="qhead"><span class="num">56</span></div>
   <p class="qt"><span class="en">Which drug is useful against CMV?</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Acyclovir</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Ganciclovir</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Amantadine</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Oseltamivir</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Acyclovir is useless (CMV has no thymidine kinase); ganciclovir, foscarnet and cidofovir are used.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Acyclovir is useless (CMV has no thymidine kinase); ganciclovir, foscarnet and cidofovir are used.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Candida albicans The rapid identification test for Candida albicans is:">
   <div class="qhead"><span class="num">57</span></div>
   <p class="qt"><span class="en">The rapid identification test for Candida albicans is:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Germ tube formation in serum at 37 °C in 2–3 hours</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Coagulase test</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Optochin sensitivity</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Bacitracin sensitivity</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: A</b> — <span class="en">Germ tube in serum at 37 °C within 2–3 h; chlamydospores on cornmeal agar.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Germ tube in serum at 37 °C within 2–3 h; chlamydospores on cornmeal agar.</span></div></div>
 </article>
 <article class="card" data-t="MCQ Candida albicans The main sterol of the fungal cell membrane, targeted by azoles, is:">
   <div class="qhead"><span class="num">58</span></div>
   <p class="qt"><span class="en">The main sterol of the fungal cell membrane, targeted by azoles, is:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Cholesterol</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Ergosterol</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Chitin</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Glucan</span></button></div>
-  <div class="fb"><div class="verdict"></div><div class="exp"><b>الإجابة: B</b> — <span class="en">Membrane ergosterol; wall chitin, glucan and mannoprotein.</span></div></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="en">Membrane ergosterol; wall chitin, glucan and mannoprotein.</span></div></div>
 </article>
 </main>
   
@@ -561,7 +572,11 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;padding:18px 0}
     card.querySelectorAll('.opt').forEach(function(o){ if(o.dataset.c==='1') o.classList.add('right'); });
     if(!ok) b.classList.add('wrong');
     var v=card.querySelector('.verdict');
-    if(v){ v.textContent=ok?'إجابة صحيحة ✓':'إجابة غلط — شوف الصح فوق'; v.className='verdict '+(ok?'ok':'no'); }
+    if(v){ var v=card.querySelector('.verdict');
+    var ro=card.querySelector('.opt[data-c="1"]');
+    var rk=ro&&ro.querySelector('b')?ro.querySelector('b').textContent.trim():'';
+    var rt=ro?(ro.textContent||'').replace(rk,'').trim():'';
+    v.textContent='الإجابة الصح: ('+rk+') '+rt; v.className='verdict '+(ok?'ok':'no'); }
     card.classList.add('done');
   });
   var btns=document.querySelectorAll('#yn-mcq-tab,#yn-all-tab');
@@ -822,8 +837,8 @@ footer{text-align:center;color:var(--mut);font-size:.78rem;padding:18px 0}
 })();
 
 </script>
-<script src="../intro.js?v=20261226e22"></script>
-<script src="../askai.js?v=20261226e22"></script>
-<script src="../questions.js?v=20261226e22" defer></script>
+<script src="../intro.js?v=20261226e23"></script>
+<script src="../askai.js?v=20261226e23"></script>
+<script src="../questions.js?v=20261226e23" defer></script>
 </body>
 </html>

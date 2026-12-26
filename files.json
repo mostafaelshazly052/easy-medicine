@@ -501,6 +501,49 @@
               ]
             }
           ]
+        },
+        {
+          "id": "anatomy",
+          "title": "Anatomy",
+          "icon": "bone",
+          "accent": "#7b1e2b",
+          "items": [
+            {
+              "file": "lectures/CVS_Anatomy_Past_Exams_Interactive.html",
+              "title": "أسئلة الدكاترة واللي ركزوا عليه وسنين سابقة كاملة ما عدا الإمبريو",
+              "desc": "",
+              "icon": "doc",
+              "dept": "Anatomy",
+              "type": "html",
+              "color": "#7b1e2b",
+              "inside": [
+                "MCQ",
+                "Wrong answers"
+              ]
+            },
+            {
+              "file": "lectures/CVS_Anatomy_Past_Exams.pdf",
+              "title": "أسئلة الدكاترة واللي ركزوا عليه وسنين سابقة كاملة ما عدا الإمبريو",
+              "desc": "",
+              "icon": "pdf",
+              "dept": "Anatomy",
+              "type": "pdf",
+              "color": "#7b1e2b"
+            },
+            {
+              "file": "lectures/CVS_Embryology_Past_Exams_Interactive.html",
+              "title": "أسئلة جزء الإمبريو والسنين السابقة واللي الدكاترة أكدت عليه",
+              "desc": "",
+              "icon": "doc",
+              "dept": "Anatomy",
+              "type": "html",
+              "color": "#6d1f2c",
+              "inside": [
+                "MCQ",
+                "Wrong answers"
+              ]
+            }
+          ]
         }
       ],
       "sub": "Physiology, Biochemistry and Microbiology"

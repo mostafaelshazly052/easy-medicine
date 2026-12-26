@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="easymedicine-version" content="20261226x6">
+<title>أسئلة جزء الإمبريو والسنين السابقة واللي الدكاترة أكدت عليه · Easy Medicine</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--bg:#faf4ec;--c:#ffffff;--tx:#2b211a;--mut:#6b5a4b;--a:#6d1f2c;--a2:#571622;--t:#b4552d;--gold:#c99a4b;--ok:#2f6b4f;--bad:#a63a2f;--bd:#e7dccd;--chip:#f6ecdf}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#241d19;--c:#2f2721;--tx:#f7efe3;--mut:#d6c3ae;--a:#e9a3ae;--a2:#c9848f;--t:#e0a06f;--gold:#e2be7f;--ok:#8fd0a9;--bad:#f0a094;--bd:#4a3d33;--chip:#3a2f28}}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+header.top{position:relative;background:linear-gradient(150deg,var(--a) 0%,var(--a2) 70%,var(--a2) 100%);color:#fdf6ec;padding:34px 20px 26px;border-bottom:3px solid var(--gold);overflow:hidden}
+header.top h1{margin:0 0 10px;font-family:"Amiri","Playfair Display",serif;font-size:30px;line-height:1.5;font-weight:700;color:#fff8ee}
+header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(201,154,75,.55);color:#f6e6cf;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.badge svg{width:15px;height:15px;fill:none;stroke:#e2be7f;stroke-width:1.7}
+.pdfbtn{display:inline-block;background:var(--t);color:#fff;text-decoration:none;font-weight:800;padding:11px 20px;border-radius:14px;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bg);padding:12px 0 14px;margin-bottom:8px;border-bottom:1px solid var(--bd)}
+.tab{border:1px solid var(--bd);background:var(--c);color:var(--tx);padding:9px 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tab.on{background:var(--t) !important;color:#fff !important;border-color:var(--t) !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tab.on{color:#221812 !important}}
+.search{flex:1;min-width:140px;padding:11px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--c);color:var(--tx);font:inherit;font-size:15px}
+.score{font-weight:800;font-size:14px;color:var(--mut);background:var(--chip);padding:6px 12px;border-radius:999px}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:16px;padding:20px 18px;margin:0 0 18px;box-shadow:0 2px 10px rgba(43,33,26,.05)}
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;background:var(--chip);color:var(--a);border:1px solid var(--bd);border-radius:11px;font-size:13.5px;font-weight:800}
+.src{font-size:11.5px;color:var(--mut);border:1px dashed var(--bd);border-radius:999px;padding:3px 10px}
+.qt{margin:0 0 16px;font-weight:700;font-size:16.5px;line-height:1.6;text-align:left;direction:ltr;font-family:"Playfair Display",Georgia,serif}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:var(--c);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:13px 15px;font:inherit;font-size:15px;line-height:1.6;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--t)}
+.opt b{display:inline-block;min-width:20px;color:var(--t);font-weight:800}
+.opt.right{border-color:var(--ok);background:rgba(47,107,79,.09);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.wrong{border-color:var(--bad);background:rgba(166,58,47,.09);box-shadow:inset 0 0 0 1px var(--bad)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .opt.right{background:rgba(143,208,169,.13)}:root:not([data-theme=light]) .opt.wrong{background:rgba(240,160,148,.13)}}
+.card.done .opt{cursor:default}
+.card:not(.done) .exp,.card:not(.done) .verdict{display:none}
+.verdict{font-weight:800;font-size:14.5px;margin:14px 0 0;text-align:left;direction:ltr}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.exp{margin:10px 0 0;font-size:14.5px;color:var(--mut);border-top:1px dashed var(--bd);padding-top:10px;text-align:left;direction:ltr;line-height:1.7}
+.exp b{color:var(--tx)}
+.en{font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+#yn-reset-progress{border:1px solid var(--bd) !important;background:var(--c) !important;color:var(--mut) !important;border-radius:999px !important;padding:9px 14px !important;font:inherit !important;font-size:13.5px !important;font-weight:700 !important;box-shadow:none !important}
+#yn-wrong-panel .yn-wrow,#yn-wrong-panel .yn-head{text-align:left}
+.yn-drill{background:var(--t) !important;border-color:var(--t) !important;border-radius:14px !important}
+#yn-wrong-tab.on{background:var(--t) !important;border-color:var(--t) !important;color:#fff !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #yn-wrong-tab.on{color:#221812 !important}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pdfbtn,:root:not([data-theme=light]) .yn-drill{color:#241a13 !important}}
+/*--pdfbtn-dark*/
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="em-lecture.css?v=20261226e23"><meta name="em-synced" content="c7c716621aedb41c"></head>
+<body>
+<header class="top">
+  <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20z"/><path d="M12 7v9"/></svg>Anatomy · CVS</div>
+  <h1>أسئلة جزء الإمبريو والسنين السابقة واللي الدكاترة أكدت عليه</h1>
+  <p>CVS Embryology — 71 سؤال اختيار من متعدد من سنين سابقة، بتصحيح ذاتي</p>
+  
+</header>
+<div class="wrap">
+  <div class="bar">
+    <button class="tab on" data-v="mcq">MCQ (71)</button>
+    
+    <input class="search" id="q" type="search" placeholder="بحث…">
+    <span class="score" id="score">0 / 71</span>
+  </div>
+  <main id="list">
+<article class="card" data-t="Regarding sinus venosus, choose the best answer:">
+  <div class="qhead"><span class="num">1</span><span class="src">End 2023</span></div>
+  <p class="qt"><span class="en">Regarding sinus venosus, choose the best answer:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">It is the cranial end of the heart tube</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">It is continuous directly with bulbus cordis</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">The sinuatrial opening opens into the ventricles</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">The oblique vein of the left atrium is developed from the left horn</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">Left common cardinal vein (draining into the left horn) forms the oblique vein. Sinus venosus is the most caudal part and opens into the primitive atrium.</span></div></div>
+</article>
+<article class="card" data-t="The right horn of sinus venosus forms:">
+  <div class="qhead"><span class="num">2</span><span class="src">Final 2025</span></div>
+  <p class="qt"><span class="en">The right horn of sinus venosus forms:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">The rough anterior wall of the right atrium</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">The smooth posterior wall of the right atrium</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Atrophies and forms the coronary sinus</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">The oblique vein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">Right horn + central part are absorbed as sinus venarum.</span></div></div>
+</article>
+<article class="card" data-t="Where is the ostium primum formed?">
+  <div class="qhead"><span class="num">3</span><span class="src">Final 2025</span></div>
+  <p class="qt"><span class="en">Where is the ostium primum formed?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Between right and left ventricles</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Between right and left atria</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Between right atrium and right ventricle</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Between left atrium and left ventricle</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">It is the gap between septum primum and the endocardial cushions.</span></div></div>
+</article>
+<article class="card" data-t="The rough part of the left ventricle develops from:">
+  <div class="qhead"><span class="num">4</span><span class="src">End 2023, Final 2024</span></div>
+  <p class="qt"><span class="en">The rough part of the left ventricle develops from:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Left half of the primitive ventricle</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Right half of the primitive ventricle</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Antero-lateral portion of bulbus cordis</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Postero-medial portion of bulbus cordis</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">The primitive ventricle forms most of the LV.</span></div></div>
+</article>
+<article class="card" data-t="Which structure gives rise to the trabeculated part of the right ventricle?">
+  <div class="qhead"><span class="num">5</span><span class="src">End 2026</span></div>
+  <p class="qt"><span class="en">Which structure gives rise to the trabeculated part of the right ventricle?</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Bulbus cordis</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Primitive ventricle</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Primitive atrium</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Truncus arteriosus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">Proximal bulbus cordis.</span></div></div>
+</article>
+<article class="card" data-t="The membranous part of the interventricular septum develops from:">
+  <div class="qhead"><span class="num">6</span><span class="src">End 2026</span></div>
+  <p class="qt"><span class="en">The membranous part of the interventricular septum develops from:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Endocardial cushions</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Neural crest cells</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Primitive ventricle</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Septum primum</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">AV endocardial cushion + right and left bulbar ridges.</span></div></div>
+</article>
+<article class="card" data-t="The interventricular septum is derived from all of the following EXCEPT:">
+  <div class="qhead"><span class="num">7</span><span class="src">End 2026</span></div>
+  <p class="qt"><span class="en">The interventricular septum is derived from all of the following EXCEPT:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Endocardial cushions</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Muscular interventricular septum</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Aorticopulmonary septum</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">Septum primum</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">Septum primum belongs to the interatrial septum.</span></div></div>
+</article>
+<article class="card" data-t="The truncus arteriosus gives rise to:">
+  <div class="qhead"><span class="num">8</span><span class="src">End 2026</span></div>
+  <p class="qt"><span class="en">The truncus arteriosus gives rise to:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Right and left atria</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Ascending aorta and pulmonary trunk</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Right and left ventricles</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Coronary sinus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">MCQ &amp; Essay</span></div></div>
+</article>
+<article class="card" data-t="Which structure divides the truncus arteriosus into the great arteries (baby with TGA)?">
+  <div class="qhead"><span class="num">9</span><span class="src">End 2021</span></div>
+  <p class="qt"><span class="en">Which structure divides the truncus arteriosus into the great arteries (baby with TGA)?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Septum secundum</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Septum primum</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Bulbar septum</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">Aorticopulmonary septum</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Failure of which process results in transposition of the great arteries?">
+  <div class="qhead"><span class="num">10</span><span class="src">End 2026</span></div>
+  <p class="qt"><span class="en">Failure of which process results in transposition of the great arteries?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Endocardial cushion fusion</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Neural crest migration with failure of the aorticopulmonary septum to spiral</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Septum primum formation</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Resorption of septum secundum</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">The AP septum runs straight.</span></div></div>
+</article>
+<article class="card" data-t="A newborn has pulmonary stenosis, overriding aorta, VSD and RV hypertrophy. The condition is:">
+  <div class="qhead"><span class="num">11</span><span class="src">End 2021</span></div>
+  <p class="qt"><span class="en">A newborn has pulmonary stenosis, overriding aorta, VSD and RV hypertrophy. The condition is:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Tetralogy of Fallot</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Atrial septal defect</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Pulmonary atresia</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Ventricular septal defect</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Which is NOT a component of Tetralogy of Fallot?">
+  <div class="qhead"><span class="num">12</span><span class="src">End 2026</span></div>
+  <p class="qt"><span class="en">Which is NOT a component of Tetralogy of Fallot?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Right ventricular hypertrophy</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Ventricular septal defect</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Aortic stenosis</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Overriding aorta</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Which is NOT associated with Tetralogy of Fallot?">
+  <div class="qhead"><span class="num">13</span><span class="src">Final 2025</span></div>
+  <p class="qt"><span class="en">Which is NOT associated with Tetralogy of Fallot?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Pulmonary stenosis</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Pulmonary atresia</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Septal defect (VSD)</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Overriding of aorta</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">The lecture lists pulmonary stenosis, not atresia.</span></div></div>
+</article>
+<article class="card" data-t="The following is not a feature of Fallot tetralogy:">
+  <div class="qhead"><span class="num">14</span><span class="src">Final 2026</span></div>
+  <p class="qt"><span class="en">The following is not a feature of Fallot tetralogy:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Atrial septal defect</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Pulmonary stenosis</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Overriding of aorta</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">VSD</span></button><button class="opt" data-c="0"><b>e</b> <span class="en">Right ventricular hypertrophy</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Swiss cheese VSD is an abnormality of:">
+  <div class="qhead"><span class="num">15</span><span class="src">End 2023</span></div>
+  <p class="qt"><span class="en">Swiss cheese VSD is an abnormality of:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Muscular part of the IV septum</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Membranous part of the IV septum</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Septum primum</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Septum secundum</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">A form of muscular defect.</span></div></div>
+</article>
+<article class="card" data-t="Aortic stenosis is an abnormality of which part of the heart tube?">
+  <div class="qhead"><span class="num">16</span><span class="src">End 2023</span></div>
+  <p class="qt"><span class="en">Aortic stenosis is an abnormality of which part of the heart tube?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Bulbus cordis</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Truncus arteriosus</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Primitive ventricle</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Primitive atrium</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">The truncus forms the aortic root; stenosis = fused aortic cusps.</span></div></div>
+</article>
+<article class="card" data-t="Heart displaced to the right with chambers reversed as a mirror image:">
+  <div class="qhead"><span class="num">17</span><span class="src">End 2024</span></div>
+  <p class="qt"><span class="en">Heart displaced to the right with chambers reversed as a mirror image:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Dextrocardia</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Situs inversus</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Ectopia cordis</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">None of the above</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">Situs inversus adds transposition of abdominal viscera.</span></div></div>
+</article>
+<article class="card" data-t="Survival after birth in complete TGA depends on:">
+  <div class="qhead"><span class="num">18</span><span class="src">End 2026</span></div>
+  <p class="qt"><span class="en">Survival after birth in complete TGA depends on:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Closure of ductus arteriosus</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Early surgical ligation of PDA</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Presence of a shunt (PFO, ASD, VSD or PDA)</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Increased pulmonary vascular resistance</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">Two parallel circuits need mixing.</span></div></div>
+</article>
+<article class="card" data-t="Which congenital heart disease is least likely to present with cyanosis?">
+  <div class="qhead"><span class="num">19</span><span class="src">End 2026</span></div>
+  <p class="qt"><span class="en">Which congenital heart disease is least likely to present with cyanosis?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Tetralogy of Fallot</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Atrial septal defect</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Transposition of great arteries</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Tricuspid atresia</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">MCQ &amp; Essay</span></div></div>
+</article>
+<article class="card" data-t="Persistent opening between the aorta and pulmonary artery:">
+  <div class="qhead"><span class="num">20</span><span class="src">Final 2024</span></div>
+  <p class="qt"><span class="en">Persistent opening between the aorta and pulmonary artery:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Eisenmenger syndrome</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Hypoplastic left heart syndrome</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Patent ductus arteriosus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Ductus arteriosus is derived from:">
+  <div class="qhead"><span class="num">21</span><span class="src">End 2021</span></div>
+  <p class="qt"><span class="en">Ductus arteriosus is derived from:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Proximal part of right 6th arch</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Distal part of right 6th arch</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Proximal part of left 6th arch</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">Distal part of left 6th arch</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">Dorsal (distal) part of the left 6th arch.</span></div></div>
+</article>
+<article class="card" data-t="The left 7th intersegmental artery gives rise to:">
+  <div class="qhead"><span class="num">22</span><span class="src">Final 2024</span></div>
+  <p class="qt"><span class="en">The left 7th intersegmental artery gives rise to:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Brachiocephalic artery</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Common carotid artery</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Left pulmonary artery</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">Left subclavian artery</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">It forms the whole left subclavian.</span></div></div>
+</article>
+<article class="card" data-t="Part of the main artery forms a ring around the trachea or esophagus:">
+  <div class="qhead"><span class="num">23</span><span class="src">Final 2024</span></div>
+  <p class="qt"><span class="en">Part of the main artery forms a ring around the trachea or esophagus:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Typical heart</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Vascular ring</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Aortic arch</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">None of the above</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">E.g. double aortic arch: both distal dorsal aortae persist.</span></div></div>
+</article>
+<article class="card" data-t="The distal part of the umbilical artery forms the umbilical ligament; the proximal part forms:">
+  <div class="qhead"><span class="num">24</span><span class="src">End 2023</span></div>
+  <p class="qt"><span class="en">The distal part of the umbilical artery forms the umbilical ligament; the proximal part forms:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">External iliac artery</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Median sacral artery</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Internal iliac artery</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Obturator artery</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The common iliac veins develop from:">
+  <div class="qhead"><span class="num">25</span><span class="src">End 2023</span></div>
+  <p class="qt"><span class="en">The common iliac veins develop from:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Supracardinal veins</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Subcardinal veins</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Anterior cardinal veins</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">Posterior cardinal veins</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Regarding the superior vena cava, choose the best answer:">
+  <div class="qhead"><span class="num">26</span><span class="src">End 2023</span></div>
+  <p class="qt"><span class="en">Regarding the superior vena cava, choose the best answer:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Begins at right 1st space</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Ends at left 3rd space</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Receives hemiazygos veins</span></button><button class="opt" data-c="1"><b>d</b> <span class="en">Developed from right common cardinal vein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">Proximal SVC: right common cardinal; distal SVC: right anterior cardinal.</span></div></div>
+</article>
+<article class="card" data-t="What happens to the right umbilical vein in later embryonic life?">
+  <div class="qhead"><span class="num">27</span><span class="src">End 2024</span></div>
+  <p class="qt"><span class="en">What happens to the right umbilical vein in later embryonic life?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Remains the same size</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Becomes the left umbilical vein</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Disappears</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Joins the umbilical arteries</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Which fetal vessel carries pure arterial blood?">
+  <div class="qhead"><span class="num">28</span><span class="src">Final 2025</span></div>
+  <p class="qt"><span class="en">Which fetal vessel carries pure arterial blood?</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Umbilical vein before connection with the portal circulation</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Pulmonary trunk</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Descending aorta</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Pulmonary veins</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">Oxygenated blood straight from the placenta.</span></div></div>
+</article>
+<article class="card" data-t="Which vessels supply the head and upper limbs?">
+  <div class="qhead"><span class="num">29</span><span class="src">Final 2024</span></div>
+  <p class="qt"><span class="en">Which vessels supply the head and upper limbs?</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Aorta and its branches</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Pulmonary trunk</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Umbilical arteries</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">MCQ &amp; Essay</span></div></div>
+</article>
+<article class="card" data-t="The first functional organ in the embryo is the:">
+  <div class="qhead"><span class="num">30</span></div>
+  <p class="qt"><span class="en">The first functional organ in the embryo is the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Kidney</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Heart</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Liver</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Brain</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Cardiac progenitor cells originate in the:">
+  <div class="qhead"><span class="num">31</span></div>
+  <p class="qt"><span class="en">Cardiac progenitor cells originate in the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Hypoblast</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Epiblast lateral to primitive streak</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Neural crest</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Endoderm</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">They migrate to splanchnic lateral plate mesoderm.</span></div></div>
+</article>
+<article class="card" data-t="In the cardiac loop, the bulbus cordis moves:">
+  <div class="qhead"><span class="num">32</span></div>
+  <p class="qt"><span class="en">In the cardiac loop, the bulbus cordis moves:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Dorsal, cranial, left</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Caudal, ventral, right</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Dorsal, caudal, left</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Cranial, dorsal, right</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The left horn of sinus venosus becomes the:">
+  <div class="qhead"><span class="num">33</span></div>
+  <p class="qt"><span class="en">The left horn of sinus venosus becomes the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Sinus venarum</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Coronary sinus</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Crista terminalis</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Left auricle</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The septum spurium forms the:">
+  <div class="qhead"><span class="num">34</span></div>
+  <p class="qt"><span class="en">The septum spurium forms the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Lower crista terminalis</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Upper crista terminalis</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Valve of IVC</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Fossa ovalis</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The ostium secundum is formed by:">
+  <div class="qhead"><span class="num">35</span></div>
+  <p class="qt"><span class="en">The ostium secundum is formed by:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Breakdown of the cephalic part of septum primum</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Failure of septum secundum</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Fusion of endocardial cushions</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Absorption of the pulmonary vein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The annulus ovalis is formed by:">
+  <div class="qhead"><span class="num">36</span></div>
+  <p class="qt"><span class="en">The annulus ovalis is formed by:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Septum primum</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Free edge of septum secundum</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Septum intermedium</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Right venous valve</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The smooth posterior part of the left atrium is derived from:">
+  <div class="qhead"><span class="num">37</span></div>
+  <p class="qt"><span class="en">The smooth posterior part of the left atrium is derived from:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Sinus venosus</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Primitive atrium</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Pulmonary vein and its tributaries</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Bulbus cordis</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The commonest type of ASD is:">
+  <div class="qhead"><span class="num">38</span></div>
+  <p class="qt"><span class="en">The commonest type of ASD is:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Ostium primum</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Ostium secundum</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Sinus venosus</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Common atrium</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">50–70%.</span></div></div>
+</article>
+<article class="card" data-t="Fallot tetralogy is caused by:">
+  <div class="qhead"><span class="num">39</span></div>
+  <p class="qt"><span class="en">Fallot tetralogy is caused by:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Anterior displacement of the AP septum</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Straight AP septum</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Absent AP septum</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Failure of cushion fusion</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The 3rd aortic arch forms the:">
+  <div class="qhead"><span class="num">40</span></div>
+  <p class="qt"><span class="en">The 3rd aortic arch forms the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Maxillary artery</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Common carotid and proximal internal carotid</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Subclavian artery</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Pulmonary artery</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The right recurrent laryngeal nerve loops around the:">
+  <div class="qhead"><span class="num">41</span></div>
+  <p class="qt"><span class="en">The right recurrent laryngeal nerve loops around the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Arch of aorta</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Ductus arteriosus</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Right subclavian artery</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Right pulmonary artery</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">MCQ &amp; Essay</span></div></div>
+</article>
+<article class="card" data-t="The inferior mesenteric artery supplies the:">
+  <div class="qhead"><span class="num">42</span></div>
+  <p class="qt"><span class="en">The inferior mesenteric artery supplies the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Foregut</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Midgut</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Hindgut</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Kidney</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The left brachiocephalic vein develops from:">
+  <div class="qhead"><span class="num">43</span></div>
+  <p class="qt"><span class="en">The left brachiocephalic vein develops from:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Anastomosis between anterior cardinal veins</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Left common cardinal vein</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Left supracardinal vein</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Left vitelline vein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The ductus venosus connects the:">
+  <div class="qhead"><span class="num">44</span></div>
+  <p class="qt"><span class="en">The ductus venosus connects the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Pulmonary trunk to aorta</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Left umbilical vein to IVC</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Right atrium to left atrium</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Portal vein to SVC</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The commonest congenital heart disease is:">
+  <div class="qhead"><span class="num">45</span></div>
+  <p class="qt"><span class="en">The commonest congenital heart disease is:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">ASD</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">VSD</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">PDA</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">TOF</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">14–17%.</span></div></div>
+</article>
+<article class="card" data-t="A continuous machinery murmur is heard in:">
+  <div class="qhead"><span class="num">46</span></div>
+  <p class="qt"><span class="en">A continuous machinery murmur is heard in:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">VSD</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">ASD</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">PDA</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">TOF</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">Left infraclavicular area.</span></div></div>
+</article>
+<article class="card" data-t="A widely split, fixed S2 is characteristic of:">
+  <div class="qhead"><span class="num">47</span></div>
+  <p class="qt"><span class="en">A widely split, fixed S2 is characteristic of:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">ASD</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">VSD</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">PDA</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Coarctation</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The drug used to close a PDA is:">
+  <div class="qhead"><span class="num">48</span></div>
+  <p class="qt"><span class="en">The drug used to close a PDA is:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">IV prostaglandin</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">IV indomethacin</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Digoxin</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Furosemide</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">MCQ &amp; Essay Extra Essay (not from exams)</span></div></div>
+</article>
+<article class="card" data-t="Which structure gives rise to the smooth posterior part (sinus venarum) of the right atrium?">
+  <div class="qhead"><span class="num">49</span></div>
+  <p class="qt"><span class="en">Which structure gives rise to the smooth posterior part (sinus venarum) of the right atrium?</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Primitive atrium</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Right horn of sinus venosus</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Bulbus cordis</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Left vitelline vein</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The heart starts to form in the:">
+  <div class="qhead"><span class="num">50</span></div>
+  <p class="qt"><span class="en">The heart starts to form in the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Beginning of 2nd week</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Middle of 3rd week</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">End of 4th week</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">7th week</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">Before embryonic folding.</span></div></div>
+</article>
+<article class="card" data-t="Cardiac progenitor cells migrate from the epiblast into the:">
+  <div class="qhead"><span class="num">51</span></div>
+  <p class="qt"><span class="en">Cardiac progenitor cells migrate from the epiblast into the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Paraxial mesoderm</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Intermediate mesoderm</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Splanchnic lateral plate mesoderm</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Somatic lateral plate mesoderm</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Before folding, the cardiogenic field lies:">
+  <div class="qhead"><span class="num">71</span></div>
+  <p class="qt"><span class="en">Before folding, the cardiogenic field lies:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Caudal to the septum transversum only</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Cranial to the oropharyngeal membrane</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Dorsal to the neural tube</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Caudal to the primitive streak</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The myoepicardial mantle is formed by:">
+  <div class="qhead"><span class="num">53</span></div>
+  <p class="qt"><span class="en">The myoepicardial mantle is formed by:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Endothelial cells</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Cardiac myoblasts surrounding the endothelium</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Neural crest cells</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Endoderm</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Fusion of the two endocardial tubes proceeds:">
+  <div class="qhead"><span class="num">54</span></div>
+  <p class="qt"><span class="en">Fusion of the two endocardial tubes proceeds:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Caudal to cranial</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Cranial to caudal</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Lateral to dorsal</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Dorsal to ventral</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Each caudal horn of the heart tube receives:">
+  <div class="qhead"><span class="num">55</span></div>
+  <p class="qt"><span class="en">Each caudal horn of the heart tube receives:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Common cardinal, vitelline and umbilical veins</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Two aortae</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Pulmonary and azygos veins</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Portal and renal veins</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="During cardiac looping, the bulbus cordis moves:">
+  <div class="qhead"><span class="num">56</span></div>
+  <p class="qt"><span class="en">During cardiac looping, the bulbus cordis moves:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Cranial, dorsal, left</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Caudal, ventral, right</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Caudal, dorsal, left</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Cranial, ventral, left</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="During looping, the atrium and sinus venosus move:">
+  <div class="qhead"><span class="num">57</span></div>
+  <p class="qt"><span class="en">During looping, the atrium and sinus venosus move:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Caudal and ventral</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Cranial and dorsal</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">To the right only</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Caudal and left</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The coronary sinus is formed from the:">
+  <div class="qhead"><span class="num">58</span></div>
+  <p class="qt"><span class="en">The coronary sinus is formed from the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Right sinus horn</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Left sinus horn</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Primitive atrium</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Bulbus cordis</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The septum spurium is formed by the:">
+  <div class="qhead"><span class="num">59</span></div>
+  <p class="qt"><span class="en">The septum spurium is formed by the:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Upper fused border of the venous valves</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Septum primum</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Septum secundum</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">AV cushions</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The smooth and rough walls of the right atrium are separated internally by the:">
+  <div class="qhead"><span class="num">60</span></div>
+  <p class="qt"><span class="en">The smooth and rough walls of the right atrium are separated internally by the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Septum spurium</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Crista terminalis</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Annulus ovalis</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Fossa ovalis</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">MCQ &amp; Essay</span></div></div>
+</article>
+<article class="card" data-t="The floor of the fossa ovalis is formed by:">
+  <div class="qhead"><span class="num">61</span></div>
+  <p class="qt"><span class="en">The floor of the fossa ovalis is formed by:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Septum primum</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Septum secundum</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Septum intermedium</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Septum spurium</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The limbus (annulus) ovalis is the lower border of:">
+  <div class="qhead"><span class="num">62</span></div>
+  <p class="qt"><span class="en">The limbus (annulus) ovalis is the lower border of:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Septum primum</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Septum secundum</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Muscular IV septum</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Septum spurium</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The membranous IV septum completes closure by the end of the:">
+  <div class="qhead"><span class="num">63</span></div>
+  <p class="qt"><span class="en">The membranous IV septum completes closure by the end of the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">4th week</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">5th week</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">7th week</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">10th week</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The aortic vestibule of the left ventricle is derived from the:">
+  <div class="qhead"><span class="num">64</span></div>
+  <p class="qt"><span class="en">The aortic vestibule of the left ventricle is derived from the:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Conus cordis</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Truncus arteriosus</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Primitive atrium</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Sinus venosus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The ligamentum arteriosum is the remnant of the:">
+  <div class="qhead"><span class="num">65</span></div>
+  <p class="qt"><span class="en">The ligamentum arteriosum is the remnant of the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Left umbilical vein</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Ductus venosus</span></button><button class="opt" data-c="1"><b>c</b> <span class="en">Ductus arteriosus</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Left 4th aortic arch</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="To align the aorta and pulmonary trunk, the spiral septum rotates:">
+  <div class="qhead"><span class="num">66</span></div>
+  <p class="qt"><span class="en">To align the aorta and pulmonary trunk, the spiral septum rotates:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">90 degrees</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">180 degrees</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">270 degrees</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">360 degrees</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The four features of Tetralogy of Fallot result from:">
+  <div class="qhead"><span class="num">67</span></div>
+  <p class="qt"><span class="en">The four features of Tetralogy of Fallot result from:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Failure of endocardial cushion fusion</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Unequal anterior displacement of the aorticopulmonary septum</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Failure of septum secundum growth</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Leftward looping of the heart tube</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="The middle part of the adult aortic arch is derived from the:">
+  <div class="qhead"><span class="num">68</span></div>
+  <p class="qt"><span class="en">The middle part of the adult aortic arch is derived from the:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Left horn of aortic sac</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Left 4th aortic arch</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Left dorsal aorta</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Left 6th aortic arch</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Functional closure of the foramen ovale occurs because:">
+  <div class="qhead"><span class="num">69</span></div>
+  <p class="qt"><span class="en">Functional closure of the foramen ovale occurs because:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">RA pressure exceeds LA pressure</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">LA pressure exceeds RA pressure</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">The septa fuse at once</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Placental flow increases</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="Abnormal looping of the heart tube to the left results in:">
+  <div class="qhead"><span class="num">70</span></div>
+  <p class="qt"><span class="en">Abnormal looping of the heart tube to the left results in:</span></p>
+  <div class="opts"><button class="opt" data-c="0"><b>a</b> <span class="en">Ectopia cordis</span></button><button class="opt" data-c="1"><b>b</b> <span class="en">Dextrocardia</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">TGA</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Truncus arteriosus</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"></div></div>
+</article>
+<article class="card" data-t="A probe patent foramen ovale can act as a channel for:">
+  <div class="qhead"><span class="num">71</span></div>
+  <p class="qt"><span class="en">A probe patent foramen ovale can act as a channel for:</span></p>
+  <div class="opts"><button class="opt" data-c="1"><b>a</b> <span class="en">Paradoxical emboli</span></button><button class="opt" data-c="0"><b>b</b> <span class="en">Continuous cyanosis</span></button><button class="opt" data-c="0"><b>c</b> <span class="en">Aortic stenosis</span></button><button class="opt" data-c="0"><b>d</b> <span class="en">Heart block</span></button></div>
+  <div class="fb"><div class="verdict"></div><div class="exp"><span class="ex">During transient rises of right atrial pressure. Development of the Heart — MCQ &amp; Essay Essay Expected questions</span></div></div>
+</article>
+  </main>
+</div>
+<script>
+(function(){
+  var list=document.getElementById('list'), scoreEl=document.getElementById('score'), total=71, right=0, mode='mcq';
+  function upd(){ scoreEl.textContent=right+' / '+total; }
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('.opt'); if(!b) return;
+    var card=b.closest('.card'); if(card.classList.contains('done')) return;
+    var ok=b.dataset.c==='1';
+    card.querySelectorAll('.opt').forEach(function(o){ if(o.dataset.c==='1') o.classList.add('right'); });
+    if(!ok) b.classList.add('wrong');
+    var v=card.querySelector('.verdict');
+    var ro=card.querySelector('.opt[data-c="1"]');
+    var rk=ro&&ro.querySelector('b')?ro.querySelector('b').textContent.trim():'';
+    var rt=ro?(ro.textContent||'').replace(rk,'').trim():'';
+    v.textContent='الإجابة الصح: ('+rk+') '+rt;
+    v.className='verdict '+(ok?'ok':'no');
+    card.classList.add('done');
+    if(ok){ right++; upd(); }
+  });
+  function apply(){
+    var v=(document.getElementById('q').value||'').trim().toLowerCase();
+    list.querySelectorAll('.card').forEach(function(c){
+      var isFocus=c.classList.contains('focus');
+      var show = mode==='focus' ? isFocus : !isFocus;
+      if(v) show = show && (c.dataset.t||'').toLowerCase().indexOf(v)>=0;
+      c.style.display = show?'':'none';
+    });
+    scoreEl.style.display = mode==='focus' ? 'none' : '';
+  }
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on'); mode=t.dataset.v; apply();
+    });
+  });
+  document.getElementById('q').addEventListener('input',apply);
+  upd(); apply();
+})();
+</script>
+<script>
+/* local progress save: remembers the tab, answered MCQs, revealed answers, checkboxes and theme */
+(function () {
+  try {
+    var KEY = 'easymedicine:progress:' + location.pathname.split('/').pop();
+    var store = JSON.parse(localStorage.getItem(KEY) || '{}');
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+    function pathOf(el) {
+      var parts = [];
+      while (el && el !== document.body && parts.length < 8) {
+        var i = 1, s = el;
+        while ((s = s.previousElementSibling)) { if (s.tagName === el.tagName) i++; }
+        parts.unshift(el.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
+        el = el.parentElement;
+      }
+      return parts.join('>');
+    }
+    function byPath(p) { try { return document.querySelector(p); } catch (e) { return null; } }
+    var clicked = store.clicked || [];
+    clicked.forEach(function (p) { var el = byPath(p); if (el && !el.disabled) { try { el.click(); } catch (e) {} } });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('.opt,.reveal,.tab,.key,button,input[type=checkbox]');
+      if (!t || t.id === 'yn-reset-progress') return;
+      var p = pathOf(t);
+      if (clicked.indexOf(p) < 0) { clicked.push(p); store.clicked = clicked; save(); }
+    }, true);
+    var cbState = store.checks || {};
+    Object.keys(cbState).forEach(function (p) { var el = byPath(p); if (el && el.type === 'checkbox') el.checked = cbState[p]; });
+    document.addEventListener('change', function (e) {
+      var t = e.target; if (t.type !== 'checkbox') return;
+      cbState[pathOf(t)] = t.checked; store.checks = cbState; save();
+    }, true);
+    var bar = document.querySelector('.bar') || document.querySelector('#topbar .bar-row') || document.body;
+    var btn = document.createElement('button');
+    btn.id = 'yn-reset-progress'; btn.type = 'button'; btn.textContent = 'Reset progress';
+    btn.style.cssText = 'font:inherit;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.8';
+    btn.addEventListener('click', function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      location.reload();
+    });
+    bar.appendChild(btn);
+  } catch (e) {}
+})();
+
+</script>
+<script>
+/* wrong-answers tab: lists the MCQs you answered wrong, drills them alone, and remembers what you fixed */
+(function () {
+  try {
+    var page = location.pathname.split('/').pop();
+    var WKEY = 'easymedicine:wrong:' + page;
+    var PKEY = 'easymedicine:progress:' + page;
+    var wstore = JSON.parse(localStorage.getItem(WKEY) || '{}');
+    var cleared = wstore.cleared || {};
+    function wsave() { wstore.cleared = cleared; try { localStorage.setItem(WKEY, JSON.stringify(wstore)); } catch (e) {} }
+
+    var cards = [].slice.call(document.querySelectorAll('.card'));
+    var mcqTotal = cards.filter(function (c) { return !!c.querySelector('.opt'); }).length;
+    if (!cards.length) return;
+    cards.forEach(function (c, i) { c.setAttribute('data-wid', i); });
+
+    function pathOf(el) {
+      var parts = [];
+      while (el && el !== document.body && parts.length < 8) {
+        var i = 1, s = el;
+        while ((s = s.previousElementSibling)) { if (s.tagName === el.tagName) i++; }
+        parts.unshift(el.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
+        el = el.parentElement;
+      }
+      return parts.join('>');
+    }
+    function txt(el) { return el ? (el.innerText || el.textContent || '').trim() : ''; }
+    function correctOpt(c) { return c.querySelector('.opt[data-c="1"]'); }
+    function chosenOpt(c) { return c.querySelector('.opt.wrong'); }
+    function isDone(c) { return c.classList.contains('done'); }
+    function isWrong(c) { return isDone(c) && !!chosenOpt(c); }
+    function wrongList() { return cards.filter(function (c) { return isWrong(c) && !cleared[c.getAttribute('data-wid')]; }); }
+
+    /* cleared cards come back as fresh questions */
+    cards.forEach(function (c) {
+      if (!cleared[c.getAttribute('data-wid')]) return;
+      c.classList.remove('done');
+      c.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('wrong', 'right'); });
+      var v = c.querySelector('.verdict'); if (v) { v.textContent = ''; v.className = 'verdict'; }
+    });
+
+    var bar = document.querySelector('.bar');
+    if (!bar) { bar = document.createElement('div'); bar.className = 'bar'; var m = document.getElementById('list'); m.parentNode.insertBefore(bar, m); }
+    var tab = document.createElement('button');
+    tab.type = 'button'; tab.id = 'yn-wrong-tab'; tab.className = 'tab';
+    bar.appendChild(tab);
+
+    var panel = document.createElement('section');
+    panel.id = 'yn-wrong-panel';
+    panel.style.display = 'none';
+    var list = document.getElementById('list');
+    list.parentNode.insertBefore(panel, list);
+
+    var reviewing = false, reviewIds = [];
+    function count() { return reviewing ? reviewIds.length : wrongList().length; }
+    function renderTab() {
+      var n = count();
+      tab.innerHTML = 'الأسئلة الغلط <span style="display:inline-block;min-width:22px;padding:1px 7px;margin-inline-start:6px;border-radius:999px;background:' + (n ? '#c0392b' : '#e6ece8') + ';color:' + (n ? '#fff' : '#4a5a53') + ';font-size:12.5px;font-weight:700">' + n + '</span>';
+    }
+    function item(c) {
+      var w = chosenOpt(c), r = correctOpt(c);
+      var q = txt(c.querySelector('.qt'));
+      var exp = txt(c.querySelector('.exp'));
+      var el = document.createElement('div');
+      el.className = 'yn-wrow';
+      el.innerHTML = '<div class="yn-q"></div>' +
+        '<div class="yn-a"><b dir="rtl">اختيارك</b> <span class="yn-your"></span></div>' +
+        '<div class="yn-a"><b dir="rtl">الصح</b> <span class="yn-right"></span></div>' +
+        (exp ? '<div class="yn-exp"></div>' : '');
+      el.querySelector('.yn-q').textContent = 'Q' + (c.querySelector('.num') ? txt(c.querySelector('.num')) : '') + ' — ' + q;
+      el.querySelector('.yn-your').textContent = txt(w);
+      el.querySelector('.yn-right').textContent = txt(r);
+      if (exp) el.querySelector('.yn-exp').textContent = exp;
+      return el;
+    }
+    function renderPanel() {
+      var ws = reviewing ? cards.filter(function (c) { return reviewIds.indexOf(c.getAttribute('data-wid')) >= 0; }) : wrongList();
+      panel.innerHTML = '';
+      var head = document.createElement('div');
+      head.className = 'yn-head';
+      head.innerHTML = '<div class="yn-count">' + (reviewing ? (ws.length + ' فاضل من وضع المراجعة') : (ws.length + ' غلط من ' + mcqTotal)) + '</div>';
+      var drill = document.createElement('button');
+      drill.type = 'button'; drill.className = 'yn-drill';
+      drill.textContent = reviewing ? 'خروج من وضع المراجعة' : 'حل الغلط لوحده';
+      drill.addEventListener('click', function () { reviewing ? stopReview() : startReview(); });
+      head.appendChild(drill);
+      panel.appendChild(head);
+      if (!ws.length) {
+        var e = document.createElement('p'); e.className = 'yn-empty';
+        e.textContent = 'مفيش أسئلة غلط — كل حاجة صح ✓';
+        panel.appendChild(e);
+      } else {
+        ws.forEach(function (c) { panel.appendChild(item(c)); });
+      }
+    }
+    function applyFilter() {
+      var ws = reviewing ? reviewIds : wrongList().map(function (c) { return c.getAttribute('data-wid'); });
+      cards.forEach(function (c) {
+        var on = ws.indexOf(c.getAttribute('data-wid')) >= 0;
+        c.style.display = (reviewing && !on) ? 'none' : '';
+      });
+      if (!reviewing) {
+        var q = document.getElementById('q');
+        var v = q ? q.value.trim().toLowerCase() : '';
+        if (v) cards.forEach(function (c) {
+          if (c.style.display !== 'none') c.style.display = ((c.dataset.t || '').toLowerCase().indexOf(v) >= 0) ? '' : 'none';
+        });
+      }
+    }
+    function startReview() {
+      reviewing = true;
+      reviewIds = wrongList().map(function (c) { return c.getAttribute('data-wid'); });
+      wrongList().forEach(function (c) {
+        c.classList.remove('done');
+        c.querySelectorAll('.opt').forEach(function (o) { o.classList.remove('wrong', 'right'); });
+        var v = c.querySelector('.verdict'); if (v) { v.textContent = ''; v.className = 'verdict'; }
+      });
+      applyFilter(); renderPanel(); renderTab();
+      var first = cards.filter(function (c) { return reviewIds.indexOf(c.getAttribute('data-wid')) >= 0; })[0];
+      if (first) first.scrollIntoView({ block: 'start' });
+    }
+    function stopReview() {
+      reviewing = false; reviewIds = [];
+      cards.forEach(function (c) { c.style.display = ''; });
+      applyFilter(); renderPanel(); renderTab();
+    }
+    function pruneProgress(card) {
+      try {
+        var st = JSON.parse(localStorage.getItem(PKEY) || '{}');
+        var pre = pathOf(card) + '>';
+        st.clicked = (st.clicked || []).filter(function (p) { return p.indexOf(pre) !== 0; });
+        localStorage.setItem(PKEY, JSON.stringify(st));
+      } catch (e) {}
+    }
+    function remember(card, btn) {
+      try {
+        var st = JSON.parse(localStorage.getItem(PKEY) || '{}');
+        st.clicked = st.clicked || [];
+        var pre = pathOf(card) + '>';
+        st.clicked = st.clicked.filter(function (p) { return p.indexOf(pre) !== 0; });
+        st.clicked.push(pathOf(btn));
+        localStorage.setItem(PKEY, JSON.stringify(st));
+      } catch (e) {}
+    }
+
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest('.opt'); if (!b) return;
+      var card = b.closest('.card'); if (!card) return;
+      setTimeout(function () {
+        var wid = card.getAttribute('data-wid');
+        if (reviewing && isDone(card) && !isWrong(card)) {
+          cleared[wid] = true; wsave();
+          remember(card, b);
+          reviewIds = reviewIds.filter(function (x) { return x !== wid; });
+          card.style.display = 'none';
+          renderPanel(); renderTab();
+          var next = cards.filter(function (c) { return reviewIds.indexOf(c.getAttribute('data-wid')) >= 0 && c.style.display !== 'none'; })[0];
+          if (next) next.scrollIntoView({ block: 'start' });
+        } else if (reviewing && isWrong(card)) {
+          renderPanel(); renderTab();
+        } else if (!reviewing) {
+          renderPanel(); renderTab();
+        }
+      }, 0);
+    }, true);
+
+    tab.addEventListener('click', function () {
+      var open = panel.style.display !== 'none';
+      panel.style.display = open ? 'none' : '';
+      tab.classList.toggle('on', !open);
+      if (!open) { if (reviewing) stopReview(); renderPanel(); }
+    });
+
+    var css = document.createElement('style');
+    css.textContent =
+      '#yn-wrong-panel{padding:4px 0 8px}' +
+      '.yn-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}' +
+      '.yn-count{font-weight:800;font-size:16px}' +
+      '.yn-drill{border:1px solid #0d3a33;background:#0d3a33;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:10px;cursor:pointer}' +
+      '.yn-wrow{background:var(--c,#fff);border:1px solid var(--bd,#d3ded7);border-radius:12px;padding:12px 14px;margin:0 0 10px;text-align:left;direction:ltr}' +
+      '.yn-q{font-weight:700;margin:0 0 8px}' +
+      '.yn-a{font-size:14px;margin:0 0 4px}' +
+      '.yn-a b{font-weight:700;color:var(--mut,#4a5a53);margin-inline-end:4px}' +
+      '.yn-exp{font-size:13.5px;color:var(--mut,#4a5a53);margin:6px 0 0;border-top:1px dashed var(--bd,#d3ded7);padding-top:6px}' +
+      '.yn-empty{font-weight:700;color:var(--mut,#4a5a53);padding:10px 0}' +
+      '#yn-wrong-tab.on{background:#0d3a33;color:#fff;border-color:#0d3a33}';
+    document.head.appendChild(css);
+
+    renderTab(); renderPanel();
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('.opt,.tab,.reveal');
+      if (!t) return;
+      setTimeout(function () { renderTab(); if (panel.style.display !== 'none' && !reviewing) renderPanel(); }, 30);
+    }, true);
+  } catch (err) {}
+})();
+
+</script>
+<script src="../intro.js?v=20261226e23"></script>
+<script src="../askai.js?v=20261226e23"></script>
+<script src="../questions.js?v=20261226e23" defer></script>
+</body>
+</html>
