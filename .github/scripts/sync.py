@@ -31,7 +31,8 @@ STATE_PATH = os.path.join(ROOT, '.github', 'sync-state.json')
 LECTURES = os.path.join(ROOT, 'lectures')
 
 # things the old pages reference that are ours, not theirs
-OURS = {'askai.js', 'intro.js', 'em-lecture.css', 'manifest.webmanifest', 'app.js', 'app.css'}
+OURS = {'askai.js', 'intro.js', 'em-lecture.css', 'manifest.webmanifest', 'app.js', 'app.css',
+        'sync.js'}  # the old site's device-sync helper: hardcoded API key, never published
 
 
 def sha(text):
@@ -286,6 +287,10 @@ def transform(old, name, item, version, digest, current=''):
     # tag: newer pages namespace their saved progress as 'medicosis:...'
     s = s.replace('medicosis:', 'easymedicine:')
     s = s.replace('medicosis-version', 'easymedicine-version')
+
+    # the old site's device-sync helper carries a hardcoded third-party API key and
+    # posts progress to Firestore; it is not lecture content, so it never ships here
+    s = re.sub(r'\s*<script[^>]*src="(?:\.\./)?sync\.js[^"]*"[^>]*>\s*</script>', '\n', s)
 
     # 4. our scripts
     s = re.sub(r'<script src="(?:\.\./)?askai\.js\?v=[^"]*"', '<script src="../askai.js?v=%s"' % version, s)
