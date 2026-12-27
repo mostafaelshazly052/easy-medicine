@@ -223,6 +223,14 @@ def transform(old, name, item, version, digest, current=''):
         return '<html%s %s="dark">' % (attrs, attr)
     s = re.sub(r'<html([^>]*)>', html_tag, s, count=1)
 
+    # some old pages stop at their last script, with no closing body or html tag;
+    # without them the tag sweeps have nowhere to anchor and the skin cannot be
+    # placed reliably, so close the document here
+    if '</body>' not in s:
+        s = s.rstrip() + '\n</body>\n</html>\n'
+    elif '</html>' not in s:
+        s = s.rstrip() + '\n</html>\n'
+
     # 2. head: title, social tags, icons, our stylesheet
     s = re.sub(r'<title>[^<]*</title>', '<title>%s · Easy Medicine</title>' % title, s, count=1)
     s = re.sub(r'(<meta property="og:site_name" content=")[^"]*(")',
