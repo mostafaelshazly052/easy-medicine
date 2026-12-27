@@ -542,6 +542,32 @@
                 "MCQ",
                 "Wrong answers"
               ]
+            },
+            {
+              "file": "lectures/CVS_Anatomy_Department_Book.html",
+              "title": "أسئلة كتاب القسم",
+              "desc": "",
+              "icon": "doc",
+              "dept": "Anatomy",
+              "type": "html",
+              "color": "#6d1f2c",
+              "inside": [
+                "MCQ",
+                "Review list"
+              ]
+            },
+            {
+              "file": "lectures/CVS_Embryology_Explanation.html",
+              "title": "شرح الإمبريو الكامل",
+              "desc": "",
+              "icon": "doc",
+              "dept": "Anatomy",
+              "type": "html",
+              "color": "#6d1f2c",
+              "inside": [
+                "MCQ",
+                "Wrong answers"
+              ]
             }
           ]
         }
