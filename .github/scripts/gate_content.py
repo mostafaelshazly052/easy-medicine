@@ -49,6 +49,12 @@ ALLOWED_HANDLERS = {
         ('keydown', 'e=', 'onkeydown=e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;'
                           "if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)};"),
     ),
+    # Its "Start learning" button scrolls to the first chapter. Page-local UI only:
+    # no network, no eval, no storage.
+    'lectures/CVS_Heart_and_Circulation_Interactive.html': (
+        ('click', "var o=document.getElementById('ch1');if(o&&o.scrollIntoView)o.scrollIntoView();",
+         'onclick="var o=document.getElementById(\'ch1\');if(o&&o.scrollIntoView)o.scrollIntoView();"'),
+    ),
 }
 SKIP_EXT = ('.png', '.jpg', '.jpeg', '.ico', '.woff2', '.woff', '.svg', '.gif', '.webp')
 
