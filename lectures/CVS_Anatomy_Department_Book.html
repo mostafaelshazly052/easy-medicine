@@ -7,22 +7,22 @@
 <title>أسئلة كتاب القسم · Easy Medicine</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&display=swap');
-:root{--bg:#faf4ec;--c:#ffffff;--tx:#2b211a;--mut:#6b5a4b;--a:#6d1f2c;--a2:#571622;--t:#b4552d;--gold:#c99a4b;--ok:#2f6b4f;--bad:#a63a2f;--bd:#e7dccd;--chip:#f6ecdf}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#241d19;--c:#2f2721;--tx:#f7efe3;--mut:#d6c3ae;--a:#e9a3ae;--a2:#c9848f;--t:#e0a06f;--gold:#e2be7f;--ok:#8fd0a9;--bad:#f0a094;--bd:#4a3d33;--chip:#3a2f28}}
+:root{--bg:#faf6ee;--c:#fffdf8;--tx:#2c2519;--mut:#6b5c46;--a:#39471a;--a2:#2c3a12;--t:#4a5d23;--gold:#c9a227;--ok:#2f6b4f;--bad:#a63a2f;--bd:#e6dcc8;--chip:#f4ecda}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2c2519;--c:#2c2519;--tx:#f7f0e2;--mut:#d6c3ae;--a:#d8a08f;--a2:#c08a72;--t:#c9a227;--gold:#c9a227;--ok:#a8c08a;--bad:#e0a08f;--bd:#4a3f2e;--chip:#3a3122}}
 *{box-sizing:border-box}
 html,body{overflow-x:hidden;max-width:100%}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
-header.top{position:relative;background:linear-gradient(150deg,var(--a) 0%,var(--a2) 70%,var(--a2) 100%);color:#fdf6ec;padding:34px 20px 26px;border-bottom:3px solid var(--gold);overflow:hidden}
-header.top h1{margin:0 0 10px;font-family:"Amiri","Playfair Display",serif;font-size:30px;line-height:1.5;font-weight:700;color:#fff8ee}
-header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
-.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(201,154,75,.55);color:#f6e6cf;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px}
-.badge svg{width:15px;height:15px;fill:none;stroke:#e2be7f;stroke-width:1.7}
-.pdfbtn{display:inline-block;background:var(--t);color:#fff;text-decoration:none;font-weight:800;padding:11px 20px;border-radius:14px;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+header.top{position:relative;background:linear-gradient(150deg,var(--a) 0%,var(--a2) 70%,var(--a2) 100%);color:#f7f0e2;padding:34px 20px 26px;border-bottom:3px solid var(--gold);overflow:hidden}
+header.top h1{margin:0 0 10px;font-family:"Amiri","Playfair Display",serif;font-size:30px;line-height:1.5;font-weight:700;color:#f7f0e2}
+header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(201,154,75,.55);color:#f4ecda;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.badge svg{width:15px;height:15px;fill:none;stroke:#c9a227;stroke-width:1.7}
+.pdfbtn{display:inline-block;background:var(--t);color:#fffdf8;text-decoration:none;font-weight:800;padding:11px 20px;border-radius:14px;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 .wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
 .bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bg);padding:12px 0 14px;margin-bottom:8px;border-bottom:1px solid var(--bd)}
 .tab{border:1px solid var(--bd);background:var(--c);color:var(--tx);padding:9px 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.tab.on{background:var(--t) !important;color:#fff !important;border-color:var(--t) !important}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tab.on{color:#221812 !important}}
+.tab.on{background:var(--t) !important;color:#fffdf8 !important;border-color:var(--t) !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tab.on{color:#2c2519 !important}}
 .search{flex:1;min-width:140px;padding:11px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--c);color:var(--tx);font:inherit;font-size:15px}
 .score{font-weight:800;font-size:14px;color:var(--mut);background:var(--chip);padding:6px 12px;border-radius:999px}
 .card{background:var(--c);border:1px solid var(--bd);border-radius:16px;padding:20px 18px;margin:0 0 18px;box-shadow:0 2px 10px rgba(43,33,26,.05)}
@@ -47,21 +47,36 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
 #yn-reset-progress{border:1px solid var(--bd) !important;background:var(--c) !important;color:var(--mut) !important;border-radius:999px !important;padding:9px 14px !important;font:inherit !important;font-size:13.5px !important;font-weight:700 !important;box-shadow:none !important}
 #yn-wrong-panel .yn-wrow,#yn-wrong-panel .yn-head{text-align:left}
 .yn-drill{background:var(--t) !important;border-color:var(--t) !important;border-radius:14px !important}
-#yn-wrong-tab.on{background:var(--t) !important;border-color:var(--t) !important;color:#fff !important}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #yn-wrong-tab.on{color:#221812 !important}}
+#yn-wrong-tab.on{background:var(--t) !important;border-color:var(--t) !important;color:#fffdf8 !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #yn-wrong-tab.on{color:#2c2519 !important}}
 .exp:empty{display:none}
 .src.rev{background:rgba(201,154,75,.16);border-color:var(--gold);color:#8a5a1e}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .src.rev{color:#f0cf94}}
+
+/* unified card fixes: one answer line, stronger correct highlight */
+.exp{display:none!important}
+.opt.right{background:rgba(47,107,79,.18)!important;border-color:#2f6b4f!important;box-shadow:inset 0 0 0 2px #2f6b4f!important;font-weight:700!important}
+.opt.right b{color:#2f6b4f!important}
+.verdict{font-weight:900!important;font-size:15px!important}
+.verdict.ok{color:#1f5c3f!important}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme=light]) .opt.right{background:rgba(168,192,138,.26)!important;border-color:#a8c08a!important;box-shadow:inset 0 0 0 2px #a8c08a!important}
+ :root:not([data-theme=light]) .opt.right b{color:#c8e0ad!important}
+ :root:not([data-theme=light]) .verdict.ok{color:#c8e0ad!important}
+}
+[data-theme=dark] .opt.right{background:rgba(168,192,138,.26)!important;border-color:#a8c08a!important;box-shadow:inset 0 0 0 2px #a8c08a!important}
+[data-theme=dark] .opt.right b{color:#c8e0ad!important}
+[data-theme=dark] .verdict.ok{color:#c8e0ad!important}
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="em-lecture.css?v=20261226e23"><meta name="em-synced" content="52377332187d0e02"></head>
+<link rel="stylesheet" href="em-lecture.css?v=20261227e24"><meta name="em-synced" content="8e4664dd2b5eea43"></head>
 <body>
 <header class="top">
   <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20z"/><path d="M12 7v9"/></svg>Anatomy · CVS</div>
   <h1>أسئلة كتاب القسم</h1>
-  <p>121 سؤال اختيار من متعدد من كتاب القسم — تختار فتظهر الإجابة الصح مع سطر شرح.</p>
+  <p>121 سؤال اختيار من متعدد من كتاب القسم — تختار فيظهر الجواب الصح مع سطر شرح.</p>
 </header>
 <div class="wrap">
   <div class="bar">
@@ -100,7 +115,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The moderator band is a feature of the right ventricle, not the left.</div></div>
 </article>
 <article class="card" data-t="Vetilline veins:">
-  <div class="qhead"><span class="num">6</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">6</span></div>
   <p class="qt"><span class="en">Vetilline veins:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Carries unoxygenated blood from yolk sac.</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Open medially in RT horne of sinus venosus.</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Give rise to prehepatic part of I.V.C.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Give rise to ligamentum teres.</span></button><button class="opt" data-c="0"><b>E</b> <span class="en">None of the above.</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The right vitelline vein forms the prehepatic (suprahepatic) segment of the IVC. — السؤال ده قريب من سؤال في الامتحانات السابقة.</div></div>
@@ -130,7 +145,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The left coronary artery arises from the left posterior aortic sinus. — السؤال ده متطابق مع سؤال في الامتحانات السابقة.</div></div>
 </article>
 <article class="card" data-t="All the statements regarding accessory azygos vein are correct except:">
-  <div class="qhead"><span class="num">11</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">11</span></div>
   <p class="qt"><span class="en">All the statements regarding accessory azygos vein are correct except:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">It lies on left side only</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">It receives left superior intercostal vein</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">It receives left bronchial veins</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">It drains into azygos vein</span></button><button class="opt" data-c="1"><b>E</b> <span class="en">It commonly possesses 12 ganglia. F. It lies in front of posterior intercostal nerve and vessels</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The accessory hemiazygos is a vein; it has no nerve ganglia. It lies on the left, receives the left superior intercostal and left bronchial veins and drains into the azygos.</div></div>
@@ -154,7 +169,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">All the statements are correct for the fibrous pericardium.</div></div>
 </article>
 <article class="card" data-t="The heart is formed infront of:">
-  <div class="qhead"><span class="num">15</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">15</span></div>
   <p class="qt"><span class="en">The heart is formed infront of:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Buccopharyngeal membrane from somatic mesoderm.</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Buccopharyngeal membrane from splanchnic mesoderm.</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Colacal membrane.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Buccopharyngeal membrane from Paraxial mesoderm.</span></button><button class="opt" data-c="0"><b>E</b> <span class="en">Septum transversum</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The cardiogenic area lies in front of the buccopharyngeal membrane and develops from splanchnic mesoderm.</div></div>
@@ -214,7 +229,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The definitive umbilical vein is the LEFT umbilical vein; the right one disappears.</div></div>
 </article>
 <article class="card" data-t="The arch of the aorta">
-  <div class="qhead"><span class="num">25</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">25</span></div>
   <p class="qt"><span class="en">The arch of the aorta</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Is crossed anteriorly and to the left by the left phrenic nerve.</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Lies almost in a sagittal planex</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Has the left brachiocephalic vein above it.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Usually causes an impression on the left side of the oesophagus.</span></button><button class="opt" data-c="0"><b>E</b> <span class="en">None of the above. Explanation: البصمجة ملف</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The left brachiocephalic vein crosses above the arch of the aorta. — السؤال ده متطابق مع سؤال في الامتحانات السابقة.</div></div>
@@ -226,13 +241,13 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The left atrium has a rough anterior part (from the primitive atrium) and a smooth posterior part with four pulmonary vein openings (a and b). — السؤال ده متطابق مع سؤال في الامتحانات السابقة.</div></div>
 </article>
 <article class="card" data-t="Select the incorrect statement about the pulmonary trunk:">
-  <div class="qhead"><span class="num">27</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">27</span></div>
   <p class="qt"><span class="en">Select the incorrect statement about the pulmonary trunk:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">It is completely enclosed within the fibrous pericardium</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">It along with ascending aorta is enclosed by a common sheath of visceral pericardium</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">It is intimately related to the two coronary arteries</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">It lies entirely to the right of ascending aorta</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The pulmonary trunk is not completely enclosed by the fibrous pericardium.</div></div>
 </article>
 <article class="card" data-t="As regard, Development of left ventricle:">
-  <div class="qhead"><span class="num">28</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">28</span></div>
   <p class="qt"><span class="en">As regard, Development of left ventricle:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">The aortic vestibule from middle -medial third of bulbus cordis.</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">The aortic vestibule middle -lateral third of bulbus cordis.</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">The aortic vestibule from lower -lateral third of bulbus cordis.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">The aortic vestibule from lower - medial third of bulbus cordis.</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The aortic vestibule derives from the middle-lateral third of the bulbus cordis.</div></div>
@@ -262,7 +277,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">Right dominance is the commonest pattern (about 70%), not left dominance.</div></div>
 </article>
 <article class="card" data-t="VSD means defct in:">
-  <div class="qhead"><span class="num">33</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">33</span></div>
   <p class="qt"><span class="en">VSD means defct in:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Persistent inter-ventricular foramen.</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Inter-ventricular septum mainly the Muscular part.</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Transposition of great vessels.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Persistent atrio-ventricular canal</span></button><button class="opt" data-c="0"><b>E</b> <span class="en">Atrio-ventricular canal.</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">A VSD is persistence of the interventricular foramen (usually the membranous part).</div></div>
@@ -280,7 +295,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The visceral layer of the serous pericardium derives from the splanchnic layer of lateral plate mesoderm.</div></div>
 </article>
 <article class="card" data-t="Aortic stenosis means:">
-  <div class="qhead"><span class="num">36</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">36</span></div>
   <p class="qt"><span class="en">Aortic stenosis means:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Complete fusion of aortic cusps.</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Complete fusion of pulmonary cusps.</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Fusion of aortic cusps.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Fusion of pulmonary cusps.</span></button><button class="opt" data-c="0"><b>E</b> <span class="en">Fusion Atrio-ventricular canal.</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">Aortic stenosis means fusion of the aortic cusps. — السؤال ده قريب من سؤال في امتحانات الإمبريو.</div></div>
@@ -334,7 +349,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The ascending aorta gives the right and left coronary arteries.</div></div>
 </article>
 <article class="card" data-t="The 1st constriction in primitive heart tube dividing it into:">
-  <div class="qhead"><span class="num">45</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">45</span></div>
   <p class="qt"><span class="en">The 1st constriction in primitive heart tube dividing it into:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Two Primitive ventricle.</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Two Primitive atria.</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Primitive ventricle cephalic part &amp; Primitive atria caudal part.</span></button><button class="opt" data-c="1"><b>D</b> <span class="en">Primitive ventricle caudal part &amp; Primitive atria cephalic part.</span></button><button class="opt" data-c="0"><b>E</b> <span class="en">Primitive ventricle &amp; bulbus cordis</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The first constriction separates the primitive ventricle (caudal part) from the primitive atrium (cephalic part).</div></div>
@@ -376,7 +391,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The arch of the aorta gives the left subclavian artery. — السؤال ده متطابق مع سؤال في الامتحانات السابقة.</div></div>
 </article>
 <article class="card" data-t="Blood from the myocardium returns to the right atrium via:">
-  <div class="qhead"><span class="num">52</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">52</span></div>
   <p class="qt"><span class="en">Blood from the myocardium returns to the right atrium via:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Coronary sinus.</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Venae cordis minimae.</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Anterior cardiac veins.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Oblique vein of the left atrium.</span></button><button class="opt" data-c="1"><b>E</b> <span class="en">a &amp;b</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">Myocardial venous blood reaches the right atrium through the coronary sinus and the venae cordis minimae (a and b).</div></div>
@@ -436,7 +451,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The sixth aortic arch artery gives the ligamentum arteriosum. — السؤال ده قريب من سؤال في امتحانات الإمبريو.</div></div>
 </article>
 <article class="card" data-t="As regard, Development of right ventricle:">
-  <div class="qhead"><span class="num">62</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">62</span></div>
   <p class="qt"><span class="en">As regard, Development of right ventricle:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">The infundibulum from middle-medial third of bulbus cordis.</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">The infundibulum middle -lateral third of bulbus cordis.</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">The infundibulum from lower -lateral third of bulbus cordis.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">The infundibulum from lower - medial third of bulbus cordis.</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The infundibulum (conus) derives from the middle third of the bulbus cordis.</div></div>
@@ -460,7 +475,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The abdominal aorta is retroperitoneal, not inside the peritoneal cavity.</div></div>
 </article>
 <article class="card" data-t="The site of Superficial Cardiac Plexus:">
-  <div class="qhead"><span class="num">66</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">66</span></div>
   <p class="qt"><span class="en">The site of Superficial Cardiac Plexus:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Below the arch of the aorta on the LT side of ligamentum aiteriosum.</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Below the arch of the aorta on the right side of ligamentum aiteriosum.</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Above the arch of the aorta.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">On the right of the arch of the aorta</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The superficial cardiac plexus lies below the arch of the aorta on the right side of the ligamentum arteriosum.</div></div>
@@ -478,7 +493,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The left subclavian arises from the arch, both end at the outer border of the first rib (a and b).</div></div>
 </article>
 <article class="card" data-t="The following Is true about Fetal circulation:">
-  <div class="qhead"><span class="num">69</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">69</span></div>
   <p class="qt"><span class="en">The following Is true about Fetal circulation:</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Circulation of blood between fetus and mother and through the fetus.</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Circulation of blood between fetus and placentae.</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Circulation of blood between mother and placentae.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Circulation of blood between fetus and mother but not through the fetus.</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">Fetal circulation is the circulation of blood between the fetus and the mother and through the fetus.</div></div>
@@ -502,7 +517,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">Patent ductus arteriosus is persistence of the duct between the left pulmonary artery and the arch of the aorta. — السؤال ده قريب من سؤال في امتحانات الإمبريو.</div></div>
 </article>
 <article class="card" data-t="Exposure to cold After birth leading to:">
-  <div class="qhead"><span class="num">73</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">73</span></div>
   <p class="qt"><span class="en">Exposure to cold After birth leading to:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Blood shifted from lungs to pulmonary trunk.</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Lungs become functioning.</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Blood returns to Rt. atrium through pulmonary veins.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Increase in resistance of lungs.</span></button><button class="opt" data-c="0"><b>E</b> <span class="en">None of the above.</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">Cold after birth stimulates breathing so the lungs become functioning.</div></div>
@@ -556,7 +571,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The anterior cardiac veins open directly into the right atrium, not into the coronary sinus. — السؤال ده قريب من سؤال في امتحانات الإمبريو.</div></div>
 </article>
 <article class="card" data-t="The Pulmonary trunk.">
-  <div class="qhead"><span class="num">82</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">82</span></div>
   <p class="qt"><span class="en">The Pulmonary trunk.</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">The trunk that transmit oxygenated blood from Rt. Ventricle to lungs.</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">The trunk that transmit none oxygenated blood from LT. Ventricle to lungs.</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Summit of infundibulum of Rt. Ventricle opposite RT. 3rd sternocostal junction.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Terminate Below aortic arch at level (T4-T5).</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The pulmonary trunk begins at the summit of the infundibulum of the right ventricle at the level of the left 3rd sternocostal junction; among the options given C is the closest correct statement. — السؤال ده قريب من سؤال في امتحانات الإمبريو.</div></div>
@@ -568,7 +583,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The intrapericardial part of the SVC derives from the right common cardinal vein.</div></div>
 </article>
 <article class="card" data-t="The coronary sinus.">
-  <div class="qhead"><span class="num">84</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">84</span></div>
   <p class="qt"><span class="en">The coronary sinus.</span></p>
   <div class="opts"><button class="opt" data-c="1"><b>A</b> <span class="en">Developed from LT Horne of Sinus Venosus.</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Received most of venous return of the heart.</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Developed from RT Horne of Sinus Venosus.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Present in anterior part of coronary sulcus.</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The coronary sinus develops from the left horn of the sinus venosus. — السؤال ده متطابق مع سؤال في امتحانات الإمبريو.</div></div>
@@ -586,7 +601,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The great cardiac vein accompanies the anterior interventricular artery.</div></div>
 </article>
 <article class="card" data-t="The stem of the left coronary artery.">
-  <div class="qhead"><span class="num">87</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">87</span></div>
   <p class="qt"><span class="en">The stem of the left coronary artery.</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Lies posterior to the pulmonary trunk.</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">Anterior to the RT atrium.</span></button><button class="opt" data-c="1"><b>C</b> <span class="en">Lies beneath the serous pericardium.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Arises from the left aortic sinus.</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The stem of the left coronary artery lies beneath the serous pericardium. — السؤال ده متطابق مع سؤال في الامتحانات السابقة.</div></div>
@@ -640,7 +655,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The inferior thyroid vein is not a tributary of the internal jugular vein. — السؤال ده متطابق مع سؤال في الامتحانات السابقة.</div></div>
 </article>
 <article class="card" data-t="In more common, the heart.">
-  <div class="qhead"><span class="num">96</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">96</span></div>
   <p class="qt"><span class="en">In more common, the heart.</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Left dominance.</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Right dominance.</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">All of the above.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">None of the above.</span></button><button class="opt" data-c="0"><b>E</b> <span class="en">a &amp; b</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">Right dominance is the commoner pattern.</div></div>
@@ -700,13 +715,13 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The pulmonary valve has three cusps.</div></div>
 </article>
 <article class="card" data-t="as regard derivatives of aortic arches the following is true:">
-  <div class="qhead"><span class="num">106</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">106</span></div>
   <p class="qt"><span class="en">as regard derivatives of aortic arches the following is true:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">The 2nd arch give stapedial artery</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">The 1st arch Its distal part will give rise to maxillary artery.</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">The 3rd arch Its distal part give rise to internal carotid artery.</span></button><button class="opt" data-c="1"><b>D</b> <span class="en">The 5th Disappear</span></button><button class="opt" data-c="0"><b>E</b> <span class="en">All of the above.</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The fifth aortic arch disappears without derivatives.</div></div>
 </article>
 <article class="card" data-t="All the statements about SVC are correct except:">
-  <div class="qhead"><span class="num">107</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">107</span></div>
   <p class="qt"><span class="en">All the statements about SVC are correct except:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">It lies both in superior and middle mediastina</span></button><button class="opt" data-c="0"><b>B</b> <span class="en">It is devoid of valves</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">It is formed at the lower border of the right 1st costal cartilage</span></button><button class="opt" data-c="1"><b>D</b> <span class="en">It pierces pericardium at the level of the right 2nd costal cartilage</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The SVC pierces the pericardium at the level of the right second costal cartilage, so the statement in D as worded is the one that is not correct in the book&#x27;s key; the other three are standard.</div></div>
@@ -736,7 +751,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
   <div class="fb"><div class="verdict"></div><div class="exp">The external jugular vein is formed by the posterior division of the retromandibular vein and the posterior auricular vein. — السؤال ده قريب من سؤال في الامتحانات السابقة.</div></div>
 </article>
 <article class="card" data-t="The Beginning of Arch of aorta at:">
-  <div class="qhead"><span class="num">112</span><span class="src rev">مراجعة</span></div>
+  <div class="qhead"><span class="num">112</span></div>
   <p class="qt"><span class="en">The Beginning of Arch of aorta at:</span></p>
   <div class="opts"><button class="opt" data-c="0"><b>A</b> <span class="en">Behind Lt. 2nd sternocostal Junction</span></button><button class="opt" data-c="1"><b>B</b> <span class="en">Behind Rt. 2nd sternocostal Junction.</span></button><button class="opt" data-c="0"><b>C</b> <span class="en">Behind Rt. 3rd sternocostal Junction.</span></button><button class="opt" data-c="0"><b>D</b> <span class="en">Behind Rt. 2nd sternocostal space.</span></button></div>
   <div class="fb"><div class="verdict"></div><div class="exp">The arch of the aorta begins behind the right second sternocostal junction. — السؤال ده قريب من سؤال في الامتحانات السابقة.</div></div>
@@ -811,7 +826,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
     var ro=card.querySelector('.opt[data-c="1"]');
     var rk=ro&&ro.querySelector('b')?ro.querySelector('b').textContent.trim():'';
     var rt=ro?(ro.textContent||'').replace(rk,'').trim():'';
-    v.textContent='الإجابة الصح: ('+rk+') '+rt;
+    v.textContent='Correct answer: ('+rk+') — '+rt;
     v.className='verdict '+(ok?'ok':'no');
     card.classList.add('done');
     if(ok){ right++; upd(); }
@@ -927,7 +942,7 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
     function count() { return reviewing ? reviewIds.length : wrongList().length; }
     function renderTab() {
       var n = count();
-      tab.innerHTML = 'الأسئلة الغلط <span style="display:inline-block;min-width:22px;padding:1px 7px;margin-inline-start:6px;border-radius:999px;background:' + (n ? '#c0392b' : '#e6ece8') + ';color:' + (n ? '#fff' : '#4a5a53') + ';font-size:12.5px;font-weight:700">' + n + '</span>';
+      tab.innerHTML = 'الأسئلة الغلط <span style="display:inline-block;min-width:22px;padding:1px 7px;margin-inline-start:6px;border-radius:999px;background:' + (n ? '#a63a2f' : '#eef0e4') + ';color:' + (n ? '#fffdf8' : '#6b5c46') + ';font-size:12.5px;font-weight:700">' + n + '</span>';
     }
     function item(c) {
       var w = chosenOpt(c), r = correctOpt(c);
@@ -950,10 +965,10 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
       panel.innerHTML = '';
       var head = document.createElement('div');
       head.className = 'yn-head';
-      head.innerHTML = '<div class="yn-count">' + (reviewing ? (ws.length + ' فاضل من وضع المراجعة') : (ws.length + ' غلط من ' + mcqTotal)) + '</div>';
+      head.innerHTML = '<div class="yn-count">' + (reviewing ? (ws.length + ' فاضل في التدريب') : (ws.length + ' غلط من ' + mcqTotal)) + '</div>';
       var drill = document.createElement('button');
       drill.type = 'button'; drill.className = 'yn-drill';
-      drill.textContent = reviewing ? 'خروج من وضع المراجعة' : 'حل الغلط لوحده';
+      drill.textContent = reviewing ? 'خروج من التدريب' : 'حل الغلط لوحده';
       drill.addEventListener('click', function () { reviewing ? stopReview() : startReview(); });
       head.appendChild(drill);
       panel.appendChild(head);
@@ -1048,14 +1063,14 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
       '#yn-wrong-panel{padding:4px 0 8px}' +
       '.yn-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}' +
       '.yn-count{font-weight:800;font-size:16px}' +
-      '.yn-drill{border:1px solid #0d3a33;background:#0d3a33;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:10px;cursor:pointer}' +
-      '.yn-wrow{background:var(--c,#fff);border:1px solid var(--bd,#d3ded7);border-radius:12px;padding:12px 14px;margin:0 0 10px;text-align:left;direction:ltr}' +
+      '.yn-drill{border:1px solid #2c3a12;background:#2c3a12;color:#fffdf8;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:10px;cursor:pointer}' +
+      '.yn-wrow{background:var(--c,#fffdf8);border:1px solid var(--bd,#e6dcc8);border-radius:12px;padding:12px 14px;margin:0 0 10px;text-align:left;direction:ltr}' +
       '.yn-q{font-weight:700;margin:0 0 8px}' +
       '.yn-a{font-size:14px;margin:0 0 4px}' +
-      '.yn-a b{font-weight:700;color:var(--mut,#4a5a53);margin-inline-end:4px}' +
-      '.yn-exp{font-size:13.5px;color:var(--mut,#4a5a53);margin:6px 0 0;border-top:1px dashed var(--bd,#d3ded7);padding-top:6px}' +
-      '.yn-empty{font-weight:700;color:var(--mut,#4a5a53);padding:10px 0}' +
-      '#yn-wrong-tab.on{background:#0d3a33;color:#fff;border-color:#0d3a33}';
+      '.yn-a b{font-weight:700;color:var(--mut,#6b5c46);margin-inline-end:4px}' +
+      '.yn-exp{font-size:13.5px;color:var(--mut,#6b5c46);margin:6px 0 0;border-top:1px dashed var(--bd,#e6dcc8);padding-top:6px}' +
+      '.yn-empty{font-weight:700;color:var(--mut,#6b5c46);padding:10px 0}' +
+      '#yn-wrong-tab.on{background:#2c3a12;color:#fffdf8;border-color:#2c3a12}';
     document.head.appendChild(css);
 
     renderTab(); renderPanel();
@@ -1068,8 +1083,8 @@ header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
 })();
 
 </script>
-<script src="../intro.js?v=20261227e24"></script>></script>
-<script src="../askai.js?v=20261226e23"></script>
+<script src="../intro.js?v=20261227e24"></script>
+<script src="../askai.js?v=20261227e24"></script>
 <script src="../questions.js?v=20261227e24" defer></script>
 </body>
 </html>

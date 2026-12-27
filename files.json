@@ -570,6 +570,110 @@
               ]
             }
           ]
+        },
+        {
+          "id": "exams",
+          "title": "Final Revision & Exams",
+          "icon": "target",
+          "accent": "#3d7a63",
+          "items": [
+            {
+              "file": "lectures/CVS_Final_Exam_2025_Interactive.html",
+              "title": "فاينل CVS 2025",
+              "desc": "امتحان فاينل CVS 2025 تفاعلي — الإجابة تظهر بعد الاختيار",
+              "icon": "target",
+              "dept": "Final Revision & Exams",
+              "type": "html",
+              "color": "#39471a",
+              "inside": [
+                "MCQ"
+              ]
+            },
+            {
+              "file": "lectures/CVS_Final_Exam_2024_Interactive.html",
+              "title": "فاينل CVS 2024",
+              "desc": "امتحان فاينل CVS 2024 تفاعلي — الإجابة تظهر بعد الاختيار",
+              "icon": "target",
+              "dept": "Final Revision & Exams",
+              "type": "html",
+              "color": "#39471a",
+              "inside": [
+                "MCQ"
+              ]
+            },
+            {
+              "file": "lectures/CVS_Final_Exam_2022_Interactive.html",
+              "title": "فاينل CVS 2022",
+              "desc": "امتحان فاينل CVS 2022 تفاعلي — الإجابة تظهر بعد الاختيار",
+              "icon": "target",
+              "dept": "Final Revision & Exams",
+              "type": "html",
+              "color": "#39471a",
+              "inside": [
+                "MCQ"
+              ]
+            },
+            {
+              "file": "lectures/CVS_End_Exam_2026_Sample_Interactive.html",
+              "title": "امتحان اند CVS 2026 (نموذج)",
+              "desc": "امتحان اند CVS 2026 (نموذج) تفاعلي — الإجابة تظهر بعد الاختيار",
+              "icon": "target",
+              "dept": "Final Revision & Exams",
+              "type": "html",
+              "color": "#39471a",
+              "inside": [
+                "MCQ"
+              ]
+            },
+            {
+              "file": "lectures/CVS_End_Exam_2025_Interactive.html",
+              "title": "امتحان اند CVS 2025",
+              "desc": "امتحان اند CVS 2025 تفاعلي — الإجابة تظهر بعد الاختيار",
+              "icon": "target",
+              "dept": "Final Revision & Exams",
+              "type": "html",
+              "color": "#39471a",
+              "inside": [
+                "MCQ"
+              ]
+            },
+            {
+              "file": "lectures/CVS_End_Exam_2024_Interactive.html",
+              "title": "امتحان اند CVS 2024",
+              "desc": "امتحان اند CVS 2024 تفاعلي — الإجابة تظهر بعد الاختيار",
+              "icon": "target",
+              "dept": "Final Revision & Exams",
+              "type": "html",
+              "color": "#39471a",
+              "inside": [
+                "MCQ"
+              ]
+            },
+            {
+              "file": "lectures/CVS_End_Exam_2023_Interactive.html",
+              "title": "امتحان اند CVS 2023",
+              "desc": "امتحان اند CVS 2023 تفاعلي — الإجابة تظهر بعد الاختيار",
+              "icon": "target",
+              "dept": "Final Revision & Exams",
+              "type": "html",
+              "color": "#39471a",
+              "inside": [
+                "MCQ"
+              ]
+            },
+            {
+              "file": "lectures/CVS_End_Exam_2021_Interactive.html",
+              "title": "امتحان اند CVS 2021",
+              "desc": "امتحان اند CVS 2021 تفاعلي — الإجابة تظهر بعد الاختيار",
+              "icon": "target",
+              "dept": "Final Revision & Exams",
+              "type": "html",
+              "color": "#39471a",
+              "inside": [
+                "MCQ"
+              ]
+            }
+          ]
         }
       ],
       "sub": "Physiology, Biochemistry and Microbiology"

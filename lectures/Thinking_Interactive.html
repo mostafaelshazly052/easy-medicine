@@ -74,7 +74,7 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 
 
 
-<link rel="stylesheet" href="em-lecture.css?v=20261213e20"><meta name="em-synced" content="f128fe617a3f768d"></head><body>
+<link rel="stylesheet" href="em-lecture.css?v=20261227e24"><meta name="em-synced" content="7905ab6b1bf55e7b"></head><body>
 <header><div class="bar"><input id="find" placeholder="Search"><button id="rc">🙈 Recall mode</button><button id="th">🌓</button><button id="pr">🖨️</button></div><nav id="nav"></nav><div id="pg"></div></header>
 <main id="main"></main><div class="mark">Mostafa Elshazly</div><div class="fl"><button id="pv">‹ Prev</button><button id="nx">Next ›</button></div>
 <script>
@@ -174,7 +174,7 @@ P.push('<h2 style="--k:#334155">High-Yield Summary</h2>'+list(["Thinking = inter
 var m='<h2 style="--k:#334155">MCQ</h2><div class="box" style="position:sticky;top:110px"><span id="sc"></span> <button id="res">Show result</button> <button id="rs">Reset</button><div id="rm"></div></div>';
 Q.forEach(function(x,n){var o=x[3].slice(),k;o.splice(n%5,0,x[2]);
 m+='<div class="q" data-a="'+n%5+'"><b>'+(n+1)+'. '+x[1]+'</b>';for(k=0;k<5;k++)m+='<button data-i="'+k+'" dir="auto">'+"ABCDE"[k]+'. '+o[k]+'</button>';
-m+='<div class="ex ar" hidden>الإجابة الصحيحة:<div dir="ltr">'+"ABCDE"[n%5]+'. '+x[2]+'</div>'+x[4]+'</div></div>'});P.push(m);
+m+='<div class="ex ar" hidden>Correct answer:<div dir="ltr">'+"ABCDE"[n%5]+'. '+x[2]+'</div>'+x[4]+'</div></div>'});P.push(m);
 P.push('<h2 style="--k:#334155">Written Questions</h2>'+[2,3,4,7,8,9,11,13,14,18,22,23,27].map(function(i){var c=cards[i];return c?'<details class="q"><summary>Write short notes on: '+c[0]+' (Show model answer)</summary>'+c[1]+'</details>':''}).join(""));
 P.push('<h2 style="--k:#334155">Flashcards</h2>'+cards.slice(1,20).map(function(c){return'<details class="card"><summary>'+c[0]+'</summary>'+c[1]+'</details>'}).join("")+'<h3>Checklist</h3>'+cards.map(function(c){return'<label style="display:block"><input type="checkbox"> '+c[0]+'</label>'}).join(""));
 $("main").innerHTML=P.map(function(p){return'<section>'+p+'</section>'}).join("")+'<footer>by Mostafa Elshazly</footer>';
@@ -213,7 +213,7 @@ function paint(el,c){el.style.setProperty("--k",c);el.style.setProperty("--s",c+
 [].forEach.call(d.querySelectorAll("button.q,div.q>button"),function(b){b.style.background=""});
 mem();sc();show(0);H.classList.add("js");
 })();
-</script><script src="../intro.js?v=20261227e24"></script>></script>></script>></script>></script>
-<script src="../askai.js?v=20261213e20" defer></script>
+</script><script src="../intro.js?v=20261227e24"></script>
+<script src="../askai.js?v=20261227e24" defer></script>
 <script src="../questions.js?v=20261227e24" defer></script>
 </body></html>

@@ -1,0 +1,140 @@
+<!doctype html><html lang="ar" dir="rtl" data-t="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>فاينل CVS 2022 · Easy Medicine</title><style>
+:root{--bg:#faf6ee;--c:#fffdf8;--tx:#2c2519;--mut:#6b5c46;--a:#39471a;--a2:#2c3a12;--t:#4a5d23;--gold:#c9a227;--ok:#2f6b4f;--bad:#a63a2f;--bd:#e6dcc8;--chip:#f4ecda}
+*{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif;text-align:right}
+header.top{background:linear-gradient(150deg,var(--a),var(--a2));color:#f7f0e2;padding:26px 18px 22px;border-bottom:3px solid var(--gold)}
+header.top h1{margin:0 0 6px;font-family:"Amiri",serif;font-size:23px}
+header.top p{margin:0;font-size:13.5px;color:#e8dfc9}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 70px}
+.sec{margin:0 0 18px}
+.sec>h2{font-size:17px;color:var(--a);margin:18px 0 10px;font-family:"Amiri",serif}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:0 0 12px;box-shadow:0 2px 10px rgba(57,71,26,.06)}
+.qt{font-weight:700;margin:0 0 10px;direction:ltr;text-align:left}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:#fdfaf2;border:1px solid var(--bd);border-radius:10px;padding:9px 11px;margin:0 0 7px;font:inherit;font-size:15px;color:inherit;cursor:pointer}
+.opt b{display:inline-block;min-width:18px;color:var(--mut)}
+.opt.pick{border-color:var(--t);box-shadow:inset 0 0 0 1px var(--t)}
+.ans{font-weight:900;font-size:15px;color:#1f5c3f;margin:8px 0 0;direction:ltr;text-align:left;display:none}
+.card.done .ans{display:block}
+.card.done .opt{cursor:default}
+ul.tx{margin:0;padding-inline-start:20px}
+ul.tx li{margin:0 0 5px;direction:ltr;text-align:left}
+.note{font-size:12.5px;color:var(--mut);margin:0 0 14px}
+@media (prefers-color-scheme:dark){:root{--bg:#2c2519;--c:#2c2519;--tx:#f7f0e2;--mut:#d6c3ae;--a:#9fd6bd;--a2:#6ba88d;--t:#7fc2a2;--bd:#4a3f2e;--chip:#3a3122}
+ .opt{background:#3a3122}.ans{color:#c8e0ad}}
+
+.rv{font:inherit;font-size:13.5px;font-weight:800;padding:8px 14px;border-radius:10px;border:1px solid var(--bd);background:#f4ecda;color:#39471a;cursor:pointer}
+.model{display:none;margin:10px 0 0;padding:10px 12px;border-top:1px dashed var(--bd);font-size:14.5px;line-height:1.8}
+.model p{margin:0 0 4px}
+.card.open .model{display:block}
+.card.open .rv{display:inline-block}
+.hash{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#f4ecda;border:1px solid var(--bd);font-size:13.5px;color:#39471a;direction:rtl}
+.hash b{color:#a8642f}
+
+/* qcard-v3: exact Physiology Q&A card, responsive */
+.card{background:color-mix(in srgb,var(--a) 7%,var(--c))!important;border:2px solid var(--a)!important;border-radius:.75rem!important;margin:0 0 .9rem!important;overflow:hidden!important;padding:0!important;break-inside:avoid}
+.qbar{background:var(--a);color:#fff;padding:.38rem .75rem;font-weight:700;font-size:clamp(.78rem,2.6vw,.88rem);display:block;line-height:1.5}
+.card>.qt{margin:0!important;padding:.7rem .8rem .35rem;font-weight:600;font-size:clamp(.95rem,3.1vw,1.02rem);line-height:1.65;color:var(--tx)}
+.card>.opts{padding:.15rem .8rem .55rem}
+.opt{display:block;width:100%;text-align:left;background:var(--c)!important;color:var(--tx);border:1.5px solid var(--a)!important;border-radius:.55rem!important;padding:.55rem .7rem!important;margin:.4rem 0!important;font:inherit;font-size:clamp(.88rem,2.9vw,.98rem);line-height:1.55;cursor:pointer}
+.opt b{color:var(--a);margin-right:.4rem}
+.opt.ok{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+.opt.ok b{color:#fff!important}
+.opt.bad{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+.opt.bad b{color:#fff!important}
+.card>.ans{display:none;margin:0 .8rem .8rem;border-radius:.55rem;padding:.5rem .7rem;background:color-mix(in srgb,var(--t) 14%,var(--c));border:1px solid var(--a);font-size:clamp(.85rem,2.8vw,.95rem);font-weight:800;color:#1f5c3f;line-height:1.6}
+.card.done>.ans{display:block}
+@media (prefers-color-scheme:dark){.card>.ans{color:#c8e0ad;background:color-mix(in srgb,var(--t) 26%,var(--c))}}
+
+/* darkfix v1 */
+@media (prefers-color-scheme:dark){
+ :root{--bg:#15120d;--c:#241f18;--tx:#f4eddd;--mut:#c9b9a0;--a:#8a9a4e;--a2:#6d7b3a;--t:#9dbd63;--gold:#d8b45a;--ok:#2e7d4f;--bad:#9c4436;--bd:#4a4132;--chip:#2b251c}
+ body{background:var(--bg)!important;color:var(--tx)!important}
+ header.top{background:linear-gradient(150deg,#4a5526,#2b3316)!important;color:#f7f0e2}
+ header.top p{color:#e4dcc4}
+ .wrap,main{background:transparent}
+ .card{background:#241f18!important;border-color:#7d8c46!important;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+ .qbar{background:#5d6b2f!important;color:#fff!important}
+ .card>.qt{color:#f4eddd!important}
+ .opt{background:#2a241b!important;color:#f4eddd!important;border-color:#7d8c46!important}
+ .opt b{color:#cfdc95!important}
+ .opt.ok{background:#2e7d4f!important;border-color:#57b07c!important;color:#fff!important}
+ .opt.ok b{color:#fff!important}
+ .opt.bad{background:#8c3a30!important;border-color:#c06a5c!important;color:#fff!important}
+ .opt.bad b{color:#fff!important}
+ .card>.ans{background:#1d3a29!important;border-color:#57b07c!important;color:#d5f0d8!important}
+ .note{color:#c9b9a0!important}
+ .hash{background:#2b251c!important;border-color:#4a4132!important;color:#d8c9a8!important}
+ .model{color:#f0e8d8}
+}
+.model p{direction:ltr;text-align:left;unicode-bidi:plaintext}.model .hash{direction:ltr;text-align:left;unicode-bidi:isolate}</style><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="em-lecture.css?v=20261227e24"><meta name="em-synced" content="884945a549ada3e0"></head><body>
+<header class="top"><h1>فاينل CVS 2022</h1><p>امتحان CVS النهائي 2022 — الأسئلة كما وردت</p></header>
+<div class="wrap"><p class="note">27 سؤال اختيار من متعدد + 5 سؤال مقالي. اختار عشان تشوف الإجابة.</p>
+<article class="card"><div class="qbar">Q1</div><p class="qt">Cancer (Burkitt lymphoma, nasopharyngeal carcinoma, Hodgkin disease) is only associated with which of the following?</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Herpes simplex type 1 (HSV-1)</button><button class="opt" type="button" data-l="b"><b>b</b> Herpes simplex type 2 (HSV-2)</button><button class="opt" type="button" data-l="c"><b>c</b> Varicella-zoster virus (VZV)</button><button class="opt" type="button" data-l="d"><b>d</b> Epstein-Barr virus (EBV)</button><button class="opt" type="button" data-l="e"><b>e</b> Cytomegalovirus (CMV)</button></div><p class="ans" data-letter="a">Correct answer: (A) — Herpes simplex type 1 (HSV-1)</p></article>
+<article class="card"><div class="qbar">Q2</div><p class="qt">A middle-aged woman presents with low-grade fever and general malaise. Echocardiogram indicates vegetation on the mitral valve. In the doctor’s office, she gave history of a dentist appointment a few weeks ago and several bouts (attacks)) of sore throat as a child. Which of the following is the most likely cause?</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Streptococcus agalactiae</button><button class="opt" type="button" data-l="b"><b>b</b> Enterococcus fecalis @sStreptococeus Viridans</button><button class="opt" type="button" data-l="c"><b>c</b> Streptococcus pneumoniae</button></div><p class="ans" data-letter="b">Correct answer: (B) — Enterococcus fecalis @sStreptococeus Viridans</p></article>
+<article class="card"><div class="qbar">Q3</div><p class="qt">Which of the following phases of Cardiac cycle shows in the coronary blood flow?</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Isometric relaxation phase</button><button class="opt" type="button" data-l="b"><b>b</b> Rapid (maximal) filling phase ¢) Slow (Reduced) filling phase Isometric contraction phase the following correctly describes an event that normally occurs during the PR interval?</button><button class="opt" type="button" data-l="c"><b>c</b> The ventricle is contracting. pf The cardiac action potential passes through the AV node.</button><button class="opt" type="button" data-l="d"><b>d</b> There is no change is the voltage tracing on the ECG.</button></div><p class="ans" data-letter="a">Correct answer: (A) — Isometric relaxation phase</p></article>
+<article class="card"><div class="qbar">Q4</div><p class="qt">At which point on the above ventricular action potential, the membrane potential is most dependent on calcium permeability?</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> PointA</button><button class="opt" type="button" data-l="b"><b>b</b> PointB</button><button class="opt" type="button" data-l="c"><b>c</b> PointC i Point D</button><button class="opt" type="button" data-l="d"><b>d</b> PointE + {5 asus! Aa</button></div><p class="ans" data-letter="a">Correct answer: (A) — PointA</p></article>
+<article class="card"><div class="qbar">Q5</div><p class="qt">What is the most common cause of mitral stenosis? Chronic rheumatic valve disease</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Acute rheumatic fever</button><button class="opt" type="button" data-l="b"><b>b</b> Congestive heart failure</button><button class="opt" type="button" data-l="c"><b>c</b> Coronary atherosclerosis</button></div><p class="ans" data-letter="c">Correct answer: (C) — Coronary atherosclerosis</p></article>
+<article class="card"><div class="qbar">Q6</div><p class="qt">A 50-year-old man has sudden onset of substernal chest pain radiated to his left arm, persists for the next 6 hours. iitiiegtnden fevenied thrombosis of the Mae anterior descending coronary artery. the next 24 ectiapinent which of the ng is th likely cc</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Pleural effusion</button><button class="opt" type="button" data-l="b"><b>b</b> Pericardial effusion</button><button class="opt" type="button" data-l="c"><b>c</b> Ascites KF Cardiac tamponade</button></div><p class="ans" data-letter="b">Correct answer: (B) — Pericardial effusion</p></article>
+<article class="card"><div class="qbar">Q7</div><p class="qt">The most important mitogen proliferation smooth muscle atherosclerosis is: (07 Platelet-derived growth factor</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Fibroblast growth factor ¢) Transforming growth factor-a</button><button class="opt" type="button" data-l="b"><b>b</b> Transforming growth factor-B | 35. According to monoclonal hypothesis, | the primary event in atherosclerosis is: bos</button><button class="opt" type="button" data-l="c"><b>c</b> Monoclonal proliferation of endothelial cells PF Monoclonal proliferation of smooth muscle cells</button><button class="opt" type="button" data-l="d"><b>d</b> Monoclonal proliferation of monocytes</button></div><p class="ans" data-letter="a">Correct answer: (A) — Fibroblast growth factor ¢) Transforming growth factor-a</p></article>
+<article class="card"><div class="qbar">Q8</div><p class="qt">The junction of QRS with ST segment is:</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Pwave</button><button class="opt" type="button" data-l="b"><b>b</b> Uwave J point</button><button class="opt" type="button" data-l="c"><b>c</b> QT interval</button><button class="opt" type="button" data-l="d"><b>d</b> PR interval</button></div><p class="ans" data-letter="c">Correct answer: (C) — QT interval</p></article>
+<article class="card"><div class="qbar">Q9</div><p class="qt">Initial evaluation of patient with suspected ischemic chest pain depends on history, physical examination and</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Coronary angiography ECG</button><button class="opt" type="button" data-l="b"><b>b</b> Echocardiography</button><button class="opt" type="button" data-l="c"><b>c</b> Laboratory tests 42.Which of the following are not contiguous ECG leads: A |, aVE</button><button class="opt" type="button" data-l="d"><b>d</b> 1, aVL, V5, V6</button></div><p class="ans" data-letter="a">Correct answer: (A) — Coronary angiography ECG</p></article>
+<article class="card"><div class="qbar">Q10</div><p class="qt">Atheromatous changes of vessel affect early in ?</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Kidney Heart</button><button class="opt" type="button" data-l="b"><b>b</b> Liver</button><button class="opt" type="button" data-l="c"><b>c</b> Spleen</button></div><p class="ans" data-letter="b">Correct answer: (B) — Liver</p></article>
+<article class="card"><div class="qbar">Q11</div><p class="qt">This lipoprotein removes cholesterol from the body HDL</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> VLDL</button><button class="opt" type="button" data-l="b"><b>b</b> IDL</button></div><p class="ans" data-letter="a">Correct answer: (A) — VLDL</p></article>
+<article class="card"><div class="qbar">Q12</div><p class="qt">Apo=Cll ? is chylomicron to. necessary</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Inactivate HDL cascade</button><button class="opt" type="button" data-l="b"><b>b</b> Activate VLDL cascade ar Activate lipoprotein lipase Inactivate lipoprotein kinase </button><button class="opt" type="button" data-l="c"><b>c</b> Chylomicrons</button></div><p class="ans" data-letter="b">Correct answer: (B) — Activate VLDL cascade ar Activate lipoprotein lipase Inactivate lipoprotein kinase </p></article>
+<article class="card"><div class="qbar">Q13</div><p class="qt">Free glycerol cannot be used for triglyceride synthesis in</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Liver</button><button class="opt" type="button" data-l="b"><b>b</b> Kidney</button><button class="opt" type="button" data-l="c"><b>c</b> Intestine (DF Adipose tissuel&gt; 04% bo dekiGne BN gigcerel | ikinate</button></div><p class="ans" data-letter="b">Correct answer: (B) — Kidney</p></article>
+<article class="card"><div class="qbar">Q14</div><p class="qt">The inner most layer of the cat the blood vessels is called:</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Tunica media Tunica intima</button><button class="opt" type="button" data-l="b"><b>b</b> Tunica adventitia</button><button class="opt" type="button" data-l="c"><b>c</b> Tunica serosa</button></div><p class="ans" data-letter="a">Correct answer: (A) — Tunica media Tunica intima</p></article>
+<article class="card"><div class="qbar">Q15</div><p class="qt">The shape of cardiac muscle fiber is: Cylindrical + {5 asus! apes e following is a portal | 53.A drug lacking vasodilator properties that is useful in angina is</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Isosorbide dinitrate Metoprolol</button><button class="opt" type="button" data-l="b"><b>b</b> Nifedipine</button><button class="opt" type="button" data-l="c"><b>c</b> Nitroglycerin</button><button class="opt" type="button" data-l="d"><b>d</b> Verapamil 54, A treatment of angina that consistently decreases the heart rate and can prevent vasospastic angina attacks is</button></div><p class="ans" data-letter="b">Correct answer: (B) — Nifedipine</p></article>
+<article class="card"><div class="qbar">Q16</div><p class="qt">Which one of the following drugs predictably prolongs the PR interval and increases cardiac contractility? Digoxin</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Lidocaine</button><button class="opt" type="button" data-l="b"><b>b</b> Propranolol</button><button class="opt" type="button" data-l="c"><b>c</b> Quinidine</button><button class="opt" type="button" data-l="d"><b>d</b> Verapamil</button></div><p class="ans" data-letter="d">Correct answer: (D) — Verapamil</p></article>
+<article class="card"><div class="qbar">Q17</div><p class="qt">Milrinone is an example of</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Phosphodiesterase | inhibito!</button><button class="opt" type="button" data-l="b"><b>b</b> Phosphodiesterase II inhibitor — hosphodiesterase&#x27;lll inhibitor</button><button class="opt" type="button" data-l="c"><b>c</b> Phosphodiesterase IV inhibitor —</button></div><p class="ans" data-letter="a">Correct answer: (A) — Phosphodiesterase | inhibito!</p></article>
+<article class="card"><div class="qbar">Q18</div><p class="qt">Situations that predispose a digitalis treated patient to toxicity include lypercalcemia re ad</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Hyperkalemia tree a</button><button class="opt" type="button" data-l="b"><b>b</b> Hypermagnesemia</button><button class="opt" type="button" data-l="c"><b>c</b> Hypernatremia</button></div><p class="ans" data-letter="c">Correct answer: (C) — Hypernatremia</p></article>
+<article class="card"><div class="qbar">Q19</div><p class="qt">In the treatment of cardiac shock, the drug of choice is Dopamine</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Propranolol</button><button class="opt" type="button" data-l="b"><b>b</b> Phenoxybenzamine</button><button class="opt" type="button" data-l="c"><b>c</b> Metaraminol</button></div><p class="ans" data-letter="b">Correct answer: (B) — Phenoxybenzamine</p></article>
+<article class="card"><div class="qbar">Q20</div><p class="qt">Tolerance to nitroglycerin may be overcomed by</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Initially using the largest safe dose of the drug .</button><button class="opt" type="button" data-l="b"><b>b</b> Using other nitrites (PF Temporarily discontinuing the drug for one or two weeks</button><button class="opt" type="button" data-l="c"><b>c</b> Use of higher doses . Niacin or nicotinic acid: Inhibits HMG-CoA reductase Increases plasma levels of VLDL Lowers triglycerides due to its action as a vitamin. E Should not be combined with a bile acid- | _ binding resi | + {5 asus!</button><button class="opt" type="button" data-l="d"><b>d</b> Blockade of B1 adrenergic receptors</button></div><p class="ans" data-letter="d">Correct answer: (D) — Blockade of B1 adrenergic receptors</p></article>
+<article class="card"><div class="qbar">Q21</div><p class="qt">Which of the following antihypertensive drugs may cause seen. growth retardation if used regnancy:</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Hydralazine</button><button class="opt" type="button" data-l="b"><b>b</b> Alpha-methyidopa</button><button class="opt" type="button" data-l="c"><b>c</b> Atenolol</button><button class="opt" type="button" data-l="d"><b>d</b> Clonidine ae Captopril</button></div><p class="ans" data-letter="a">Correct answer: (A) — Hydralazine</p></article>
+<article class="card"><div class="qbar">Q22</div><p class="qt">The lowering of plasma occurs because it: lipids by inhibits HMG coenzyme A (CoA) reductase</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> binds bile acids ¢) it inhibits VLDL secretion</button><button class="opt" type="button" data-l="b"><b>b</b> stimulates HMG CoA excretion</button><button class="opt" type="button" data-l="c"><b>c</b> increases the activity of lipoprotein lipase</button></div><p class="ans" data-letter="b">Correct answer: (B) — stimulates HMG CoA excretion</p></article>
+<article class="card"><div class="qbar">Q23</div><p class="qt">Dyspnea means uncomfortable of</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Less common than hypertension</button><button class="opt" type="button" data-l="b"><b>b</b> Equal to secondary hypertension</button><button class="opt" type="button" data-l="c"><b>c</b> Rare than secondary hypertension</button></div><p class="ans" data-letter="a">Correct answer: (A) — Less common than hypertension</p></article>
+<article class="card"><div class="qbar">Q24</div><p class="qt">While treating auricular fibrillation, digitalization is necessary prior to quinidine because gf&quot; prevents paradoxical increase in ventricular rate</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Quinidine is only effective in the presence of digitalis</button><button class="opt" type="button" data-l="b"><b>b</b> It reduces the dose and side effects of quinidine</button><button class="opt" type="button" data-l="c"><b>c</b> It antagonizes the extracardiac effects of Quinidine</button></div><p class="ans" data-letter="c">Correct answer: (C) — It antagonizes the extracardiac effects of Quinidine</p></article>
+<article class="card"><div class="qbar">Q25</div><p class="qt">A 19-year-old man came to the ER, his angiogram exhibited that he was bleeding the vein that is accompanied by the . Which of this veins is most likely to be ruptured?</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Great cardiac vein Middle cardiac vein</button><button class="opt" type="button" data-l="b"><b>b</b> Anterior cardiac vein</button><button class="opt" type="button" data-l="c"><b>c</b> Small cardiac vein</button></div><p class="ans" data-letter="b">Correct answer: (B) — Anterior cardiac vein</p></article>
+<article class="card"><div class="qbar">Q26</div><p class="qt">A female infant is born to a 16-year- old mother. The infant shows signs and symptoms of hepatospleenomegaly, jaundice, low weight, chorioretinitis, and microcephaly. The mother appears healthy and reports an unremarkable (normal) pregnancy except for a period during the third month when she developed fever, sore throat, and became extremely fatigued for a period of 10 days. The most likely causative pathogen for the infant&#x27;s disease is CMV (Cytomegalo virus)</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Listeria monocytogenes</button><button class="opt" type="button" data-l="b"><b>b</b> Parvovirus B19</button><button class="opt" type="button" data-l="c"><b>c</b> Treponema pallidum El.Sherbiny is isa! mars) Questiol S (8 ma ) ) C ) ai f increased venous return on the  heart rate</button><button class="opt" type="button" data-l="d"><b>d</b> Expl ‘in the effect 0 te &quot; ik</button></div><p class="ans" data-letter="b">Correct answer: (B) — Parvovirus B19</p></article>
+<article class="card"><div class="qbar">Q28</div><p class="qt">Enumerate:</p><div class="opts"><button class="opt" type="button" data-l="a"><b>a</b> Derivatives of vitelline veins</button><button class="opt" type="button" data-l="b"><b>b</b> Derivatives of 6&quot; aortic arch 2 ¢. Tributaries of internal jagular vein on</button><button class="opt" type="button" data-l="c"><b>c</b> Tributaries of coronary sinus :</button></div><p class="ans" data-letter="a">Correct answer: (A) — Derivatives of vitelline veins</p></article>
+<section class="sec"><h2>أسئلة مقالية — Show answer</h2>
+<article class="card essay"><p class="qt">27. Complete: the junction between 2 successive cardiac muscle cells is called …</p><button class="rv" type="button">Show answer</button><div class="model"><p>• Intercalated disc — it contains desmosomes for mechanical adhesion and gap junctions for electrical coupling.</p><div class="hash"><b>تحشيشة:</b> Intercalated disc = desmosomes + gap junctions.</div></div></article>
+<article class="card essay"><p class="qt">28. Enumerate: (a) derivatives of vitelline veins, (b) derivatives of the 6th aortic arch, (c) tributaries of the internal jugular vein, (d) tributaries of the coronary sinus.</p><button class="rv" type="button">Show answer</button><div class="model"><p>• (a) Liver, portal vein, superior mesenteric vein and the lower part of the inferior vena cava.</p><p>• (b) Left: left pulmonary artery and ductus arteriosus. Right: right pulmonary artery.</p><p>• (c) Facial, pharyngeal, lingual, superior thyroid and posterior auricular veins.</p><p>• (d) Great cardiac vein, middle cardiac vein, small cardiac vein, anterior cardiac veins and the oblique vein of the left atrium.</p><div class="hash"><b>تحشيشة:</b> Vitelline → liver/portal; 6th arch → pulmonary arteries + ductus; coronary sinus ← cardiac veins.</div></div></article>
+<article class="card essay"><p class="qt">29. Explain the effect of increased venous return on the heart rate (Bainbridge reflex).</p><button class="rv" type="button">Show answer</button><div class="model"><p>• Increased venous return stretches the right atrium and stimulates atrial stretch receptors.</p><p>• Afferents pass in the vagus to the cardiac centre and increase heart rate.</p><p>• Prevents pooling of blood in the veins and lungs.</p><p>• Clearly seen with blood transfusion or rapid infusion.</p><div class="hash"><b>تحشيشة:</b> Bainbridge: more venous return → atrial stretch → faster HR.</div></div></article>
+<article class="card essay"><p class="qt">30. Discuss the mechanism of blood pressure regulation by the renin–angiotensin–aldosterone system (RAAS).</p><button class="rv" type="button">Show answer</button><div class="model"><p>• Fall in renal pressure, flow or sodium stimulates juxtaglomerular cells to release renin.</p><p>• Renin converts angiotensinogen to angiotensin I; ACE converts it to angiotensin II.</p><p>• Angiotensin II is a powerful vasoconstrictor, stimulates aldosterone, thirst and ADH.</p><p>• Aldosterone retains sodium and water, increasing blood volume and pressure.</p><p>• Net effect: restoration of pressure by higher peripheral resistance and blood volume.</p><div class="hash"><b>تحشيشة:</b> Low BP → renin → Ang II → vasoconstriction + aldosterone → Na/water retention → BP up.</div></div></article>
+<article class="card essay"><p class="qt">31. Explain on a biochemical basis how vegetable oils and polyunsaturated fatty acids (PUFA) protect against atherosclerosis.</p><button class="rv" type="button">Show answer</button><div class="model"><p>• Lower LDL level and increase membrane fluidity by changing fatty acid composition.</p><p>• Replace saturated fats, reducing hepatic cholesterol synthesis.</p><p>• Reduce inflammation and pro-thrombotic prostaglandin formation.</p><p>• Reduce LDL oxidation, so fewer foam cells form in the vessel wall.</p><div class="hash"><b>تحشيشة:</b> PUFA: ↓LDL, ↓oxidation, ↓inflammation → less atherosclerosis.</div></div></article>
+</section>
+</div>
+<script>
+document.addEventListener('click',function(e){
+ var b=e.target.closest('.opt'); if(!b)return;
+ var c=b.closest('.card'); if(!c||c.classList.contains('done'))return;
+ var L=c.querySelector('.ans').dataset.letter;
+ c.querySelectorAll('.opt').forEach(function(o){
+   if(o.dataset.l===L)o.classList.add('ok');
+   else if(o===b)o.classList.add('bad');
+ });
+ c.classList.add('done');
+});
+</script>
+<script>
+/* essay reveal: open / close the model answer */
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.rv'):null;
+  if(!b) return;
+  var c=b.closest('.card'); if(!c) return;
+  var open=c.classList.toggle('open');
+  b.textContent=open?'Hide answer':'Show answer';
+});
+</script>
+<script src="exam-timer.js?v=20261227x19"></script>
+
+<script src="home.js?v=1" defer></script>
+<script src="../intro.js?v=20261227e24"></script>
+<script src="../askai.js?v=20261227e24" defer></script>
+<script src="../questions.js?v=20261227e24" defer></script>
+</body>
+</html>

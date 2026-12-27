@@ -108,7 +108,19 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 
 
 
-<link rel="stylesheet" href="em-lecture.css?v=20261213e20"><meta name="em-synced" content="93cfc7f147129b11"></head><body>
+<style id="wrongpanel">
+#rv .yn-head{direction:rtl;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:6px 0 14px}
+#rv .yn-count{direction:rtl;font-weight:800;font-size:clamp(15px,2.2vw,18px);color:#dc2626}
+#rv .yn-drill{border:2px solid #dc2626;background:#dc2626;color:#fff;border-radius:12px;padding:9px 16px;font:inherit;font-size:clamp(13px,1.8vw,15px);font-weight:700;cursor:pointer}
+#rv .yn-drill:hover{filter:brightness(.95)}
+#rv .yn-empty{text-align:center;font-weight:800;font-size:clamp(14px,2vw,17px);color:#39471a;background:#eef2e2;border:1px dashed #b9c79a;border-radius:14px;padding:26px 14px;margin:10px 0}
+#rv .yn-prog{direction:rtl;text-align:right;font-weight:700;font-size:13px;color:#6b5c46;margin:0 0 10px}
+#rv .yn-next{margin:12px auto 0;display:block;border:2px solid var(--c);background:var(--c);color:#fff;border-radius:12px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+html[data-t="dark"] #rv .yn-empty{background:#2b251c;color:#d8c9a8;border-color:#4a4132}
+html[data-t="dark"] #rv .yn-prog{color:#b9ab90}
+@media (prefers-color-scheme:dark){:root:not([data-t="light"]) #rv .yn-empty{background:#2b251c;color:#d8c9a8;border-color:#4a4132}:root:not([data-t="light"]) #rv .yn-prog{color:#b9ab90}}
+</style>
+<link rel="stylesheet" href="em-lecture.css?v=20261227e24"><meta name="em-synced" content="82e6923a89645562"></head><body>
 <div id="prog"></div><div id="mark">Mostafa Elshazly</div>
 <header class="hero"><h1>Physiology (CVS) – Q&amp;A 2027</h1><div class="chips" id="chips"></div><div class="badge">by Mostafa Elshazly</div><br><button class="go" id="start">Start learning</button></header>
 <div class="bar"><div id="tabs"></div><div class="tools"><input id="srch" type="search" placeholder="Search questions…"><button class="tb" id="th">🌓</button></div></div>
@@ -135,29 +147,46 @@ q.o.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'"><b>'+L[k]+'.</b
 h+='<div class="fb"></div></div></div>'});
 h+='</section>'});
 tb+='<button id="rvt" data-i="'+S.length+'" style="--c:#dc2626">❌ Wrong (0)</button>';h+='<section class="sec" id="rv" style="--c:#dc2626"></section>';$('tabs').innerHTML=tb;$('main').innerHTML=h}catch(e){}
-function rr(){try{var ks=Object.keys(wrong).sort(function(a,b){var x=a.split('_'),y=b.split('_');return x[0]-y[0]||x[1]-y[1]}),h='<div class="sh"><h2>❌ Wrong answers – retry them</h2><small>'+ks.length+' question(s) · a correct answer removes it from this list</small></div>';
-if(!ks.length)h+='<p style="text-align:center;font-weight:700">No wrong answers saved 🎉</p>';
-ks.forEach(function(k){var p=k.split('_'),Q=S[p[0]].q[p[1]];if(!Q)return;h+='<div class="q" style="--c:'+S[p[0]].c+'" data-r="1" data-s="'+p[0]+'" data-j="'+p[1]+'"><div class="qh">Ch '+esc(S[p[0]].no)+' · Q'+Q.n+'</div><div class="qb"><p class="qt">'+esc(Q.q)+'</p>';Q.o.forEach(function(o,i){h+='<button class="opt" data-k="'+i+'"><b>'+L[i]+'.</b>'+esc(o)+'</button>'});h+='<div class="fb"></div></div></div>'});
+var drill=false,di=0;
+function wrongKeys(){return Object.keys(wrong).filter(function(k){var p=k.split('_');return S[p[0]]&&S[p[0]].q[p[1]]}).sort(function(a,b){var x=a.split('_'),y=b.split('_');return x[0]-y[0]||x[1]-y[1]})}
+function cardHTML(k){
+var p=k.split('_'),Q=S[p[0]].q[p[1]];
+var h='<div class="q" style="--c:'+S[p[0]].c+'" data-r="1" data-s="'+p[0]+'" data-j="'+p[1]+'"><div class="qh">Ch '+esc(S[p[0]].no)+' · Q'+Q.n+'</div><div class="qb"><p class="qt">'+esc(Q.q)+'</p>';
+Q.o.forEach(function(o,idx){h+='<button class="opt" data-k="'+idx+'"><b>'+L[idx]+'.</b>'+esc(o)+'</button>'});
+h+='<div class="fb"></div></div></div>';return h}
+function rr(){try{
+var ks=wrongKeys();
+var h='<div class="yn-head"><div class="yn-count">'+(drill?(ks.length+' فاضل في التدريب'):(ks.length+' غلط من '+total))+'</div><button class="yn-drill" id="yndrill">'+(drill?'خروج من التدريب':'حل الغلط لوحده')+'</button></div>';
+if(!ks.length){h+='<p class="yn-empty">مفيش أسئلة غلط — كل حاجة صح ✓</p>';drill=false;di=0}
+else if(drill){
+  if(di>=ks.length)di=0;
+  h+='<p class="yn-prog">سؤال '+(di+1)+' من '+ks.length+'</p>'+cardHTML(ks[di]);
+  if(ks.length>1)h+='<button class="yn-next" id="ynnext">التالي</button>';
+}else{ks.forEach(function(k){h+=cardHTML(k)})}
 $('rv').innerHTML=h}catch(e){}}
 function upd(){try{$('rvt').textContent='❌ Wrong ('+Object.keys(wrong).length+')'}catch(e){}var a=0,c=0;for(var k in ans){a++;if(ans[k].ok)c++}$('sc').textContent='Answered '+a+' / '+total+' · Score '+c}
 function show(i){try{cur=Math.max(0,Math.min(S.length,i));var ss=document.querySelectorAll('.sec'),tt=document.querySelectorAll('#tabs button');
 for(var k=0;k<ss.length;k++){ss[k].className='sec'+(k==cur?' on':'');tt[k].className=k==cur?'on':''}
-$('prog').style.width=((cur+1)/(S.length+1)*100)+'%';tt[cur].scrollIntoView&&0;$('tabs').scrollLeft=tt[cur].offsetLeft-20;if(cur==S.length)rr();window.scrollTo(0,0);document.documentElement.className='js'}catch(e){}}
+$('prog').style.width=((cur+1)/(S.length+1)*100)+'%';tt[cur].scrollIntoView&&0;$('tabs').scrollLeft=tt[cur].offsetLeft-20;if(cur==S.length){rr();var _rv=$('rv');if(_rv&&_rv.scrollIntoView){_rv.scrollIntoView({block:'start'});}else{window.scrollTo(0,0)}}else{window.scrollTo(0,0)}document.documentElement.className='js'}catch(e){}}
 $('main').addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.opt'):null;if(!b)return;var q=b.closest('.q');if(q.className.indexOf('done')>-1)return;
 var s=+q.getAttribute('data-s'),j=+q.getAttribute('data-j'),k=+b.getAttribute('data-k'),Q=S[s].q[j],o=q.querySelectorAll('.opt');
 var ok=k===Q.a,key=s+'_'+j;if(!q.getAttribute('data-r'))ans[key]={ok:ok};if(ok)delete wrong[key];else wrong[key]=1;saveW();q.className+=' done';b.className+=ok?' ok':' bad';o[Q.a].className+=' ok print-ok';
-q.querySelector('.fb').innerHTML='<b>Correct answer: '+L[Q.a]+'.</b> '+esc(Q.o[Q.a])+(Q.e?'<br><b>Explanation:</b> '+esc(Q.e):'');upd()});
+q.querySelector('.fb').innerHTML='<b>Correct answer: '+L[Q.a]+'.</b> '+esc(Q.o[Q.a])+(Q.e?'<br><b>Explanation:</b> '+esc(Q.e):'');upd();if(drill&&ok){setTimeout(function(){rr()},700)}});
+document.getElementById('rv').addEventListener('click',function(e){
+var b=e.target.closest?e.target.closest('button'):null;if(!b)return;
+if(b.id==='yndrill'){drill=!drill;di=0;rr();return}
+if(b.id==='ynnext'){di++;rr();return}});
 $('tabs').addEventListener('click',function(e){var b=e.target;if(b.getAttribute&&b.getAttribute('data-i')!==null)show(+b.getAttribute('data-i'))});
 $('pv').onclick=function(){show(cur-1)};$('nx').onclick=function(){show(cur+1)};$('start').onclick=function(){show(0);$('main').scrollIntoView&&0;window.scrollTo(0,200)};
 document.addEventListener('keydown',function(e){if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')show(cur+1);if(e.key=='ArrowLeft')show(cur-1)});
 $('th').onclick=function(){var n=document.documentElement.getAttribute('data-t')=='dark'?'light':'dark';document.documentElement.setAttribute('data-t',n);try{localStorage.setItem('em-cvs_theme',n)}catch(e){}};
 
 $('sr').onclick=function(){var a=0,c=0;for(var k in ans){a++;if(ans[k].ok)c++}var p=a?Math.round(c/a*100):0;var m=p>=85?'Excellent! 🔥':p>=65?'Good, keep going 💪':'Review the explanations and retry 📚';var r=$('res');r.style.display='block';r.textContent='Score '+c+' / '+a+' answered ('+p+'%) · '+m;r.scrollIntoView&&0};
-$('rs').onclick=function(){ans={};var qs=document.querySelectorAll('#main .q'),os=document.querySelectorAll('#main .opt');for(var i=0;i<qs.length;i++)qs[i].className='q';for(i=0;i<os.length;i++)os[i].className='opt';$('res').style.display='none';rr();upd()};
+$('rs').onclick=function(){drill=false;di=0;ans={};var qs=document.querySelectorAll('#main .q'),os=document.querySelectorAll('#main .opt');for(var i=0;i<qs.length;i++)qs[i].className='q';for(i=0;i<os.length;i++)os[i].className='opt';$('res').style.display='none';rr();upd()};
 $('srch').oninput=function(){var v=this.value.toLowerCase(),qs=document.querySelectorAll('.q');for(var i=0;i<qs.length;i++){qs[i].className=qs[i].className.replace(' hid','');if(v&&qs[i].textContent.toLowerCase().indexOf(v)<0)qs[i].className+=' hid'}
 if(v){var ss=document.querySelectorAll('.sec');for(i=0;i<ss.length;i++)ss[i].className='sec on'}else show(cur)};
 upd();show(0);
-})();</script><script src="../intro.js?v=20261227e24"></script>></script>></script>></script>></script>
-<script src="../askai.js?v=20261213e20" defer></script>
+})();</script><script src="../intro.js?v=20261227e24"></script>
+<script src="../askai.js?v=20261227e24" defer></script>
 <script src="../questions.js?v=20261227e24" defer></script>
 </body></html>
