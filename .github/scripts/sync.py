@@ -32,7 +32,9 @@ LECTURES = os.path.join(ROOT, 'lectures')
 
 # things the old pages reference that are ours, not theirs
 OURS = {'askai.js', 'intro.js', 'em-lecture.css', 'manifest.webmanifest', 'app.js', 'app.css',
-        'sync.js'}  # the old site's device-sync helper: hardcoded API key, never published
+        'sync.js', 'home.js'}  # old-site chrome: a device-sync helper with a hardcoded
+                                # API key, and a home button that points at a page we
+                                # do not have. Our own navigation replaces both.
 
 
 def sha(text):
@@ -296,9 +298,12 @@ def transform(old, name, item, version, digest, current=''):
     s = s.replace('medicosis:', 'easymedicine:')
     s = s.replace('medicosis-version', 'easymedicine-version')
 
-    # the old site's device-sync helper carries a hardcoded third-party API key and
-    # posts progress to Firestore; it is not lecture content, so it never ships here
-    s = re.sub(r'\s*<script[^>]*src="(?:\.\./)?sync\.js[^"]*"[^>]*>\s*</script>', '\n', s)
+    # old-site chrome, not lecture content: sync.js carries a hardcoded third-party
+    # API key and posts progress to Firestore, and home.js adds a home button that
+    # points at a page this site does not have. Neither ships here.
+    for helper in ('sync.js', 'home.js'):
+        s = re.sub(r'\s*<script[^>]*src="(?:\.\./)?%s[^"]*"[^>]*>\s*</script>' % re.escape(helper),
+                   '\n', s)
 
     # 4. our scripts
     s = re.sub(r'<script src="(?:\.\./)?askai\.js\?v=[^"]*"', '<script src="../askai.js?v=%s"' % version, s)
