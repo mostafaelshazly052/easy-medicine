@@ -21,6 +21,9 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gate_credentials import scan_file as credential_hits
+
 SOURCE = os.environ.get('SOURCE_REPO', 'https://github.com/y239884-sudo/med-files.git')
 SITE = 'https://mostafaelshazly052.github.io/easy-medicine'
 OWNER = 'Mostafa Elshazly'
@@ -489,10 +492,52 @@ def main():
         pages = sorted(pages)
         changed, new_pages = [], []
 
+        # Nothing that carries a live credential is copied, whatever kind of file
+        # it is: a page, a data file, a PDF. The scan runs over everything the run
+        # would take from the old site, and only the file name and the pattern are
+        # ever written down - never the value itself.
+        refused = []
+        bad = set()
+
+        def check(path, rel):
+            hits = credential_hits(path)
+            if hits:
+                bad.add(rel)
+                for name in hits:
+                    refused.append((rel, name))
+            return bool(hits)
+
+        for name in pages:
+            check(os.path.join(tmp, name), name)
+        for name in pages:
+            try:
+                page_text = read(os.path.join(tmp, name))
+            except UnicodeDecodeError:
+                continue
+            for ref in references(page_text):
+                src = os.path.join(tmp, ref)
+                if os.path.isfile(src) and ref not in OURS:
+                    check(src, ref)
+
+        if refused:
+            with open('/tmp/credential-findings.txt', 'w', encoding='utf-8') as f:
+                for rel, pattern in refused:
+                    f.write('%s\t%s\n' % (rel, pattern))
+            print('=== CREDENTIALS ===')
+            for rel, pattern in refused:
+                print(' REFUSED %s (%s)' % (rel, pattern))
+            print(' %d file(s) not copied; the value is never logged' % len(refused))
+
         for name in pages:
             if only and only != name:
                 continue
             raw = read(os.path.join(tmp, name))
+            if name in bad:
+                continue
+            if any(ref in bad for ref in references(raw)):
+                refused.append((name, 'held back: a file it loads was refused'))
+                print(' HELD BACK %s (a file it loads was refused)' % name)
+                continue
             digest = sha(raw)
             assets = {}
             split = unpack_split(raw, tmp, name)
@@ -526,6 +571,8 @@ def main():
             for ref in references(read(os.path.join(LECTURES, name))):
                 src = os.path.join(tmp, ref)
                 if not os.path.isfile(src):
+                    continue
+                if ref in bad:
                     continue
                 if not is_text(src):
                     # A binary the page links to (a PDF download, say) is carried
