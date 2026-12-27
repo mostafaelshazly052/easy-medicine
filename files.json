@@ -333,6 +333,18 @@
                 "Flashcards",
                 "Mind map"
               ]
+            },
+            {
+              "file": "lectures/CVS_Physio_Written_Interactive.html",
+              "title": "اسالة ريتين كتاب الفيسيو 2027",
+              "desc": "اسالة ريتين كتاب الفيسيو 2027",
+              "icon": "doc",
+              "dept": "Physiology",
+              "type": "html",
+              "color": "#39471a",
+              "inside": [
+                "Written"
+              ]
             }
           ]
         },
@@ -425,6 +437,30 @@
               "dept": "Microbiology",
               "type": "pdf",
               "color": "#2e6f66"
+            },
+            {
+              "file": "lectures/CVS_Micro_MCQs_Interactive.html",
+              "title": "حل اسالة الكتاب والمرشدي والسنين السابقة MCQ",
+              "desc": "حل اسالة الكتاب والمرشدي والسنين السابقة MCQ",
+              "icon": "dna",
+              "dept": "Microbiology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "MCQ"
+              ]
+            },
+            {
+              "file": "lectures/CVS_Micro_Written_Interactive.html",
+              "title": "حل اسالة الكتاب والمرشدي والسنين السابقة written",
+              "desc": "حل اسالة الكتاب والمرشدي والسنين السابقة written",
+              "icon": "dna",
+              "dept": "Microbiology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "Written"
+              ]
             }
           ]
         },
@@ -672,6 +708,33 @@
               "inside": [
                 "MCQ"
               ]
+            },
+            {
+              "file": "lectures/CVS_Final_Exam_2026_Interactive.html",
+              "title": "CVS Final Exam 2026",
+              "desc": "امتحان فاينل CVS 2026 تفاعلي — الإجابة تظهر بعد الاختيار",
+              "icon": "target",
+              "dept": "Final Revision & Exams",
+              "type": "html",
+              "color": "#39471a",
+              "inside": [
+                "MCQ"
+              ]
+            },
+            {
+              "file": "lectures/CVS_Heart_and_Circulation_Interactive.html",
+              "title": "اسالة مهمة مووووووووت ع اول 104 صفحة من كتاب الفيسيو",
+              "desc": "اسالة مهمة مووووووووت ع اول 104 صفحة من كتاب الفيسيو",
+              "icon": "target",
+              "dept": "Final Revision & Exams",
+              "type": "html",
+              "color": "#39471a",
+              "inside": [
+                "MCQ",
+                "Written",
+                "Flashcards",
+                "Mind map"
+              ]
             }
           ]
         }
@@ -756,6 +819,27 @@
               "dept": "Histology",
               "type": "pdf",
               "color": "#2e6f66"
+            }
+          ]
+        },
+        {
+          "id": "biochemistry",
+          "title": "Biochemistry",
+          "icon": "flask",
+          "accent": "#b08a26",
+          "items": [
+            {
+              "file": "lectures/Biochemistry_QA_Interactive.html",
+              "title": "اسالة الدكاترة من البورات",
+              "desc": "اسالة الدكاترة من البورات",
+              "icon": "doc",
+              "dept": "Renal",
+              "type": "html",
+              "color": "#7a4b1e",
+              "inside": [
+                "MCQ",
+                "Written"
+              ]
             }
           ]
         }

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اسالة الدكاترة من البورات · Easy Medicine</title>
+<meta name="description" content="Biochemistry questions and answers: purine and pyrimidine metabolism, water metabolism, dialysis and acid-base balance. 202 questions with the source answers, a wrong-questions tab, search, dark mode and print.">
+<style>
+:root{
+  --bg:#f4f7fb; --bg2:#eef2f8; --card:#ffffff; --text:#1e293b; --muted:#64748b; --line:#e2e8f0; --line2:#cfd8e6;
+  --teal:#0d9488; --purple:#7c3aed; --red:#dc2626; --amber:#d97706; --blue:#2563eb; --green:#16a34a;
+  --teal-bg:#ccfbf1; --purple-bg:#ede9fe; --red-bg:#fee2e2; --amber-bg:#fef3c7; --blue-bg:#dbeafe;
+  --dot:#b9c4d4;
+  --shadow:0 4px 18px rgba(30,41,59,.07);
+}
+:root[data-theme="dark"]{
+  --bg:#0b1220; --bg2:#111a2e; --card:#16213a; --text:#e5ecf6; --muted:#94a3b8; --line:#263552; --line2:#33425e;
+  --teal:#2dd4bf; --purple:#a78bfa; --red:#f87171; --amber:#fbbf24; --blue:#60a5fa; --green:#34d399;
+  --teal-bg:#0f3b3a; --purple-bg:#2a2150; --red-bg:#3f1d1d; --amber-bg:#3d2f10; --blue-bg:#14284d;
+  --dot:#3b4a63;
+  --shadow:0 4px 18px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Tahoma,Arial,sans-serif;line-height:1.8;font-size:16.5px;-webkit-text-size-adjust:100%}
+a{color:inherit}
+/* top bar */
+#topbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+#progress{height:4px;background:linear-gradient(90deg,var(--teal),var(--purple),var(--red),var(--amber));width:0%}
+.bar-row{display:flex;align-items:center;gap:8px;padding:7px 10px}
+#nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
+#nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:7px 14px;border-radius:999px;background:var(--cbg,var(--bg2));color:var(--c,var(--text));cursor:pointer;border:1px solid transparent;font-weight:600;letter-spacing:.1px;transition:transform .12s,box-shadow .12s,filter .12s}
+#nav a:hover{filter:brightness(.97);transform:translateY(-1px)}
+#nav a.active{background:var(--c,var(--teal));color:#fff;border-color:var(--c,var(--teal));font-weight:700;box-shadow:0 3px 10px rgba(15,23,42,.18)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 12px;border-radius:10px;cursor:pointer;font-size:14px}
+.btn:hover{filter:brightness(.97)}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+#search{padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:140px;font-size:14px}
+/* hero */
+.hero{background:linear-gradient(135deg,#0d9488 0%,#7c3aed 55%,#dc2626 100%);color:#fff;padding:54px 20px 50px;text-align:center}
+.hero h1{margin:0 0 14px;font-size:clamp(26px,5.5vw,44px);letter-spacing:-.4px;font-weight:700}
+.hero p{margin:0 auto;max-width:660px;opacity:.95;font-size:clamp(15px,2.3vw,18px);line-height:1.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px;font-size:13px;color:#fff}
+.byline{margin-top:26px;font-size:15px}
+.byline span{background:linear-gradient(90deg,#fde047,#fbbf24);color:#1e1b4b;padding:7px 18px;border-radius:999px;font-weight:800;letter-spacing:.2px;display:inline-block;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.hero .btn{margin-top:24px;background:#fff;color:#0f172a;border-color:#fff;font-weight:600;padding:10px 22px}
+/* layout */
+main{max-width:760px;margin:0 auto;padding:20px 18px 100px}
+section{margin:40px 0}
+h2.sec{font-size:clamp(22px,3.6vw,28px);margin:0 0 6px;font-weight:700;letter-spacing:-.2px;line-height:1.4}
+.sec-sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+html.js main > section{display:none}
+html.js main > section.on{display:block}
+@media (prefers-reduced-motion: reduce){section{animation:none!important}}
+/* cards with the original colour cycle */
+.card{--c:var(--teal);--cbg:var(--teal-bg);
+  background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;
+  padding:24px 24px;margin:16px 0;box-shadow:var(--shadow)}
+.card.purple{--c:var(--purple);--cbg:var(--purple-bg)}
+.card.red{--c:var(--red);--cbg:var(--red-bg)}
+.card.amber{--c:var(--amber);--cbg:var(--amber-bg)}
+.card.blue{--c:var(--blue);--cbg:var(--blue-bg)}
+.card h3{margin:0 0 12px;font-size:19px;line-height:1.5;font-weight:700;color:var(--c)}
+.card h4{margin:20px 0 8px;font-size:16px;font-weight:700;color:var(--c)}
+.qbadge{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.6px;color:var(--c);background:var(--cbg);border-radius:999px;padding:3px 11px;margin-bottom:12px}
+.key{margin:0 0 14px;font-size:16.5px;line-height:1.75}
+.card ul{list-style:none;padding:0;margin:0}
+.card ul li{position:relative;padding-left:20px;margin:10px 0;line-height:1.75}
+.card ul li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--dot)}
+.card ul ul{margin:8px 0 8px 2px}
+.card ul ul li{margin:7px 0;color:var(--muted)}
+ol{padding-left:22px;margin:8px 0}
+ol li{margin:9px 0;line-height:1.75}
+.card p{margin:10px 0}
+/* callouts keep their own accents */
+.ar{background:var(--teal-bg);border-right:4px solid var(--teal);border-radius:12px;padding:12px 16px;margin:16px 0 0;direction:rtl;text-align:right;font-size:15.5px;line-height:1.95;color:var(--text)}
+.ar b{color:var(--teal);font-weight:700}
+.note,.hy,.clin,.extra{border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px;line-height:1.75;color:var(--text)}
+.note{background:var(--amber-bg);border-left:4px solid var(--amber)}
+.hy{background:var(--purple-bg);border-left:4px solid var(--purple)}
+.clin{background:var(--red-bg);border-left:4px solid var(--red)}
+.extra{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.note::before{content:"Remember: ";font-weight:700;color:var(--amber)}
+.hy::before{content:"High-Yield: ";font-weight:700;color:var(--purple)}
+.clin::before{content:"Clinical note (extra): ";font-weight:700;color:var(--red)}
+.extra::before{content:"Extra Information: ";font-weight:700;color:var(--blue)}
+details{background:var(--bg2);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--muted)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0;line-height:1.65}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+th{background:var(--teal);color:#fff;text-align:left;padding:10px 12px;font-weight:700}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+/* figures */
+svg{max-width:100%;height:auto}
+svg text{fill:var(--text);font-family:inherit}
+.figure{background:var(--bg2);border-radius:14px;padding:14px;margin:16px 0;text-align:center;overflow-x:auto}
+.figure svg{width:100%;max-width:600px;margin:0 auto;display:block}
+.figure figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
+/* mcq */
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:var(--shadow)}
+.q .qt{font-weight:600;margin-bottom:10px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--bg2);border:2px solid transparent;color:var(--text);padding:11px 13px;border-radius:11px;margin:7px 0;cursor:pointer;font-size:15px;font-family:inherit;line-height:1.6}
+.opt:hover{border-color:var(--teal)}
+.opt.correct{background:var(--teal-bg);border-color:var(--green)}
+.opt.wrong{background:var(--red-bg);border-color:var(--red)}
+.exp{display:none;margin-top:10px;padding:11px 13px;border-radius:11px;background:var(--amber-bg);font-size:14.5px;line-height:1.7}
+.q.done .exp{display:block}
+#mcqbar{position:sticky;top:56px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+#mcqbar .mini{font-size:13px;color:var(--muted)}
+#mbar{height:6px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:8px;width:100%}
+#mbarfill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .3s}
+#result{display:none;text-align:center;font-size:17px;padding:18px;border-radius:14px;background:var(--purple-bg);margin:14px 0;line-height:1.7}
+/* flashcards */
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fc{perspective:900px;height:158px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;font-weight:600;font-size:14.5px;line-height:1.5}
+.fc-f{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff}
+.fc-b{background:var(--amber-bg);color:var(--text);transform:rotateY(180deg);font-weight:500;font-size:14px}
+/* mind map */
+.zoomwrap{overflow:auto;background:var(--bg2);border-radius:14px;padding:8px;max-height:70vh;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.zoomwrap svg{display:block;margin:0 auto;transition:width .15s}
+.zoombar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.zoombar .hint{font-size:12.5px;color:var(--muted)}
+#mmcard.full{position:fixed;inset:0;z-index:80;margin:0;border-radius:0;overflow:auto;padding:14px;background:var(--card)}
+#mmcard.full .zoomwrap{max-height:calc(100vh - 130px)}
+/* misc */
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 18px 50px;line-height:1.8}
+footer b{color:var(--text)}
+#floatnav{position:fixed;bottom:16px;right:16px;display:flex;gap:8px;z-index:60}
+#floatnav .btn{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 2px 10px rgba(0,0,0,.15);padding:9px 15px;font-weight:600}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.kv div{background:var(--bg2);border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.6}
+.kv b{display:block;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.3px}
+@media (min-width:760px){#nav{flex-wrap:wrap;overflow:visible}}
+@media (max-width:600px){body{font-size:16px}main{padding:16px 14px 90px}.card{padding:18px 16px;border-radius:14px}#search{width:92px}}
+@media print{.js main > section{display:block!important}#topbar,#floatnav{display:none!important}.card,.q{break-inside:avoid}}
+
+
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.3px;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+.tag.course{color:var(--teal);background:var(--teal-bg)}
+.tag.past{color:var(--purple);background:var(--purple-bg)}
+.tag.ok{color:var(--green);background:var(--teal-bg)}
+.tag.no{color:var(--red);background:var(--red-bg)}
+.qtop{display:flex;align-items:center;margin-bottom:6px}
+.qtop .qbadge{margin-bottom:0}
+.q .qt{font-weight:600;line-height:1.65}
+.act{margin-top:10px}
+.btn.reveal{background:var(--bg2);font-size:14px;padding:7px 14px}
+.ans{display:none;margin-top:14px;border-top:1px dashed var(--line2);padding-top:14px;font-size:15.5px}
+.q.open .ans{display:block}
+.mark{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn.ok,.btn.no{font-size:13.5px;padding:6px 13px;background:var(--bg2)}
+.btn.ok.sel{background:var(--teal-bg);border-color:var(--green);font-weight:700}
+.btn.no.sel{background:var(--red-bg);border-color:var(--red);font-weight:700}
+#wbar{position:sticky;top:58px;z-index:6;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+#wfill{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--green));width:0;transition:width .3s}
+#wbar .track{height:6px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:8px;width:100%}
+.srcline{background:var(--bg2);border-left:4px solid var(--teal);border-radius:12px;padding:11px 14px;margin:0 0 20px;font-size:14px;line-height:1.8;color:var(--muted)}
+.srcline b{color:var(--text)}
+.srcline .tag{margin-left:2px}
+html.searching .q.hidden{display:none!important}
+
+
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.3px;color:var(--purple);background:var(--purple-bg);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+.qtop{display:flex;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.qtop .qbadge{margin-bottom:0}
+.srcline{background:var(--bg2);border-left:4px solid var(--teal);border-radius:12px;padding:11px 14px;margin:0 0 20px;font-size:14px;line-height:1.8;color:var(--muted)}
+.srcline b{color:var(--text)}
+.casecard{margin:0 0 18px}
+.casecard p{margin:0;font-size:15px}
+.opt .lb{font-weight:700;margin-right:6px}
+.ans p{margin:0}
+#mbar2{position:sticky;top:58px;z-index:6;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+#mbar2 .track{height:6px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:8px;width:100%}
+#mfill{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--green));width:0;transition:width .3s}
+.byline a,footer a{color:inherit;text-decoration:none}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="em-lecture.css?v=20261227e25"><meta name="em-synced" content="98de1527fbcf9dc1"></head>
+<body>
+
+<div id="topbar">
+  <div id="progress"></div>
+  <div class="bar-row">
+    <nav id="nav"></nav>
+    <input id="search" type="search" placeholder="Search…" aria-label="Search">
+    <button class="btn" id="theme" title="Light / Dark">🌓</button>
+    <button class="btn" id="print" title="Print / PDF">🖨️</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <h1>Biochemistry — Questions &amp; Answers</h1>
+  <p>Purine and pyrimidine metabolism, water metabolism, dialysis and acid-base balance. 202 questions, each with the answer written in the source.</p>
+  <div class="chips">
+    <span class="chip">202 questions</span><span class="chip">154 MCQs</span><span class="chip">15 topics</span><span class="chip">Source answers</span><span class="chip">Wrong questions tab</span><span class="chip">Search</span><span class="chip">Dark mode</span><span class="chip">Print</span>
+  </div>
+  <div class="byline">Prepared by <a href="" target="_blank" rel="noopener"><span>Mostafa Elshazly</span></a></div>
+</header>
+
+<main id="main">
+
+<div id="mbar2">
+  <div>
+    <div><b><span id="done">0</span> / <span id="tot">202</span></b> answered &middot; Score <b id="sc">0</b> &middot; Missed <b id="ms">0</b></div>
+    <div class="track"><div id="mfill"></div></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn primary" id="revealall">Reveal all</button>
+    <button class="btn" id="hideall">Hide all</button>
+    <button class="btn" id="reset">Reset</button>
+  </div>
+</div>
+
+<section id="s1" data-title="P1 &middot; Purine Metabolism">
+  <h2 class="sec">Purine Metabolism</h2>
+  <p class="sec-sub">Part 1: Lecture (PowerPoint) Questions &middot; 34 questions</p>
+  <p class="srcline">Every answer here is the one written in the source, kept whole: nothing shortened, nothing added. Tap an option on the multiple-choice questions, or open the answer on the written ones, then mark it <b>Got it</b> or <b>Missed it</b>; the missed ones collect in the <b>Wrong questions</b> tab.</p>
+<div class="card purple casecard"><p><b>Case.</b> Case 1 – Gout: A 52-year-old man has severe painful swelling of the first metatarsophalangeal joint. Uric acid 9.5 mg/dL;</p></div>
+<div class="qslot" data-n="1"></div>
+<div class="qslot" data-n="2"></div>
+<div class="qslot" data-n="3"></div>
+<div class="qslot" data-n="4"></div>
+<div class="qslot" data-n="5"></div>
+<div class="card purple casecard"><p><b>Case.</b> Case 2 – A 4-year-old boy: developmental problems, spasticity, goutlike arthritis, self-mutilation, marked hyperuricemia.</p></div>
+<div class="qslot" data-n="6"></div>
+<div class="qslot" data-n="7"></div>
+<div class="qslot" data-n="8"></div>
+<div class="qslot" data-n="9"></div>
+<div class="qslot" data-n="10"></div>
+<div class="card purple casecard"><p><b>Case.</b> Case 3 – A 10-month-old infant: recurrent severe infections, impaired T and B cells, accumulation of deoxyadenosine and</p></div>
+<div class="qslot" data-n="11"></div>
+<div class="qslot" data-n="12"></div>
+<div class="qslot" data-n="13"></div>
+<div class="qslot" data-n="14"></div>
+<div class="qslot" data-n="15"></div>
+<div class="qslot" data-n="16"></div>
+<div class="qslot" data-n="17"></div>
+<div class="qslot" data-n="18"></div>
+<div class="qslot" data-n="19"></div>
+<div class="qslot" data-n="20"></div>
+<div class="qslot" data-n="21"></div>
+<div class="qslot" data-n="22"></div>
+<div class="qslot" data-n="23"></div>
+<div class="qslot" data-n="24"></div>
+<div class="qslot" data-n="25"></div>
+<div class="qslot" data-n="26"></div>
+<div class="qslot" data-n="27"></div>
+<div class="qslot" data-n="28"></div>
+<div class="qslot" data-n="29"></div>
+<div class="qslot" data-n="30"></div>
+<div class="qslot" data-n="31"></div>
+<div class="qslot" data-n="32"></div>
+<div class="qslot" data-n="33"></div>
+<div class="qslot" data-n="34"></div>
+</section>
+
+<section id="s2" data-title="P1 &middot; Pyrimidine Metabolism">
+  <h2 class="sec">Pyrimidine Metabolism</h2>
+  <p class="sec-sub">Part 1: Lecture (PowerPoint) Questions &middot; 18 questions</p>
+<div class="qslot" data-n="35"></div>
+<div class="qslot" data-n="36"></div>
+<div class="qslot" data-n="37"></div>
+<div class="qslot" data-n="38"></div>
+<div class="qslot" data-n="39"></div>
+<div class="qslot" data-n="40"></div>
+<div class="qslot" data-n="41"></div>
+<div class="qslot" data-n="42"></div>
+<div class="qslot" data-n="43"></div>
+<div class="qslot" data-n="44"></div>
+<div class="qslot" data-n="45"></div>
+<div class="qslot" data-n="46"></div>
+<div class="qslot" data-n="47"></div>
+<div class="qslot" data-n="48"></div>
+<div class="qslot" data-n="49"></div>
+<div class="qslot" data-n="50"></div>
+<div class="qslot" data-n="51"></div>
+<div class="qslot" data-n="52"></div>
+</section>
+
+<section id="s3" data-title="P1 &middot; Water Metabolism">
+  <h2 class="sec">Water Metabolism</h2>
+  <p class="sec-sub">Part 1: Lecture (PowerPoint) Questions &middot; 6 questions</p>
+<div class="qslot" data-n="53"></div>
+<div class="qslot" data-n="54"></div>
+<div class="qslot" data-n="55"></div>
+<div class="qslot" data-n="56"></div>
+<div class="qslot" data-n="57"></div>
+<div class="qslot" data-n="58"></div>
+</section>
+
+<section id="s4" data-title="P1 &middot; Dialysis">
+  <h2 class="sec">Dialysis</h2>
+  <p class="sec-sub">Part 1: Lecture (PowerPoint) Questions &middot; 5 questions</p>
+<div class="qslot" data-n="59"></div>
+<div class="qslot" data-n="60"></div>
+<div class="qslot" data-n="61"></div>
+<div class="qslot" data-n="62"></div>
+<div class="qslot" data-n="63"></div>
+</section>
+
+<section id="s5" data-title="P1 &middot; Acid–Base Balance">
+  <h2 class="sec">Acid–Base Balance</h2>
+  <p class="sec-sub">Part 1: Lecture (PowerPoint) Questions &middot; 7 questions</p>
+<div class="qslot" data-n="64"></div>
+<div class="qslot" data-n="65"></div>
+<div class="qslot" data-n="66"></div>
+<div class="qslot" data-n="67"></div>
+<div class="qslot" data-n="68"></div>
+<div class="qslot" data-n="69"></div>
+<div class="qslot" data-n="70"></div>
+</section>
+
+<section id="s6" data-title="P2 &middot; Purine Metabolism">
+  <h2 class="sec">Purine Metabolism</h2>
+  <p class="sec-sub">Part 2: Past Years Questions &middot; 8 questions</p>
+<div class="qslot" data-n="71"></div>
+<div class="qslot" data-n="72"></div>
+<div class="qslot" data-n="73"></div>
+<div class="qslot" data-n="74"></div>
+<div class="qslot" data-n="75"></div>
+<div class="qslot" data-n="76"></div>
+<div class="qslot" data-n="77"></div>
+<div class="qslot" data-n="78"></div>
+</section>
+
+<section id="s7" data-title="P2 &middot; Pyrimidine Metabolism">
+  <h2 class="sec">Pyrimidine Metabolism</h2>
+  <p class="sec-sub">Part 2: Past Years Questions &middot; 14 questions</p>
+<div class="qslot" data-n="79"></div>
+<div class="qslot" data-n="80"></div>
+<div class="qslot" data-n="81"></div>
+<div class="qslot" data-n="82"></div>
+<div class="qslot" data-n="83"></div>
+<div class="qslot" data-n="84"></div>
+<div class="qslot" data-n="85"></div>
+<div class="qslot" data-n="86"></div>
+<div class="qslot" data-n="87"></div>
+<div class="qslot" data-n="88"></div>
+<div class="qslot" data-n="89"></div>
+<div class="qslot" data-n="90"></div>
+<div class="qslot" data-n="91"></div>
+<div class="qslot" data-n="92"></div>
+</section>
+
+<section id="s8" data-title="P2 &middot; Water Metabolism">
+  <h2 class="sec">Water Metabolism</h2>
+  <p class="sec-sub">Part 2: Past Years Questions &middot; 11 questions</p>
+<div class="qslot" data-n="93"></div>
+<div class="qslot" data-n="94"></div>
+<div class="qslot" data-n="95"></div>
+<div class="qslot" data-n="96"></div>
+<div class="qslot" data-n="97"></div>
+<div class="qslot" data-n="98"></div>
+<div class="qslot" data-n="99"></div>
+<div class="qslot" data-n="100"></div>
+<div class="qslot" data-n="101"></div>
+<div class="qslot" data-n="102"></div>
+<div class="qslot" data-n="103"></div>
+</section>
+
+<section id="s9" data-title="P2 &middot; Dialysis and Kidney Functions">
+  <h2 class="sec">Dialysis and Kidney Functions</h2>
+  <p class="sec-sub">Part 2: Past Years Questions &middot; 11 questions</p>
+<div class="qslot" data-n="104"></div>
+<div class="qslot" data-n="105"></div>
+<div class="qslot" data-n="106"></div>
+<div class="qslot" data-n="107"></div>
+<div class="qslot" data-n="108"></div>
+<div class="qslot" data-n="109"></div>
+<div class="qslot" data-n="110"></div>
+<div class="qslot" data-n="111"></div>
+<div class="qslot" data-n="112"></div>
+<div class="qslot" data-n="113"></div>
+<div class="qslot" data-n="114"></div>
+</section>
+
+<section id="s10" data-title="P2 &middot; Acid–Base Balance">
+  <h2 class="sec">Acid–Base Balance</h2>
+  <p class="sec-sub">Part 2: Past Years Questions &middot; 10 questions</p>
+<div class="qslot" data-n="115"></div>
+<div class="qslot" data-n="116"></div>
+<div class="qslot" data-n="117"></div>
+<div class="qslot" data-n="118"></div>
+<div class="qslot" data-n="119"></div>
+<div class="qslot" data-n="120"></div>
+<div class="qslot" data-n="121"></div>
+<div class="qslot" data-n="122"></div>
+<div class="qslot" data-n="123"></div>
+<div class="qslot" data-n="124"></div>
+</section>
+
+<section id="s11" data-title="P3 &middot; Purine Metabolism">
+  <h2 class="sec">Purine Metabolism</h2>
+  <p class="sec-sub">Part 3: Expected Questions &middot; 3 questions</p>
+<div class="qslot" data-n="125"></div>
+<div class="qslot" data-n="126"></div>
+<div class="qslot" data-n="127"></div>
+</section>
+
+<section id="s12" data-title="P3 &middot; Pyrimidine Metabolism">
+  <h2 class="sec">Pyrimidine Metabolism</h2>
+  <p class="sec-sub">Part 3: Expected Questions &middot; 4 questions</p>
+<div class="qslot" data-n="128"></div>
+<div class="qslot" data-n="129"></div>
+<div class="qslot" data-n="130"></div>
+<div class="qslot" data-n="131"></div>
+</section>
+
+<section id="s13" data-title="P3 &middot; Water Metabolism">
+  <h2 class="sec">Water Metabolism</h2>
+  <p class="sec-sub">Part 3: Expected Questions &middot; 15 questions</p>
+<div class="qslot" data-n="132"></div>
+<div class="qslot" data-n="133"></div>
+<div class="qslot" data-n="134"></div>
+<div class="qslot" data-n="135"></div>
+<div class="qslot" data-n="136"></div>
+<div class="qslot" data-n="137"></div>
+<div class="qslot" data-n="138"></div>
+<div class="qslot" data-n="139"></div>
+<div class="qslot" data-n="140"></div>
+<div class="qslot" data-n="141"></div>
+<div class="qslot" data-n="142"></div>
+<div class="qslot" data-n="143"></div>
+<div class="qslot" data-n="144"></div>
+<div class="qslot" data-n="145"></div>
+<div class="qslot" data-n="146"></div>
+</section>
+
+<section id="s14" data-title="P3 &middot; Dialysis">
+  <h2 class="sec">Dialysis</h2>
+  <p class="sec-sub">Part 3: Expected Questions &middot; 21 questions</p>
+<div class="qslot" data-n="147"></div>
+<div class="qslot" data-n="148"></div>
+<div class="qslot" data-n="149"></div>
+<div class="qslot" data-n="150"></div>
+<div class="qslot" data-n="151"></div>
+<div class="qslot" data-n="152"></div>
+<div class="qslot" data-n="153"></div>
+<div class="qslot" data-n="154"></div>
+<div class="qslot" data-n="155"></div>
+<div class="qslot" data-n="156"></div>
+<div class="qslot" data-n="157"></div>
+<div class="qslot" data-n="158"></div>
+<div class="qslot" data-n="159"></div>
+<div class="qslot" data-n="160"></div>
+<div class="qslot" data-n="161"></div>
+<div class="qslot" data-n="162"></div>
+<div class="qslot" data-n="163"></div>
+<div class="qslot" data-n="164"></div>
+<div class="qslot" data-n="165"></div>
+<div class="qslot" data-n="166"></div>
+<div class="qslot" data-n="167"></div>
+</section>
+
+<section id="s15" data-title="P3 &middot; Acid–Base Balance">
+  <h2 class="sec">Acid–Base Balance</h2>
+  <p class="sec-sub">Part 3: Expected Questions &middot; 35 questions</p>
+<div class="qslot" data-n="168"></div>
+<div class="qslot" data-n="169"></div>
+<div class="qslot" data-n="170"></div>
+<div class="qslot" data-n="171"></div>
+<div class="qslot" data-n="172"></div>
+<div class="qslot" data-n="173"></div>
+<div class="qslot" data-n="174"></div>
+<div class="qslot" data-n="175"></div>
+<div class="qslot" data-n="176"></div>
+<div class="qslot" data-n="177"></div>
+<div class="qslot" data-n="178"></div>
+<div class="qslot" data-n="179"></div>
+<div class="qslot" data-n="180"></div>
+<div class="qslot" data-n="181"></div>
+<div class="qslot" data-n="182"></div>
+<div class="qslot" data-n="183"></div>
+<div class="qslot" data-n="184"></div>
+<div class="qslot" data-n="185"></div>
+<div class="qslot" data-n="186"></div>
+<div class="qslot" data-n="187"></div>
+<div class="qslot" data-n="188"></div>
+<div class="qslot" data-n="189"></div>
+<div class="qslot" data-n="190"></div>
+<div class="qslot" data-n="191"></div>
+<div class="qslot" data-n="192"></div>
+<div class="qslot" data-n="193"></div>
+<div class="qslot" data-n="194"></div>
+<div class="qslot" data-n="195"></div>
+<div class="qslot" data-n="196"></div>
+<div class="qslot" data-n="197"></div>
+<div class="qslot" data-n="198"></div>
+<div class="qslot" data-n="199"></div>
+<div class="qslot" data-n="200"></div>
+<div class="qslot" data-n="201"></div>
+<div class="qslot" data-n="202"></div>
+</section>
+
+<section id="wrong" data-title="Wrong questions">
+  <h2 class="sec">Wrong questions</h2>
+  <p class="sec-sub">Everything you missed, in one place. An MCQ leaves this list once you answer it right; a written question leaves it when you mark it <b>Got it</b>.</p>
+  <div id="wronglist"></div>
+</section>
+</main>
+
+<footer>Prepared by <a href="" target="_blank" rel="noopener"><b>Mostafa Elshazly</b></a> &middot; Biochemistry questions and answers &middot; answers as written in the source</footer>
+
+<div id="floatnav"><button class="btn" id="prev">Prev</button><button class="btn" id="next">Next</button></div>
+
+<script>
+var DATA=[{"n":1,"q":"What is the final product of purine degradation in humans?","tags":[],"ans":"Uric acid.","o":[]},{"n":2,"q":"Which enzyme converts hypoxanthine → xanthine → uric acid?","tags":[],"ans":"Xanthine oxidase (xanthine oxidoreductase).","o":[]},{"n":3,"q":"Why is uric acid elevated in this patient?","tags":[],"ans":"Decreased renal excretion of uric acid due to chronic kidney disease.","o":[]},{"n":4,"q":"What is the mechanism of allopurinol?","tags":[],"ans":"Allopurinol is a hypoxanthine analogue that competitively inhibits xanthine oxidase → less uric acid; the more soluble hypoxanthine and xanthine are excreted.","o":[]},{"n":5,"q":"Why does uric acid precipitate in joints?","tags":[],"ans":"It is poorly soluble: above about 6.8 mg/dL monosodium urate crystals form, especially in cooler peripheral joints (1st MTP joint).","o":[]},{"n":6,"q":"What enzyme is deficient?","tags":[],"ans":"HGPRTase (complete deficiency): Lesch-Nyhan syndrome.","o":[]},{"n":7,"q":"Which metabolic pathway is affected?","tags":[],"ans":"The purine salvage pathway.","o":[]},{"n":8,"q":"Why does PRPP increase?","tags":[],"ans":"PRPP is not used by the salvage pathway (hypoxanthine and guanine are not salvaged), so it accumulates.","o":[]},{"n":9,"q":"Why does uric acid increase?","tags":[],"ans":"Unsalvaged purines are degraded to uric acid, and excess PRPP increases de novo synthesis.","o":[]},{"n":10,"q":"Why are neurological manifestations prominent?","tags":[],"ans":"The brain is incapable of de novo purine synthesis and normally uses salvage (HGPRTase). The exact basis of the neurological symptoms is unknown.","o":[]},{"n":11,"q":"Which enzyme is deficient?","tags":[],"ans":"Adenosine deaminase (ADA).","o":[]},{"n":12,"q":"What disease is associated with this deficiency?","tags":[],"ans":"Severe combined immunodeficiency (SCID).","o":[]},{"n":13,"q":"Why does dATP accumulate?","tags":[],"ans":"Adenosine is not deaminated, so adenosine and deoxyadenosine accumulate and are converted to dATP.","o":[]},{"n":14,"q":"How does increased dATP affect DNA synthesis?","tags":[],"ans":"High dATP inhibits ribonucleotide reductase → no deoxyribonucleotides → DNA synthesis and cell division stop.","o":[]},{"n":15,"q":"Why are lymphocytes particularly affected?","tags":[],"ans":"High dATP is toxic to lymphocytes (T and B cells) → impaired cellular and humoral immunity.","o":[]},{"n":16,"q":"Which statement for purine biosynthesis is incorrect?","tags":[],"ans":"a) Requires vitamin B12","o":[["a","Requires vitamin B12",1],["b","Assembled on ribose phosphate",0],["c","Requires PRPP",0],["d","Requires glycine",0]]},{"n":17,"q":"Purines and pyrimidines are:","tags":[],"ans":"b) Dietary non-essential","o":[["a","Dietary essential",0],["b","Dietary non-essential",1],["c","Derived from essential fatty acids",0],["d","Derivatives of essential amino acid",0]]},{"n":18,"q":"Nitrogen or carbon atoms of the purine ring are contributed by amino acids, except:","tags":[],"ans":"d) Glutamate","o":[["a","Glycine",0],["b","Glutamine",0],["c","Aspartate",0],["d","Glutamate",1]]},{"n":19,"q":"Lesch-Nyhan syndrome may lead to:","tags":[],"ans":"d) All of the above","o":[["a","Self-destructive behavior",0],["b","Gout",0],["c","Elevated PRPP",0],["d","All of the above",1]]},{"n":20,"q":"Hyperuricemia can result from defect in enzymes, except:","tags":[],"ans":"a) Carbamoyl phosphate synthase II","o":[["a","Carbamoyl phosphate synthase II",1],["b","HGPRTase",0],["c","PRPP synthase",0],["d","Glucose-6-phosphatase",0]]},{"n":21,"q":"The end product of purine metabolism in humans is:","tags":[],"ans":"b) Uric acid","o":[["a","Creatinine",0],["b","Uric acid",1],["c","Urea",0],["d","Ammonia",0]]},{"n":22,"q":"The salvage pathway for purines involves the enzyme:","tags":[],"ans":"c) HGPRTase","o":[["a","PRPP amidotransferase",0],["b","PRPP synthase",0],["c","HGPRTase",1],["d","Xanthine oxidase",0]]},{"n":23,"q":"Enzyme involved in immunodeficiency disease of purine metabolism:","tags":[],"ans":"a) Adenosine deaminase","o":[["a","Adenosine deaminase",1],["b","Xanthine oxidase",0],["c","PRPP synthetase",0],["d","HGPRTase",0]]},{"n":24,"q":"Purine salvage occurs in the tissues, except:","tags":[],"ans":"c) Liver","o":[["a","RBC",0],["b","Brain",0],["c","Liver",1],["d","Polymorphonuclear leukocytes",0]]},{"n":25,"q":"Allopurinol is used in the treatment of:","tags":[],"ans":"c) Gout","o":[["a","Rickets",0],["b","Cancer",0],["c","Gout",1],["d","Pellagra",0]]},{"n":26,"q":"Lesch-Nyhan syndrome is due to the lack of:","tags":[],"ans":"a) HGPRTase","o":[["a","HGPRTase",1],["b","APRTase",0],["c","Adenosine deaminase",0],["d","PRPP amidotransferase",0]]},{"n":27,"q":"An activator of glutamine:PRPP amidotransferase (committed step of de novo purine synthesis) is:","tags":[],"ans":"d) PRPP","o":[["a","AMP",0],["b","GMP",0],["c","IMP",0],["d","PRPP",1]]},{"n":28,"q":"The function of nucleotides includes:","tags":[],"ans":"d) All of the above","o":[["a","Second messenger",0],["b","Energy currency and high energy equivalents",0],["c","Regulators of intermediary metabolism",0],["d","All of the above",1]]},{"n":29,"q":"Which is not a precursor for de novo purine biosynthesis?","tags":[],"ans":"d) Arginine","o":[["a","Aspartic acid",0],["b","Glycine",0],["c","Glutamine",0],["d","Arginine",1]]},{"n":30,"q":"Order of enzymes from AMP to uric acid: (1) deaminase (2) nucleoside phosphorylase (3) nucleotidase (4) xanthine oxidase","tags":[],"ans":"e) 3,1,2,4","o":[["a","1,2,3,4",0],["b","1,3,2,4",0],["c","1,4,2,3",0],["d","3,2,1,4",0],["e","3,1,2,4",1]]},{"n":31,"q":"Which statement best describes xanthine?","tags":[],"ans":"c) It is oxidized to form uric acid","o":[["a","Direct precursor of guanine",0],["b","Covalently binds allopurinol",0],["c","It is oxidized to form uric acid",1],["d","It is oxidized to form hypoxanthine",0],["e","A substrate rather than a product of xanthine oxidase",0]]},{"n":32,"q":"Purine nucleotide biosynthesis can be inhibited by:","tags":[],"ans":"c) Adenosine monophosphate","o":[["a","Guanosine triphosphate",0],["b","Uridine monophosphate",0],["c","Adenosine monophosphate",1],["d","Adenosine triphosphate",0],["e","Inosine diphosphate",0]]},{"n":33,"q":"Which condition is associated with hypouricemia?","tags":[],"ans":"b) Adenosine deaminase deficiency Note: xanthine oxidase deficiency also causes hypouricemia, but it is not among the choices.","o":[["a","Lesch-Nyhan syndrome",0],["b","Adenosine deaminase deficiency",1],["c","Overactivity of PRPP synthetase",0],["d","Overactivity of amidotransferase",0],["e","Von Gierke's disease",0]]},{"n":34,"q":"Which would NOT contribute to hyperuricemia (gout)?","tags":[],"ans":"b) Inhibition of xanthine oxidase","o":[["a","High levels of PRPP",0],["b","Inhibition of xanthine oxidase",1],["c","High turnover of nucleic acids",0],["d","High activity of adenosine deaminase",0],["e","Deficiency of HGPRT",0]]},{"n":35,"q":"First nucleotide formed in de novo synthesis of pyrimidine?","tags":[],"ans":"a) Uracil (UMP)","o":[["a","Uracil (UMP)",1],["b","Thymine",0],["c","Cytosine",0],["d","Arginine",0]]},{"n":36,"q":"End product of degradation of uracil nucleotide:","tags":[],"ans":"a) β-alanine","o":[["a","β-alanine",1],["b","Acetyl-CoA",0],["c","β-aminoisobutyrate",0],["d","Ketoglutarate",0]]},{"n":37,"q":"End product of degradation of cytosine nucleotide:","tags":[],"ans":"a) β-alanine","o":[["a","β-alanine",1],["b","Acetyl-CoA",0],["c","β-aminoisobutyrate",0],["d","Ketoglutarate",0]]},{"n":38,"q":"End product of degradation of thymine nucleotide:","tags":[],"ans":"c) β-aminoisobutyrate","o":[["a","β-alanine",0],["b","Acetyl-CoA",0],["c","β-aminoisobutyrate",1],["d","Ketoglutarate",0]]},{"n":39,"q":"Defective enzyme in type I orotic aciduria?","tags":[],"ans":"Both orotate phosphoribosyltransferase and orotidylate decarboxylase (UMP synthase).","o":[]},{"n":40,"q":"Defective enzyme in type II orotic aciduria?","tags":[],"ans":"Orotidylate decarboxylase only.","o":[]},{"n":41,"q":"Pyrimidine biosynthesis begins with the formation, from glutamine, ATP and CO2, of:","tags":[],"ans":"c) Carbamoyl phosphate","o":[["a","Carbamoyl aspartate",0],["b","Orotate",0],["c","Carbamoyl phosphate",1],["d","Dihydroorotate",0]]},{"n":42,"q":"The two nitrogens of the pyrimidine ring are contributed by:","tags":[],"ans":"b) Aspartate and carbamoyl phosphate","o":[["a","Ammonia and glycine",0],["b","Aspartate and carbamoyl phosphate",1],["c","Glutamine and ammonia",0],["d","Aspartate and ammonia",0]]},{"n":43,"q":"A substrate for enzymes of pyrimidine nucleotide biosynthesis is:","tags":[],"ans":"a) Allopurinol","o":[["a","Allopurinol",1],["b","Tetracycline",0],["c","Chloramphenicol",0],["d","Puromycin",0]]},{"n":44,"q":"An enzyme of pyrimidine biosynthesis sensitive to allosteric regulation is:","tags":[],"ans":"a) Aspartate transcarbamoylase","o":[["a","Aspartate transcarbamoylase",1],["b","Dihydroorotase",0],["c","Dihydroorotate dehydrogenase",0],["d","Orotidylic acid decarboxylase",0]]},{"n":45,"q":"The major catabolic product of pyrimidines in humans is:","tags":[],"ans":"a) β-Alanine","o":[["a","β-Alanine",1],["b","Urea",0],["c","Uric acid",0],["d","Guanine",0]]},{"n":46,"q":"Orotic aciduria type I reflects deficiency of:","tags":[],"ans":"a) Orotate phosphoribosyltransferase and orotidylate decarboxylase","o":[["a","Orotate phosphoribosyltransferase and orotidylate decarboxylase",1],["b","Dihydroorotate dehydrogenase",0],["c","Dihydroorotase",0],["d","Carbamoyl phosphate synthetase",0]]},{"n":47,"q":"Orotic aciduria type II reflects deficiency of:","tags":[],"ans":"b) Orotidylate decarboxylase","o":[["a","Orotate phosphoribosyltransferase",0],["b","Orotidylate decarboxylase",1],["c","Dihydroorotase",0],["d","Dihydroorotate dehydrogenase",0]]},{"n":48,"q":"The nitrogen atoms of the pyrimidine nucleus are provided by:","tags":[],"ans":"d) Glutamine and aspartate","o":[["a","Glutamate",0],["b","Glutamate and aspartate",0],["c","Glutamine",0],["d","Glutamine and aspartate",1]]},{"n":49,"q":"The carbon atoms of the pyrimidine nucleus are provided by:","tags":[],"ans":"b) CO2 and aspartate","o":[["a","Glycine and aspartate",0],["b","CO2 and aspartate",1],["c","CO2 and glutamate",0],["d","CO2 and glutamine",0]]},{"n":50,"q":"The first pyrimidine nucleotide formed in de novo synthesis is:","tags":[],"ans":"a) UMP","o":[["a","UMP",1],["b","CMP",0],["c","CTP",0],["d","TMP",0]]},{"n":51,"q":"β-Alanine is formed from catabolism of:","tags":[],"ans":"d) Cytosine and uracil","o":[["a","Thymine",0],["b","Thymine and cytosine",0],["c","Thymine and uracil",0],["d","Cytosine and uracil",1]]},{"n":52,"q":"Orotic aciduria can be controlled by:","tags":[],"ans":"d) Oral administration of uridine","o":[["a","Oral orotic acid",0],["b","Less dietary orotic acid",0],["c","Less dietary pyrimidines",0],["d","Oral administration of uridine",1]]},{"n":53,"q":"Antidiuretic hormone:","tags":[],"ans":"d) Acts on distal convoluted tubules and collecting ducts","o":[["a","Is secreted by hypothalamus",0],["b","Secretion increases when plasma osmolality decreases",0],["c","Increases obligatory reabsorption of water",0],["d","Acts on distal convoluted tubules and collecting ducts",1]]},{"n":54,"q":"Vasopressin (ADH):","tags":[],"ans":"a) Enhances facultative reabsorption of water","o":[["a","Enhances facultative reabsorption of water",1],["b","Decreases reabsorption of water",0],["c","Increases excretion of calcium",0],["d","Decreases excretion of calcium",0]]},{"n":55,"q":"An important cause of water intoxication is:","tags":[],"ans":"b) Renal failure","o":[["a","Nephrogenic diabetes insipidus",0],["b","Renal failure",1],["c","Gastroenteritis",0],["d","Fanconi syndrome",0]]},{"n":56,"q":"Oedema can occur when:","tags":[],"ans":"c) Plasma proteins are decreased","o":[["a","Plasma Na and Cl are decreased",0],["b","Plasma Na and Cl are increased",0],["c","Plasma proteins are decreased",1],["d","Plasma proteins are increased",0]]},{"n":57,"q":"What are the types of dehydration?","tags":[],"ans":"Hypertonic, hypotonic and isotonic dehydration.","o":[]},{"n":58,"q":"Difference between osmolarity and osmolality?","tags":[],"ans":"Osmolarity = osmoles per liter of solution. Osmolality = osmoles per kilogram of solvent.","o":[]},{"n":59,"q":"What are the major biochemical abnormalities?","tags":[],"ans":"Uremia (high urea and creatinine), hyperkalemia and metabolic acidosis (low HCO3− and low pH).","o":[]},{"n":60,"q":"Why is potassium elevated?","tags":[],"ans":"Reduced renal excretion of K+, plus acidosis and cell breakdown moving K+ out of cells.","o":[]},{"n":61,"q":"Why does metabolic acidosis develop?","tags":[],"ans":"The failing kidney excretes less H+ and regenerates less HCO3−, and organic acids are retained.","o":[]},{"n":62,"q":"What is the indication for urgent dialysis?","tags":[],"ans":"Kidney failure (acute severe AKI) in which waste is not excreted and acid, K+ and water are retained. In this case: urea 180, creatinine 8.5, K+ 6.8 and pH 7.18.","o":[]},{"n":63,"q":"Which substances are removed efficiently by hemodialysis?","tags":[],"ans":"Urea, creatinine, excess K+, phosphate, organic acids and excess water.","o":[]},{"n":64,"q":"Why can small changes in pH produce major disturbances?","tags":[],"ans":"They disturb enzyme function, electrolytes (Na+, K+, Cl−), membrane function and hormones.","o":[]},{"n":65,"q":"Explain why bicarbonate–carbonic acid is the most important plasma buffer.","tags":[],"ans":"High concentration (40–50% of buffering); HCO3− is regulated by the kidney and H2CO3 by the lung; high alkali reserve (20 : 1).","o":[]},{"n":66,"q":"Enumerate the major renal mechanisms for regulation of pH.","tags":[],"ans":"Excretion of H+; reabsorption of HCO3−; excretion of titratable acid (NaH2PO4); excretion of NH4+.","o":[]},{"n":67,"q":"During renal reabsorption of filtered bicarbonate in the PCT, which statement is correct?","tags":[],"ans":"b) Filtered HCO3− is converted to CO2 and water, allowing its recovery as HCO3− in blood","o":[["a","All secreted H+ is excreted in urine",0],["b","Filtered HCO3− is converted to CO2 and water, allowing its recovery as HCO3− in blood",1],["c","Each HCO3− reabsorbed is a new one generated",0],["d","It always produces net acid excretion",0]]},{"n":68,"q":"Which renal process removes one H+ and adds one new HCO3− to blood?","tags":[],"ans":"c) Excretion of H+ as NaH2PO4","o":[["a","Filtration of bicarbonate",0],["b","Reabsorption of filtered bicarbonate",0],["c","Excretion of H+ as NaH2PO4",1],["d","Passive diffusion of CO2",0]]},{"n":69,"q":"Metabolic acidosis with increased urinary NaH2PO4. Best explanation:","tags":[],"ans":"b) Secreted H+ combines with phosphate → net acid excretion and new HCO3−","o":[["a","Filtered HCO3− is lost in urine",0],["b","Secreted H+ combines with phosphate → net acid excretion and new HCO3−",1],["c","Ammonium is converted into phosphate",0],["d","Carbonic anhydrase is inhibited",0]]},{"n":70,"q":"Which measurement best represents titratable acidity?","tags":[],"ans":"c) mL of 0.1 N NaOH needed to raise 1 L urine to pH 7.4","o":[["a","Urinary NH4+",0],["b","Plasma bicarbonate",0],["c","mL of 0.1 N NaOH needed to raise 1 L urine to pH 7.4",1],["d","Urinary PCO2",0]]},{"n":71,"q":"Which of the following is not a precursor for de novo purine biosynthesis?","tags":["Summative 2020"],"ans":"d) Arginine","o":[["a","Aspartic acid",0],["b","Glycine",0],["c","Glutamine",0],["d","Arginine",1]]},{"n":72,"q":"Which statement for purine biosynthesis is incorrect?","tags":["End 2025"],"ans":"a) Requires vitamin B12","o":[["a","Requires vitamin B12",1],["b","Assembled on ribose phosphate",0],["c","Requires PRPP",0],["d","Requires glycine",0]]},{"n":73,"q":"In purine biosynthesis, nitrogen atoms at positions 3 and 9 are contributed by:","tags":["End 2026"],"ans":"b) Glutamine","o":[["a","Glycine",0],["b","Glutamine",1],["c","Alanine",0],["d","Threonine",0]]},{"n":74,"q":"Purines and pyrimidines are:","tags":["End 2025"],"ans":"b) Dietary non-essential","o":[["a","Dietary essential",0],["b","Dietary non-essential",1],["c","Derived from essential fatty acids",0],["d","Derivatives of essential amino acid",0]]},{"n":75,"q":"Which statement best describes xanthine?","tags":["Final 2025"],"ans":"c) It is oxidized to form uric acid","o":[["a","It is a direct precursor of guanine",0],["b","It covalently binds allopurinol",0],["c","It is oxidized to form uric acid",1],["d","It is oxidized to form hypoxanthine",0]]},{"n":76,"q":"The end product of purine metabolism in humans is:","tags":["Summative Nov 2022"],"ans":"b) Uric acid","o":[["a","Creatinine",0],["b","Uric acid",1],["c","Urea",0],["d","Ammonia",0]]},{"n":77,"q":"What are the sources of atoms in the purine ring?","tags":["Final 2026"],"ans":"N1: aspartate. C2: N10-formyl THF. N3 and N9: amide N of glutamine. C4, C5 and N7: glycine. C6: respiratory CO2. C8: N5,N10-methenyl THF.","o":[]},{"n":78,"q":"Define gout.","tags":["Final 2025"],"ans":"A metabolic disorder with elevated serum uric acid, due to increased formation of uric acid or decreased renal excretion; urate deposits (tophi) cause painful arthritis.","o":[]},{"n":79,"q":"All of the following contribute to the structure of the pyrimidine ring except:","tags":["End 2022"],"ans":"a) Glycine","o":[["a","Glycine",1],["b","Glutamine",0],["c","Aspartate",0],["d","CO2",0]]},{"n":80,"q":"The two nitrogens of the pyrimidine ring are contributed by:","tags":["Final 2025"],"ans":"b) Aspartate and carbamoyl phosphate","o":[["a","Ammonia and glycine",0],["b","Aspartate and carbamoyl phosphate",1],["c","Glutamine and ammonia",0],["d","Aspartate and ammonia",0]]},{"n":81,"q":"The two nitrogens of the pyrimidine ring are contributed by:","tags":["End 2025"],"ans":"b) Glutamine and aspartate","o":[["a","Glutamate and ammonia",0],["b","Glutamine and aspartate",1],["c","Glutamate and glutamine",0],["d","ATP and carbamoyl phosphate",0]]},{"n":82,"q":"The two nitrogens of the pyrimidine ring are contributed by:","tags":["Summative Nov 2022"],"ans":"d) Aspartate and carbamoyl phosphate","o":[["a","Glutamate and ammonia",0],["b","Glutamate and aspartate",0],["c","Glutamate and glutamine",0],["d","Aspartate and carbamoyl phosphate",1]]},{"n":83,"q":"The enzyme that catalyzes the first step in de novo pyrimidine synthesis is:","tags":["End 2026"],"ans":"b) CPS-II","o":[["a","CPS-I",0],["b","CPS-II",1],["c","Aspartate transcarbamoylase",0],["d","Dihydro-orotase",0]]},{"n":84,"q":"The rate controlling step of pyrimidine biosynthesis is catalyzed by:","tags":["End 2022, Summative Nov 2022"],"ans":"b) Aspartate transcarbamoylase Note: The lecture names ATCase as the committed step; it also states that in mammalian cells CPS-II is the main regulated step.","o":[["a","Orotidylate decarboxylase",0],["b","Aspartate transcarbamoylase",1],["c","Carbamoyl phosphate synthase II",0],["d","Orotate phosphoribosyl transferase",0]]},{"n":85,"q":"Dihydro-orotic acid is converted to orotic acid by:","tags":["Final 2026"],"ans":"c) Dihydro-orotate dehydrogenase","o":[["a","Dihydro-orotase",0],["b","Orotate phosphoribosyl transferase",0],["c","Dihydro-orotate dehydrogenase",1],["d","Thymidylate synthase",0]]},{"n":86,"q":"The first pyrimidine nucleotide formed in de novo synthesis is:","tags":["End 2025"],"ans":"a) UMP","o":[["a","UMP",1],["b","CMP",0],["c","CTP",0],["d","TMP",0]]},{"n":87,"q":"CTP is synthesized from UTP by using the amino group from:","tags":["Final 2026"],"ans":"c) Glutamine","o":[["a","Aspartate",0],["b","Glycine",0],["c","Glutamine",1],["d","PRPP",0]]},{"n":88,"q":"The activity of which enzyme is inhibited by the chemotherapeutic agent during deoxyribonucleotide synthesis? [Summative 2020]","tags":[],"ans":"c) Thymidylate synthase Note: A circulated key marks b. The lecture describes chemotherapy blocking thymidylate synthase (5-FU) and dihydrofolate reductase (methotrexate), so both a and c are defensible.","o":[["a","Dihydrofolate reductase",0],["b","Ribonucleotide reductase",0],["c","Thymidylate synthase",1],["d","CTP synthetase",0]]},{"n":89,"q":"5-Fluorouracil acts by inhibiting:","tags":["End 2026"],"ans":"b) Thymidylate synthase","o":[["a","CPS-II",0],["b","Thymidylate synthase",1],["c","OMP decarboxylase",0],["d","Dihydrofolate reductase",0]]},{"n":90,"q":"Explain: methotrexate is used as an anti-cancer agent.","tags":["Final 2025"],"ans":"It is a structural analogue that inhibits dihydrofolate reductase, so THF is not regenerated. This stops the conversion of dUMP to dTMP, so DNA synthesis and division of cancer cells stop.","o":[]},{"n":91,"q":"The major catabolic product of pyrimidines in humans is:","tags":["End 2025"],"ans":"a) β-Alanine","o":[["a","β-Alanine",1],["b","Urea",0],["c","Uric acid",0],["d","Guanine",0]]},{"n":92,"q":"Orotic aciduria type I reflects deficiency of:","tags":["End 2025"],"ans":"a) Orotate phosphoribosyl transferase and orotidylate decarboxylase","o":[["a","Orotate phosphoribosyl transferase and orotidylate decarboxylase",1],["b","Dihydroorotate dehydrogenase",0],["c","Dihydroorotase",0],["d","Carbamoyl phosphate synthetase",0]]},{"n":93,"q":"The largest percentage of body water is located in:","tags":["Summative 2020"],"ans":"a) Intracellular fluid","o":[["a","Intracellular fluid",1],["b","Extracellular fluid",0],["c","Interstitial fluid",0],["d","Blood plasma",0]]},{"n":94,"q":"The only cation exerting significant osmotic pressure in the ECF is:","tags":["Summative 2020"],"ans":"b) Na+","o":[["a","K+",0],["b","Na+",1],["c","Mg2+",0],["d","Ca2+",0]]},{"n":95,"q":"The main intracellular anion is:","tags":["End 2022"],"ans":"c) Phosphate (PO4)","o":[["a","K",0],["b","Na",0],["c","Phosphate (PO4)",1],["d","Cl",0]]},{"n":96,"q":"The hormone that stimulates the adrenal gland to release aldosterone is:","tags":["Summative 2020"],"ans":"c) Angiotensin II","o":[["a","ACE",0],["b","Angiotensin I",0],["c","Angiotensin II",1],["d","Antidiuretic hormone",0]]},{"n":97,"q":"Antidiuretic hormone:","tags":["End 2026"],"ans":"d) Acts on distal convoluted tubules and collecting ducts","o":[["a","Is secreted by hypothalamus",0],["b","Secretion increases when plasma osmolality decreases",0],["c","Increases obligatory reabsorption of water",0],["d","Acts on distal convoluted tubules and collecting ducts",1]]},{"n":98,"q":"The mechanism of vasopressin (ADH) in regulating water output is:","tags":["Summative Nov 2022"],"ans":"a) Enhancing facultative reabsorption of water","o":[["a","Enhancing facultative reabsorption of water",1],["b","Decreasing reabsorption of water",0],["c","Increasing excretion of calcium",0],["d","Decreasing excretion of calcium",0]]},{"n":99,"q":"An important cause of water intoxication is:","tags":["Summative Nov 2022, End 2025"],"ans":"b) Renal failure","o":[["a","Nephrogenic diabetes insipidus",0],["b","Renal failure",1],["c","Gastroenteritis",0],["d","Fanconi syndrome",0]]},{"n":100,"q":"Edema is accumulation of fluid in the:","tags":["End 2022"],"ans":"d) Interstitial space","o":[["a","Intracellular space",0],["b","Special fluid compartments",0],["c","Plasma",0],["d","Interstitial space",1]]},{"n":101,"q":"Oedema can occur when:","tags":["End 2026"],"ans":"c) Plasma proteins are decreased","o":[["a","Plasma Na and Cl are decreased",0],["b","Plasma K and Ca are decreased",0],["c","Plasma proteins are decreased",1],["d","Plasma proteins are increased",0]]},{"n":102,"q":"Enumerate types of dehydration.","tags":["Final 2025"],"ans":"Hypertonic, hypotonic and isotonic dehydration.","o":[]},{"n":103,"q":"What is the difference between osmolarity and osmolality?","tags":["Final 2025, Final 2026"],"ans":"Osmolarity is the number of osmoles per liter of solution; osmolality is the number of osmoles per kilogram of solvent.","o":[]},{"n":104,"q":"Which substance would NOT normally be expected in urine?","tags":["Summative 2020"],"ans":"d) Protein","o":[["a","Nitrogenous waste",0],["b","Water",0],["c","Sodium",0],["d","Protein",1],["e","Chloride",0]]},{"n":105,"q":"Which part acts as a kidney in dialysis?","tags":["Summative 2020, End 2022, Summative Nov 2022"],"ans":"a) Dialyzer","o":[["a","Dialyzer",1],["b","Nephrolyzer",0],["c","Kidneylyzer",0],["d","Hemolyzer",0]]},{"n":106,"q":"The basic principle of haemodialysis is:","tags":["End 2022"],"ans":"a) Diffusion","o":[["a","Diffusion",1],["b","Convection",0],["c","Conduction",0],["d","None of these",0]]},{"n":107,"q":"Osmosis is a special case of:","tags":["End 2022"],"ans":"c) Diffusion","o":[["a","Filtration",0],["b","Active transport",0],["c","Diffusion",1],["d","Facilitated diffusion",0]]},{"n":108,"q":"In hemodialysis, the number of sessions (3 to 4 hours each) is:","tags":["End 2026"],"ans":"c) Three per week","o":[["a","One per week",0],["b","Three per month",0],["c","Three per week",1],["d","Nine per month",0]]},{"n":109,"q":"The dialysis solution has levels of minerals like potassium and calcium that are:","tags":["End 2025, End 2026"],"ans":"c) Similar to their natural concentration in healthy blood Note: The lecture text says \"similar\"; its dialysate table shows K+ as low, to remove excess potassium.","o":[["a","More than their natural concentration in healthy blood",0],["b","Less than their natural concentration in healthy blood",0],["c","Similar to their natural concentration in healthy blood",1],["d","None of the above",0]]},{"n":110,"q":"Dialysis solution has a bicarbonate level ........ normal blood, to act as a pH buffer.","tags":["End 2025"],"ans":"a) Higher than in","o":[["a","Higher than in",1],["b","Less than in",0],["c","Similar to in",0],["d","None of the above",0]]},{"n":111,"q":"Extraneal solution used in peritoneal dialysis contains which osmotic agent?","tags":["End 2022, End 2025"],"ans":"b) Icodextrin","o":[["a","Amino acids",0],["b","Icodextrin",1],["c","Glucose",0],["d","HCO3",0]]},{"n":112,"q":"Nutrineal solution used in peritoneal dialysis contains which osmotic agent?","tags":["Final 2026"],"ans":"a) Amino acids","o":[["a","Amino acids",1],["b","Icodextrin",0],["c","HCO3",0],["d","Glucose",0]]},{"n":113,"q":"Peritoneal dialysis uses a ........ as the access for treatment.","tags":["Summative Nov 2022"],"ans":"a) Catheter","o":[["a","Catheter",1],["b","Fistula",0],["c","Graft",0],["d","Dialysis machine",0]]},{"n":114,"q":"Which of the following is a problem of peritoneal dialysis?","tags":["Summative Nov 2022, End 2025, Final 2026"],"ans":"b) Abdominal infection","o":[["a","Nausea",0],["b","Abdominal infection",1],["c","Insomnia",0],["d","Respiration problems",0]]},{"n":115,"q":"A buffer solution comprises which of the following?","tags":["Summative 2020"],"ans":"d) A weak acid and its conjugate base","o":[["a","A weak acid in solution",0],["b","A strong acid in solution",0],["c","A weak base in solution",0],["d","A weak acid and its conjugate base",1]]},{"n":116,"q":"The normal pH of the blood is approximately:","tags":["Summative Nov 2022"],"ans":"b) 7.4","o":[["a","7.2",0],["b","7.4",1],["c","7.6",0],["d","7.8",0]]},{"n":117,"q":"The first acting regulatory mechanism in acid-base homeostasis is:","tags":["Summative Nov 2022"],"ans":"a) Bicarbonate buffer system","o":[["a","Bicarbonate buffer system",1],["b","Protein buffer system",0],["c","Respiratory mechanism",0],["d","Renal mechanism",0]]},{"n":118,"q":"Normal arterial HCO3− level is:","tags":["End 2026"],"ans":"c) 22–26 mmol/L","o":[["a","12–18 mmol/L",0],["b","18–22 mmol/L",0],["c","22–26 mmol/L",1],["d","26–30 mmol/L",0]]},{"n":119,"q":"The bicarbonate to carbonic acid ratio in normal plasma is:","tags":["End 2026"],"ans":"c) 20 : 1","o":[["a","10 : 1",0],["b","15 : 1",0],["c","20 : 1",1],["d","25 : 1",0]]},{"n":120,"q":"Which system regulates the base component of the bicarbonate buffer?","tags":["End 2026"],"ans":"b) Kidney","o":[["a","Lung",0],["b","Kidney",1],["c","Liver",0],["d","Intestine",0]]},{"n":121,"q":"The major titratable acid present in urine is:","tags":["Summative Nov 2022"],"ans":"a) Sodium acid phosphate","o":[["a","Sodium acid phosphate",1],["b","Hydrochloric acid",0],["c","Carbonic acid",0],["d","Glutamic acid",0]]},{"n":122,"q":"Titratable acidity of urine mainly reflects excretion of:","tags":["End 2026"],"ans":"c) Sodium acid phosphate","o":[["a","Ammonium chloride",0],["b","Sodium bicarbonate",0],["c","Sodium acid phosphate",1],["d","Free hydrogen ions",0]]},{"n":123,"q":"Explain: metabolic alkalosis may develop during gastric suction.","tags":["Final 2026"],"ans":"Gastric suction removes HCl. Loss of Cl− makes the kidneys reabsorb more HCO3− to keep electrolyte balance (hypochloremic alkalosis).","o":[]},{"n":124,"q":"Enumerate the four major renal mechanisms for regulation of pH.","tags":["Final 2026"],"ans":"Excretion of H+; reabsorption of HCO3−; excretion of titratable acid (NaH2PO4); excretion of NH4+.","o":[]},{"n":125,"q":"The first purine nucleotide synthesized in the de novo pathway is:","tags":[],"ans":"c) IMP","o":[["a","AMP",0],["b","GMP",0],["c","IMP",1],["d","PRPP",0]]},{"n":126,"q":"Which of the following conditions is associated with hypouricemia?","tags":[],"ans":"b) Xanthine oxidase deficiency","o":[["a","Lesch-Nyhan syndrome",0],["b","Xanthine oxidase deficiency",1],["c","Overactivity of PRPP synthetase",0],["d","Von Gierke's disease",0]]},{"n":127,"q":"Secondary gout can be caused by all of the following EXCEPT:","tags":[],"ans":"d) Defect in PRPP amidotransferase feedback site","o":[["a","Cancers (leukemia/lymphoma)",0],["b","High cell turnover (chemotherapy, psoriasis)",0],["c","Chronic kidney disease",0],["d","Defect in PRPP amidotransferase feedback site",1]]},{"n":128,"q":"What is the first pyrimidine nucleotide synthesized in the de novo pathway?","tags":[],"ans":"Uridine monophosphate (UMP).","o":[]},{"n":129,"q":"Which precursors contribute the pyrimidine ring atoms?","tags":[],"ans":"Glutamine → N3; CO2 → C2; Aspartate → N1, C4, C5, C6.","o":[]},{"n":130,"q":"Name the only mitochondrial enzyme of de novo pyrimidine synthesis.","tags":[],"ans":"Dihydroorotate dehydrogenase.","o":[]},{"n":131,"q":"Differentiate between Type I and Type II orotic aciduria.","tags":[],"ans":"Type I: deficiency of both orotate phosphoribosyltransferase and orotidylate decarboxylase. Type II: orotidylate decarboxylase only.","o":[]},{"n":132,"q":"Intracellular fluid makes up what fraction of total body water?","tags":[],"ans":"b) 2/3","o":[["a","1/3",0],["b","2/3",1],["c","1/2",0],["d","1/4",0]]},{"n":133,"q":"The main regulator of water intake is:","tags":[],"ans":"c) Thirst","o":[["a","Aldosterone",0],["b","ANP",0],["c","Thirst",1],["d","Renin",0]]},{"n":134,"q":"Which ion is high in intracellular fluid?","tags":[],"ans":"b) K+","o":[["a","Na+",0],["b","K+",1],["c","Cl−",0],["d","HCO3−",0]]},{"n":135,"q":"The largest daily source of water loss is:","tags":[],"ans":"d) Urine","o":[["a","Sweat",0],["b","Intestines",0],["c","Lungs and skin",0],["d","Urine",1]]},{"n":136,"q":"Which hormone acts acutely to reduce plasma volume?","tags":[],"ans":"a) ANP","o":[["a","ANP",1],["b","ADH",0],["c","Aldosterone",0],["d","Renin",0]]},{"n":137,"q":"Hypotonic dehydration is treated by giving:","tags":[],"ans":"b) Water and electrolytes (saline)","o":[["a","Water only",0],["b","Water and electrolytes (saline)",1],["c","Glucose only",0],["d","Diuretics",0]]},{"n":138,"q":"In hypertonic dehydration, water shifts from:","tags":[],"ans":"b) Cells to ECF","o":[["a","ECF to cells",0],["b","Cells to ECF",1],["c","Plasma to urine",0],["d","No shift occurs",0]]},{"n":139,"q":"Hyponatremia is defined as serum sodium below:","tags":[],"ans":"c) 135 mmol/L","o":[["a","150 mmol/L",0],["b","145 mmol/L",0],["c","135 mmol/L",1],["d","120 mmol/L",0]]},{"n":140,"q":"Which type of dehydration has NO shift of water to or from the cells?","tags":[],"ans":"c) Isotonic","o":[["a","Hypertonic",0],["b","Hypotonic",0],["c","Isotonic",1],["d","All of them",0]]},{"n":141,"q":"A patient is weak, with no thirst and normal urine volume after losing salt and water but drinking only water. This is:","tags":[],"ans":"b) Hypotonic dehydration","o":[["a","Hypertonic dehydration",0],["b","Hypotonic dehydration",1],["c","Isotonic dehydration",0],["d","Water intoxication",0]]},{"n":142,"q":"Osmolality is the number of osmoles per:","tags":[],"ans":"b) Kilogram of solvent","o":[["a","Liter of solution",0],["b","Kilogram of solvent",1],["c","Mole of solute",0],["d","Gram of protein",0]]},{"n":143,"q":"Aldosterone secretion is stimulated by:","tags":[],"ans":"a) Angiotensin II","o":[["a","Angiotensin II",1],["b","ANP",0],["c","ADH",0],["d","High plasma volume",0]]},{"n":144,"q":"Moderate dehydration (5–8% of body weight) adds which sign to the mild signs?","tags":[],"ans":"a) Oliguria and orthostatic hypotension","o":[["a","Oliguria and orthostatic hypotension",1],["b","Coma",0],["c","Fever only",0],["d","Skin turgor only",0]]},{"n":145,"q":"Which is NOT a cause of edema?","tags":[],"ans":"d) Increased plasma proteins","o":[["a","Decreased plasma proteins",0],["b","Retention of sodium",0],["c","Increased capillary blood pressure",0],["d","Increased plasma proteins",1]]},{"n":146,"q":"Water of metabolism accounts for how much of daily intake?","tags":[],"ans":"a) 250 mL (10%)","o":[["a","250 mL (10%)",1],["b","750 mL (30%)",0],["c","1500 mL (60%)",0],["d","2300 mL",0]]},{"n":147,"q":"Dialysis works on the principles of:","tags":[],"ans":"a) Diffusion and osmosis across a semipermeable membrane","o":[["a","Diffusion and osmosis across a semipermeable membrane",1],["b","Active transport only",0],["c","Endocytosis",0],["d","Gravity filtration only",0]]},{"n":148,"q":"Diffusion is the movement of solutes from:","tags":[],"ans":"b) High to low concentration","o":[["a","Low to high concentration",0],["b","High to low concentration",1],["c","Equal to equal concentration",0],["d","Against a pressure gradient",0]]},{"n":149,"q":"Osmosis is the movement of water from a region of:","tags":[],"ans":"b) Lower solute concentration to higher","o":[["a","Higher solute concentration to lower",0],["b","Lower solute concentration to higher",1],["c","Equal solute concentration",0],["d","None of the above",0]]},{"n":150,"q":"Which of the following is an endocrine function of the kidney?","tags":[],"ans":"c) Erythropoietin production","o":[["a","Excretion of urea",0],["b","Glucose reabsorption",0],["c","Erythropoietin production",1],["d","H+ excretion",0]]},{"n":151,"q":"The renal enzyme that makes active vitamin D is:","tags":[],"ans":"b) 1-hydroxylase","o":[["a","25-hydroxylase",0],["b","1-hydroxylase",1],["c","Xanthine oxidase",0],["d","Carbonic anhydrase",0]]},{"n":152,"q":"Which is NOT expected in the plasma of renal failure?","tags":[],"ans":"c) High bicarbonate","o":[["a","High urea",0],["b","High creatinine",0],["c","High bicarbonate",1],["d","Hyperkalaemia",0]]},{"n":153,"q":"The main role of albumin in osmotic pressure is:","tags":[],"ans":"b) It attracts water into the intravascular space","o":[["a","It crosses capillary pores freely",0],["b","It attracts water into the intravascular space",1],["c","It removes sodium from blood",0],["d","It is filtered by the glomerulus",0]]},{"n":154,"q":"Counter-current flow in hemodialysis:","tags":[],"ans":"a) Maximizes solute movement between blood and dialysate","o":[["a","Maximizes solute movement between blood and dialysate",1],["b","Stops diffusion",0],["c","Adds proteins to blood",0],["d","Prevents ultrafiltration",0]]},{"n":155,"q":"Compared with normal blood, dialysate bicarbonate is set:","tags":[],"ans":"b) Slightly higher","o":[["a","Much lower",0],["b","Slightly higher",1],["c","Absent",0],["d","Exactly the same",0]]},{"n":156,"q":"A typical hemodialysis schedule is:","tags":[],"ans":"b) 3 sessions/week, 3–4 hours each","o":[["a","Daily for 30 min",0],["b","3 sessions/week, 3–4 hours each",1],["c","Once a month",0],["d","4–5 exchanges per day",0]]},{"n":157,"q":"Blood required (mL) to raise Hb is calculated as:","tags":[],"ans":"a) Weight (kg) × 3 × grams of Hb to be raised","o":[["a","Weight (kg) × 3 × grams of Hb to be raised",1],["b","Weight (kg) × 30",0],["c","Hb × 3 only",0],["d","Weight (kg) / grams of Hb",0]]},{"n":158,"q":"The osmotic agent in conventional peritoneal dialysis is:","tags":[],"ans":"a) Glucose","o":[["a","Glucose",1],["b","Albumin",0],["c","Urea",0],["d","Bicarbonate",0]]},{"n":159,"q":"Extraneal uses which osmotic agent?","tags":[],"ans":"b) Icodextrin","o":[["a","Amino acids",0],["b","Icodextrin",1],["c","Sodium chloride",0],["d","Lactate",0]]},{"n":160,"q":"Nutrineal contains:","tags":[],"ans":"c) Amino acids instead of glucose","o":[["a","Glucose",0],["b","Icodextrin",0],["c","Amino acids instead of glucose",1],["d","Heparin",0]]},{"n":161,"q":"The main disadvantage of peritoneal dialysis is:","tags":[],"ans":"a) Infection through the catheter","o":[["a","Infection through the catheter",1],["b","Need for a dialyzer",0],["c","Fixed clinic schedule",0],["d","Loss of residual kidney function",0]]},{"n":162,"q":"In renal failure, which electrolyte DECREASES?","tags":[],"ans":"c) Ca2+","o":[["a","K+",0],["b","PO43−",0],["c","Ca2+",1],["d","H+",0]]},{"n":163,"q":"Which is a “middle molecule” uremic toxin?","tags":[],"ans":"a) β2-microglobulin","o":[["a","β2-microglobulin",1],["b","Urea",0],["c","Creatinine",0],["d","Glucose",0]]},{"n":164,"q":"Compared with PD, hemodialysis has:","tags":[],"ans":"a) Higher efficiency and rapid clearance","o":[["a","Higher efficiency and rapid clearance",1],["b","Lower efficiency and gradual clearance",0],["c","Peritoneum as the membrane",0],["d","Glucose as osmotic agent",0]]},{"n":165,"q":"A transplanted kidney is placed in the:","tags":[],"ans":"b) Iliac fossa","o":[["a","Original renal fossa",0],["b","Iliac fossa",1],["c","Thoracic cavity",0],["d","Peritoneal cavity",0]]},{"n":166,"q":"K+ 6.8 mmol/L, HCO3− 14 mmol/L, pH 7.18 in AKI suggests:","tags":[],"ans":"a) Hyperkalemia with metabolic acidosis","o":[["a","Hyperkalemia with metabolic acidosis",1],["b","Respiratory alkalosis",0],["c","Hypokalemia",0],["d","Metabolic alkalosis",0]]},{"n":167,"q":"What are the characteristic plasma and urine findings in acute renal impairment?","tags":[],"ans":"Plasma: high urea and creatinine, hyperkalemia, hyperuricemia, hyperphosphatemia, low HCO3− and low pH. Urine: oliguria; low Na+ only if renal blood flow is low; high urea and osmolality only if ADH secretion is stimulated.","o":[]},{"n":168,"q":"Explain: metabolic alkalosis may develop with prolonged vomiting, gastric suction or high intestinal obstruction.","tags":[],"ans":"Loss of gastric HCl: loss of Cl− makes the kidney reabsorb more HCO3− → hypochloremic alkalosis.","o":[]},{"n":169,"q":"Explain: morphine poisoning leads to respiratory acidosis.","tags":[],"ans":"Morphine depresses the respiratory center → hypoventilation → CO2 retention → increased H2CO3 → low pH.","o":[]},{"n":170,"q":"Which of the following is a cause of respiratory acidosis?","tags":[],"ans":"b) Morphine poisoning","o":[["a","Hysterical hyperventilation",0],["b","Morphine poisoning",1],["c","Prolonged vomiting",0]]},{"n":171,"q":"Hypochloremic alkalosis is a feature of which condition?","tags":[],"ans":"b) Prolonged vomiting","o":[["a","Renal failure",0],["b","Prolonged vomiting",1],["c","Severe diarrhea",0]]},{"n":172,"q":"pH 7.25, PaCO2 50, HCO3− 24. What is the disorder?","tags":[],"ans":"a) Respiratory acidosis","o":[["a","Respiratory acidosis",1],["b","Metabolic acidosis",0],["c","Respiratory alkalosis",0]]},{"n":173,"q":"Respiratory alkalosis is compensated by:","tags":[],"ans":"b) ↓ HCO3−","o":[["a","↑ HCO3−",0],["b","↓ HCO3−",1],["c","↑ PaCO2",0]]},{"n":174,"q":"In hypokalemia, which shift leads to alkalosis?","tags":[],"ans":"b) K+ moves out of cells and H+ moves in","o":[["a","K+ moves into cells and H+ moves out",0],["b","K+ moves out of cells and H+ moves in",1],["c","Both ions move out of cells",0]]},{"n":175,"q":"Calculate blood pH: HCO3− = 24 mmol/L, H2CO3 = 1.2 mmol/L, pKa = 6.1.","tags":[],"ans":"pH = 6.1 + log (24 / 1.2) = 6.1 + log 20 = 6.1 + 1.3 = 7.4","o":[]},{"n":176,"q":"Which renal mechanism excretes H+ without changing filtered HCO3−, converting Na2HPO4 to NaH2PO4?","tags":[],"ans":"The phosphate (titratable acid) mechanism in the distal convoluted tubule.","o":[]},{"n":177,"q":"ABG: pH 7.30, pCO2 50, HCO3− 49. Diagnosis?","tags":[],"ans":"Respiratory acidosis with partial compensation. Note: the numbers are inconsistent (HCO3− 49 with pH 7.30); answered by the method in the lecture.","o":[]},{"n":178,"q":"ABG: pH 7.50, pCO2 50, HCO3− 41. Diagnosis?","tags":[],"ans":"Metabolic alkalosis with partial compensation.","o":[]},{"n":179,"q":"ABG: pH 7.35, pCO2 49, HCO3− 30. Diagnosis?","tags":[],"ans":"Respiratory acidosis with full compensation.","o":[]},{"n":180,"q":"ABG: pH 7.44, pCO2 48, HCO3− 35. Diagnosis?","tags":[],"ans":"Metabolic alkalosis with full compensation. ","o":[]},{"n":181,"q":"Describe the bicarbonate buffer system and its role in acid-base balance.","tags":[],"ans":"It is the pair H2CO3 / HCO3−. A strong acid is buffered by HCO3− forming H2CO3 (→ CO2 + H2O); a strong base is buffered by H2CO3 forming HCO3− and water. The lungs regulate CO2 and the kidneys regulate HCO3−; the normal ratio is 20 : 1.","o":[]},{"n":182,"q":"What is the normal arterial blood pH range?","tags":[],"ans":"b) 7.35–7.45","o":[["a","7.45–7.55",0],["b","7.35–7.45",1],["c","7.25–7.35",0],["d","7.15–7.25",0]]},{"n":183,"q":"Which enzyme accelerates the conversion between CO2 and carbonic acid?","tags":[],"ans":"c) Carbonic anhydrase","o":[["a","Carbonic oxidase",0],["b","Glutaminase",0],["c","Carbonic anhydrase",1],["d","Adenylate cyclase",0]]},{"n":184,"q":"Which is the normal plasma bicarbonate concentration?","tags":[],"ans":"c) 24 mmol/L","o":[["a","40 mmol/L",0],["b","12 mmol/L",0],["c","24 mmol/L",1],["d","60 mmol/L",0]]},{"n":185,"q":"Which buffer is especially important for buffering H+ inside erythrocytes?","tags":[],"ans":"b) Hemoglobin","o":[["a","Urinary phosphate only",0],["b","Hemoglobin",1],["c","Albumin",0],["d","Plasma sodium",0]]},{"n":186,"q":"Why is the bicarbonate buffer system particularly effective?","tags":[],"ans":"b) Its components are regulated by different organs","o":[["a","It permanently removes all fixed acids",0],["b","Its components are regulated by different organs",1],["c","It prevents all H+ from forming",0],["d","It operates independently of ventilation",0]]},{"n":187,"q":"Why can a weak acid and its conjugate base resist pH changes?","tags":[],"ans":"b) They accept or donate H+ as needed","o":[["a","They convert every added substance into water",0],["b","They accept or donate H+ as needed",1],["c","They keep H+ concentration absolutely constant",0],["d","They eliminate acid through exhalation alone",0]]},{"n":188,"q":"What is the main purpose of renal bicarbonate reabsorption?","tags":[],"ans":"c) To conserve filtered bicarbonate","o":[["a","To excrete all secreted H+",0],["b","To increase CO2 exhalation directly",0],["c","To conserve filtered bicarbonate",1],["d","To prevent filtration of bicarbonate",0]]},{"n":189,"q":"Why does ammonium excretion allow substantial renal acid excretion?","tags":[],"ans":"c) It binds H+ in the tubular lumen","o":[["a","It prevents renal bicarbonate generation",0],["b","It converts bicarbonate directly into oxygen",0],["c","It binds H+ in the tubular lumen",1],["d","It forces urine to remain at pH 7.4",0]]},{"n":190,"q":"A patient begins hyperventilating. Which immediate change is expected?","tags":[],"ans":"c) Decreased PCO2 and increased pH","o":[["a","Increased PCO2 and decreased pH",0],["b","Increased bicarbonate from immediate renal generation",0],["c","Decreased PCO2 and increased pH",1],["d","Increased ammonium excretion within seconds",0]]},{"n":191,"q":"pH 7.28, HCO3− 14, PCO2 30. The primary disorder is:","tags":[],"ans":"d) Metabolic acidosis","o":[["a","Metabolic alkalosis",0],["b","Respiratory alkalosis",0],["c","Respiratory acidosis",0],["d","Metabolic acidosis",1]]},{"n":192,"q":"pH 7.50, PCO2 28, HCO3− 22. Best interpretation:","tags":[],"ans":"a) Primary respiratory alkalosis","o":[["a","Primary respiratory alkalosis",1],["b","Primary respiratory acidosis",0],["c","Primary metabolic acidosis",0],["d","Primary metabolic alkalosis",0]]},{"n":193,"q":"In chronic respiratory acidosis plasma HCO3− rises. The renal response is:","tags":[],"ans":"d) Increased net acid excretion and HCO3− conservation","o":[["a","Complete cessation of bicarbonate filtration",0],["b","Reduced H+ secretion and increased HCO3− loss",0],["c","Reduced ammonium production and HCO3− reabsorption",0],["d","Increased net acid excretion and HCO3− conservation",1]]},{"n":194,"q":"Nonvolatile acid production rises and urinary ammonium increases. How does this restore balance?","tags":[],"ans":"b) Ammonium binds secreted H+, acid is eliminated and new HCO3− enters blood","o":[["a","Ammonium directly increases HCO3− filtration",0],["b","Ammonium binds secreted H+, acid is eliminated and new HCO3− enters blood",1],["c","Ammonium converts all filtered HCO3− into CO2 without recycling H+",0],["d","Ammonium decreases HCO3− generation in tubular cells",0]]},{"n":195,"q":"In chronic hypoventilation, which renal adaptation becomes more prominent over time?","tags":[],"ans":"b) Increased net acid excretion and HCO3− conservation","o":[["a","Reduced H+ secretion and more HCO3− loss",0],["b","Increased net acid excretion and HCO3− conservation",1],["c","Complete suppression of ammonium production",0],["d","Decreased plasma HCO3− to compensate",0]]},{"n":196,"q":"The bicarbonate system is effective because it is regulated by lungs and kidneys. This means:","tags":[],"ans":"c) Lungs regulate CO2; kidneys regulate HCO3− and net acid excretion","o":[["a","Lungs excrete all fixed acids, kidneys all CO2",0],["b","Both organs regulate only bicarbonate",0],["c","Lungs regulate CO2; kidneys regulate HCO3− and net acid excretion",1],["d","It works independently of ventilation and renal function",0]]},{"n":197,"q":"The most effective renal response to persistent metabolic acidosis is:","tags":[],"ans":"b) More ammonium and titratable acid excretion with HCO3− conservation and generation","o":[["a","Less ammonium excretion and more HCO3− loss",0],["b","More ammonium and titratable acid excretion with HCO3− conservation and generation",1],["c","More HCO3− excretion to remove alkaline reserve",0],["d","Less H+ secretion in all tubular segments",0]]},{"n":198,"q":"An insulin-dependent diabetic female: pH 7.2, HCO3− 17, pCO2 20. This is:","tags":[],"ans":"a) Metabolic acidosis Note: the numbers are inconsistent (HCO3− 17 with pCO2 20 gives pH ≈ 7.55); the answer follows the intended scenario.","o":[["a","Metabolic acidosis",1],["b","Metabolic alkalosis",0],["c","Respiratory acidosis",0],["d","Respiratory alkalosis",0]]},{"n":199,"q":"Which system regulates the acid component of the bicarbonate buffer?","tags":[],"ans":"c) Lung","o":[["a","Kidney",0],["b","Liver",0],["c","Lung",1],["d","Muscle",0]]},{"n":200,"q":"Which system regulates the base component of the bicarbonate buffer?","tags":[],"ans":"b) Kidney","o":[["a","Lung",0],["b","Kidney",1],["c","Liver",0],["d","Intestine",0]]},{"n":201,"q":"Titratable acidity of urine mainly reflects excretion of:","tags":[],"ans":"c) Sodium acid phosphate","o":[["a","Ammonium chloride",0],["b","Sodium bicarbonate",0],["c","Sodium acid phosphate",1],["d","Free H+",0]]},{"n":202,"q":"A fully compensated disorder is characterized by:","tags":[],"ans":"a) Normal pH","o":[["a","Normal pH",1],["b","Abnormal pH",0],["c","Normal PaCO2",0],["d","Normal HCO3−",0]]}];
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var root=document.documentElement;
+  try{var th=localStorage.getItem('em-bio-theme'); if(th)root.setAttribute('data-theme',th);}catch(e){}
+  $('#theme').onclick=function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('em-bio-theme',n)}catch(e){}};
+  $('#print').onclick=function(){window.print()};
+
+  var SAVE='bio-marks-v1';
+  var marks={};   /* n -> {pick: idx} for mcq, or 'ok'/'miss' for open */
+  try{var raw=localStorage.getItem(SAVE); if(raw)marks=JSON.parse(raw)||{};}catch(e){marks={};}
+  function persist(){try{localStorage.setItem(SAVE,JSON.stringify(marks))}catch(e){}}
+
+  function qByN(n){ for(var i=0;i<DATA.length;i++) if(DATA[i].n===n) return DATA[i]; return null; }
+
+  function makeCard(n){
+    var q=qByN(n);
+    var d=document.createElement('div');
+    d.className='q'; d.setAttribute('data-n',n);
+    var h='<div class="qtop"><span class="qbadge">Q'+q.n+'</span>';
+    (q.tags||[]).forEach(function(t){ h+='<span class="tag">'+t+'</span>'; });
+    h+='</div><div class="qt">'+q.q+'</div>';
+    if(q.o.length){
+      q.o.forEach(function(o,k){ h+='<button class="opt" data-o="'+k+'"><span class="lb">'+o[0]+')</span>'+o[1]+'</button>'; });
+      h+='<div class="exp"></div>';
+    }else{
+      h+='<div class="act"><button class="btn reveal">Show answer</button></div><div class="ans"><p>'+q.ans+'</p></div>';
+    }
+    h+='<div class="mark"><button class="btn ok">Got it</button><button class="btn no">Missed it</button></div>';
+    d.innerHTML=h;
+    var st=marks[n];
+    if(q.o.length){
+      $$('.opt',d).forEach(function(b){
+        b.onclick=function(){
+          var k=+b.getAttribute('data-o');
+          var prev=marks[n];
+          if(prev && typeof prev==='object' && prev.pick===q.o.findIndex(function(o){return o[2]===1;})) return;
+          marks[n]={pick:k}; persist(); paint(d,n); upd(); fillWrong();
+        };
+      });
+      if(st && typeof st==='object') paint(d,n);
+    }else{
+      var rv=$('.btn.reveal',d);
+      rv.onclick=function(){ d.classList.toggle('open'); rv.textContent=d.classList.contains('open')?'Hide answer':'Show answer'; };
+      if(st==='ok'||st==='miss'){ /* keep closed, just mark */ }
+    }
+    var ok=$('.btn.ok',d), no=$('.btn.no',d);
+    ok.onclick=function(){ var m=marks[n]; if(m && typeof m==='object'){m.ok=true;} else {marks[n]='ok';} persist(); paintAll(); fillWrong(); };
+    no.onclick=function(){ var m=marks[n]; if(m && typeof m==='object'){m.ok=false;} else {marks[n]='miss';} persist(); paintAll(); fillWrong(); };
+    paint(d,n);
+    return d;
+  }
+
+  function paint(d,n){
+    var q=qByN(n), st=marks[n];
+    if(q.o.length){
+      var correct=q.o.findIndex(function(o){return o[2]===1;});
+      $$('.opt',d).forEach(function(x,j){ x.classList.remove('correct','wrong'); });
+      if(st && typeof st==='object'){
+        var pick=st.pick;
+        $$('.opt',d)[pick].classList.add(pick===correct?'correct':'wrong');
+        if(pick!==correct) $$('.opt',d)[correct].classList.add('correct');
+        var e=$('.exp',d);
+        if(e){ e.style.display='block'; e.textContent='Answer: '+q.ans; }
+        d.classList.add('done');
+      }
+    }
+    var ok=$('.btn.ok',d), no=$('.btn.no',d);
+    var isOk=(st==='ok')||(st&&typeof st==='object'&&st.ok===true);
+    var isNo=(st==='miss')||(st&&typeof st==='object'&&st.ok===false&&st.pick!==undefined&&st.pick!==q.o.findIndex(function(o){return o[2]===1;}));
+    if(st && typeof st==='object' && st.ok===undefined){ isNo = st.pick!==q.o.findIndex(function(o){return o[2]===1;}); }
+    if(ok)ok.classList.toggle('sel',!!isOk);
+    if(no)no.classList.toggle('sel',!!isNo);
+  }
+
+  /* place cards in their sections */
+  var slots=$$('.qslot');
+  slots.forEach(function(s){
+    var n=+s.getAttribute('data-n');
+    var c=makeCard(n);
+    s.parentNode.replaceChild(c,s);
+  });
+  var cards=$$('#main .q');
+  function paintAll(){ cards.forEach(function(c){ paint(c,+c.getAttribute('data-n')); }); upd(); }
+
+  function isWrong(n){
+    var q=qByN(n), st=marks[n];
+    if(!st) return false;
+    if(q.o.length){
+      var correct=q.o.findIndex(function(o){return o[2]===1;});
+      if(typeof st==='object') return st.pick!==correct;
+      return st==='miss';
+    }
+    return st==='miss';
+  }
+  function isKnown(n){
+    var q=qByN(n), st=marks[n];
+    if(!st) return false;
+    if(q.o.length){
+      var correct=q.o.findIndex(function(o){return o[2]===1;});
+      return typeof st==='object' && st.pick===correct;
+    }
+    return st==='ok';
+  }
+  function answered(n){
+    var q=qByN(n), st=marks[n];
+    if(!st) return false;
+    if(q.o.length) return typeof st==='object';
+    return st==='ok'||st==='miss';
+  }
+
+  function upd(){
+    var a=0,sc=0,ms=0;
+    DATA.forEach(function(q){ if(answered(q.n))a++; if(isKnown(q.n))sc++; if(isWrong(q.n))ms++; });
+    $('#done').textContent=a; $('#sc').textContent=sc; $('#ms').textContent=ms;
+    $('#mfill').style.width=(a?(a/DATA.length*100):0)+'%';
+    var wa=$$('#nav a')[secs.length-1];
+    if(wa)wa.innerHTML='Wrong questions'+(ms?' ('+ms+')':'');
+  }
+
+  function fillWrong(){
+    var box=$('#wronglist'); if(!box)return;
+    box.innerHTML='';
+    var bad=DATA.filter(function(q){return isWrong(q.n)});
+    if(!bad.length){
+      box.innerHTML='<div class="card purple"><p>Nothing here yet. Every MCQ you answer wrong and every written answer you mark <b>Missed it</b> lands in this tab, and stays until you fix it.</p></div>';
+      return;
+    }
+    bad.forEach(function(q){ box.appendChild(makeCard(q.n)); });
+  }
+
+  /* nav */
+  var secs=$$('main > section');
+  var nav=$('#nav'), cur=0;
+  secs.forEach(function(s,i){
+    var a=document.createElement('a');
+    var PAL=[['--purple', '--purple-bg'], ['--blue', '--blue-bg'], ['--teal', '--teal-bg'], ['--green', '--teal-bg'], ['--amber', '--amber-bg'], ['--red', '--red-bg']];
+    a.setAttribute('role','button'); a.setAttribute('tabindex','0');
+    a.innerHTML=s.getAttribute('data-title')||s.id;
+    var pal=PAL[i%PAL.length];
+    a.style.setProperty('--c','var('+pal[0]+')');
+    a.style.setProperty('--cbg','var('+pal[1]+')');
+    a.addEventListener('click',function(){show(i)});
+    a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}});
+    nav.appendChild(a);
+  });
+  function show(i,keep){
+    cur=i;
+    var sb=$('#search'); if(sb&&sb.value){sb.value='';clearSearch();}
+    secs.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    var hero=$('#top'); if(hero)hero.classList.toggle('hidden',i!==0);
+    $$('#nav a').forEach(function(a,k){a.classList.toggle('active',k===i);
+      if(k===i){try{nav.scrollLeft=a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2}catch(e){}}});
+    $('#prev').style.opacity=(i===0?'0.4':'1');
+    $('#next').style.opacity=(i===secs.length-1?'0.4':'1');
+    $('#mbar2').classList.remove('hidden');
+    if(i===secs.length-1)fillWrong();
+    if(!keep){try{window.scrollTo(0,0)}catch(e){}}
+    $('#progress').style.width=(i<=0?0:((i)/(secs.length-1))*100)+'%';
+  }
+  $('#prev').onclick=function(){show(Math.max(0,cur-1))};
+  $('#next').onclick=function(){show(Math.min(secs.length-1,cur+1))};
+
+  /* search */
+  function clearSearch(){
+    root.classList.remove('searching');
+    cards.forEach(function(c){c.classList.remove('hidden')});
+    secs.forEach(function(s){s.classList.remove('hidden')});
+  }
+  $('#search').addEventListener('input',function(){
+    var v=this.value.trim().toLowerCase();
+    if(!v){clearSearch();show(cur,true);return;}
+    root.classList.add('searching');
+    secs.forEach(function(s){
+      var any=false;
+      $$('.q',s).forEach(function(c){
+        var hit=c.textContent.toLowerCase().indexOf(v)>-1;
+        c.classList.toggle('hidden',!hit); if(hit)any=true;
+      });
+      s.classList.toggle('hidden',!any);
+      s.classList.add('on');
+    });
+    $('#top').classList.add('hidden');
+    $('#mbar2').classList.add('hidden');
+  });
+
+  $('#revealall').onclick=function(){ cards.forEach(function(c){ if($('.reveal',c)){c.classList.add('open'); $('.reveal',c).textContent='Hide answer';} }); };
+  $('#hideall').onclick=function(){ cards.forEach(function(c){ if($('.reveal',c)){c.classList.remove('open'); $('.reveal',c).textContent='Show answer';} }); };
+  $('#reset').onclick=function(){ marks={}; persist(); paintAll(); fillWrong(); };
+
+  document.documentElement.classList.add('js');
+  show(0);
+  upd();
+  fillWrong();
+})();
+</script>
+
+<script src="../intro.js?v=20261227e25"></script>
+<script src="../askai.js?v=20261227e25" defer></script>
+<script src="../questions.js?v=20261227e25" defer></script>
+</body>
+</html>

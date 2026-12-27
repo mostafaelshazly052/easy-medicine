@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حل اسالة الكتاب والمرشدي والسنين السابقة written · Easy Medicine</title>
+<meta name="description" content="CVS microbiology written questions with model answers: causative organisms, enumerate, give reason, classify, compare, true or false and clinical cases. 30 questions, reveal answers, mark what you missed, a wrong-questions tab, search, dark mode and print.">
+<style>
+:root{
+  --bg:#f4f7fb; --bg2:#eef2f8; --card:#ffffff; --text:#1e293b; --muted:#64748b; --line:#e2e8f0; --line2:#cfd8e6;
+  --teal:#0d9488; --purple:#7c3aed; --red:#dc2626; --amber:#d97706; --blue:#2563eb; --green:#16a34a;
+  --teal-bg:#ccfbf1; --purple-bg:#ede9fe; --red-bg:#fee2e2; --amber-bg:#fef3c7; --blue-bg:#dbeafe;
+  --dot:#b9c4d4;
+  --shadow:0 4px 18px rgba(30,41,59,.07);
+}
+:root[data-theme="dark"]{
+  --bg:#0b1220; --bg2:#111a2e; --card:#16213a; --text:#e5ecf6; --muted:#94a3b8; --line:#263552; --line2:#33425e;
+  --teal:#2dd4bf; --purple:#a78bfa; --red:#f87171; --amber:#fbbf24; --blue:#60a5fa; --green:#34d399;
+  --teal-bg:#0f3b3a; --purple-bg:#2a2150; --red-bg:#3f1d1d; --amber-bg:#3d2f10; --blue-bg:#14284d;
+  --dot:#3b4a63;
+  --shadow:0 4px 18px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Tahoma,Arial,sans-serif;line-height:1.8;font-size:16.5px;-webkit-text-size-adjust:100%}
+a{color:inherit}
+/* top bar */
+#topbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+#progress{height:4px;background:linear-gradient(90deg,var(--teal),var(--purple),var(--red),var(--amber));width:0%}
+.bar-row{display:flex;align-items:center;gap:8px;padding:7px 10px}
+#nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
+#nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:7px 14px;border-radius:999px;background:var(--cbg,var(--bg2));color:var(--c,var(--text));cursor:pointer;border:1px solid transparent;font-weight:600;letter-spacing:.1px;transition:transform .12s,box-shadow .12s,filter .12s}
+#nav a:hover{filter:brightness(.97);transform:translateY(-1px)}
+#nav a.active{background:var(--c,var(--teal));color:#fff;border-color:var(--c,var(--teal));font-weight:700;box-shadow:0 3px 10px rgba(15,23,42,.18)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 12px;border-radius:10px;cursor:pointer;font-size:14px}
+.btn:hover{filter:brightness(.97)}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+#search{padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:140px;font-size:14px}
+/* hero */
+.hero{background:linear-gradient(135deg,#0d9488 0%,#7c3aed 55%,#dc2626 100%);color:#fff;padding:54px 20px 50px;text-align:center}
+.hero h1{margin:0 0 14px;font-size:clamp(26px,5.5vw,44px);letter-spacing:-.4px;font-weight:700}
+.hero p{margin:0 auto;max-width:660px;opacity:.95;font-size:clamp(15px,2.3vw,18px);line-height:1.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px;font-size:13px;color:#fff}
+.byline{margin-top:26px;font-size:15px}
+.byline span{background:linear-gradient(90deg,#fde047,#fbbf24);color:#1e1b4b;padding:7px 18px;border-radius:999px;font-weight:800;letter-spacing:.2px;display:inline-block;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.hero .btn{margin-top:24px;background:#fff;color:#0f172a;border-color:#fff;font-weight:600;padding:10px 22px}
+/* layout */
+main{max-width:760px;margin:0 auto;padding:20px 18px 100px}
+section{margin:40px 0}
+h2.sec{font-size:clamp(22px,3.6vw,28px);margin:0 0 6px;font-weight:700;letter-spacing:-.2px;line-height:1.4}
+.sec-sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+html.js main > section{display:none}
+html.js main > section.on{display:block}
+@media (prefers-reduced-motion: reduce){section{animation:none!important}}
+/* cards with the original colour cycle */
+.card{--c:var(--teal);--cbg:var(--teal-bg);
+  background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;
+  padding:24px 24px;margin:16px 0;box-shadow:var(--shadow)}
+.card.purple{--c:var(--purple);--cbg:var(--purple-bg)}
+.card.red{--c:var(--red);--cbg:var(--red-bg)}
+.card.amber{--c:var(--amber);--cbg:var(--amber-bg)}
+.card.blue{--c:var(--blue);--cbg:var(--blue-bg)}
+.card h3{margin:0 0 12px;font-size:19px;line-height:1.5;font-weight:700;color:var(--c)}
+.card h4{margin:20px 0 8px;font-size:16px;font-weight:700;color:var(--c)}
+.qbadge{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.6px;color:var(--c);background:var(--cbg);border-radius:999px;padding:3px 11px;margin-bottom:12px}
+.key{margin:0 0 14px;font-size:16.5px;line-height:1.75}
+.card ul{list-style:none;padding:0;margin:0}
+.card ul li{position:relative;padding-left:20px;margin:10px 0;line-height:1.75}
+.card ul li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--dot)}
+.card ul ul{margin:8px 0 8px 2px}
+.card ul ul li{margin:7px 0;color:var(--muted)}
+ol{padding-left:22px;margin:8px 0}
+ol li{margin:9px 0;line-height:1.75}
+.card p{margin:10px 0}
+/* callouts keep their own accents */
+.ar{background:var(--teal-bg);border-right:4px solid var(--teal);border-radius:12px;padding:12px 16px;margin:16px 0 0;direction:rtl;text-align:right;font-size:15.5px;line-height:1.95;color:var(--text)}
+.ar b{color:var(--teal);font-weight:700}
+.note,.hy,.clin,.extra{border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px;line-height:1.75;color:var(--text)}
+.note{background:var(--amber-bg);border-left:4px solid var(--amber)}
+.hy{background:var(--purple-bg);border-left:4px solid var(--purple)}
+.clin{background:var(--red-bg);border-left:4px solid var(--red)}
+.extra{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.note::before{content:"Remember: ";font-weight:700;color:var(--amber)}
+.hy::before{content:"High-Yield: ";font-weight:700;color:var(--purple)}
+.clin::before{content:"Clinical note (extra): ";font-weight:700;color:var(--red)}
+.extra::before{content:"Extra Information: ";font-weight:700;color:var(--blue)}
+details{background:var(--bg2);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--muted)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0;line-height:1.65}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+th{background:var(--teal);color:#fff;text-align:left;padding:10px 12px;font-weight:700}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+/* figures */
+svg{max-width:100%;height:auto}
+svg text{fill:var(--text);font-family:inherit}
+.figure{background:var(--bg2);border-radius:14px;padding:14px;margin:16px 0;text-align:center;overflow-x:auto}
+.figure svg{width:100%;max-width:600px;margin:0 auto;display:block}
+.figure figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
+/* mcq */
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:var(--shadow)}
+.q .qt{font-weight:600;margin-bottom:10px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--bg2);border:2px solid transparent;color:var(--text);padding:11px 13px;border-radius:11px;margin:7px 0;cursor:pointer;font-size:15px;font-family:inherit;line-height:1.6}
+.opt:hover{border-color:var(--teal)}
+.opt.correct{background:var(--teal-bg);border-color:var(--green)}
+.opt.wrong{background:var(--red-bg);border-color:var(--red)}
+.exp{display:none;margin-top:10px;padding:11px 13px;border-radius:11px;background:var(--amber-bg);font-size:14.5px;line-height:1.7}
+.q.done .exp{display:block}
+#mcqbar{position:sticky;top:56px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+#mcqbar .mini{font-size:13px;color:var(--muted)}
+#mbar{height:6px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:8px;width:100%}
+#mbarfill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .3s}
+#result{display:none;text-align:center;font-size:17px;padding:18px;border-radius:14px;background:var(--purple-bg);margin:14px 0;line-height:1.7}
+/* flashcards */
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fc{perspective:900px;height:158px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;font-weight:600;font-size:14.5px;line-height:1.5}
+.fc-f{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff}
+.fc-b{background:var(--amber-bg);color:var(--text);transform:rotateY(180deg);font-weight:500;font-size:14px}
+/* mind map */
+.zoomwrap{overflow:auto;background:var(--bg2);border-radius:14px;padding:8px;max-height:70vh;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.zoomwrap svg{display:block;margin:0 auto;transition:width .15s}
+.zoombar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.zoombar .hint{font-size:12.5px;color:var(--muted)}
+#mmcard.full{position:fixed;inset:0;z-index:80;margin:0;border-radius:0;overflow:auto;padding:14px;background:var(--card)}
+#mmcard.full .zoomwrap{max-height:calc(100vh - 130px)}
+/* misc */
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 18px 50px;line-height:1.8}
+footer b{color:var(--text)}
+#floatnav{position:fixed;bottom:16px;right:16px;display:flex;gap:8px;z-index:60}
+#floatnav .btn{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 2px 10px rgba(0,0,0,.15);padding:9px 15px;font-weight:600}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.kv div{background:var(--bg2);border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.6}
+.kv b{display:block;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.3px}
+@media (min-width:760px){#nav{flex-wrap:wrap;overflow:visible}}
+@media (max-width:600px){body{font-size:16px}main{padding:16px 14px 90px}.card{padding:18px 16px;border-radius:14px}#search{width:92px}}
+@media print{.js main > section{display:block!important}#topbar,#floatnav{display:none!important}.card,.q{break-inside:avoid}}
+.byline a,footer a{color:inherit;text-decoration:none}
+</style>
+
+<style>
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.3px;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+.tag.course{color:var(--teal);background:var(--teal-bg)}
+.tag.past{color:var(--purple);background:var(--purple-bg)}
+.tag.ok{color:var(--green);background:var(--teal-bg)}
+.tag.no{color:var(--red);background:var(--red-bg)}
+.qtop{display:flex;align-items:center;margin-bottom:6px}
+.qtop .qbadge{margin-bottom:0}
+.q .qt{font-weight:600;line-height:1.65}
+.act{margin-top:10px}
+.btn.reveal{background:var(--bg2);font-size:14px;padding:7px 14px}
+.ans{display:none;margin-top:14px;border-top:1px dashed var(--line2);padding-top:14px;font-size:15.5px}
+.q.open .ans{display:block}
+.mark{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn.ok,.btn.no{font-size:13.5px;padding:6px 13px;background:var(--bg2)}
+.btn.ok.sel{background:var(--teal-bg);border-color:var(--green);font-weight:700}
+.btn.no.sel{background:var(--red-bg);border-color:var(--red);font-weight:700}
+#wbar{position:sticky;top:58px;z-index:6;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+#wfill{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--green));width:0;transition:width .3s}
+#wbar .track{height:6px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:8px;width:100%}
+.srcline{background:var(--bg2);border-left:4px solid var(--teal);border-radius:12px;padding:11px 14px;margin:0 0 20px;font-size:14px;line-height:1.8;color:var(--muted)}
+.srcline b{color:var(--text)}
+.srcline .tag{margin-left:2px}
+html.searching .q.hidden{display:none!important}
+</style>
+
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="em-lecture.css?v=20261227e25"><meta name="em-synced" content="445364420aecf55e"></head>
+<body>
+
+<div id="topbar">
+  <div id="progress"></div>
+  <div class="bar-row">
+    <nav id="nav"></nav>
+    <input id="search" type="search" placeholder="Search…" aria-label="Search">
+    <button class="btn" id="theme" title="Light / Dark">🌓</button>
+    <button class="btn" id="print" title="Print / PDF">🖨️</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <h1>CVS Microbiology — Written Questions</h1>
+  <p>Thirty written questions with the model answers, grouped the way the exam asks them.</p>
+  <div class="chips">
+    <span class="chip">30 questions</span><span class="chip">7 groups</span><span class="chip">Model answers</span><span class="chip">Comparison tables</span><span class="chip">Wrong questions tab</span><span class="chip">Search</span><span class="chip">Dark mode</span><span class="chip">Print</span>
+  </div>
+  <div class="byline">Prepared by <a href="" target="_blank" rel="noopener"><span>Mostafa Elshazly</span></a></div>
+  </header>
+
+<main id="main">
+
+<div id="wbar">
+  <div>
+    <div><b><span id="rev">0</span> / <span id="tot">0</span></b> answers opened · Known <b id="kn">0</b> · Missed <b id="ms">0</b></div>
+    <div class="track"><div id="wfill"></div></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn primary" id="revealall">Reveal all</button>
+    <button class="btn" id="hideall">Hide all</button>
+    <button class="btn" id="reset">Reset</button>
+  </div>
+</div>
+
+
+<section id="s1" data-title="1 · One causative organism">
+  <h2 class="sec">Mention One Causative Organism</h2>
+  <p class="sec-sub">3 questions</p>
+  <p class="srcline">Model answers are exactly as in the source, kept whole: nothing shortened, nothing added. Answer out loud, open the model answer, then mark it <b>Got it</b> or <b>Missed it</b>; the missed ones collect in the <b>Wrong questions</b> tab.</p>
+  <div class="qlist" data-sec="0"></div>
+</section>
+<section id="s2" data-title="2 · Enumerate">
+  <h2 class="sec">Enumerate</h2>
+  <p class="sec-sub">9 questions</p>
+  <div class="qlist" data-sec="1"></div>
+</section>
+<section id="s3" data-title="3 · Give reason">
+  <h2 class="sec">Give Reason (Why)</h2>
+  <p class="sec-sub">7 questions</p>
+  <div class="qlist" data-sec="2"></div>
+</section>
+<section id="s4" data-title="4 · Classify">
+  <h2 class="sec">Classify</h2>
+  <p class="sec-sub">3 questions</p>
+  <div class="qlist" data-sec="3"></div>
+</section>
+<section id="s5" data-title="5 · Compare">
+  <h2 class="sec">Compare</h2>
+  <p class="sec-sub">4 questions</p>
+  <div class="qlist" data-sec="4"></div>
+</section>
+<section id="s6" data-title="6 · True or false">
+  <h2 class="sec">True or False</h2>
+  <p class="sec-sub">2 questions</p>
+  <div class="qlist" data-sec="5"></div>
+</section>
+<section id="s7" data-title="7 · Clinical cases">
+  <h2 class="sec">Clinical Cases</h2>
+  <p class="sec-sub">2 questions</p>
+  <div class="qlist" data-sec="6"></div>
+</section>
+<section id="wrong" data-title="Wrong questions">
+  <h2 class="sec">Wrong questions</h2>
+  <p class="sec-sub">The ones you marked as missed, in one place. Mark one as <b>Got it</b> here and it leaves the list.</p>
+  <div id="wronglist"></div>
+</section>
+</main>
+
+<footer>Prepared by <a href="" target="_blank" rel="noopener"><b>Mostafa Elshazly</b></a> · CVS microbiology written questions · model answers as in the source</footer>
+
+<div id="floatnav"><button class="btn" id="prev">Prev</button><button class="btn" id="next">Next</button></div>
+
+<script>
+var DATA=[{"n":1,"s":0,"src":"c","q":"Mention one causative organism of each of the following:","a":"<div class=\"tw\"><table>\n<tr><th>Condition / clinical entity</th><th>Causative organism</th></tr>\n<tr><td>a. Rheumatic fever</td><td>Streptococcus pyogenes (Group A β-haemolytic streptococci)</td></tr>\n<tr><td>b. Scarlet fever</td><td>Streptococcus pyogenes (erythrogenic toxin-producing strains)</td></tr>\n<tr><td>c. Subacute bacterial endocarditis (SBE)</td><td>Streptococcus viridans (also Enterococcus faecalis / faecium)</td></tr>\n<tr><td>d. Acute bacterial endocarditis (ABE)</td><td>Staphylococcus aureus (also Strep. pyogenes, Strep. pneumoniae)</td></tr>\n<tr><td>e. Enteroviral myocarditis</td><td>Coxsackievirus B (most common; also Coxsackie A, Echovirus)</td></tr>\n<tr><td>f. Spirochetal myocarditis</td><td>Borrelia burgdorferi (Lyme disease)</td></tr>\n<tr><td>g. Fungal myocarditis</td><td>Candida albicans (also Aspergillus, Cryptococcus, Histoplasma)</td></tr>\n<tr><td>h. Plague</td><td>Yersinia pestis</td></tr>\n<tr><td>i. Malta fever (undulant fever)</td><td>Brucella species (B. melitensis, B. abortus, B. suis, B. canis)</td></tr>\n<tr><td>j. Cat-scratch disease</td><td>Bartonella henselae</td></tr>\n<tr><td>k. Tularemia</td><td>Francisella tularensis</td></tr>\n<tr><td>l. Hand-foot-and-mouth disease (HFMD)</td><td>Coxsackievirus (Coxsackie A16 / Enterovirus 71)</td></tr>\n<tr><td>m. Foot-and-mouth disease (FMD)</td><td>Aphthovirus (Picornaviridae)</td></tr>\n<tr><td>n. Viral myocarditis with serious congenital anomalies</td><td>Cytomegalovirus (CMV)</td></tr>\n<tr><td>o. Viral myocarditis with many malignant tumours</td><td>Epstein-Barr virus (EBV)</td></tr>\n</table></div>"},{"n":2,"s":0,"src":"p","q":"Zoonosis and insects are important etiologic sources in cardiovascular infectious diseases. Give one example of a bacterial disease (or organism) transmitted by ticks, and another transmitted by fleas.","a":"<ul>\n<li><b>Tick-transmitted:</b> Lyme disease, caused by Borrelia burgdorferi, which causes myocarditis and AV conduction blocks. Also tularemia, caused by Francisella tularensis.</li>\n<li><b>Flea-transmitted:</b> plague, caused by Yersinia pestis, carried by the rat flea Xenopsylla cheopis.</li>\n</ul>"},{"n":3,"s":0,"src":"p","q":"Mention the infectious agent of each of the following:","a":"<ol>\n<li><b>Myocarditis in hand, foot and mouth disease:</b> Coxsackievirus (Coxsackie A16 / Enterovirus 71).</li>\n<li><b>Myocarditis in undulant fever (Malta fever):</b> Brucella species, for example Brucella melitensis.</li>\n<li><b>Viral cause of myocarditis plus many malignant tumours:</b> Epstein-Barr virus (EBV).</li>\n<li><b>Enterovirus transmitted faeco-orally that can cause myocarditis:</b> Coxsackievirus B.</li>\n</ol>"},{"n":4,"s":1,"src":"c","q":"Enumerate two virulence factors of Yersinia pestis.","a":"<ol>\n<li><b>Lipopolysaccharide (LPS) endotoxin,</b> which causes endotoxic shock.</li>\n<li><b>F1 capsular envelope antigen,</b> antiphagocytic and it induces protective antibodies.</li>\n<li><b>V-W antigens,</b> plasmid-encoded and antiphagocytic.</li>\n<li><b>Plasminogen activator protease</b> and <b>murine exotoxin.</b></li>\n</ol>"},{"n":5,"s":1,"src":"c","q":"Enumerate one disease caused by Cytomegalovirus (CMV).","a":"<ol>\n<li><b>Congenital cytomegalic inclusion disease.</b></li>\n<li><b>Infectious mononucleosis-like syndrome.</b></li>\n<li><b>Opportunistic infections</b> in AIDS and immunodeficient patients.</li>\n</ol>"},{"n":6,"s":1,"src":"c","q":"Enumerate one tumour caused by Epstein-Barr virus (EBV).","a":"<ol>\n<li><b>Burkitt's lymphoma,</b> a jaw malignancy in African children.</li>\n<li><b>Nasopharyngeal carcinoma.</b></li>\n<li><b>Hodgkin and non-Hodgkin lymphomas.</b></li>\n</ol>"},{"n":7,"s":1,"src":"c","q":"Enumerate two reservoirs (sources) of Yersinia pestis.","a":"<ol>\n<li><b>Wild rodents (rats),</b> the primary animal reservoir.</li>\n<li><b>Infected rat fleas (Xenopsylla cheopis),</b> the vector and source. Pneumonic plague patients also spread it through droplets.</li>\n</ol>"},{"n":8,"s":1,"src":"c","q":"Enumerate two methods for diagnosis of viral myocarditis.","a":"<ol>\n<li><b>Detection of the viral genome</b> (RNA or DNA) by RT-PCR.</li>\n<li><b>Virus isolation on tissue culture</b> (cytopathic effect) or detection of viral antigens.</li>\n<li><b>Serology:</b> specific IgM, or a rising IgG titre by ELISA.</li>\n</ol>"},{"n":9,"s":1,"src":"c","q":"Mention one preventive measure for rheumatic fever.","a":"<ul>\n<li><b>Primary prevention:</b> early complete antibiotic therapy, penicillin for 10 days, for S. pyogenes pharyngitis.</li>\n<li><b>Secondary prophylaxis:</b> monthly long-acting benzathine penicillin G injections to prevent recurrence.</li>\n</ul>"},{"n":10,"s":1,"src":"c","q":"Mention one preventive measure for subacute bacterial endocarditis (SBE).","a":"<ol>\n<li><b>Prophylactic antibiotic</b> before dental or surgical procedures in at-risk patients: oral amoxicillin 1 hour before, or azithromycin / clarithromycin if penicillin-allergic.</li>\n<li><b>Good oral hygiene</b> and monthly long-acting penicillin in patients with a history of rheumatic heart disease.</li>\n</ol>"},{"n":11,"s":1,"src":"c","q":"Mention the most reliable method for prevention of plague.","a":"<ul>\n<li><b>Anti-flea measures first</b> (insecticides), <b>then anti-rat measures</b> (rodent eradication and habitat destruction).</li>\n</ul>"},{"n":12,"s":1,"src":"p","q":"Enumerate two modes of transmission of Malta fever (undulant fever).","a":"<ol>\n<li><b>Ingestion</b> of unpasteurised infected cow or goat milk and dairy products.</li>\n<li><b>Direct contact</b> with infected animals or their discharges and tissues.</li>\n<li><b>Inhalation</b> of infective droplets or aerosols, in laboratory or slaughterhouse workers.</li>\n</ol>"},{"n":13,"s":2,"src":"c","q":"Give reason: long-acting penicillin is given after rheumatic carditis.","a":"<ul>\n<li>To prevent recurrent Group A streptococcal pharyngitis, repeat autoimmune cardiac attacks, and subacute bacterial endocarditis (SABE).</li>\n</ul>"},{"n":14,"s":2,"src":"c","q":"Give reason: antibiotic prophylaxis is given before any mouth or oral surgery, especially with a history of rheumatic fever.","a":"<ul>\n<li>To eliminate the transient Streptococcus viridans bacteraemia that comes from oral flora, and so prevent subacute bacterial endocarditis (SABE) on damaged valves.</li>\n</ul>"},{"n":15,"s":2,"src":"c","q":"Give reason: rheumatic fever occurs 2 to 3 weeks after Streptococcus pyogenes infection.","a":"<ul>\n<li>That is the time the immune system needs to produce autoantibodies against streptococcal M protein, which cross-react with cardiac tissue antigens. This is molecular mimicry.</li>\n</ul>"},{"n":16,"s":2,"src":"c","q":"Why do AIDS patients commonly have repeated fungal infections?","a":"<ul>\n<li>HIV destroys CD4+ T-helper cells, so cell-mediated immunity, the main defence against fungi, is impaired.</li>\n<li>Commensal fungi such as Candida then behave as opportunistic pathogens.</li>\n</ul>"},{"n":17,"s":2,"src":"p","q":"Give reason: blood culture has no role in the diagnosis of rheumatic fever.","a":"<ol>\n<li>Rheumatic fever is a sterile autoimmune cross-reactive disease, not an active bacteraemia: S. pyogenes has already been cleared from the blood and the valves.</li>\n<li>It is diagnosed serologically, by ASO titre above 200 Todd units, together with the Jones criteria.</li>\n</ol>"},{"n":18,"s":2,"src":"p","q":"Give reason: rat and flea measures are very important in some parts of the world, for example India, much more than in others.","a":"<ul>\n<li>To prevent plague (Yersinia pestis), which is endemic in those regions, where wild rats are the reservoir and rat fleas (Xenopsylla cheopis) are the vector.</li>\n</ul>"},{"n":19,"s":2,"src":"p","q":"Give reason: a pregnant woman with an infectious mononucleosis-like illness in the 1st trimester needs close observation.","a":"<ul>\n<li>The 1st trimester is the critical period of fetal organogenesis.</li>\n<li>CMV, the most common congenital viral infection causing a mono-like syndrome, crosses the placenta and can cause abortion, stillbirth, or severe congenital anomalies: microcephaly, blindness, deafness and mental retardation.</li>\n</ul>"},{"n":20,"s":3,"src":"c","q":"Classify bacterial endocarditis regarding the causative organism.","a":"<ol>\n<li><b>Acute bacterial endocarditis (ABE):</b> high-virulence organisms (Staphylococcus aureus, Streptococcus pyogenes, Streptococcus pneumoniae); rapid onset, under 2 weeks, on normal valves.</li>\n<li><b>Subacute bacterial endocarditis (SABE):</b> low-virulence organisms (Streptococcus viridans, Enterococcus faecalis / faecium, Staph. epidermidis on prosthetic valves); slow onset, over 2 weeks, on damaged valves.</li>\n</ol>"},{"n":21,"s":3,"src":"c","q":"Classify Coxsackie virus regarding inoculation in suckling mice.","a":"<ol>\n<li><b>Group A Coxsackieviruses:</b> diffuse skeletal myositis and flaccid paralysis, as in herpangina and HFMD.</li>\n<li><b>Group B Coxsackieviruses:</b> focal myositis, spastic paralysis, brown fat degeneration, myocarditis and pericarditis.</li>\n</ol>"},{"n":22,"s":3,"src":"c","q":"Classify Yersinia according to source.","a":"<ol>\n<li><b>Wild rodents and rat fleas (animal source):</b> Yersinia pestis, which causes plague (bubonic, pneumonic, septicemic).</li>\n<li><b>Human source, or contaminated food and water:</b> Yersinia enterocolitica and Yersinia pseudotuberculosis, which cause gastroenteritis (diarrhoea) and mesenteric adenitis.</li>\n</ol>"},{"n":23,"s":4,"src":"c","q":"Compare between Streptococcus pyogenes and Streptococcus viridans regarding carditis.","a":"<div class=\"tw\"><table>\n<tr><th>Point of comparison</th><th>Streptococcus pyogenes (GAS)</th><th>Streptococcus viridans</th></tr>\n<tr><td>Virulence and haemolysis</td><td>High virulence; β-haemolytic and bacitracin-sensitive</td><td>Low virulence; normal oral flora, α-haemolytic</td></tr>\n<tr><td>Type of carditis</td><td>Acute bacterial endocarditis (ABE) and post-infectious rheumatic pancarditis</td><td>Subacute bacterial endocarditis (SABE)</td></tr>\n<tr><td>Valve affected</td><td>Normal healthy valves (ABE), or immune pancarditis (rheumatic fever)</td><td>Previously damaged or abnormal valves, after dental work</td></tr>\n<tr><td>Pathogenesis and blood culture</td><td>Rheumatic fever: autoimmune M-protein mimicry, sterile, blood culture negative. ABE: direct virulent invasion, blood culture positive</td><td>Direct colonisation of a damaged valve through transient bacteraemia, blood culture positive</td></tr>\n</table></div>"},{"n":24,"s":4,"src":"c","q":"Compare between EBV and CMV regarding mode of transmission and the serious diseases each produces.","a":"<div class=\"tw\"><table>\n<tr><th>Point of comparison</th><th>Epstein-Barr virus (EBV / HHV-4)</th><th>Cytomegalovirus (CMV / HHV-5)</th></tr>\n<tr><td>Mode of transmission</td><td>1. Infected saliva, the kissing disease and the main route.<br>2. Blood transfusion, organ and bone marrow transplant.<br>3. Sexual contact.</td><td>1. Saliva, the most common route.<br>2. Transplacental, birth canal and breast milk (congenital and neonatal).<br>3. Sexual contact, blood transfusion and organ transplant.</td></tr>\n<tr><td>Primary and serious diseases</td><td>1. Infectious mononucleosis (heterophile positive).<br>2. Malignancies: Burkitt's lymphoma, nasopharyngeal carcinoma, Hodgkin and non-Hodgkin lymphomas.<br>3. Oral hairy leukoplakia in AIDS.</td><td>1. Congenital cytomegalic inclusion disease: microcephaly, blindness, deafness, mental retardation, abortion.<br>2. Mononucleosis-like syndrome (heterophile negative).<br>3. In AIDS and transplant patients: pneumonia, hepatitis, retinitis, diarrhoea.</td></tr>\n</table></div>"},{"n":25,"s":4,"src":"c","q":"Compare between Brucella and Yersinia pestis regarding mode of transmission and one method of prevention.","a":"<div class=\"tw\"><table>\n<tr><th>Point of comparison</th><th>Brucella (Malta fever)</th><th>Yersinia pestis (plague)</th></tr>\n<tr><td>Mode of transmission</td><td>1. Ingestion of unpasteurised infected milk and dairy.<br>2. Direct contact with infected animal tissues and discharges.<br>3. Inhalation of aerosols in laboratories and slaughterhouses.</td><td>1. Bite of the infected rat flea (Xenopsylla cheopis), bubonic form.<br>2. Inhalation of respiratory droplets, person to person, pneumonic form.</td></tr>\n<tr><td>Prevention</td><td>Pasteurisation of milk and dairy products (the most important); live attenuated cattle vaccine, with no human vaccine.</td><td>Anti-flea (insecticides) and anti-rat measures; isolation of pneumonic patients and tetracycline prophylaxis for contacts.</td></tr>\n</table></div>"},{"n":26,"s":4,"src":"c","q":"Compare between CMV and Coxsackievirus regarding mode of transmission.","a":"<div class=\"tw\"><table>\n<tr><th>Point of comparison</th><th>Cytomegalovirus (CMV)</th><th>Coxsackievirus</th></tr>\n<tr><td>Mode of transmission</td><td>1. Transplacental, birth canal and breast milk.<br>2. Saliva (the most common) and sexual contact.<br>3. Blood transfusion and organ transplantation.</td><td>1. Faecal-oral route; the virus is acid-stable at pH 3.<br>2. Respiratory droplets.</td></tr>\n</table></div>"},{"n":27,"s":5,"src":"c","q":"True or False: toxic shock syndrome can be caused by Streptococcus pyogenes.","a":"<ul>\n<li><b>True.</b> S. pyogenes causes streptococcal toxic shock-like syndrome through pyrogenic exotoxins acting as superantigens, while S. aureus causes the classic TSS through TSST-1.</li>\n</ul>"},{"n":28,"s":5,"src":"c","q":"True or False: subacute bacterial endocarditis is mainly caused by viridans streptococci, while acute bacterial endocarditis is more likely to be due to Staphylococcus aureus.","a":"<ul>\n<li><b>True.</b> Strep. viridans causes indolent SABE on damaged valves, and Staph. aureus causes rapid destructive ABE on healthy normal valves.</li>\n</ul>"},{"n":29,"s":6,"src":"c","q":"A 6-year-old girl presents with fever and migratory pain and swelling in the knees and elbows for 2 weeks, following a sore throat and recurrent pharyngitis. Examination shows an apical systolic murmur radiating to the axilla; blood culture is negative; ESR, CRP and ASO titre are elevated.<br>a. What is the diagnosis?<br>b. What is the proper prophylaxis for other children against this infection?","a":"<ul>\n<li><b>a. Diagnosis:</b> acute rheumatic fever, with rheumatic carditis and migratory polyarthritis.</li>\n<li><b>b. Prophylaxis:</b> prompt complete antibiotic treatment of Group A streptococcal pharyngitis and tonsillitis, penicillin for 10 days, plus monthly benzathine penicillin G for established rheumatic fever patients.</li>\n</ul>"},{"n":30,"s":6,"src":"p","q":"A middle-aged woman presents with low-grade fever and general malaise. Echocardiography shows vegetations on the mitral valve. Blood culture confirms Gram-positive cocci, non-motile, non-spore-forming and non-capsulated, with partial (alpha) haemolysis on blood agar. She gives a history of oral surgery a few weeks ago and several bouts of sore throat as a child.<br>a. What is the most likely causative organism, and how is a similar condition prevented specifically?<br>b. What is the clinical significance of the repeated attacks of pharyngitis or tonsillitis in this case?","a":"<ul>\n<li><b>a. Causative organism:</b> Streptococcus viridans, causing subacute bacterial endocarditis (SABE).</li>\n<li><b>a. Specific prevention:</b> prophylactic oral amoxicillin 1 hour before dental or oral surgery, with azithromycin or clarithromycin if penicillin-allergic, plus good oral hygiene.</li>\n<li><b>b. Clinical significance:</b> the repeated S. pyogenes pharyngitis caused rheumatic fever, which left chronic mitral valve damage. The deformed valve is then open to S. viridans colonisation during any bacteraemia.</li>\n</ul>"}];
+
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('em-micw-theme'); if(t)root.setAttribute('data-theme',t);}catch(e){}
+  $('#theme').onclick=function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('em-micw-theme',n)}catch(e){}};
+  $('#print').onclick=function(){window.print()};
+
+  var D=DATA, open={}, status={}, cur=0;
+  var secs=$$('main > section');
+
+  function makeCard(i){
+    var w=D[i];
+    var d=document.createElement('div');
+    d.className='q'; d.setAttribute('data-i',i);
+    var h='<div class="qtop"><span class="qbadge">Q'+w.n+'</span>'+
+          '<span class="tag '+(w.src==='p'?'past':'course')+'">'+(w.src==='p'?'Past years':'Course')+'</span>'+
+          '<span class="st"></span></div>';
+    h+='<div class="qt">'+w.q+'</div>';
+    h+='<div class="act"><button class="btn reveal">Show model answer</button></div>';
+    h+='<div class="ans">'+w.a+'<div class="mark"><button class="btn ok" data-m="known">Got it</button><button class="btn no" data-m="missed">Missed it</button></div></div>';
+    d.innerHTML=h;
+    d.addEventListener('click',function(e){
+      if(e.target.closest('.reveal')){
+        open[i]=!open[i];
+        sync();
+        return;
+      }
+      var m=e.target.closest('[data-m]');
+      if(m){
+        var v=m.getAttribute('data-m');
+        status[i]=(status[i]===v)?undefined:v;
+        if(!status[i])delete status[i];
+        sync();
+        if(cur===secs.length-1)fillWrong();
+      }
+    });
+    return d;
+  }
+
+  D.forEach(function(w,i){
+    var box=$('.qlist[data-sec="'+w.s+'"]'); if(box)box.appendChild(makeCard(i));
+  });
+
+  function sync(){
+    $$('.q').forEach(function(d){
+      var i=+d.getAttribute('data-i');
+      d.classList.toggle('open',!!open[i]);
+      var b=d.querySelector('.reveal');
+      if(b)b.textContent=open[i]?'Hide answer':'Show model answer';
+      var st=d.querySelector('.st');
+      if(st){
+        st.className='st'+(status[i]==='known'?' tag ok':status[i]==='missed'?' tag no':'');
+        st.textContent=status[i]==='known'?'known':status[i]==='missed'?'missed':'';
+      }
+      var ok=d.querySelector('.ok'), no=d.querySelector('.no');
+      if(ok)ok.classList.toggle('sel',status[i]==='known');
+      if(no)no.classList.toggle('sel',status[i]==='missed');
+    });
+    updateBar();
+  }
+
+  function misses(){var o=[];for(var i=0;i<D.length;i++)if(status[i]==='missed')o.push(i);return o}
+  function fillWrong(){
+    var box=$('#wronglist'); if(!box)return;
+    box.innerHTML='';
+    var m=misses();
+    if(!m.length){
+      box.innerHTML='<div class="card purple"><p>Nothing here yet. Anything you mark as <b>Missed it</b> lands in this tab until you mark it <b>Got it</b>.</p></div>';
+      return;
+    }
+    m.forEach(function(i){box.appendChild(makeCard(i))});
+    sync();
+  }
+
+  var nav=$('#nav');
+  secs.forEach(function(s,i){
+    var a=document.createElement('a');
+    var PAL=[['--green', '--teal-bg'], ['--blue', '--blue-bg'], ['--purple', '--purple-bg'], ['--teal', '--teal-bg'], ['--amber', '--amber-bg'], ['--red', '--red-bg']];
+    a.setAttribute('role','button'); a.setAttribute('tabindex','0');
+    a.textContent=s.getAttribute('data-title')||s.id;
+    var pal=PAL[i%PAL.length];
+    a.style.setProperty('--c','var('+pal[0]+')');
+    a.style.setProperty('--cbg','var('+pal[1]+')');
+    a.addEventListener('click',function(){show(i)});
+    a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}});
+    nav.appendChild(a);
+  });
+  function show(i,keep){
+    cur=i;
+    var sb=$('#search'); if(sb&&sb.value){sb.value='';clearSearch();}
+    secs.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    var hero=$('#top'); if(hero)hero.classList.toggle('hidden',i!==0);
+    $$('#nav a').forEach(function(a,k){
+      a.classList.toggle('active',k===i);
+      if(k===i){try{nav.scrollLeft=a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2}catch(e){}}
+    });
+    $('#prev').style.opacity=(i===0?'0.4':'1');
+    $('#next').style.opacity=(i===secs.length-1?'0.4':'1');
+    $('#wbar').classList.remove('hidden');
+    if(i===secs.length-1)fillWrong();
+    if(!keep){try{window.scrollTo(0,0)}catch(e){}}
+    $('#progress').style.width=(i<=0?0:((i)/(secs.length-1))*100)+'%';
+  }
+  $('#prev').onclick=function(){show(Math.max(0,cur-1))};
+  $('#next').onclick=function(){show(Math.min(secs.length-1,cur+1))};
+
+  function clearSearch(){
+    root.classList.remove('searching');
+    $$('.q').forEach(function(c){c.classList.remove('hidden')});
+    secs.forEach(function(s){s.classList.remove('hidden')});
+  }
+  $('#search').addEventListener('input',function(){
+    var v=this.value.trim().toLowerCase();
+    if(!v){clearSearch();show(cur,true);return;}
+    root.classList.add('searching');
+    secs.forEach(function(s,k){
+      var any=false;
+      $$('.q',s).forEach(function(c){
+        var hit=c.textContent.toLowerCase().indexOf(v)>-1;
+        c.classList.toggle('hidden',!hit); if(hit)any=true;
+      });
+      s.classList.toggle('hidden',!any);
+      s.classList.add('on');
+    });
+    $('#top').classList.add('hidden');
+    $('#wbar').classList.add('hidden');
+  });
+
+  function updateBar(){
+    var r=Object.keys(open).length, k=0;
+    for(var i in status)if(status[i]==='known')k++;
+    var m=misses().length;
+    $('#rev').textContent=r; $('#kn').textContent=k; $('#ms').textContent=m; $('#tot').textContent=D.length;
+    $('#wfill').style.width=(r?(r/D.length*100):0)+'%';
+    var wa=$$('#nav a')[secs.length-1];
+    if(wa)wa.textContent='Wrong questions'+(m?' ('+m+')':'');
+  }
+  $('#revealall').onclick=function(){for(var i=0;i<D.length;i++)open[i]=1;sync();};
+  $('#hideall').onclick=function(){open={};sync();};
+  $('#reset').onclick=function(){open={};status={};sync();if(cur===secs.length-1)fillWrong();};
+
+  document.documentElement.classList.add('js');
+  show(0);
+  sync();
+})();
+
+</script>
+
+<script src="../intro.js?v=20261227e25"></script>
+<script src="../askai.js?v=20261227e25" defer></script>
+<script src="../questions.js?v=20261227e25" defer></script>
+</body>
+</html>

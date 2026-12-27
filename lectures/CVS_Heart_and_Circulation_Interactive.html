@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اسالة مهمة مووووووووت ع اول 104 صفحة من كتاب الفيسيو · Easy Medicine</title>
+<meta name="description" content="Cardiovascular physiology study file: autorhythmicity and conduction, contractility and cardiac output, ECG and JVP, heart rate regulation, venous return and arterial blood pressure. 56 questions with model answers, MCQs with wrong-only retry, flashcards, comparison tables, mind map, search, dark mode and print.">
+<style>
+:root{
+  --bg:#f4f7fb; --bg2:#eef2f8; --card:#ffffff; --text:#1e293b; --muted:#64748b; --line:#e2e8f0; --line2:#cfd8e6;
+  --teal:#0d9488; --purple:#7c3aed; --red:#dc2626; --amber:#d97706; --blue:#2563eb; --green:#16a34a;
+  --teal-bg:#ccfbf1; --purple-bg:#ede9fe; --red-bg:#fee2e2; --amber-bg:#fef3c7; --blue-bg:#dbeafe;
+  --dot:#b9c4d4;
+  --shadow:0 4px 18px rgba(30,41,59,.07);
+}
+:root[data-theme="dark"]{
+  --bg:#0b1220; --bg2:#111a2e; --card:#16213a; --text:#e5ecf6; --muted:#94a3b8; --line:#263552; --line2:#33425e;
+  --teal:#2dd4bf; --purple:#a78bfa; --red:#f87171; --amber:#fbbf24; --blue:#60a5fa; --green:#34d399;
+  --teal-bg:#0f3b3a; --purple-bg:#2a2150; --red-bg:#3f1d1d; --amber-bg:#3d2f10; --blue-bg:#14284d;
+  --dot:#3b4a63;
+  --shadow:0 4px 18px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Tahoma,Arial,sans-serif;line-height:1.8;font-size:16.5px;-webkit-text-size-adjust:100%}
+a{color:inherit}
+/* top bar */
+#topbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+#progress{height:4px;background:linear-gradient(90deg,var(--teal),var(--purple),var(--red),var(--amber));width:0%}
+.bar-row{display:flex;align-items:center;gap:8px;padding:7px 10px}
+#nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
+#nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:7px 14px;border-radius:999px;background:var(--cbg,var(--bg2));color:var(--c,var(--text));cursor:pointer;border:1px solid transparent;font-weight:600;letter-spacing:.1px;transition:transform .12s,box-shadow .12s,filter .12s}
+#nav a:hover{filter:brightness(.97);transform:translateY(-1px)}
+#nav a.active{background:var(--c,var(--teal));color:#fff;border-color:var(--c,var(--teal));font-weight:700;box-shadow:0 3px 10px rgba(15,23,42,.18)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 12px;border-radius:10px;cursor:pointer;font-size:14px}
+.btn:hover{filter:brightness(.97)}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+#search{padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:140px;font-size:14px}
+/* hero */
+.hero{background:linear-gradient(135deg,#0d9488 0%,#7c3aed 55%,#dc2626 100%);color:#fff;padding:54px 20px 50px;text-align:center}
+.hero h1{margin:0 0 14px;font-size:clamp(26px,5.5vw,44px);letter-spacing:-.4px;font-weight:700}
+.hero p{margin:0 auto;max-width:660px;opacity:.95;font-size:clamp(15px,2.3vw,18px);line-height:1.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px;font-size:13px;color:#fff}
+.byline{margin-top:26px;font-size:15px}
+.byline span{background:linear-gradient(90deg,#fde047,#fbbf24);color:#1e1b4b;padding:7px 18px;border-radius:999px;font-weight:800;letter-spacing:.2px;display:inline-block;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.hero .btn{margin-top:24px;background:#fff;color:#0f172a;border-color:#fff;font-weight:600;padding:10px 22px}
+/* layout */
+main{max-width:760px;margin:0 auto;padding:20px 18px 100px}
+section{margin:40px 0}
+h2.sec{font-size:clamp(22px,3.6vw,28px);margin:0 0 6px;font-weight:700;letter-spacing:-.2px;line-height:1.4}
+.sec-sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+html.js main > section{display:none}
+html.js main > section.on{display:block}
+@media (prefers-reduced-motion: reduce){section{animation:none!important}}
+/* cards with the original colour cycle */
+.card{--c:var(--teal);--cbg:var(--teal-bg);
+  background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;
+  padding:24px 24px;margin:16px 0;box-shadow:var(--shadow)}
+.card.purple{--c:var(--purple);--cbg:var(--purple-bg)}
+.card.red{--c:var(--red);--cbg:var(--red-bg)}
+.card.amber{--c:var(--amber);--cbg:var(--amber-bg)}
+.card.blue{--c:var(--blue);--cbg:var(--blue-bg)}
+.card h3{margin:0 0 12px;font-size:19px;line-height:1.5;font-weight:700;color:var(--c)}
+.card h4{margin:20px 0 8px;font-size:16px;font-weight:700;color:var(--c)}
+.qbadge{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.6px;color:var(--c);background:var(--cbg);border-radius:999px;padding:3px 11px;margin-bottom:12px}
+.key{margin:0 0 14px;font-size:16.5px;line-height:1.75}
+.card ul{list-style:none;padding:0;margin:0}
+.card ul li{position:relative;padding-left:20px;margin:10px 0;line-height:1.75}
+.card ul li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--dot)}
+.card ul ul{margin:8px 0 8px 2px}
+.card ul ul li{margin:7px 0;color:var(--muted)}
+ol{padding-left:22px;margin:8px 0}
+ol li{margin:9px 0;line-height:1.75}
+.card p{margin:10px 0}
+/* callouts keep their own accents */
+.ar{background:var(--teal-bg);border-right:4px solid var(--teal);border-radius:12px;padding:12px 16px;margin:16px 0 0;direction:rtl;text-align:right;font-size:15.5px;line-height:1.95;color:var(--text)}
+.ar b{color:var(--teal);font-weight:700}
+.note,.hy,.clin,.extra{border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px;line-height:1.75;color:var(--text)}
+.note{background:var(--amber-bg);border-left:4px solid var(--amber)}
+.hy{background:var(--purple-bg);border-left:4px solid var(--purple)}
+.clin{background:var(--red-bg);border-left:4px solid var(--red)}
+.extra{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.note::before{content:"Remember: ";font-weight:700;color:var(--amber)}
+.hy::before{content:"High-Yield: ";font-weight:700;color:var(--purple)}
+.clin::before{content:"Clinical note (extra): ";font-weight:700;color:var(--red)}
+.extra::before{content:"Extra Information: ";font-weight:700;color:var(--blue)}
+details{background:var(--bg2);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--muted)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0;line-height:1.65}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+th{background:var(--teal);color:#fff;text-align:left;padding:10px 12px;font-weight:700}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+/* figures */
+svg{max-width:100%;height:auto}
+svg text{fill:var(--text);font-family:inherit}
+.figure{background:var(--bg2);border-radius:14px;padding:14px;margin:16px 0;text-align:center;overflow-x:auto}
+.figure svg{width:100%;max-width:600px;margin:0 auto;display:block}
+.figure figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
+/* mcq */
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:var(--shadow)}
+.q .qt{font-weight:600;margin-bottom:10px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--bg2);border:2px solid transparent;color:var(--text);padding:11px 13px;border-radius:11px;margin:7px 0;cursor:pointer;font-size:15px;font-family:inherit;line-height:1.6}
+.opt:hover{border-color:var(--teal)}
+.opt.correct{background:var(--teal-bg);border-color:var(--green)}
+.opt.wrong{background:var(--red-bg);border-color:var(--red)}
+.exp{display:none;margin-top:10px;padding:11px 13px;border-radius:11px;background:var(--amber-bg);font-size:14.5px;line-height:1.7}
+.q.done .exp{display:block}
+#mcqbar{position:sticky;top:56px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+#mcqbar .mini{font-size:13px;color:var(--muted)}
+#mbar{height:6px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:8px;width:100%}
+#mbarfill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .3s}
+#result{display:none;text-align:center;font-size:17px;padding:18px;border-radius:14px;background:var(--purple-bg);margin:14px 0;line-height:1.7}
+/* flashcards */
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fc{perspective:900px;height:158px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;font-weight:600;font-size:14.5px;line-height:1.5}
+.fc-f{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff}
+.fc-b{background:var(--amber-bg);color:var(--text);transform:rotateY(180deg);font-weight:500;font-size:14px}
+/* mind map */
+.zoomwrap{overflow:auto;background:var(--bg2);border-radius:14px;padding:8px;max-height:70vh;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.zoomwrap svg{display:block;margin:0 auto;transition:width .15s}
+.zoombar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.zoombar .hint{font-size:12.5px;color:var(--muted)}
+#mmcard.full{position:fixed;inset:0;z-index:80;margin:0;border-radius:0;overflow:auto;padding:14px;background:var(--card)}
+#mmcard.full .zoomwrap{max-height:calc(100vh - 130px)}
+/* misc */
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 18px 50px;line-height:1.8}
+footer b{color:var(--text)}
+#floatnav{position:fixed;bottom:16px;right:16px;display:flex;gap:8px;z-index:60}
+#floatnav .btn{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 2px 10px rgba(0,0,0,.15);padding:9px 15px;font-weight:600}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.kv div{background:var(--bg2);border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.6}
+.kv b{display:block;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.3px}
+@media (min-width:760px){#nav{flex-wrap:wrap;overflow:visible}}
+@media (max-width:600px){body{font-size:16px}main{padding:16px 14px 90px}.card{padding:18px 16px;border-radius:14px}#search{width:92px}}
+@media print{.js main > section{display:block!important}#topbar,#floatnav{display:none!important}.card,.q{break-inside:avoid}}.mark{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.mark .btn{font-size:13.5px;padding:6px 13px;background:var(--bg2)}
+.mark .btn.ok.sel{background:var(--teal-bg);border-color:var(--green);font-weight:700}
+.mark .btn.no.sel{background:var(--red-bg);border-color:var(--red);font-weight:700}
+.byline a,footer a{color:inherit;text-decoration:none}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="em-lecture.css?v=20261227e25"><meta name="em-synced" content="b3e60214b2fbc660"></head>
+<body>
+
+<div id="topbar">
+  <div id="progress"></div>
+  <div class="bar-row">
+    <nav id="nav"></nav>
+    <input id="search" type="search" placeholder="Search…" aria-label="Search">
+    <button class="btn" id="theme" title="Light / Dark">🌓</button>
+    <button class="btn" id="print" title="Print / PDF">🖨️</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <h1>Cardiovascular Physiology</h1>
+  <p>Heart and circulation, question by question. Five chapters, 56 questions, each with the answer your doctor wants.</p>
+  <div class="chips">
+    <span class="chip">56 questions</span><span class="chip">Model answers</span><span class="chip">شرح بالمصري</span><span class="chip">Diagrams</span><span class="chip">Comparison tables</span><span class="chip">MCQs</span><span class="chip">Flashcards</span><span class="chip">Mind map</span>
+  </div>
+  <div class="byline">Prepared by <a href="" target="_blank" rel="noopener"><span>Mostafa Elshazly</span></a></div>
+  <button class="btn" onclick="var o=document.getElementById('ch1');if(o&&o.scrollIntoView)o.scrollIntoView();">Start learning</button>
+</header>
+
+<main id="main">
+
+<!-- ============ CHAPTER 1 ============ -->
+<section id="ch1" data-title="1 · Autorhythmicity">
+  <h2 class="sec">1 · Cardiac Autorhythmicity and Conduction</h2>
+  <p class="sec-sub">Q1–Q13</p>
+
+  <div class="card">
+    <div class="qbadge">Q1</div>
+    <h3>Draw the action potential of the SAN and of ventricular contractile cells</h3>
+    <p class="key">The SA node is a slow response. Ventricular muscle is a fast response with a plateau.</p>
+    <div class="figure">
+      <svg viewBox="0 0 480 300" role="img" aria-label="SA node action potential: phase 4 prepotential, phase 0 upstroke, phase 3 repolarization">
+        <line x1="55" y1="255" x2="455" y2="255" stroke="currentColor" stroke-width="2"/>
+        <line x1="55" y1="40" x2="55" y2="255" stroke="currentColor" stroke-width="2"/>
+        <text x="452" y="280" font-size="18" text-anchor="end">Time</text>
+        <text x="18" y="45" font-size="18">mV</text>
+        <line x1="55" y1="196" x2="455" y2="196" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <text x="472" y="188" font-size="17" fill="#dc2626" text-anchor="end">Threshold</text>
+        <text x="36" y="202" font-size="18" text-anchor="end">−40</text>
+        <text x="36" y="250" font-size="18" text-anchor="end">−60</text>
+        <text x="36" y="86" font-size="18" text-anchor="end">+10</text>
+        <path d="M70 245 Q110 235 148 196" fill="none" stroke="#0d9488" stroke-width="3.5"/>
+        <path d="M148 196 Q158 150 168 88" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+        <path d="M168 88 Q200 150 236 245" fill="none" stroke="#d97706" stroke-width="3.5"/>
+        <path d="M236 245 Q276 236 318 196" fill="none" stroke="#0d9488" stroke-width="3.5"/>
+        <path d="M318 196 Q328 150 338 88" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+        <path d="M338 88 Q372 150 408 245" fill="none" stroke="#d97706" stroke-width="3.5"/>
+        <text x="112" y="214" font-size="21" fill="#0d9488" font-weight="700">4</text>
+        <text x="196" y="118" font-size="21" fill="#7c3aed" font-weight="700">0</text>
+        <text x="250" y="142" font-size="21" fill="#d97706" font-weight="700">3</text>
+      </svg>
+      <figcaption>Figure 1: SA node action potential. 4 = prepotential, 0 = upstroke (Ca²⁺ in), 3 = repolarization (K⁺ out). No phases 1 and 2.</figcaption>
+    </div>
+    <ul>
+      <li><b>Phase 4 (prepotential):</b> unstable baseline rising spontaneously from −60 mV to threshold (−40 mV).</li>
+      <li><b>Phase 0 (upstroke):</b> slow depolarization from −40 mV to +10 mV, carried by Ca²⁺.</li>
+      <li><b>Phase 3 (repolarization):</b> return of the membrane potential from +10 mV to −60 mV.</li>
+      <li><b>Phases 1 and 2:</b> absent in the SA node.</li>
+    </ul>
+    <div class="figure">
+      <svg viewBox="0 0 480 300" role="img" aria-label="Ventricular myocyte action potential: phases 0 to 4 with plateau">
+        <line x1="55" y1="258" x2="455" y2="258" stroke="currentColor" stroke-width="2"/>
+        <line x1="55" y1="40" x2="55" y2="258" stroke="currentColor" stroke-width="2"/>
+        <text x="452" y="282" font-size="18" text-anchor="end">Time</text>
+        <text x="18" y="45" font-size="18">mV</text>
+        <text x="36" y="262" font-size="18" text-anchor="end">−90</text>
+        <text x="36" y="112" font-size="18" text-anchor="end">0</text>
+        <text x="36" y="76" font-size="18" text-anchor="end">+20</text>
+        <path d="M70 252 L92 72" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+        <path d="M92 72 L104 100" fill="none" stroke="#0d9488" stroke-width="3.5"/>
+        <path d="M104 100 L215 104" fill="none" stroke="#d97706" stroke-width="3.5"/>
+        <path d="M215 104 Q232 190 252 252" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+        <path d="M252 252 L420 252" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+        <text x="70" y="180" font-size="21" fill="#7c3aed" font-weight="700">0</text>
+        <text x="106" y="92" font-size="21" fill="#0d9488" font-weight="700">1</text>
+        <text x="150" y="96" font-size="18" fill="#d97706" font-weight="700">2 Plateau</text>
+        <text x="262" y="190" font-size="21" fill="#dc2626" font-weight="700">3</text>
+        <text x="330" y="244" font-size="18" fill="#2563eb" font-weight="700">4 RMP</text>
+      </svg>
+      <figcaption>Figure 2: ventricular contractile myocyte action potential.</figcaption>
+    </div>
+    <ul>
+      <li><b>Phase 0 (upstroke):</b> rapid depolarization from the resting potential (−90 mV) up to +20 mV.</li>
+      <li><b>Phase 1 (initial repolarization):</b> brief transient drop in potential.</li>
+      <li><b>Phase 2 (plateau):</b> prolonged horizontal baseline held near 0 mV.</li>
+      <li><b>Phase 3 (rapid repolarization):</b> steep potential drop back to −90 mV.</li>
+      <li><b>Phase 4 (resting potential):</b> stable baseline at −90 mV.</li>
+    </ul>
+    <div class="ar"><b>بالبلدي:</b> خلية الـ SA node بتتسلق لوحدها لحد ما تضرب. وخلية البطين ثابتة، ولما يجيها الأمر بتضرب بسرعة وتعمل أرضية (Plateau) تطوّل الانقباض.</div>
+  </div>
+
+  <div class="card purple">
+    <div class="qbadge">Q2</div>
+    <h3>Explain the mechanism of the pacemaker potential</h3>
+    <p class="key">Phase 4 climbs in two steps, and the upstroke is calcium, not sodium.</p>
+    <ul>
+      <li><b>Phase 4 (prepotential):</b> spontaneous, gradual diastolic depolarization of the SAN pacemaker cell from −60 mV to the firing threshold of −40 mV.</li>
+      <li><b>−60 to −50 mV:</b> slow influx of Na⁺ through the specialized funny channels (I<sub>f</sub>, h-channels).</li>
+      <li><b>−50 to −40 mV (threshold):</b> the I<sub>f</sub> channels close and Ca²⁺ enters through transient T-type Ca²⁺ channels.</li>
+      <li><b>Phase 0 (upstroke):</b> at threshold, long-lasting L-type Ca²⁺ channels open; the rapid inward Ca²⁺ current takes the cell up to +10 mV.</li>
+      <li><b>Phase 3 (repolarization):</b> L-type channels inactivate and voltage-gated K⁺ channels open; K⁺ efflux restores the potential to −60 mV and starts the next cycle.</li>
+    </ul>
+    <div class="ar"><b>بالبلدي:</b> صوديوم يبدأ التسلق، وكالسيوم من نوع T يكمّله. ولما نوصل للـ Threshold، كالسيوم L بيفتح الباب للنبضة.</div>
+  </div>
+
+  <div class="card red">
+    <div class="qbadge">Q3</div>
+    <h3>Explain fast response and slow response</h3>
+    <p class="key">Fast: sodium upstroke, stable −90 mV. Slow: calcium upstroke, unstable −60 mV.</p>
+    <div class="tw"><table>
+      <tr><th>Feature</th><th>Fast response</th><th>Slow response</th></tr>
+      <tr><td>Locations</td><td>Atrial and ventricular myocytes, Purkinje fibres</td><td>Pacemaker cells of the SA and AV nodes</td></tr>
+      <tr><td>Resting potential</td><td>High and stable, −90 mV</td><td>Less negative and unstable, −60 mV, with phase 4 prepotential</td></tr>
+      <tr><td>Phase 0 upstroke</td><td>Extremely rapid, fast voltage-gated Na⁺ influx</td><td>Slow, Ca²⁺ influx through L-type channels</td></tr>
+      <tr><td>Phases 1 and 2</td><td>Prominent initial repolarization and plateau</td><td>Absent</td></tr>
+      <tr><td>Conduction velocity</td><td>Rapid</td><td>Slow</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card amber">
+    <div class="qbadge">Q4</div>
+    <h3>Enumerate the nervous factors affecting autorhythmicity</h3>
+    <ul>
+      <li><b>Sympathetic stimulation (+ve chronotropic):</b> increases SA node discharge and heart rate.</li>
+      <li><b>Parasympathetic (vagal) stimulation (−ve chronotropic):</b> decreases SA node discharge and heart rate.</li>
+    </ul>
+  </div>
+
+  <div class="card blue">
+    <div class="qbadge">Q5</div>
+    <h3>Effects of sympathetic and parasympathetic stimulation on autorhythmicity</h3>
+    <p class="key">Both nerves work on one thing: the slope of phase 4.</p>
+    <ul>
+      <li><b>Sympathetic, transmitter and receptor:</b> norepinephrine on β₁-adrenergic receptors of SAN cells.</li>
+      <li><b>Sympathetic, ionic mechanism:</b> increases Na⁺ influx through I<sub>f</sub> channels and increases Ca²⁺ influx.</li>
+      <li><b>Sympathetic, result:</b> the phase 4 slope steepens, threshold (−40 mV) is reached sooner, so the rate rises (tachycardia, +ve chronotropism).</li>
+      <li><b>Vagal, transmitter and receptor:</b> acetylcholine on M₂ muscarinic receptors of SAN cells.</li>
+      <li><b>Vagal, ionic mechanism:</b> opens K⁺ channels (K⁺ efflux) so the cell hyperpolarizes, and decreases Ca²⁺ influx.</li>
+      <li><b>Vagal, result:</b> the phase 4 slope flattens, threshold is reached later, so the rate falls (bradycardia, −ve chronotropism).</li>
+    </ul>
+    <div class="ar"><b>بالبلدي:</b> السيمباثاوي بيعمل الميل أشد فالخلية توصل بسرعة. والفاجس بيطلّع بوتاسيوم فيبرّد الخلية فتتأخر.</div>
+  </div>
+
+  <div class="card">
+    <div class="qbadge">Q6</div>
+    <h3>Effects of temperature on autorhythmicity and cardiac properties</h3>
+    <ul>
+      <li><b>Hyperthermia (fever, warming):</b> accelerates cardiac metabolic and enzymatic reaction rates.</li>
+      <li><b>Rate:</b> autorhythmicity rises (+ve chronotropic); a 1 °C rise in body temperature adds about <b>10 beats/min</b>.</li>
+      <li><b>Cardiac properties:</b> excitability rises, conduction velocity rises (+ve dromotropic), contractility rises (+ve inotropic).</li>
+      <li><b>Hypothermia (cooling):</b> depresses cardiac metabolic rates.</li>
+      <li><b>Rate:</b> autorhythmicity falls (−ve chronotropic).</li>
+      <li><b>Cardiac properties:</b> excitability, conduction velocity (−ve dromotropic) and contractility all fall.</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <div class="qbadge">Q7</div>
+    <h3>Effect of chronotropism on autorhythmicity</h3>
+    <p class="key">Chronotropism is the change in autorhythmicity (impulse discharge frequency, heart rate) produced by extrinsic or intrinsic factors.</p>
+    <ul>
+      <li><b>Positive chronotropic factors:</b> steepen the prepotential slope, so the rate rises. Examples: sympathetic stimulation, catecholamines, thyroxine, hyperthermia, atropine, xanthines (caffeine).</li>
+      <li><b>Negative chronotropic factors:</b> flatten the prepotential slope or hyperpolarize the pacemaker cell, so the rate falls. Examples: vagal stimulation, hypothermia, severe hypoxia, digitalis, acetylcholine.</li>
+    </ul>
+  </div>
+
+  <div class="card red">
+    <div class="qbadge">Q8</div>
+    <h3>Define AV nodal delay</h3>
+    <ul>
+      <li><b>Definition:</b> physiological slowing of impulse conduction through the AV node.</li>
+      <li><b>Duration:</b> about <b>0.12 sec</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card amber">
+    <div class="qbadge">Q9</div>
+    <h3>Importance of AV nodal delay</h3>
+    <ul>
+      <li><b>Complete ventricular filling:</b> it gives the atria time to finish contracting and empty their blood into the ventricles before ventricular systole begins.</li>
+      <li><b>Protection from fast atrial rhythms:</b> it acts as a safety filter that protects the ventricles from excessively rapid impulse transmission in supraventricular tachyarrhythmias such as atrial flutter and atrial fibrillation.</li>
+    </ul>
+    <div class="ar"><b>بالبلدي:</b> التأخير ميزة مش عيب: بيكمّل تعبئة البطين، وبيمنع النبضات السريعة من إنها توصل له.</div>
+  </div>
+
+  <div class="card blue">
+    <div class="qbadge">Q10</div>
+    <h3>Why is the AV node delayed about 0.12 second?</h3>
+    <p class="key">AV nodal conduction is the slowest in the heart: <b>0.05 m/sec</b>.</p>
+    <ul>
+      <li><b>Small fibre size:</b> high internal electrical resistance.</li>
+      <li><b>Few gap junctions</b> (intercalated discs) between AV nodal cells.</li>
+      <li><b>Slow-response action potential:</b> the upstroke depends on Ca²⁺, not on fast Na⁺ channels.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="qbadge">Q11</div>
+    <h3>Characteristics of AV nodal conduction</h3>
+    <ul>
+      <li><b>Slow conduction velocity:</b> 0.05 m/sec, which produces the 0.12 sec AV nodal delay.</li>
+      <li><b>Conduction with decrement:</b> impulses weaken as they pass, protecting the ventricles against rapid atrial rhythms.</li>
+      <li><b>One-way (unidirectional) conduction:</b> atria to ventricles through the bundle of His only, preventing re-entry arrhythmias.</li>
+      <li><b>Post-repolarization refractoriness:</b> refractoriness extends beyond full repolarization into phase 4, giving a physiological upper rate limit of about <b>230 impulses/min</b>.</li>
+      <li><b>Autonomic susceptibility:</b> speeded by sympathetic stimulation (+ve dromotropic), slowed by vagal stimulation (−ve dromotropic).</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <div class="qbadge">Q12</div>
+    <h3>Explain the absolute refractory period</h3>
+    <ul>
+      <li><b>Definition:</b> cardiac muscle is completely inexcitable (excitability = 0); no second action potential, whatever the stimulus strength.</li>
+      <li><b>Duration in fast-response myocytes:</b> runs from phase 0 through phase 1 and phase 2 to mid-phase 3.</li>
+      <li><b>Length:</b> about <b>250 msec</b>, covering all of mechanical systole.</li>
+    </ul>
+  </div>
+
+  <div class="card red">
+    <div class="qbadge">Q13</div>
+    <h3>Significance of the absolute refractory period</h3>
+    <ul>
+      <li><b>Prevention of tetanus:</b> the myocardium cannot sustain a tetanic contraction, so the heart must relax after every beat.</li>
+      <li><b>Prevention of muscle fatigue:</b> protects the cardiac muscle against exhaustion.</li>
+      <li><b>Guarantees ventricular diastolic filling:</b> enforces enough diastolic relaxation time for the chambers to refill before the next contraction.</li>
+    </ul>
+    <div class="ar"><b>بالبلدي:</b> طول مدة الانقباض الخلية مش قابلة لنبضة تانية، فمستحيل يحصل Tetany، والقلب لازم يرتاح ويمتلي.</div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 2 ============ -->
+<section id="ch2" data-title="2 · Contractility &amp; CO">
+  <h2 class="sec">2 · Contractility and Cardiac Output</h2>
+  <p class="sec-sub">Q14–Q25</p>
+
+  <div class="card">
+    <div class="qbadge">Q14</div>
+    <h3>Effect of inotropism on contractility</h3>
+    <p class="key">Inotropism changes contractile force independently of initial muscle length and loading.</p>
+    <ul>
+      <li><b>Positive inotropic factors (+ve inotropism):</b> sympathetic stimulation, catecholamines, digitalis, hypercalcemia, glucagon, thyroxine, post-extrasystolic potentiation.</li>
+      <li><b>Negative inotropic factors (−ve inotropism):</b> parasympathetic stimulation on the atria, severe hypoxia, acidosis, hyperkalemia, calcium channel blockers.</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <div class="qbadge">Q15</div>
+    <h3>Neural effects on cardiac contractility</h3>
+    <p class="key">The vagus reaches the atria only. Ventricular muscle has no vagal supply.</p>
+    <ul>
+      <li><b>Sympathetic:</b> powerful positive inotropic effect on both atrial and ventricular myocardium; raises contractile force, rate of tension development and rate of relaxation.</li>
+      <li><b>Vagal:</b> mild negative inotropic effect, strictly on atrial myocardium.</li>
+      <li><b>No direct vagal effect on the ventricles:</b> the vagus does not innervate ventricular contractile myocytes (ventricular vagal immunity).</li>
+    </ul>
+  </div>
+
+  <div class="card red">
+    <div class="qbadge">Q16</div>
+    <h3>How sympathetic stimulation increases contractility</h3>
+    <ol>
+      <li>Norepinephrine binds β₁-adrenergic receptors, activating Gs protein and adenylyl cyclase, so intracellular cAMP rises.</li>
+      <li>Protein kinase A phosphorylates sarcolemmal L-type Ca²⁺ channels, increasing Ca²⁺ influx from the ECF during phase 2 (the plateau).</li>
+      <li>That Ca²⁺ influx triggers stronger calcium-induced calcium release (CICR) from the sarcoplasmic reticulum through ryanodine receptors (RyR), so more Ca²⁺ binds troponin C.</li>
+      <li>PKA phosphorylates phospholamban on the SR Ca²⁺-ATPase (SERCA) pump, so Ca²⁺ reuptake is faster: relaxation speeds up, systole shortens, and the SR holds a larger Ca²⁺ store for the next beat.</li>
+    </ol>
+    <div class="ar"><b>بالبلدي:</b> كالسيوم أكتر بيدخل، فالمخزن الداخلي بيفرّغ أكتر، فالضربة تبقى أقوى والقلب يرتاح أسرع.</div>
+  </div>
+
+  <div class="card amber">
+    <div class="qbadge">Q17</div>
+    <h3>Explain post-extrasystolic potentiation</h3>
+    <p class="key">The beat that follows a premature extrasystole and its compensatory pause is stronger than a baseline beat.</p>
+    <ul>
+      <li><b>Mechanism 1:</b> the compensatory pause lengthens diastolic filling, so end-diastolic volume (preload) rises and Frank-Starling's law applies.</li>
+      <li><b>Mechanism 2:</b> the longer pause gives the sarcoplasmic reticulum more time to accumulate Ca²⁺, so the next contraction releases a larger amount.</li>
+    </ul>
+  </div>
+
+  <div class="card blue">
+    <div class="qbadge">Q18</div>
+    <h3>Significance of Frank-Starling's law</h3>
+    <p class="key">Force of contraction is directly proportional to initial fibre length (preload, EDV), within physiological limits.</p>
+    <ul>
+      <li><b>Balances ventricular output:</b> the right and left ventricles eject equal volumes, preventing pulmonary or systemic congestion.</li>
+      <li><b>Denervated and transplanted hearts:</b> it is the principal intrinsic regulator of stroke volume when the nervous supply is absent.</li>
+      <li><b>Adaptation:</b> it adjusts stroke volume automatically during exercise or an acute rise in arterial pressure.</li>
+    </ul>
+    <div class="ar"><b>بالبلدي:</b> العضلة تتمط أكتر لما يمتلي أكتر، فتضرب أقوى وتطلّع اللي دخل. ده اللي بينظّم القلب المزروع اللي مابقاش فيه أعصاب.</div>
+  </div>
+
+  <div class="card">
+    <div class="qbadge">Q19</div>
+    <h3>Effect of increased venous return on the heart</h3>
+    <ul>
+      <li><b>Sequence:</b> more venous return → higher right atrial filling and pressure → higher EDV (preload).</li>
+      <li><b>Frank-Starling (heterometric regulation):</b> longer initial fibre length → stronger contraction → higher stroke volume.</li>
+      <li><b>Bainbridge reflex:</b> atrial stretch → reflex rise in heart rate.</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <div class="qbadge">Q20</div>
+    <h3>Effect of increased venous return on force of contraction</h3>
+    <ul>
+      <li><b>Sequence:</b> more venous return → higher EDV → sarcomeres stretched to their optimal length → greater force of contraction.</li>
+      <li><b>Molecular 1:</b> troponin C becomes more sensitive to Ca²⁺.</li>
+      <li><b>Molecular 2:</b> the sarcoplasmic reticulum releases more Ca²⁺.</li>
+      <li><b>Molecular 3:</b> optimal actin-myosin overlap allows the maximum number of cross-bridges.</li>
+    </ul>
+  </div>
+
+  <div class="card red">
+    <div class="qbadge">Q21</div>
+    <h3>Effect of increased right atrial pressure</h3>
+    <ul>
+      <li><b>Preload:</b> higher right ventricular EDV, so stroke volume rises through Frank-Starling's law.</li>
+      <li><b>Bainbridge reflex:</b> type-A atrial stretch receptors → vagal afferents to the medulla → VCC stimulated and CIC inhibited → reflex rise in heart rate.</li>
+      <li><b>Hormonal response:</b> atrial natriuretic peptide (ANP) release rises and ADH is inhibited, so the kidney excretes salt and water.</li>
+    </ul>
+    <div class="ar"><b>بالبلدي:</b> تلات حاجات مع بعض: البطين يمتلي ويضرب أقوى، القلب يسرّع، والكلية ترمي ملح ومية.</div>
+  </div>
+
+  <div class="card amber">
+    <div class="qbadge">Q22</div>
+    <h3>Effect of injecting 2 L of blood into a systemic vein</h3>
+    <ol>
+      <li><b>Volume:</b> rapid 2 L IV infusion → higher intravascular volume → higher mean systemic filling pressure (MSFP).</li>
+      <li><b>Return:</b> the gradient (MSFP − RAP) rises → venous return, right atrial pressure and EDV all rise.</li>
+      <li><b>Heart:</b> stroke volume rises (Frank-Starling) and heart rate rises (Bainbridge reflex).</li>
+      <li><b>Result:</b> a large rise in cardiac output.</li>
+    </ol>
+  </div>
+
+  <div class="card blue">
+    <div class="qbadge">Q23</div>
+    <h3>Explain ejection fraction</h3>
+    <p class="key">EF = (SV ÷ EDV) × 100 = ((EDV − ESV) ÷ EDV) × 100. Normal at rest: <b>60–65%</b>.</p>
+    <ul>
+      <li><b>Definition:</b> the fraction of end-diastolic volume the ventricle ejects in a single beat.</li>
+      <li><b>Clinical significance:</b> a measure of myocardial contractility and pump efficiency.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="qbadge">Q24</div>
+    <h3>Heterometric vs homeometric regulation</h3>
+    <div class="tw"><table>
+      <tr><th>Feature</th><th>Heterometric</th><th>Homeometric</th></tr>
+      <tr><td>Governing principle</td><td>Frank-Starling's law (length-tension)</td><td>Anrep's effect</td></tr>
+      <tr><td>Primary cause</td><td>Increased preload / venous return</td><td>Increased afterload / arterial pressure</td></tr>
+      <tr><td>Initial muscle length</td><td>Increased, stretched by volume</td><td>Unchanged, returns to baseline length</td></tr>
+      <tr><td>Onset and nature</td><td>Rapid, under 30 sec; transient, a few beats</td><td>Delayed, about 5 min; sustained steady state</td></tr>
+      <tr><td>Volumetric changes</td><td>Marked rise in EDV, SV rises</td><td>EDV returns to normal, ESV falls below 55 mL</td></tr>
+      <tr><td>Core mechanism</td><td>Fibre stretch → optimal actin-myosin overlap</td><td>High aortic pressure → more coronary flow → more Ca²⁺ and ATP → lower ESV</td></tr>
+    </table></div>
+    <div class="ar"><b>بالبلدي:</b> Heterometric = الطول بيتغير. Homeometric = الطول ثابت والقوة بتزيد بميكانيزم تاني، وبيتأخر 5 دقايق.</div>
+  </div>
+
+  <div class="card purple">
+    <div class="qbadge">Q25</div>
+    <h3>Give the reason: atrial systole is not essential for life</h3>
+    <ul>
+      <li><b>Atrial systole (atrial kick):</b> contributes only <b>20–30%</b> of ventricular filling.</li>
+      <li><b>Passive filling:</b> supplies <b>70–80%</b>, during rapid and reduced filling once the AV valves open.</li>
+      <li><b>Conclusion:</b> at rest, loss of atrial systole is well tolerated and not fatal.</li>
+    </ul>
+  </div>
+</section>
+<!-- ============ CHAPTER 3 ============ -->
+<section id="ch3" data-title="3 · ECG &amp; JVP">
+  <h2 class="sec">3 · ECG and Jugular Venous Pulse</h2>
+  <p class="sec-sub">Q26–Q31</p>
+
+  <div class="card">
+    <div class="qbadge">Q26</div>
+    <h3>Importance of the P-R interval and the Q-T interval</h3>
+    <ul>
+      <li><b>P-R interval</b> (normal 0.12–0.21 sec): from the start of P to the start of QRS. Its importance is that it measures impulse conduction time through the AV node, the AV nodal delay.</li>
+      <li><b>Q-T interval</b> (normal 0.38–0.42 sec): from the start of Q to the end of T. It represents overall electrical systole of the ventricles, the total time for ventricular depolarization and repolarization.</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <div class="qbadge">Q27</div>
+    <h3>Why each cycle looks different in each of the 12 leads</h3>
+    <ul>
+      <li><b>Principle (volume conductor):</b> the 12 leads are 12 spatial cameras viewing one cardiac electrical vector from different angles.</li>
+      <li><b>Deflection rule:</b> a wave moving toward the positive electrode gives an upward deflection.</li>
+      <li><b>Deflection rule:</b> a wave moving away from it gives a downward deflection.</li>
+    </ul>
+  </div>
+
+  <div class="card red">
+    <div class="qbadge">Q28</div>
+    <h3>Explain the amplitude of the ECG</h3>
+    <p class="key">Amplitude on calibrated ECG paper measures the voltage generated by cardiac muscle mass.</p>
+    <ul>
+      <li><b>Calibration:</b> 1 mm (one small box) = 0.1 mV; 10 mm (two large boxes) = 1.0 mV.</li>
+      <li><b>P wave:</b> 0.1 mV, not exceeding 2.5–3 mm, because the atrial walls are thin.</li>
+      <li><b>QRS complex:</b> high amplitude, over 1.0 mV, with the R wave up to 10–20 mm, because ventricular muscle mass is large.</li>
+      <li><b>T wave:</b> 0.2–0.4 mV.</li>
+    </ul>
+  </div>
+
+  <div class="card amber">
+    <div class="qbadge">Q29</div>
+    <h3>Abnormalities of the ECG</h3>
+    <ul>
+      <li><b>Arrhythmias and rate abnormalities:</b> sinus tachycardia, sinus bradycardia, sinus arrhythmia, atrial fibrillation, ventricular fibrillation.</li>
+      <li><b>Ectopic rhythms and extrasystoles:</b> supraventricular extrasystoles, ventricular extrasystoles (PVCs).</li>
+      <li><b>Conduction blocks:</b> sinoatrial block; first-degree AV block (P-R over 0.21 s); second-degree (dropped beats); third-degree or complete (AV dissociation with Adams-Stokes syndrome).</li>
+      <li><b>Infarction and ischemia:</b> ST elevation (acute MI), ST depression (ischemia), T wave inversion, pathological deep Q wave (permanent scar memory).</li>
+      <li><b>Electrolyte disturbances:</b> hyperkalemia (tall peaked T waves), hypokalemia (flattened T waves, U wave).</li>
+    </ul>
+  </div>
+
+  <div class="card blue">
+    <div class="qbadge">Q30</div>
+    <h3>Waves of the jugular venous pulse</h3>
+    <div class="figure">
+      <svg viewBox="0 0 560 240" role="img" aria-label="Jugular venous pulse: a, c, v positive waves and x, y descents">
+        <line x1="50" y1="196" x2="535" y2="196" stroke="currentColor" stroke-width="2"/>
+        <line x1="50" y1="40" x2="50" y2="196" stroke="currentColor" stroke-width="2"/>
+        <text x="532" y="222" font-size="17" text-anchor="end">Time</text>
+        <text x="18" y="46" font-size="17">P</text>
+        <path d="M62 150 Q76 100 90 150 Q108 174 122 128 Q140 100 150 168 Q165 196 182 176 Q200 124 215 176 Q232 200 248 186 Q268 104 284 186 Q300 206 316 192 Q336 100 352 192 Q368 208 384 196 Q404 100 420 196 Q436 208 452 200 Q472 100 488 200 Q504 208 520 202" fill="none" stroke="#7c3aed" stroke-width="3"/>
+        <text x="90" y="88" font-size="17" font-weight="700" fill="#0d9488" text-anchor="middle">a</text>
+        <text x="124" y="112" font-size="17" font-weight="700" fill="#dc2626" text-anchor="middle">c</text>
+        <text x="152" y="190" font-size="17" font-weight="700" fill="#2563eb" text-anchor="middle">x</text>
+        <text x="184" y="162" font-size="17" font-weight="700" fill="#d97706" text-anchor="middle">v</text>
+        <text x="216" y="196" font-size="17" font-weight="700" fill="#2563eb" text-anchor="middle">y</text>
+      </svg>
+      <figcaption>Figure 3: JVP — three peaks (a, c, v) and two descents (x, y).</figcaption>
+    </div>
+    <ul>
+      <li><b>a wave (peak):</b> right atrial systole.</li>
+      <li><b>c wave (peak):</b> the tricuspid cusps bulge back into the right atrium during right ventricular isometric contraction.</li>
+      <li><b>v wave (peak):</b> right atrial filling from venous return against a closed tricuspid valve in late systole.</li>
+      <li><b>x descent (trough):</b> the AV ring is pulled down during ventricular ejection, plus atrial diastole.</li>
+      <li><b>y descent (trough):</b> rapid passive emptying of the right atrium into the right ventricle once the tricuspid valve opens.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="qbadge">Q31</div>
+    <h3>How to measure jugular venous pressure</h3>
+    <ol>
+      <li><b>Position:</b> the patient lies in bed with head and torso elevated at 45°.</li>
+      <li><b>Locate:</b> find the internal jugular vein pulsations on the right side of the neck.</li>
+      <li><b>Measure:</b> the vertical height of the highest pulsation point above the sternal angle of Louis (normal: under <b>3 cm</b>).</li>
+      <li><b>Calculate CVP:</b> the sternal angle sits about 5 cm above the right atrium midpoint, so CVP = height above the sternal angle + 5 cm = <b>6–8 cm H₂O</b>.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 4 ============ -->
+<section id="ch4" data-title="4 · HR &amp; Reflexes">
+  <h2 class="sec">4 · Heart Rate Regulation and Reflexes</h2>
+  <p class="sec-sub">Q32–Q42</p>
+
+  <div class="card">
+    <div class="qbadge">Q32</div>
+    <h3>Mechanism of sympathetic tone</h3>
+    <ul>
+      <li><b>Definition:</b> continuous basal excitatory discharge along the cardiac sympathetic nerves.</li>
+      <li><b>Origin:</b> the medullary vasoconstrictor / cardioaccelerator centre (VCC).</li>
+      <li><b>Transmitter and receptor:</b> norepinephrine on β₁ receptors.</li>
+      <li><b>Effect:</b> a baseline boost of about <b>25%</b> to contractility and cardiac properties.</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <div class="qbadge">Q33</div>
+    <h3>Mechanism of vagal tone</h3>
+    <ul>
+      <li><b>Definition:</b> continuous inhibitory discharge from the cardio-inhibitory centre (CIC) in the medulla along the vagus to the SA node at rest.</li>
+      <li><b>Reflex arc, stimulus:</b> the normal resting mean arterial pressure.</li>
+      <li><b>Receptors:</b> sino-aortic baroreceptors.</li>
+      <li><b>Afferents:</b> the buffer nerves.</li>
+      <li><b>Centre:</b> the medullary CIC.</li>
+      <li><b>Efferent:</b> the vagus, releasing acetylcholine on M₂ receptors of the SA node.</li>
+      <li><b>Result:</b> the SA rate falls from about <b>110/min to about 70/min</b>.</li>
+    </ul>
+    <div class="ar"><b>بالبلدي:</b> الـ SA node بطبعه بيجري على 110، والفاجس هو اللي بيهدّيه لـ 70.</div>
+  </div>
+
+  <div class="card red">
+    <div class="qbadge">Q34</div>
+    <h3>Effect of atrial baroreceptors on the heart</h3>
+    <ul>
+      <li><b>Effect:</b> increased venous return or blood volume stretches the right atrial wall, triggering the Bainbridge reflex, which reflexively raises heart rate.</li>
+      <li><b>Mechanism, receptors:</b> distension of the right atrium stimulates type-A atrial stretch baroreceptors.</li>
+      <li><b>Mechanism, centre:</b> vagal afferents carry the signal to the medullary centres, which excite the VCC and inhibit the CIC.</li>
+      <li><b>Mechanism, efferent:</b> increased sympathetic firing to the SA node accelerates the rate, pumping the excess venous return into the arterial system and preventing venous stagnation.</li>
+    </ul>
+    <div class="ar"><b>بالبلدي:</b> الأذين لما يتمطط بيقول للمخ: "في دم زيادة"، فالمخ يسرّع القلب ويصرّفه.</div>
+  </div>
+
+  <div class="card amber">
+    <div class="qbadge">Q35</div>
+    <h3>Carotid or aortic baroreceptors: which is more sensitive?</h3>
+    <p class="key">The carotid sinus baroreceptors are the more sensitive.</p>
+    <ul>
+      <li><b>Lower threshold:</b> carotid 60 mmHg, aortic arch 90 mmHg.</li>
+      <li><b>Wider working range:</b> they respond rapidly over 60–180 mmHg, and are most sensitive near 100 mmHg.</li>
+      <li><b>Function:</b> they dynamically maintain the blood supply to the brain.</li>
+    </ul>
+  </div>
+
+  <div class="card blue">
+    <div class="qbadge">Q36</div>
+    <h3>Why are the afferents called pressure buffer nerves?</h3>
+    <ul>
+      <li><b>Which fibres:</b> Hering's sinus nerve (from the carotid sinus, a branch of CN IX) and the aortic nerve (from the aortic arch, a branch of CN X).</li>
+      <li><b>Why the name:</b> their continuous firing dampens, absorbs and buffers acute fluctuations in arterial blood pressure.</li>
+      <li><b>What they do:</b> they lower pressure when it rises and raise it when it falls, keeping blood pressure stable around its baseline.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="qbadge">Q37</div>
+    <h3>Why baroreceptors answer sudden changes but not long-term ones</h3>
+    <ul>
+      <li><b>Acute change:</b> baroreceptors are rapidly adapting dynamic stretch receptors, so they fire vigorously at a sudden change.</li>
+      <li><b>Sustained change:</b> when the pressure stays abnormal for more than 2 to 3 days, baroreceptor resetting occurs.</li>
+      <li><b>Result:</b> they adapt to the new baseline and firing returns to normal.</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <div class="qbadge">Q38</div>
+    <h3>Mechanism of baroreceptor resetting</h3>
+    <ol>
+      <li>The pressure stays abnormal for 2 to 3 days.</li>
+      <li>The nerve endings and the vessel walls adapt structurally and functionally.</li>
+      <li>The pressure-discharge curve shifts to the new baseline.</li>
+      <li>The new pressure is treated as normal and baseline firing returns.</li>
+    </ol>
+    <p>This is why chronic hypertension does not keep triggering the reflex: after a few days the high pressure is treated as normal.</p>
+  </div>
+
+  <div class="card red">
+    <div class="qbadge">Q39</div>
+    <h3>Effect of readjustment on heart rate when pressure falls</h3>
+    <ul>
+      <li><b>Trigger:</b> a fall in arterial pressure (sudden standing, haemorrhage).</li>
+      <li><b>Sequence:</b> baroreceptor firing falls → CIC stimulation falls → the VCC is disinhibited.</li>
+      <li><b>Output:</b> sympathetic discharge rises and vagal discharge falls.</li>
+      <li><b>Result:</b> reflex tachycardia and vasoconstriction, which restore the pressure.</li>
+    </ul>
+  </div>
+
+  <div class="card amber">
+    <div class="qbadge">Q40</div>
+    <h3>Effect of the respiratory centre on the cardiac centre and heart rate</h3>
+    <ul>
+      <li><b>During inspiration:</b> respiratory centre excitation spreads to excite the VCC and inhibit the CIC; lung inflation stimulates pulmonary stretch receptors (vagal afferents); the Bainbridge reflex adds to it through increased venous return. Heart rate rises.</li>
+      <li><b>During expiration:</b> the central and reflex effects reverse, so heart rate falls.</li>
+      <li><b>Name:</b> this normal fluctuation of heart rate with respiration is respiratory sinus arrhythmia.</li>
+    </ul>
+  </div>
+
+  <div class="card blue">
+    <div class="qbadge">Q41</div>
+    <h3>Mechanism of the vagus escape phenomenon</h3>
+    <ul>
+      <li><b>Mechanism:</b> intense, maintained vagal stimulation halts SA and AV nodal firing, causing transient cardiac arrest (complete heart block).</li>
+      <li><b>Escape:</b> after a brief pause the ventricles escape parasympathetic inhibition and start their own intrinsic rhythm, idioventricular rhythm at <b>25–40 beats/min</b>.</li>
+      <li><b>Cause:</b> vagal innervation is restricted to the SA node, AV node and atria; ventricular contractile muscle has no direct vagal supply.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="qbadge">Q42</div>
+    <h3>Why the atria do not beat in the escape phenomenon</h3>
+    <ul>
+      <li><b>Reason:</b> parasympathetic vagal fibres directly innervate the SA node, AV node and atrial myocardium through M₂ receptors.</li>
+      <li><b>Under strong vagal stimulation:</b> intense cholinergic inhibition keeps the atria completely suppressed, so they cannot contract.</li>
+      <li><b>Meanwhile:</b> the uninnervated ventricles are free to escape and beat on their own.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 5 ============ -->
+<section id="ch5" data-title="5 · Venous return &amp; ABP">
+  <h2 class="sec">5 · Venous Return and Arterial Blood Pressure</h2>
+  <p class="sec-sub">Q43–Q56</p>
+
+  <div class="card">
+    <div class="qbadge">Q43</div>
+    <h3>Effect of vessel diameter on venous return</h3>
+    <ul>
+      <li><b>Arterioles:</b> vasodilation increases blood flow from arteries into capillaries and veins, so venous return rises; vasoconstriction decreases inflow and venous return falls.</li>
+      <li><b>Capillaries:</b> dilation pools blood in the capillary beds (as in histamine anaphylactic shock), trapping blood and lowering MSFP, venous return and cardiac output.</li>
+      <li><b>Veins:</b> venoconstriction (increased venous tone) lowers venous capacitance and raises MSFP, so venous return rises; venodilation lowers MSFP and venous return.</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <div class="qbadge">Q44</div>
+    <h3>Effect of blood volume on venous return</h3>
+    <ul>
+      <li><b>Increased blood volume:</b> raises mean systemic filling pressure (MSFP), so the gradient (MSFP − RAP) rises and venous return rises.</li>
+      <li><b>Decreased blood volume (haemorrhage):</b> lowers MSFP and the gradient, so venous return falls.</li>
+    </ul>
+  </div>
+
+  <div class="card red">
+    <div class="qbadge">Q45</div>
+    <h3>Mean arterial pressure: definition and formula</h3>
+    <p class="key">MAP is the average pressure driving blood through the systemic capillary beds over a complete cardiac cycle.</p>
+    <ul>
+      <li><b>Formula:</b> MAP = DBP + ⅓ PP, where PP (pulse pressure) = systolic − diastolic.</li>
+      <li><b>Why one third:</b> ventricular diastole lasts twice as long as ventricular systole in a normal resting cycle, so the diastolic value is weighted twice as heavily.</li>
+    </ul>
+    <div class="ar"><b>بالبلدي:</b> مش متوسط حسابي، لأن القلب بيقعد في الارتخاء ضعف وقت الانقباض، فبناخد الانبساطي كامل + ثلث الفرق.</div>
+  </div>
+
+  <div class="card amber">
+    <div class="qbadge">Q46</div>
+    <h3>Functions of arterial blood pressure</h3>
+    <ol>
+      <li>Drives continuous, uninterrupted tissue perfusion across the capillaries of the whole body.</li>
+      <li>Maintains the essential cerebral and coronary blood flow.</li>
+      <li>Provides the hydrostatic filtration pressure needed for glomerular filtration in the kidneys.</li>
+    </ol>
+  </div>
+
+  <div class="card blue">
+    <div class="qbadge">Q47</div>
+    <h3>Effect of sex and gravity on arterial pressure</h3>
+    <ul>
+      <li><b>Sex, before menopause:</b> females run slightly lower arterial pressure than males of the same age.</li>
+      <li><b>Sex, after menopause:</b> arterial pressure in females equals or slightly exceeds that of males.</li>
+      <li><b>Gravity, erect posture:</b> adds or subtracts hydrostatic pressure by <b>0.77 mmHg per 1 cm</b> of vertical distance below or above the right atrium.</li>
+      <li><b>Gravity, recumbent posture:</b> the column effect is abolished along horizontal vessels.</li>
+      <li><b>In practice:</b> ankle pressure in a standing person is far above arm pressure, because the column of blood below the heart adds hydrostatic pressure.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="qbadge">Q48</div>
+    <h3>Effects of respiratory movement on arterial pressure</h3>
+    <ul>
+      <li><b>Early inspiration:</b> intra-thoracic pressure drops, pulmonary vessels expand and blood pools in them, so arterial pressure dips slightly.</li>
+      <li><b>Late inspiration:</b> the increased venous return reaches the left heart and the rate speeds up reflexly, so pressure rises.</li>
+      <li><b>Early expiration:</b> compression of the pulmonary vessels pushes extra blood into the left heart, so pressure rises briefly.</li>
+      <li><b>Late expiration:</b> venous return falls, so pressure dips again.</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <div class="qbadge">Q49</div>
+    <h3>Effect of blood volume changes on arterial pressure</h3>
+    <ul>
+      <li><b>Moderate increase:</b> compensatory baroreflex vasodilation and increased renal fluid excretion keep arterial pressure within normal limits.</li>
+      <li><b>Excessive or rapid increase:</b> the change exceeds vascular compensation, so MSFP, venous return and cardiac output rise and pressure rises.</li>
+      <li><b>Decrease (haemorrhage):</b> MSFP, venous return and cardiac output fall, producing hypotension.</li>
+    </ul>
+  </div>
+
+  <div class="card red">
+    <div class="qbadge">Q50</div>
+    <h3>Effect of peripheral resistance on arterial pressure</h3>
+    <p class="key">Total peripheral resistance sits mainly at the arterioles (R ∝ 1/r⁴) and directly sets diastolic pressure.</p>
+    <ul>
+      <li><b>Arteriolar vasoconstriction:</b> raises TPR and impedes blood runoff into the capillaries during diastole, so diastolic pressure rises markedly.</li>
+      <li><b>Arteriolar vasodilation:</b> lowers TPR, so diastolic pressure falls.</li>
+    </ul>
+  </div>
+
+  <div class="card amber">
+    <div class="qbadge">Q51</div>
+    <h3>Why resistance affects diastolic more than systolic pressure</h3>
+    <ul>
+      <li><b>Systolic pressure:</b> determined mainly by stroke volume during rapid ejection.</li>
+      <li><b>Diastolic pressure:</b> the pressure left in the arteries during diastole, which depends on runoff through the arterioles.</li>
+      <li><b>So:</b> higher peripheral resistance → slower runoff → blood is held in the arteries → diastolic pressure rises.</li>
+    </ul>
+  </div>
+
+  <div class="card blue">
+    <div class="qbadge">Q52</div>
+    <h3>Effect of stroke volume on systolic pressure, and why not on diastolic</h3>
+    <ul>
+      <li><b>Effect on systolic pressure:</b> a larger stroke volume forces more blood into the arterial tree during ejection, distending the elastic arteries and raising systolic pressure directly.</li>
+      <li><b>Why diastolic is unaffected, part 1:</b> diastolic pressure depends on peripheral runoff and aortic elastic recoil during diastole.</li>
+      <li><b>Why diastolic is unaffected, part 2:</b> with peripheral resistance and heart rate unchanged, the extra stroke volume runs off during systole and early diastole, so diastolic pressure stays the same.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="qbadge">Q53</div>
+    <h3>Effect of decreased elasticity of the aorta</h3>
+    <ul>
+      <li><b>Systole:</b> the aorta cannot distend (loss of compliance), so systolic pressure rises sharply.</li>
+      <li><b>Diastole:</b> the lost elastic recoil makes diastolic pressure fall rapidly.</li>
+      <li><b>Result:</b> a widened pulse pressure.</li>
+    </ul>
+  </div>
+
+  <div class="card purple">
+    <div class="qbadge">Q54</div>
+    <h3>Effect of atherosclerosis on the aorta</h3>
+    <ul>
+      <li><b>Stiff wall:</b> no elastic distension during systole, so systolic pressure rises markedly.</li>
+      <li><b>Impaired recoil:</b> diastolic pressure falls, so pulse pressure widens.</li>
+      <li><b>Narrowed lumen:</b> blood flow velocity rises across the localized narrowing, predisposing to turbulent flow.</li>
+    </ul>
+  </div>
+
+  <div class="card red">
+    <div class="qbadge">Q55</div>
+    <h3>Explain the CNS ischemic response</h3>
+    <ul>
+      <li><b>Trigger:</b> severe hypotension with mean arterial pressure below <b>60 mmHg</b>, most powerful below 40 mmHg, causing severe cerebral hypoperfusion.</li>
+      <li><b>Local change:</b> CO₂, H⁺ (acidosis) and hypoxia accumulate in the brainstem.</li>
+      <li><b>Response:</b> the medullary vasoconstrictor centre is strongly stimulated, driving massive generalized sympathetic vasoconstriction.</li>
+      <li><b>Purpose:</b> an emergency last-ditch mechanism that pushes pressure up to preserve the brain.</li>
+    </ul>
+  </div>
+
+  <div class="card amber">
+    <div class="qbadge">Q56</div>
+    <h3>Explain Cushing's reaction</h3>
+    <ul>
+      <li><b>Definition:</b> a form of CNS ischemic response caused by raised intracranial pressure (tumour, haematoma).</li>
+      <li><b>Mechanism:</b> raised ICP compresses the arteries → cerebral blood flow falls → ischemia → intense VCC stimulation → systemic hypertension.</li>
+      <li><b>Then:</b> the hypertension excites the sino-aortic baroreceptors, which produce reflex bradycardia.</li>
+      <li><b>Cushing's triad:</b> hypertension, bradycardia and irregular respiration.</li>
+    </ul>
+    <div class="ar"><b>بالبلدي:</b> ضغط عالي + نبض بطيء + تنفس غير منتظم. التلاتة مع بعض هي الإجابة.</div>
+  </div>
+</section>
+<!-- ============ COMPARISONS ============ -->
+<section id="compare" data-title="Comparisons">
+  <h2 class="sec">Comparison Tables</h2>
+  <p class="sec-sub">The pairs that get asked side by side.</p>
+
+  <div class="card">
+    <h3>Sympathetic vs parasympathetic</h3>
+    <div class="tw"><table>
+      <tr><th>Feature</th><th>Sympathetic</th><th>Parasympathetic</th></tr>
+      <tr><td>Transmitter</td><td>Norepinephrine</td><td>Acetylcholine</td></tr>
+      <tr><td>Receptor</td><td>β₁</td><td>M₂</td></tr>
+      <tr><td>Rate</td><td>Faster (steeper phase 4)</td><td>Slower (flatter phase 4)</td></tr>
+      <tr><td>Contractility</td><td>Atria and ventricles</td><td>Atria only</td></tr>
+      <tr><td>AV conduction</td><td>Faster</td><td>Slower</td></tr>
+      <tr><td>Ions</td><td>Na⁺ and Ca²⁺ in</td><td>K⁺ out, Ca²⁺ in falls</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card purple">
+    <h3>Carotid vs aortic baroreceptors</h3>
+    <div class="tw"><table>
+      <tr><th>Feature</th><th>Carotid sinus</th><th>Aortic arch</th></tr>
+      <tr><td>Threshold</td><td>60 mmHg</td><td>90 mmHg</td></tr>
+      <tr><td>Range</td><td>60–180 mmHg, most sensitive near 100</td><td>Higher pressures</td></tr>
+      <tr><td>Afferent</td><td>Hering's sinus nerve (CN IX)</td><td>Aortic nerve (CN X)</td></tr>
+      <tr><td>Main role</td><td>Cerebral blood flow</td><td>Buffering systemic changes</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card red">
+    <h3>What sets systolic vs diastolic pressure</h3>
+    <div class="tw"><table>
+      <tr><th>Factor</th><th>Systolic</th><th>Diastolic</th></tr>
+      <tr><td>Stroke volume</td><td>Raises it</td><td>No change if resistance and rate are steady</td></tr>
+      <tr><td>Peripheral resistance</td><td>Minor</td><td>Main determinant</td></tr>
+      <tr><td>Aortic elasticity</td><td>Less compliance → higher</td><td>Less recoil → lower</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card amber">
+    <h3>Bainbridge vs baroreceptor reflex</h3>
+    <div class="tw"><table>
+      <tr><th>Feature</th><th>Bainbridge</th><th>Baroreceptor</th></tr>
+      <tr><td>Stimulus</td><td>Atrial stretch</td><td>Arterial pressure change</td></tr>
+      <tr><td>Receptors</td><td>Type-A atrial</td><td>Carotid sinus, aortic arch</td></tr>
+      <tr><td>Rate</td><td>Rises</td><td>Pressure up → rate down</td></tr>
+      <tr><td>Aim</td><td>Clear the extra return</td><td>Buffer pressure swings</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card blue">
+    <h3>CNS ischemic response vs Cushing's reaction</h3>
+    <div class="tw"><table>
+      <tr><th>Feature</th><th>CNS ischemic response</th><th>Cushing's reaction</th></tr>
+      <tr><td>Trigger</td><td>Systemic hypotension (MAP under 60)</td><td>Raised intracranial pressure</td></tr>
+      <tr><td>Heart rate</td><td>Tachycardia</td><td>Bradycardia</td></tr>
+      <tr><td>Respiration</td><td>Not part of it</td><td>Irregular</td></tr>
+      <tr><td>Result</td><td>Emergency pressure rise</td><td>Hypertension + bradycardia + irregular breathing</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3>Stiff aorta vs atherosclerosis</h3>
+    <div class="tw"><table>
+      <tr><th>Feature</th><th>Loss of elasticity</th><th>Atherosclerosis</th></tr>
+      <tr><td>Wall</td><td>Stiff</td><td>Stiff, narrowed, less compliant</td></tr>
+      <tr><td>Systolic</td><td>Rises sharply</td><td>Rises markedly</td></tr>
+      <tr><td>Diastolic</td><td>Falls</td><td>Falls</td></tr>
+      <tr><td>Pulse pressure</td><td>Wide</td><td>Wide</td></tr>
+      <tr><td>Extra</td><td>—</td><td>Turbulent flow at narrowings</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ MIND MAP ============ -->
+<section id="mindmap" data-title="Mind Map">
+  <h2 class="sec">Mind Map</h2>
+  <p class="sec-sub">Five branches, one screen. Zoom or open it full screen.</p>
+  <div class="card" id="mmcard">
+    <div class="zoombar">
+      <button class="btn" id="mmout" title="Zoom out">−</button>
+      <button class="btn" id="mmin" title="Zoom in">+</button>
+      <button class="btn" id="mmreset" title="Reset zoom">Reset</button>
+      <button class="btn" id="mmfull" title="Full screen">Full screen</button>
+      <span class="hint">Pinch, or use + / − to zoom</span>
+    </div>
+    <div class="zoomwrap" id="mmwrap">
+      <svg id="mmsvg" viewBox="0 0 900 660" role="img" aria-label="Mind map of cardiovascular physiology">
+        <g stroke-width="2.5" fill="none">
+          <path d="M450 330 L200 150" stroke="#0d9488"/><path d="M450 330 L700 150" stroke="#7c3aed"/>
+          <path d="M450 330 L180 420" stroke="#dc2626"/><path d="M450 330 L720 420" stroke="#d97706"/>
+          <path d="M450 330 L450 570" stroke="#2563eb"/>
+        </g>
+        <ellipse cx="450" cy="330" rx="94" ry="48" fill="#7c3aed"/>
+        <text x="450" y="324" text-anchor="middle" font-weight="700" style="fill:#fff" font-size="17">CVS</text>
+        <text x="450" y="346" text-anchor="middle" font-weight="700" style="fill:#fff" font-size="14">Physiology</text>
+        <g font-size="12" text-anchor="middle">
+          <rect x="45" y="70" width="235" height="100" rx="14" fill="#0d9488"/>
+          <text x="162" y="96" style="fill:#fff" font-weight="700" font-size="14">1 · Autorhythmicity</text>
+          <text x="162" y="118" style="fill:#fff">SAN: −60 / −40 / +10, no 1–2</text>
+          <text x="162" y="136" style="fill:#fff">Ventricle: −90 / +20, plateau</text>
+          <text x="162" y="154" style="fill:#fff">AV delay 0.12 s · ARP 250 ms</text>
+
+          <rect x="620" y="70" width="245" height="100" rx="14" fill="#7c3aed"/>
+          <text x="742" y="96" style="fill:#fff" font-weight="700" font-size="14">2 · Contractility &amp; CO</text>
+          <text x="742" y="118" style="fill:#fff">β₁ → cAMP → PKA → Ca²⁺</text>
+          <text x="742" y="136" style="fill:#fff">Frank-Starling · Anrep</text>
+          <text x="742" y="154" style="fill:#fff">EF 60–65% · atrial kick 20–30%</text>
+
+          <rect x="30" y="380" width="230" height="100" rx="14" fill="#dc2626"/>
+          <text x="145" y="406" style="fill:#fff" font-weight="700" font-size="14">3 · ECG &amp; JVP</text>
+          <text x="145" y="428" style="fill:#fff">P-R 0.12–0.21 · Q-T 0.38–0.42</text>
+          <text x="145" y="446" style="fill:#fff">1 mm = 0.1 mV</text>
+          <text x="145" y="464" style="fill:#fff">a, c, v · x, y · CVP 6–8 cm</text>
+
+          <rect x="640" y="380" width="235" height="100" rx="14" fill="#d97706"/>
+          <text x="757" y="406" style="fill:#fff" font-weight="700" font-size="14">4 · Rate &amp; reflexes</text>
+          <text x="757" y="428" style="fill:#fff">SA 110 → 70 with vagal tone</text>
+          <text x="757" y="446" style="fill:#fff">Carotid 60 · aortic 90</text>
+          <text x="757" y="464" style="fill:#fff">Resetting 2–3 days · escape 25–40</text>
+
+          <rect x="330" y="540" width="240" height="100" rx="14" fill="#2563eb"/>
+          <text x="450" y="566" style="fill:#fff" font-weight="700" font-size="14">5 · Venous return &amp; ABP</text>
+          <text x="450" y="588" style="fill:#fff">MSFP → VR → CO</text>
+          <text x="450" y="606" style="fill:#fff">MAP = DBP + ⅓PP · R ∝ 1/r⁴</text>
+          <text x="450" y="624" style="fill:#fff">CNS ischemic under 60 · Cushing triad</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HIGH YIELD ============ -->
+<section id="highyield" data-title="High-Yield">
+  <h2 class="sec">High-Yield Values</h2>
+  <p class="sec-sub">The numbers that carry most of the marks.</p>
+
+  <div class="card">
+    <div class="tw"><table>
+      <tr><th>Item</th><th>Value</th></tr>
+      <tr><td>SAN potential</td><td>−60 mV; threshold −40; peak +10</td></tr>
+      <tr><td>Ventricular potential</td><td>RMP −90 mV; peak +20; plateau ≈ 0</td></tr>
+      <tr><td>Absolute refractory period</td><td>≈ 250 msec</td></tr>
+      <tr><td>AV nodal delay</td><td>≈ 0.12 sec</td></tr>
+      <tr><td>AV conduction velocity</td><td>0.05 m/sec</td></tr>
+      <tr><td>AV upper rate limit</td><td>≈ 230 impulses/min</td></tr>
+      <tr><td>Idioventricular rhythm</td><td>25–40 beats/min</td></tr>
+      <tr><td>Ejection fraction</td><td>60–65%</td></tr>
+      <tr><td>Atrial contribution to filling</td><td>20–30%</td></tr>
+      <tr><td>P–R interval</td><td>0.12–0.21 sec</td></tr>
+      <tr><td>Q–T interval</td><td>0.38–0.42 sec</td></tr>
+      <tr><td>ECG calibration</td><td>1 mm = 0.1 mV</td></tr>
+      <tr><td>JVP above sternal angle</td><td>under 3 cm, patient at 45°</td></tr>
+      <tr><td>Central venous pressure</td><td>6–8 cm H₂O</td></tr>
+      <tr><td>Baroreceptor threshold</td><td>carotid 60, aortic 90 mmHg</td></tr>
+      <tr><td>Baroreceptor resetting</td><td>2–3 days</td></tr>
+      <tr><td>CNS ischemic response</td><td>MAP under 60 mmHg</td></tr>
+      <tr><td>Gravity effect</td><td>0.77 mmHg per cm</td></tr>
+      <tr><td>Mean arterial pressure</td><td>DBP + ⅓ pulse pressure</td></tr>
+      <tr><td>Vagal tone effect</td><td>SA 110 → about 70 bpm</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card purple">
+    <h3>Ten traps that cost marks</h3>
+    <ol>
+      <li>The SA node upstroke is Ca²⁺, not Na⁺.</li>
+      <li>The SA node has no phase 1 and no phase 2.</li>
+      <li>The AV delay comes from slow conduction, not a long pathway.</li>
+      <li>The vagus has no direct inotropic effect on the ventricle.</li>
+      <li>Frank-Starling is heterometric; Anrep is homeometric.</li>
+      <li>Stroke volume raises systolic and leaves diastolic alone.</li>
+      <li>Peripheral resistance is the diastolic determinant.</li>
+      <li>Baroreceptors reset in 2–3 days; that is adaptation, not failure.</li>
+      <li>In vagus escape the atria stop and the ventricles escape.</li>
+      <li>Cushing adds bradycardia and irregular breathing; the plain ischemic response gives tachycardia.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ MCQ ============ -->
+<section id="mcq" data-title="MCQs">
+  <h2 class="sec">Self-Grading MCQs</h2>
+  <p class="sec-sub">Tap an answer to see it marked and explained. Retry only the ones you miss.</p>
+  <div id="mcqbar">
+    <div>
+      <div id="scoretxt">Answered 0 · Score 0</div>
+      <div class="mini" id="modetxt">All questions</div>
+      <div id="mbar"><div id="mbarfill"></div></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn primary" id="finish">Show my result</button>
+      <button class="btn" id="retrywrong">Retry wrong only</button>
+      <button class="btn" id="reset">Reset all</button>
+    </div>
+  </div>
+  <div id="result"></div>
+  <div id="mcqs"></div>
+</section>
+
+<!-- ============ WRITTEN ============ -->
+<section id="written" data-title="Written Qs">
+  <h2 class="sec">Written Questions &amp; Model Answers</h2>
+  <p class="sec-sub">All 56 questions. Answer out loud first, then open the model answer.</p>
+  <div id="writtens"></div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section id="revision" data-title="Flashcards">
+  <h2 class="sec">Flashcards</h2>
+  <p class="sec-sub">Tap a card to flip it.</p>
+  <div class="fc-grid" id="fcs"></div>
+  <div class="card" style="margin-top:20px">
+    <h3>Last night, in order</h3>
+    <ol>
+      <li>Read the high-yield values once.</li>
+      <li>Answer the written questions out loud, then check.</li>
+      <li>Do the MCQs, then retry the wrong ones until all are green.</li>
+      <li>Rebuild the mind map from memory.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ WRONG QUESTIONS ============ -->
+<section id="wrong" data-title="Wrong questions">
+  <h2 class="sec">Wrong questions</h2>
+  <p class="sec-sub">Everything you missed, in one place. An MCQ leaves this list once you answer it right; a written question leaves it when you mark it Got it.</p>
+  <div id="wronglist"></div>
+</section>
+</main>
+
+<footer>
+  <b>Prepared by <a href="" target="_blank" rel="noopener">Mostafa Elshazly</a></b><br>
+  Built from "Cardiovascular Physiology — Heart and Circulation: Questions and Model Answers" (56 questions, 5 chapters). Diagrams are simplified. Anything marked Extra Information or Clinical note is not from the source file. Always cross-check with your lecture.
+</footer>
+
+<div id="floatnav">
+  <button class="btn" id="prev" title="Previous section">Prev</button>
+  <button class="btn" id="next" title="Next section">Next</button>
+</div>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  /* ---------- Theme ---------- */
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('em-cvs-theme'); if(t)root.setAttribute('data-theme',t);}catch(e){}
+  $('#theme').onclick=function(){
+    var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',n);
+    try{localStorage.setItem('em-cvs-theme',n)}catch(e){}
+  };
+
+  /* ---------- MCQ data ---------- */
+  var Q=[
+  {q:"In the SA node, the rise of phase 4 from −60 mV to −50 mV is produced by:",o:["Ca²⁺ influx through L-type channels","Na⁺ influx through funny (I<sub>f</sub>) channels","K⁺ efflux","Cl⁻ influx"],a:1,e:"The first part of the prepotential (−60 to −50 mV) is slow Na⁺ influx through funny channels. L-type Ca²⁺ opens only at threshold for phase 0."},
+  {q:"The firing threshold of the SA node is:",o:["−90 mV","−60 mV","−40 mV","+10 mV"],a:2,e:"The SA node depolarizes from −60 mV to a threshold of −40 mV; the peak of phase 0 is +10 mV."},
+  {q:"Which phases are absent in the SA node action potential?",o:["Phases 0 and 3","Phases 1 and 2","Phases 2 and 4","Phase 4 only"],a:1,e:"Slow-response pacemaker cells have no phase 1 (initial repolarization) and no phase 2 (plateau)."},
+  {q:"The plateau of the ventricular action potential is maintained by:",o:["Fast Na⁺ influx","Ca²⁺ influx through L-type channels","K⁺ influx","Cl⁻ efflux"],a:1,e:"Phase 2 is a balance between slow inward Ca²⁺ through L-type channels and outward K⁺ current, holding the membrane near 0 mV."},
+  {q:"The resting membrane potential of a ventricular contractile myocyte is:",o:["−60 mV","−70 mV","−90 mV","−40 mV"],a:2,e:"Fast-response cells rest at −90 mV and reach +20 mV at the peak of phase 0."},
+  {q:"Phase 0 of the fast response is caused by:",o:["Slow Ca²⁺ influx","Fast voltage-gated Na⁺ influx","K⁺ efflux","Na⁺/K⁺ pump activity"],a:1,e:"The extremely rapid upstroke of fast-response tissue is due to fast voltage-gated Na⁺ channels."},
+  {q:"The upstroke of the slow response depends on:",o:["Fast Na⁺ channels","Ca²⁺ influx through L-type channels","K⁺ channels","Funny channels"],a:1,e:"Pacemaker tissue has no fast Na⁺ upstroke; phase 0 is Ca²⁺-dependent through L-type channels."},
+  {q:"The peak reached at the end of phase 0 in an SA node cell is:",o:["0 mV","+10 mV","+20 mV","−40 mV"],a:1,e:"SA node peaks at +10 mV; ventricular muscle peaks at +20 mV."},
+  {q:"The slowest conduction velocity in the heart is found in the:",o:["Purkinje fibres","Atrial myocardium","AV node (0.05 m/sec)","Ventricular myocardium"],a:2,e:"AV nodal conduction is the slowest in the heart at 0.05 m/sec, and that is what produces the 0.12 s delay."},
+  {q:"AV nodal delay is approximately:",o:["0.02 sec","0.05 sec","0.12 sec","0.25 sec"],a:2,e:"The AV nodal delay is about 0.12 sec. 0.25 sec is the absolute refractory period."},
+  {q:"Which is NOT a cause of the AV nodal delay?",o:["Small fibre size with high internal resistance","Few gap junctions between AV nodal cells","A slow-response action potential dependent on Ca²⁺","A high density of fast voltage-gated Na⁺ channels"],a:3,e:"AV nodal cells lack fast Na⁺ channels; if they had a high density of them, conduction would be fast, not slow."},
+  {q:"The physiological upper rate limit of AV nodal transmission (≈230 impulses/min) is set by:",o:["Decremental conduction","Post-repolarization refractoriness","One-way conduction","Sympathetic tone"],a:1,e:"Refractoriness extends beyond full repolarization into phase 4, which caps how many impulses can pass per minute."},
+  {q:"The absolute refractory period of fast-response cardiac fibres lasts about:",o:["50 msec","120 msec","250 msec","400 msec"],a:2,e:"About 250 msec, from phase 0 through mid-phase 3, covering all of mechanical systole."},
+  {q:"The absolute refractory period extends from phase 0 to:",o:["The end of phase 1","The end of phase 2","Mid-phase 3","The end of phase 4"],a:2,e:"Phase 0 → 1 → 2 → mid-phase 3; after that the membrane becomes excitable again."},
+  {q:"The main significance of the absolute refractory period is that it:",o:["Increases contractility","Prevents tetanic contraction of the heart","Speeds AV conduction","Lowers resting potential"],a:1,e:"Because the whole of systole is refractory, the heart cannot be tetanized, does not fatigue, and must relax to refill."},
+  {q:"Norepinephrine acting on β₁ receptors of the SA node:",o:["Flattens the phase 4 slope","Steepens the phase 4 slope","Hyperpolarizes the cell","Closes L-type Ca²⁺ channels"],a:1,e:"It increases Na⁺ (I<sub>f</sub>) and Ca²⁺ influx, steepening phase 4, so threshold is reached sooner: tachycardia."},
+  {q:"The vagus slows the SA node by releasing:",o:["Norepinephrine on β₁ receptors","Acetylcholine on M₂ receptors","Epinephrine on α₁ receptors","Dopamine on D₂ receptors"],a:1,e:"Acetylcholine on M₂ muscarinic receptors opens K⁺ channels and reduces Ca²⁺ influx, flattening phase 4."},
+  {q:"The ionic effect of vagal stimulation on the SA node is:",o:["K⁺ channel opening with decreased Ca²⁺ influx","Na⁺ channel opening","Increased Ca²⁺ influx only","Cl⁻ channel opening"],a:0,e:"K⁺ efflux hyperpolarizes the cell and Ca²⁺ influx falls, so the prepotential slope becomes flatter and the rate slows."},
+  {q:"A 1 °C rise in body temperature increases heart rate by about:",o:["2 beats/min","5 beats/min","10 beats/min","20 beats/min"],a:2,e:"Hyperthermia accelerates metabolic and enzymatic rates; roughly +10 beats/min per 1 °C."},
+  {q:"Which is a negative chronotropic factor?",o:["Atropine","Caffeine","Hypothermia","Thyroxine"],a:2,e:"Hypothermia slows the rate. Atropine, caffeine (xanthines) and thyroxine are all positive chronotropic factors."},
+  {q:"Which is a negative inotropic factor?",o:["Hypercalcemia","Glucagon","Hyperkalemia","Digitalis"],a:2,e:"Hyperkalemia depresses contractility. Hypercalcemia, glucagon and digitalis are positive inotropic factors."},
+  {q:"Vagal stimulation has which effect on ventricular contractility?",o:["Strong negative inotropic effect","Mild negative inotropic effect","No direct effect","Strong positive inotropic effect"],a:2,e:"The vagus does not innervate ventricular contractile myocytes (ventricular vagal immunity); its negative inotropic effect is atrial only."},
+  {q:"In sympathetic enhancement of contractility, the immediate second messenger is:",o:["cGMP","cAMP","IP₃","Diacylglycerol"],a:1,e:"β₁ → Gs → adenylyl cyclase → cAMP → protein kinase A, which phosphorylates L-type Ca²⁺ channels and phospholamban."},
+  {q:"Phosphorylation of phospholamban by PKA causes:",o:["Slower Ca²⁺ reuptake into the SR","Faster Ca²⁺ reuptake by SERCA, speeding relaxation","Closure of L-type Ca²⁺ channels","Reduced Ca²⁺ release from the SR"],a:1,e:"Faster SERCA-driven reuptake shortens systole, speeds relaxation, and builds a bigger SR Ca²⁺ store for the next beat."},
+  {q:"Post-extrasystolic potentiation is explained by:",o:["A shorter diastolic filling time","A prolonged filling time plus a larger SR Ca²⁺ store","Reduced sympathetic tone","A fall in end-diastolic volume"],a:1,e:"The compensatory pause increases preload (Frank-Starling) and gives the SR more time to store Ca²⁺, so the next beat is stronger."},
+  {q:"Frank-Starling's law states that the force of contraction is proportional to:",o:["Heart rate","Initial muscle fibre length (preload)","Afterload","Coronary flow"],a:1,e:"Within physiological limits, force is proportional to initial fibre length / EDV (preload)."},
+  {q:"In a transplanted, denervated heart, stroke volume is regulated mainly by:",o:["Sympathetic tone","Vagal tone","Frank-Starling's law","The Bainbridge reflex"],a:2,e:"With no nerve supply, the intrinsic length-tension mechanism (Frank-Starling) becomes the principal regulator of stroke volume."},
+  {q:"The Bainbridge reflex is triggered by:",o:["A rise in arterial pressure","Stretch of the right atrium","A fall in venous return","Carotid sinus distortion"],a:1,e:"Atrial stretch stimulates type-A receptors → vagal afferents → excite VCC, inhibit CIC → heart rate rises."},
+  {q:"Increased right atrial pressure stimulates release of:",o:["ADH and renin","ANP, and inhibits ADH","Aldosterone only","Cortisol"],a:1,e:"Atrial stretch releases ANP and inhibits ADH, promoting renal salt and water excretion."},
+  {q:"After rapid IV infusion of 2 L of blood, which is NOT expected?",o:["Increased MSFP","Increased venous return","Increased stroke volume","A fall in end-diastolic volume"],a:3,e:"EDV rises, not falls: more volume means higher MSFP, venous return, preload, stroke volume, heart rate (Bainbridge) and cardiac output."},
+  {q:"Normal resting ejection fraction is:",o:["30–40%","45–55%","60–65%","80–90%"],a:2,e:"EF is normally 60–65% at rest and is used clinically as a measure of contractility and pump efficiency."},
+  {q:"Ejection fraction is calculated as:",o:["SV / EDV × 100","EDV / SV × 100","SV / ESV × 100","(EDV − SV) / EDV × 100"],a:0,e:"EF = (SV/EDV) × 100, which equals ((EDV − ESV)/EDV) × 100."},
+  {q:"Heterometric regulation is governed by:",o:["Anrep's effect","Frank-Starling's law","The Bainbridge reflex","Cushing's reaction"],a:1,e:"Heterometric = length-dependent (Frank-Starling), rapid (<30 sec) and transient, with a marked rise in EDV."},
+  {q:"Homeometric regulation is characterised by:",o:["A marked increase in EDV","A delayed onset (≈5 min) with unchanged muscle length","Onset within seconds and lasting a few beats","Dependence on atrial systole"],a:1,e:"Homeometric (Anrep's effect) is driven by increased afterload: length returns to baseline, ESV falls below 55 mL, and it takes about 5 minutes to develop."},
+  {q:"Atrial systole contributes what percentage of ventricular filling?",o:["5–10%","20–30%","50–60%","70–80%"],a:1,e:"The atrial kick contributes 20–30%; passive filling supplies 70–80%, which is why atrial systole is not essential for life at rest."},
+  {q:"The P-R interval measures:",o:["Ventricular repolarization time","Impulse conduction time through the AV node","Total ventricular systole","Atrial repolarization"],a:1,e:"P-R (0.12–0.21 sec) is the AV nodal conduction time. Q-T is total ventricular electrical systole."},
+  {q:"The Q-T interval represents:",o:["Atrial depolarization","AV nodal delay","Total electrical systole of the ventricles","Ventricular filling"],a:2,e:"Q-T (0.38–0.42 sec) covers ventricular depolarization and repolarization: total electrical systole."},
+  {q:"On a calibrated ECG, 1 mm vertically equals:",o:["0.01 mV","0.1 mV","1.0 mV","10 mV"],a:1,e:"1 small box (1 mm) = 0.1 mV; 10 mm (2 large boxes) = 1.0 mV."},
+  {q:"The P wave has a small amplitude (0.1 mV) because:",o:["The atria are far from the electrodes","The atrial walls are thin","Atrial depolarization is slow","The AV node blocks the signal"],a:1,e:"ECG amplitude reflects muscle mass, so thin atrial walls produce a small P wave while the thick ventricles produce a tall QRS."},
+  {q:"Hyperkalemia produces which ECG change?",o:["Flattened T waves with a U wave","Tall peaked T waves","Prolonged P-R only","ST depression"],a:1,e:"Hyperkalemia gives tall peaked T waves; hypokalemia gives flattened T waves and a U wave."},
+  {q:"Third-degree (complete) AV block is characterised by:",o:["P-R longer than 0.21 sec","Dropped beats","AV dissociation with Adams-Stokes syndrome","Tall peaked T waves"],a:2,e:"Complete AV block means atria and ventricles beat independently (AV dissociation), which can cause Adams-Stokes attacks."},
+  {q:"The 'a' wave of the jugular venous pulse is caused by:",o:["Right atrial systole","Tricuspid valve bulging","Venous filling against a closed valve","Ventricular ejection"],a:0,e:"'a' = atrial systole. 'c' = tricuspid cusp bulge during isometric contraction. 'v' = atrial filling against a closed tricuspid valve."},
+  {q:"The 'c' wave of the JVP is produced by:",o:["Right atrial systole","Bulging of the tricuspid cusps during right ventricular isometric contraction","Rapid passive atrial emptying","Downward pull of the AV ring"],a:1,e:"The 'c' wave is the tricuspid cusps bulging back into the right atrium during isometric ventricular contraction."},
+  {q:"The 'y' descent of the JVP is caused by:",o:["Atrial systole","Ventricular ejection","Rapid passive emptying of the right atrium when the tricuspid valve opens","Closure of the pulmonary valve"],a:2,e:"'y' is the fall in pressure as the tricuspid valve opens and the right atrium empties rapidly into the right ventricle."},
+  {q:"Normal JVP height above the sternal angle is:",o:["Less than 3 cm","3–5 cm","6–8 cm","More than 8 cm"],a:0,e:"Normal is <3 cm above the sternal angle; adding the 5 cm from the sternal angle to the right atrium gives a CVP of 6–8 cm H₂O."},
+  {q:"Without vagal tone, the intrinsic SA node rate would be about:",o:["40 bpm","70 bpm","110 bpm","150 bpm"],a:2,e:"Intrinsic SA discharge is about 110/min; resting vagal tone brings it down to about 70/min."},
+  {q:"Sympathetic tone to the heart originates from the:",o:["Medullary vasoconstrictor / cardioaccelerator centre","Cardio-inhibitory centre","Hypothalamus only","Adrenal medulla only"],a:0,e:"Continuous basal sympathetic discharge comes from the medullary VCC, acting through norepinephrine on β₁ receptors."},
+  {q:"Which baroreceptors are more sensitive, and what is their threshold?",o:["Aortic, 60 mmHg","Carotid, 60 mmHg","Aortic, 90 mmHg","Carotid, 90 mmHg"],a:1,e:"Carotid sinus receptors have a lower threshold (60 mmHg vs 90 mmHg for the aortic arch) and respond over 60–180 mmHg."},
+  {q:"The afferent nerve from the carotid sinus is:",o:["The aortic nerve (CN X)","Hering's sinus nerve (CN IX)","The vagus (CN X) only","The phrenic nerve"],a:1,e:"Hering's sinus nerve is a branch of the glossopharyngeal nerve (CN IX); the aortic nerve is a branch of the vagus (CN X)."},
+  {q:"Baroreceptor resetting to a new pressure level takes about:",o:["2–3 minutes","2–3 hours","2–3 days","2–3 weeks"],a:2,e:"After 2–3 days of abnormal pressure, structural and functional adaptation shifts the pressure-discharge curve to the new baseline."},
+  {q:"In the vagus escape phenomenon, the ventricular escape rhythm is about:",o:["10–20 beats/min","25–40 beats/min","60–80 beats/min","110 beats/min"],a:1,e:"Idio-ventricular rhythm is 25–40/min, because the ventricles take over their own intrinsic (slow) pacemaker activity."},
+  {q:"During vagus escape, the atria do not beat because:",o:["They are not innervated by the vagus","Vagal fibres innervate the atria densely through M₂ receptors","They are protected by the AV node","They are refractory"],a:1,e:"The vagus innervates the SA node, AV node and atrial muscle; intense cholinergic inhibition suppresses the atria, while the uninnervated ventricles escape."},
+  {q:"During inspiration, heart rate normally:",o:["Decreases","Increases","Does not change","Stops briefly"],a:1,e:"Inspiration excites VCC, inhibits CIC, adds pulmonary stretch receptor input and a Bainbridge effect, so heart rate rises; this is respiratory sinus arrhythmia."},
+  {q:"Mean systemic filling pressure is raised by:",o:["Capillary dilation","Increased blood volume and venoconstriction","Arteriolar vasodilation","Decreased blood volume"],a:1,e:"MSFP rises with blood volume and venous tone (venoconstriction reduces capacitance), increasing the gradient driving venous return."},
+  {q:"Widespread capillary dilation, as in anaphylactic shock, causes:",o:["Increased MSFP and venous return","Blood pooling with decreased MSFP, venous return and cardiac output","Increased cardiac output","Reduced peripheral resistance only, with no change in venous return"],a:1,e:"Blood pools in capillary beds, so MSFP falls, the gradient for venous return falls, and cardiac output falls."},
+  {q:"MAP = DBP + ⅓PP uses the fraction ⅓ because:",o:["Diastole is half of systole","Diastole lasts twice as long as systole at rest","Systole is longer than diastole","Pulse pressure is one-third of systolic pressure"],a:1,e:"At rest ventricular diastole lasts about twice as long as systole, so diastolic pressure carries two-thirds of the cardiac cycle."},
+  {q:"In the erect posture, gravity changes arterial pressure by:",o:["0.77 mmHg per cm of vertical height","1 mmHg per cm","5 mmHg per cm","0.1 mmHg per cm"],a:0,e:"Hydrostatic pressure changes by 0.77 mmHg per cm above or below the right atrial reference point."},
+  {q:"Total peripheral resistance mainly determines:",o:["Systolic blood pressure","Diastolic blood pressure","Pulse pressure","Heart rate"],a:1,e:"Arteriolar tone governs runoff during diastole, so TPR is the main determinant of diastolic pressure."},
+  {q:"Halving the radius of an arteriole multiplies resistance by:",o:["2","4","8","16"],a:3,e:"R ∝ 1/r⁴, so halving the radius increases resistance 2⁴ = 16-fold."},
+  {q:"Loss of aortic elasticity produces:",o:["Narrow pulse pressure","Widened pulse pressure with higher systolic and lower diastolic pressure","Lower systolic pressure only","No change in pulse pressure"],a:1,e:"A stiff aorta cannot distend in systole (↑ systolic) and cannot recoil in diastole (↓ diastolic), so pulse pressure widens."},
+  {q:"The CNS ischemic response becomes most powerful when mean arterial pressure falls below:",o:["80 mmHg","60 mmHg","40 mmHg","20 mmHg"],a:2,e:"It starts below 60 mmHg and is most powerful below 40 mmHg, when brainstem ischemia strongly stimulates the VCC."},
+  {q:"Cushing's triad consists of:",o:["Hypotension, tachycardia, regular respiration","Hypertension, bradycardia, irregular respiration","Hypertension, tachycardia, apnoea","Hypotension, bradycardia, Cheyne-Stokes breathing"],a:1,e:"Raised ICP → cerebral ischemia → hypertension, which then triggers baroreceptor-mediated bradycardia, plus irregular respiration."},
+  {q:"Which change does NOT raise diastolic blood pressure when peripheral resistance and heart rate are unchanged?",o:["Arteriolar vasoconstriction","Increased stroke volume","Increased blood viscosity","Decreased aortic compliance"],a:1,e:"Extra stroke volume is run off during systole and early diastole, so diastolic pressure is unchanged when TPR and heart rate stay the same."},
+  {q:"Atrial natriuretic peptide is released in response to:",o:["Increased right atrial pressure","Decreased venous return","Increased plasma osmolarity","Sympathetic stimulation"],a:0,e:"Raised right atrial pressure stretches the atria, releasing ANP and inhibiting ADH, so the kidney excretes salt and water."}
+  ];
+  var W=[
+  {q:"Draw the action potential of the SAN and of ventricular contractile cells.",a:"SA node (slow response): phase 4 prepotential rises spontaneously from −60 mV to threshold −40 mV; phase 0 rises from −40 mV to +10 mV; phase 3 returns to −60 mV. Phases 1 and 2 are absent. Ventricular myocyte (fast response): phase 0 rapid depolarization from RMP −90 mV to +20 mV; phase 1 brief initial repolarization; phase 2 plateau near 0 mV; phase 3 rapid repolarization back to −90 mV; phase 4 stable RMP at −90 mV."},
+  {q:"Explain the mechanism of the pacemaker potential.",a:"Phase 4 runs from −60 mV to −40 mV in two steps: −60 to −50 mV by slow Na⁺ influx through funny (I<sub>f</sub>/h) channels, then −50 to −40 mV when I<sub>f</sub> closes and Ca²⁺ enters through transient T-type channels. At threshold, long-lasting L-type Ca²⁺ channels open and drive phase 0 to +10 mV. Phase 3 follows L-type inactivation with opening of voltage-gated K⁺ channels, and K⁺ efflux restores −60 mV to start the next cycle."},
+  {q:"Explain fast response and slow response.",a:"Fast response occurs in atrial and ventricular myocytes and Purkinje fibres: high stable resting potential (−90 mV), extremely rapid phase 0 from fast voltage-gated Na⁺ influx, prominent phases 1 and 2, and rapid conduction. Slow response occurs in SA and AV nodal pacemaker cells: less negative unstable resting potential (−60 mV) with a phase 4 prepotential, slow phase 0 from L-type Ca²⁺ influx, no phases 1 and 2, and slow conduction."},
+  {q:"Enumerate the nervous factors affecting autorhythmicity.",a:"(1) Sympathetic stimulation: positive chronotropic, increasing SA node discharge and heart rate. (2) Parasympathetic (vagal) stimulation: negative chronotropic, decreasing SA node discharge and heart rate."},
+  {q:"Explain the effects of sympathetic and parasympathetic stimulation on autorhythmicity.",a:"Sympathetic: norepinephrine on β₁ receptors increases Na⁺ influx (I<sub>f</sub>) and Ca²⁺ influx, steepening the phase 4 slope so threshold is reached sooner, producing tachycardia. Parasympathetic: acetylcholine on M₂ receptors opens K⁺ channels (hyperpolarization) and decreases Ca²⁺ influx, flattening the phase 4 slope so threshold takes longer, producing bradycardia."},
+  {q:"Explain the effects of temperature on autorhythmicity and cardiac properties.",a:"Hyperthermia accelerates metabolic and enzymatic rates: heart rate rises (about +10 beats/min per 1 °C), with increased excitability, faster conduction and enhanced contractility. Hypothermia depresses metabolism: heart rate falls, with decreased excitability, slower conduction and reduced contractility."},
+  {q:"Explain the effect of chronotropism on autorhythmicity.",a:"Chronotropism is modulation of autorhythmicity (impulse frequency/heart rate) by extrinsic or intrinsic factors. Positive chronotropic factors steepen the prepotential slope and speed the rate (sympathetic stimulation, catecholamines, thyroxine, hyperthermia, atropine, xanthines/caffeine). Negative chronotropic factors flatten the slope or hyperpolarize pacemaker cells and slow the rate (vagal stimulation, hypothermia, severe hypoxia, digitalis, acetylcholine)."},
+  {q:"Define AV nodal delay.",a:"The physiological slowing of impulse conduction through the AV node, lasting about 0.12 sec."},
+  {q:"Explain the importance of AV nodal delay.",a:"(1) It allows complete ventricular filling by giving the atria time to finish atrial systole and empty into the ventricles before ventricular contraction. (2) It protects the ventricles from excessively rapid impulse transmission during supraventricular tachyarrhythmias such as atrial flutter and fibrillation."},
+  {q:"Why is the AV node delayed approximately 0.12 second?",a:"Because AV nodal conduction velocity is the slowest in the heart (0.05 m/sec), due to small fibre size with high internal resistance, few gap junctions between AV nodal cells, and a slow-response action potential that depends on Ca²⁺ rather than fast Na⁺ channels."},
+  {q:"Enumerate the characteristics of AV nodal conduction.",a:"(1) Slow conduction velocity (0.05 m/sec) producing the 0.12 sec delay. (2) Conduction with decrement, protecting the ventricles from rapid atrial rhythms. (3) One-way (unidirectional) conduction from atria to ventricles through the bundle of His, preventing re-entry. (4) Post-repolarization refractoriness extending into phase 4, setting an upper rate limit of about 230 impulses/min. (5) Autonomic susceptibility: speeded by sympathetic and slowed by vagal stimulation."},
+  {q:"Explain the absolute refractory period.",a:"A period in which cardiac muscle is completely inexcitable (excitability = 0) and no second action potential can be produced whatever the stimulus strength. In fast-response myocytes it extends from phase 0 through phase 1 and phase 2 to mid-phase 3, lasting about 250 msec and covering all of mechanical systole."},
+  {q:"Explain the significance of the absolute refractory period.",a:"It prevents tetanus, because the myocardium cannot sustain a tetanic contraction and must relax after every beat; it protects cardiac muscle against exhaustion and fatigue; and it guarantees ventricular diastolic filling by enforcing adequate relaxation time before the next contraction."},
+  {q:"Explain the effect of inotropism on contractility.",a:"Inotropism regulates myocardial contractile force independent of initial muscle length and loading conditions. Positive inotropic factors (sympathetic stimulation, catecholamines, digitalis, hypercalcemia, glucagon, thyroxine, post-extrasystolic potentiation) enhance contractility. Negative inotropic factors (parasympathetic stimulation of the atria, severe hypoxia, acidosis, hyperkalemia, calcium channel blockers) depress it."},
+  {q:"Explain the neural effects on cardiac contractility.",a:"Sympathetic stimulation has a powerful positive inotropic effect on both atrial and ventricular myocardium, increasing contractile force, rate of tension development and rate of relaxation. Parasympathetic stimulation has a mild negative inotropic effect on atrial myocardium only; it has no direct negative inotropic effect on ventricular myocardium because the vagus does not innervate ventricular contractile myocytes (ventricular vagal immunity)."},
+  {q:"Explain the mechanism by which sympathetic stimulation increases contractility.",a:"Norepinephrine binds β₁ receptors, activating Gs and adenylyl cyclase to raise cAMP. PKA phosphorylates sarcolemmal L-type Ca²⁺ channels, increasing Ca²⁺ influx during the plateau, which triggers stronger calcium-induced calcium release from the SR through ryanodine receptors, supplying more Ca²⁺ to troponin C. PKA also phosphorylates phospholamban on the SERCA pump, accelerating Ca²⁺ reuptake so relaxation is faster, systole is shorter, and SR Ca²⁺ stores are larger for the next beat."},
+  {q:"Explain post-extrasystolic potentiation.",a:"The beat immediately after a premature extrasystole and its compensatory pause is significantly stronger than baseline beats. The pause prolongs diastolic filling, increasing EDV and invoking Frank-Starling's law, and it gives the sarcoplasmic reticulum more time to accumulate Ca²⁺, so more Ca²⁺ is released on the next contraction."},
+  {q:"What is the significance of Frank-Starling's law?",a:"(1) It balances the outputs of the right and left ventricles, preventing pulmonary or systemic congestion. (2) It is the principal intrinsic regulator of stroke volume in denervated or transplanted hearts. (3) It automatically adapts stroke volume to changes in preload and afterload during exercise or acute rises in arterial pressure."},
+  {q:"Explain the effect of increased venous return on the heart.",a:"Increased venous return raises right atrial filling and pressure, increasing EDV (preload). Through Frank-Starling (heterometric regulation) the greater initial fibre length produces a stronger contraction and higher stroke volume, and atrial stretch triggers the Bainbridge reflex, which raises heart rate."},
+  {q:"Explain the effect of increased venous return on the force of contraction.",a:"Increased venous return raises EDV and stretches the sarcomeres to optimal length, increasing force. At molecular level this is due to increased sensitivity of troponin C to Ca²⁺, increased Ca²⁺ release from the SR, and optimal actin-myosin overlap allowing the maximum number of cross-bridges."},
+  {q:"Explain the effect of increased right atrial pressure.",a:"(1) Preload increases, raising right ventricular EDV and stroke volume through Frank-Starling. (2) The Bainbridge reflex is triggered: type-A atrial stretch receptors send vagal afferents to medullary centres, exciting the VCC and inhibiting the CIC, so heart rate rises. (3) ANP release is stimulated and ADH secretion inhibited, promoting renal salt and water excretion."},
+  {q:"What is the effect of injecting 2 L of blood into a systemic vein?",a:"Rapid infusion raises intravascular volume and MSFP. The pressure gradient (MSFP − RAP) increases, so venous return, right atrial pressure and EDV rise. Stroke volume rises through Frank-Starling and heart rate rises through the Bainbridge reflex. The result is a large increase in cardiac output."},
+  {q:"Explain ejection fraction.",a:"The fraction of end-diastolic volume ejected by the ventricle in one beat: EF = (SV/EDV) × 100 = ((EDV − ESV)/EDV) × 100. Normal resting value is 60–65%, and it serves clinically as a measure of myocardial contractility and pump efficiency."},
+  {q:"Compare heterometric and homeometric regulation.",a:"Heterometric regulation follows Frank-Starling's law: caused by increased preload, initial muscle length increases, onset is rapid (<30 sec) and transient, EDV rises markedly and stroke volume increases through optimal actin-myosin overlap. Homeometric regulation follows Anrep's effect: caused by increased afterload, muscle length returns to baseline, onset is delayed (≈5 min) and sustained, EDV returns to normal and ESV falls below 55 mL, through high aortic pressure increasing coronary flow and Ca²⁺/ATP availability."},
+  {q:"Give the reason: atrial systole is not essential for life.",a:"Atrial systole (the atrial kick) contributes only 20–30% of ventricular filling, while passive filling supplies 70–80% during rapid and reduced filling once the AV valves open. At rest, loss of atrial systole is therefore well tolerated and non-fatal."},
+  {q:"Explain the importance of the P-R interval and the Q-T interval.",a:"The P-R interval (start of P to start of QRS, normal 0.12–0.21 sec) measures impulse conduction time through the AV node, i.e. the AV nodal delay. The Q-T interval (start of Q to end of T, normal 0.38–0.42 sec) represents total electrical systole of the ventricles, the whole time needed for ventricular depolarization and repolarization."},
+  {q:"Give the reason: each cycle of depolarization looks different in each of the 12 leads.",a:"Because of the volume conductor principle: the 12 leads view the same cardiac electrical vector from 12 different spatial angles. A wave moving toward the positive electrode produces an upward deflection, and a wave moving away produces a downward deflection, so each lead records a different projection of the same event."},
+  {q:"Explain the amplitude of the ECG.",a:"Amplitude on calibrated paper reflects the voltage generated by cardiac muscle mass. Calibration: 1 mm = 0.1 mV and 10 mm = 1.0 mV. The P wave is 0.1 mV (not exceeding 2.5–3 mm) because the atrial walls are thin; the QRS is high (>1.0 mV, R wave up to 10–20 mm) because ventricular mass is large; the T wave is 0.2–0.4 mV."},
+  {q:"Enumerate the abnormalities of the ECG.",a:"(1) Arrhythmias and rate abnormalities: sinus tachycardia, sinus bradycardia, sinus arrhythmia, atrial fibrillation, ventricular fibrillation. (2) Ectopic rhythms and extrasystoles: supraventricular and ventricular extrasystoles (PVCs). (3) Conduction blocks: sinoatrial block; first-degree (PR >0.21 s), second-degree (dropped beats) and third-degree (AV dissociation with Adams-Stokes) AV block. (4) Myocardial infarction/ischemia: ST elevation, ST depression, T wave inversion, pathological deep Q wave. (5) Electrolyte disturbances: hyperkalemia (tall peaked T waves), hypokalemia (flattened T waves, U wave)."},
+  {q:"Enumerate the waves of the jugular venous pulse.",a:"Three positive waves: 'a' from right atrial systole, 'c' from bulging of the tricuspid cusps into the right atrium during right ventricular isometric contraction, and 'v' from right atrial filling against a closed tricuspid valve in late systole. Two negative descents: 'x' from downward pull of the AV ring during ventricular ejection plus atrial diastole, and 'y' from rapid passive emptying of the right atrium into the right ventricle when the tricuspid valve opens."},
+  {q:"Explain how to measure jugular venous pressure.",a:"Position the patient with the head and torso elevated at 45°, locate the internal jugular vein pulsations on the right side of the neck, and measure the vertical height of the highest pulsation above the sternal angle of Louis (normal <3 cm). Because the sternal angle is about 5 cm above the right atrial midpoint, CVP = height above the sternal angle + 5 cm = 6–8 cm H₂O."},
+  {q:"What is the mechanism of sympathetic tone?",a:"Continuous basal excitatory discharge along the cardiac sympathetic nerves, originating from the medullary vasoconstrictor/cardioaccelerator centre, using norepinephrine on β₁ receptors, giving a baseline boost of about 25% to contractility and cardiac properties."},
+  {q:"What is the mechanism of vagal tone?",a:"Continuous inhibitory discharge from the medullary cardio-inhibitory centre along the vagus to the SA node at rest. Reflex arc: normal resting mean arterial pressure → sino-aortic baroreceptors → buffer nerves → medullary CIC → vagus releasing acetylcholine on M₂ receptors of the SA node. The result is that SA rate falls from 110 to about 70 bpm."},
+  {q:"Explain the effect of atrial baroreceptors and their mechanism on the heart.",a:"Increased venous return or blood volume stretches the right atrial wall and triggers the Bainbridge reflex, raising heart rate. Distension stimulates type-A atrial stretch receptors, which send vagal afferents to medullary centres, exciting the VCC and inhibiting the CIC. Increased sympathetic firing to the SA node accelerates the rate, pumping the excess venous return into the arterial system and preventing venous stagnation."},
+  {q:"Which is more sensitive: carotid or aortic baroreceptors, and why?",a:"Carotid sinus baroreceptors are more sensitive. They have a lower threshold (60 mmHg versus 90 mmHg in the aortic arch), respond rapidly over 60–180 mmHg with maximum sensitivity near 100 mmHg, and dynamically maintain blood supply to the brain."},
+  {q:"Why are the afferent fibres called pressure buffer nerves?",a:"Hering's sinus nerve (from the carotid sinus, a branch of CN IX) and the aortic nerve (from the aortic arch, a branch of CN X) fire continuously, damping, absorbing and buffering acute fluctuations in arterial pressure. They lower pressure when it rises and raise it when it falls, keeping it stable near baseline."},
+  {q:"Give the reason: baroreceptors respond to sudden changes in pressure but not to long-term changes.",a:"Baroreceptors are rapidly adapting dynamic stretch receptors, so an acute change makes them fire vigorously. When the change is sustained for more than 2–3 days, baroreceptor resetting occurs: they adapt to the new baseline and their firing returns to normal."},
+  {q:"Explain the mechanism of baroreceptor resetting.",a:"The pressure stays abnormal for 2–3 days; nerve endings and vessel walls adapt structurally and functionally; the pressure-discharge curve shifts to the new baseline; the new pressure is then treated as normal and baseline firing returns."},
+  {q:"Explain the effect of readjustment in the baroreceptor reflex on increase of heart rate.",a:"A fall in arterial pressure (sudden standing, haemorrhage) reduces baroreceptor firing, which reduces CIC stimulation and disinhibits the VCC. Sympathetic discharge rises and vagal discharge falls, producing reflex tachycardia and vasoconstriction that restore pressure."},
+  {q:"Explain the effect of the respiratory centre on the cardiac centre and heart rate.",a:"During inspiration, respiratory centre excitation spreads to excite the VCC and inhibit the CIC, lung inflation stimulates pulmonary stretch receptors with vagal afferents, and a Bainbridge reflex follows increased venous return, so heart rate increases. During expiration the reverse central and reflex effects occur, so heart rate decreases. This normal fluctuation is respiratory sinus arrhythmia."},
+  {q:"Explain the mechanism of the vagus escape phenomenon.",a:"Intense, maintained vagal stimulation halts SA and AV nodal firing, causing transient cardiac arrest (complete heart block). After a brief pause the ventricles escape parasympathetic inhibition and initiate their own intrinsic rhythm (idio-ventricular rhythm, 25–40 beats/min). This happens because vagal innervation is restricted to the SA node, AV node and atria, with no direct vagal supply to ventricular contractile muscle."},
+  {q:"Give the reason: the atrium does not beat in the escape phenomenon.",a:"Parasympathetic vagal fibres directly innervate the SA node, AV node and atrial myocardium through M₂ receptors. Under strong continuous vagal stimulation, intense cholinergic inhibition keeps the atria completely suppressed so atrial contraction stops, while the uninnervated ventricles escape and beat."},
+  {q:"Explain the effect of vessel diameter on venous return.",a:"Arteriolar vasodilation increases flow from arteries into capillaries and veins, raising venous return; arteriolar vasoconstriction decreases inflow and venous return. Capillary dilation causes blood pooling in capillary beds (e.g. histamine anaphylactic shock), trapping blood and decreasing MSFP, venous return and cardiac output. Venoconstriction decreases venous capacitance and raises MSFP, increasing venous return; venodilation lowers MSFP and venous return."},
+  {q:"Explain the effect of blood volume on venous return.",a:"Increased blood volume raises MSFP, increasing the pressure gradient (MSFP − RAP) and therefore venous return. Decreased blood volume (haemorrhage) reduces MSFP and the gradient, decreasing venous return."},
+  {q:"Define mean blood pressure and show that MAP = DBP + ⅓ PP.",a:"Mean arterial blood pressure is the average pressure driving blood through systemic capillary beds during a complete cardiac cycle. MAP = DBP + ⅓ pulse pressure, where pulse pressure = systolic − diastolic pressure. The fraction ⅓ is used because ventricular diastole lasts twice as long as ventricular systole at rest."},
+  {q:"State the functions of arterial blood pressure.",a:"(1) It drives continuous, uninterrupted tissue perfusion across capillaries throughout the body. (2) It maintains essential cerebral and coronary blood flow. (3) It provides the hydrostatic filtration pressure required for glomerular filtration in the kidneys."},
+  {q:"Explain the effect of sex and gravity on arterial blood pressure.",a:"Sex: before menopause females have slightly lower arterial pressure than males of the same age; after menopause it equals or slightly exceeds that of males. Gravity: in the erect posture hydrostatic pressure changes by 0.77 mmHg for every 1 cm of vertical distance above or below the right atrium; in the recumbent posture the column effect is abolished along horizontal vessels."},
+  {q:"Explain the effects of respiratory movement on arterial blood pressure.",a:"Early inspiration: intrathoracic pressure falls, pulmonary vessels expand and blood pools, so arterial pressure drops slightly. Late inspiration: increased venous return reaches the left heart and heart rate accelerates reflexly, so pressure rises. Early expiration: pulmonary vessel compression pushes extra blood into the left heart, raising pressure transiently. Late expiration: venous return falls, so pressure drops slightly."},
+  {q:"Explain the effect of changes in blood volume on arterial blood pressure.",a:"A moderate increase triggers compensatory baroreflex vasodilation and increased renal fluid excretion, keeping pressure normal. An excessive or rapid increase exceeds compensation and raises MSFP, venous return and cardiac output, elevating pressure. A decrease (haemorrhage) lowers MSFP, venous return and cardiac output, causing hypotension."},
+  {q:"Explain the effect of peripheral resistance on arterial blood pressure.",a:"Total peripheral resistance, located mainly at the arterioles (R ∝ 1/r⁴), directly determines diastolic pressure. Arteriolar vasoconstriction raises TPR and impedes runoff into capillaries during diastole, markedly raising diastolic pressure; arteriolar vasodilation lowers TPR and lowers diastolic pressure."},
+  {q:"Why does peripheral resistance affect diastolic more than systolic blood pressure?",a:"Systolic pressure is determined mainly by stroke volume during rapid ejection. Diastolic pressure is the pressure remaining in the arteries during diastole and depends on runoff through the arterioles. Higher peripheral resistance slows runoff, so blood is held in the arteries and diastolic pressure rises."},
+  {q:"Explain the effect of stroke volume on systolic pressure, and why it does not affect diastolic pressure.",a:"A larger stroke volume forces more blood into the arterial tree during ejection, distending the elastic arteries and raising systolic pressure. Diastolic pressure depends on peripheral runoff and aortic elastic recoil; when peripheral resistance and heart rate are unchanged, the extra stroke volume runs off during systole and early diastole, so diastolic pressure is unaffected."},
+  {q:"Explain the effect of decreased elasticity of the aorta.",a:"Loss of compliance prevents aortic distension during systole, causing a sharp rise in systolic pressure. During diastole, loss of elastic recoil causes a rapid fall in diastolic pressure, so pulse pressure widens."},
+  {q:"Explain the effect of atherosclerosis on the aorta.",a:"Atherosclerosis stiffens the aortic wall and reduces lumen radius and compliance: (1) elastic distension during systole is prevented, markedly raising systolic pressure; (2) elastic recoil during diastole is impaired, lowering diastolic pressure and widening pulse pressure; (3) blood flow velocity increases across localized narrowings, predisposing to turbulent flow."},
+  {q:"Explain the CNS ischemic response.",a:"Severe hypotension with mean arterial pressure below 60 mmHg (most powerful below 40 mmHg) causes severe cerebral hypoperfusion. Local accumulation of CO₂, H⁺ (acidosis) and hypoxia in the brainstem strongly stimulates the medullary vasoconstrictor centre, triggering massive generalized sympathetic vasoconstriction that drives pressure upward as an emergency last-ditch mechanism to preserve brain viability."},
+  {q:"Explain Cushing's reaction.",a:"A form of CNS ischemic response caused by raised intracranial pressure (tumour, haematoma). Raised ICP compresses arteries, reducing cerebral blood flow and causing ischemia, which intensely stimulates the VCC and produces systemic hypertension. The hypertension then excites sino-aortic baroreceptors, causing reflex bradycardia. Cushing's triad is hypertension, bradycardia and irregular respiration."}
+  ];
+
+  var F=[
+  ["SAN resting potential","−60 mV, unstable, with a phase 4 prepotential"],
+  ["SAN threshold","−40 mV"],
+  ["SAN peak","+10 mV"],
+  ["Ventricular myocyte RMP","−90 mV"],
+  ["Ventricular peak","+20 mV"],
+  ["Phase 4 of SAN: −60 → −50","Na⁺ influx through funny (I<sub>f</sub>) channels"],
+  ["Phase 4 of SAN: −50 → −40","Ca²⁺ influx through T-type channels"],
+  ["Phase 0 of SAN","Ca²⁺ influx through L-type channels"],
+  ["Fast response phase 0","Fast voltage-gated Na⁺ influx"],
+  ["Absolute refractory period","≈250 msec, phase 0 to mid-phase 3"],
+  ["AV nodal delay","≈0.12 sec"],
+  ["Slowest conduction in the heart","AV node, 0.05 m/sec"],
+  ["AV nodal upper rate limit","≈230 impulses/min"],
+  ["Sympathetic on SAN","β₁ → steeper phase 4 → tachycardia"],
+  ["Vagal on SAN","M₂ → K⁺ efflux + ↓Ca²⁺ → bradycardia"],
+  ["Temperature and rate","+1 °C ≈ +10 beats/min"],
+  ["Vagal effect on ventricular contractility","None direct: no vagal innervation of ventricular muscle"],
+  ["Sympathetic inotropy cascade","β₁ → Gs → cAMP → PKA → ↑L-type Ca²⁺ → CICR"],
+  ["Phospholamban phosphorylation","Faster SERCA Ca²⁺ reuptake → faster relaxation"],
+  ["Post-extrasystolic potentiation","Longer filling + larger SR Ca²⁺ store"],
+  ["Frank-Starling","Force ∝ initial fibre length (preload)"],
+  ["Heterometric vs homeometric","Length changes (rapid) vs length unchanged (≈5 min)"],
+  ["Anrep's effect","Homeometric regulation with increased afterload"],
+  ["Ejection fraction","60–65% at rest; SV/EDV × 100"],
+  ["Atrial kick","20–30% of ventricular filling"],
+  ["P-R interval","0.12–0.21 sec; AV nodal conduction time"],
+  ["Q-T interval","0.38–0.42 sec; total ventricular electrical systole"],
+  ["ECG calibration","1 mm = 0.1 mV"],
+  ["JVP waves","a (atrial systole), c (tricuspid bulge), v (atrial filling)"],
+  ["JVP descents","x (AV ring pulled down), y (tricuspid opens)"],
+  ["JVP normal","<3 cm above sternal angle; CVP 6–8 cm H₂O"],
+  ["Intrinsic SA rate","≈110/min; ≈70/min with vagal tone"],
+  ["Carotid vs aortic threshold","60 vs 90 mmHg"],
+  ["Buffer nerves","Hering's sinus nerve (CN IX), aortic nerve (CN X)"],
+  ["Baroreceptor resetting","2–3 days"],
+  ["Vagus escape","Idio-ventricular rhythm 25–40/min"],
+  ["Respiratory sinus arrhythmia","HR rises in inspiration, falls in expiration"],
+  ["MSFP","Mean systemic filling pressure; ↑ with volume and venoconstriction"],
+  ["MAP formula","DBP + ⅓ pulse pressure"],
+  ["Gravity on ABP","0.77 mmHg per cm of vertical height"],
+  ["Peripheral resistance","Main determinant of diastolic BP; R ∝ 1/r⁴"],
+  ["CNS ischemic response","MAP <60 mmHg; most powerful <40"],
+  ["Cushing's triad","Hypertension + bradycardia + irregular respiration"]
+  ];
+
+  /* ---------- Nav (tabbed sections) ---------- */
+  var sections=$$('main > section');
+  var nav=$('#nav'), cur=0;
+  function setProgress(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var f=h>0?Math.min(1,Math.max(0,window.scrollY/h)):1;
+    $('#progress').style.width=(((cur+f)/sections.length)*100)+'%';
+  }
+  function clearSearch(){
+    document.documentElement.classList.remove('searching');
+    $$('main .card, main .q').forEach(function(c){c.classList.remove('hidden');});
+    sections.forEach(function(s){s.classList.remove('hidden');});
+  }
+  function show(i,keepScroll){
+    if(i<0||i>=sections.length)return;
+    cur=i;
+    var sb=$('#search'); if(sb&&sb.value){sb.value='';}
+    clearSearch();
+    sections.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    var hero=$('#top'); if(hero)hero.classList.toggle('hidden',i!==0);
+    $$('#nav a').forEach(function(a,k){
+      var on=(k===i); a.classList.toggle('active',on);
+      if(on){ try{nav.scrollLeft=a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2;}catch(e){} }
+    });
+    $('#prev').style.opacity=(i===0?'0.4':'1');
+    $('#next').style.opacity=(i===sections.length-1?'0.4':'1');
+    if(!keepScroll){ try{window.scrollTo(0,0);}catch(e){} }
+    if(i===sections.length-1)fillWrong();
+    setProgress();
+  }
+  sections.forEach(function(s,i){
+    var a=document.createElement('a');
+    var PAL=[['--red', '--red-bg'], ['--purple', '--purple-bg'], ['--amber', '--amber-bg'], ['--blue', '--blue-bg'], ['--teal', '--teal-bg'], ['--green', '--teal-bg']];
+    a.setAttribute('role','button'); a.setAttribute('tabindex','0');
+    a.innerHTML=s.getAttribute('data-title')||s.id;
+    var pal=PAL[i%PAL.length];
+    a.style.setProperty('--c','var('+pal[0]+')');
+    a.style.setProperty('--cbg','var('+pal[1]+')');
+    a.addEventListener('click',function(){show(i);});
+    a.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i);} });
+    nav.appendChild(a);
+  });
+  window.addEventListener('scroll',setProgress,{passive:true});
+  $('#next').onclick=function(){show(cur+1);};
+  $('#prev').onclick=function(){show(cur-1);};
+  document.addEventListener('keydown',function(e){
+    var t=(e.target&&e.target.tagName)||'';
+    if(t==='INPUT'||t==='TEXTAREA')return;
+    if(e.key==='ArrowRight')show(cur+1);
+    if(e.key==='ArrowLeft')show(cur-1);
+    if(e.key==='Escape'){ var c=$('#mmcard'); if(c&&c.classList.contains('full')){c.classList.remove('full');$('#mmfull').textContent='⛶ Full screen';} }
+  });
+  show(0);
+  document.documentElement.classList.add('js');
+
+  /* ---------- Print ---------- */
+  $('#print').onclick=function(){window.print();};
+  window.addEventListener('beforeprint',function(){ $$('details').forEach(function(d){d.setAttribute('open','');}); });
+
+  /* ---------- Search ---------- */
+  $('#search').addEventListener('input',function(){
+    var q=this.value.trim().toLowerCase();
+    if(!q){ show(cur,true); return; }
+    document.documentElement.classList.add('searching');
+    var hero=$('#top'); if(hero)hero.classList.add('hidden');
+    var first=null;
+    $$('main .card, main .q').forEach(function(c){
+      var m=c.textContent.toLowerCase().indexOf(q)>-1;
+      c.classList.toggle('hidden',!m);
+      if(m&&!first)first=c;
+    });
+    sections.forEach(function(s){
+      var any=$$('.card, .q',s).some(function(c){return !c.classList.contains('hidden');});
+      s.classList.toggle('hidden',!any);
+    });
+    if(first){ try{first.scrollIntoView({block:'center'});}catch(e){} }
+  });
+
+  /* ---------- MCQs ---------- */
+  var SAVE='cvs-answers-v1';
+  var answers={};
+  try{ var raw=localStorage.getItem(SAVE); if(raw)answers=JSON.parse(raw)||{}; }catch(e){ answers={}; }
+  function persist(){ try{localStorage.setItem(SAVE,JSON.stringify(answers));}catch(e){} }
+
+  var els=[], mode='all', pool=null;
+  var box=$('#mcqs');
+  function makeCard(qi,live){
+    var item=Q[qi];
+    var d=document.createElement('div'); d.className='q'; d.setAttribute('data-qi',qi);
+    var h='<div class="qt">'+(qi+1)+'. '+item.q+'</div>';
+    item.o.forEach(function(o,oi){ h+='<button class="opt" data-i="'+oi+'">'+String.fromCharCode(65+oi)+'. '+o+'</button>'; });
+    h+='<div class="exp"><b>Explanation:</b> '+item.e+'</div>';
+    d.innerHTML=h;
+    $$('.opt',d).forEach(function(b){
+      b.onclick=function(){
+        if(d.classList.contains('done') && !live)return;
+        var pick=+b.getAttribute('data-i');
+        answers[qi]=pick; persist();
+        d.classList.remove('done');
+        paint(d,qi,pick);
+        applyAll();
+        upd();
+        fillWrong();
+      };
+    });
+    return d;
+  }
+  Q.forEach(function(item,qi){ var d=makeCard(qi); box.appendChild(d); els.push(d); });
+  function paint(d,qi,pick){
+    d.classList.add('done');
+    $$('.opt',d).forEach(function(x){x.classList.remove('correct','wrong');});
+    if(pick===Q[qi].a){ $$('.opt',d)[pick].classList.add('correct'); }
+    else{ $$('.opt',d)[pick].classList.add('wrong'); $$('.opt',d)[Q[qi].a].classList.add('correct'); }
+  }
+  function currentPool(){ return pool||Q.map(function(_,i){return i;}); }
+  function upd(){
+    var p=currentPool(), ans=0, sc=0;
+    p.forEach(function(qi){
+      var v=answers[qi];
+      if(v!==undefined && v!==null){ ans++; if(v===Q[qi].a)sc++; }
+    });
+    $('#scoretxt').textContent='Answered '+ans+' / '+p.length+' · Score '+sc;
+    $('#modetxt').textContent=(mode==='all')?'All questions ('+Q.length+')':'Wrong-only retry ('+p.length+' question'+(p.length===1?'':'s')+')';
+    $('#mbarfill').style.width=(p.length?(ans/p.length*100):0)+'%';
+    updateWrongLabel();
+    var r=$('#result');
+    if(r.style.display==='block'&&mode==='wrong'&&ans===p.length){
+      var pct=Math.round(sc/p.length*100);
+      r.innerHTML='<b>Wrong-only retry: '+sc+' / '+p.length+' ('+pct+'%)</b><br>'+(pct===100?'Every one correct now 🎯':'Still '+(p.length-sc)+' to fix — hit Retry wrong only again.');
+    }
+  }
+  function applyAll(){
+    Q.forEach(function(_,qi){
+      var v=answers[qi];
+      if(v!==undefined && v!==null){ paint(els[qi],qi,v); }
+      else { els[qi].classList.remove('done'); $$('.opt',els[qi]).forEach(function(x){x.classList.remove('correct','wrong');}); }
+      els[qi].classList.remove('hidden');
+    });
+    mode='all'; pool=null; $('#result').style.display='none'; upd();
+  }
+  $('#finish').onclick=function(){
+    var p=currentPool(), ans=0, sc=0;
+    p.forEach(function(qi){ var v=answers[qi]; if(v!==undefined&&v!==null){ans++; if(v===Q[qi].a)sc++;} });
+    var r=$('#result'); var pct=p.length?Math.round(sc/p.length*100):0;
+    var msg=pct>=85?'Excellent! 🌟':pct>=65?'Good, review the missed points 👍':'Keep revising 📚';
+    r.style.display='block';
+    r.innerHTML='<b>Your result: '+sc+' / '+p.length+' ('+pct+'%)</b><br>'+msg+(ans<p.length?'<br><small>'+(p.length-ans)+' question(s) unanswered</small>':'');
+    try{r.scrollIntoView({block:'center'});}catch(e){}
+  };
+  $('#retrywrong').onclick=function(){
+    var wrong=[];
+    Q.forEach(function(item,qi){ var v=answers[qi]; if(v!==undefined&&v!==null&&v!==item.a)wrong.push(qi); });
+    var r=$('#result');
+    if(!wrong.length){
+      r.style.display='block';
+      r.innerHTML=answeredCount()? '<b>Nothing wrong to retry 🎉</b><br>Every question you answered is correct.' : '<b>Answer some questions first</b><br>Then this button brings back only the ones you missed.';
+      try{r.scrollIntoView({block:'center'});}catch(e){}
+      return;
+    }
+    wrong.forEach(function(qi){ delete answers[qi]; });
+    persist();
+    mode='wrong'; pool=wrong;
+    els.forEach(function(d,qi){
+      var inPool=wrong.indexOf(qi)>-1;
+      d.classList.toggle('hidden',!inPool);
+      if(inPool){ d.classList.remove('done'); $$('.opt',d).forEach(function(x){x.classList.remove('correct','wrong');}); }
+    });
+    r.style.display='none';
+    upd();
+    try{$('#mcq').scrollIntoView();}catch(e){}
+  };
+  function answeredCount(){ var n=0; Q.forEach(function(_,qi){ if(answers[qi]!==undefined&&answers[qi]!==null)n++; }); return n; }
+  $('#reset').onclick=function(){
+    answers={}; persist(); applyAll();
+    try{$('#mcq').scrollIntoView();}catch(e){}
+  };
+  applyAll();
+
+  /* ---------- Written ---------- */
+  var WSAVE='cvs-written-marks-v1';
+  var wmiss={};
+  try{ var wraw=localStorage.getItem(WSAVE); if(wraw)wmiss=JSON.parse(wraw)||{}; }catch(e){ wmiss={}; }
+  function wpersist(){ try{localStorage.setItem(WSAVE,JSON.stringify(wmiss));}catch(e){} }
+  var wels=[];
+  function makeWrittenCard(i){
+    var w=W[i];
+    var c=document.createElement('div'); c.className='card amber';
+    c.innerHTML='<h3>Q'+(i+1)+'. '+w.q+'</h3><details><summary>Show model answer</summary><p>'+w.a+'</p></details>'+
+      '<div class="mark"><button class="btn ok">Got it</button><button class="btn no">Missed it</button></div>';
+    var ok=$('.btn.ok',c), no=$('.btn.no',c);
+    if(wmiss[i]==='ok')ok.classList.add('sel');
+    if(wmiss[i]==='miss')no.classList.add('sel');
+    ok.onclick=function(){ wmiss[i]='ok'; wpersist(); paintWritten(i); fillWrong(); };
+    no.onclick=function(){ wmiss[i]='miss'; wpersist(); paintWritten(i); fillWrong(); };
+    return c;
+  }
+  function paintWritten(i){
+    var c=wels[i]; if(!c)return;
+    var ok=$('.btn.ok',c), no=$('.btn.no',c);
+    if(ok)ok.classList.toggle('sel',wmiss[i]==='ok');
+    if(no)no.classList.toggle('sel',wmiss[i]==='miss');
+  }
+  var wb=$('#writtens');
+  W.forEach(function(w,i){ var c=makeWrittenCard(i); wb.appendChild(c); wels.push(c); });
+
+  /* ---------- Wrong questions ---------- */
+  function wrongMcq(){ var out=[]; Q.forEach(function(_,qi){ var v=answers[qi]; if(v!==undefined&&v!==null&&v!==Q[qi].a)out.push(qi); }); return out; }
+  function wrongWritten(){ var out=[], wm=wmiss||{}; W.forEach(function(_,i){ if(wm[i]==='miss')out.push(i); }); return out; }
+  function wrongTotal(){ return wrongMcq().length+wrongWritten().length; }
+  function updateWrongLabel(){
+    var a=$$('#nav a')[sections.length-1];
+    if(a)a.innerHTML='Wrong questions'+(wrongTotal()?' ('+wrongTotal()+')':'');
+  }
+  function fillWrong(){
+    var box=$('#wronglist'); if(!box)return;
+    updateWrongLabel();
+    box.innerHTML='';
+    var mq=wrongMcq(), ww=wrongWritten();
+    if(!mq.length&&!ww.length){
+      box.innerHTML='<div class="card purple"><p>Nothing here yet. Every MCQ you miss and every written answer you mark <b>Missed it</b> lands in this tab, and stays until you fix it.</p></div>';
+      return;
+    }
+    if(mq.length){
+      var h1=document.createElement('p'); h1.className='sec-sub';
+      h1.innerHTML='<b>MCQs you got wrong ('+mq.length+')</b>';
+      box.appendChild(h1);
+      mq.forEach(function(qi){
+        var d=makeCard(qi,true);
+        var v=answers[qi];
+        if(v!==undefined&&v!==null)paint(d,qi,v);
+        box.appendChild(d);
+      });
+    }
+    if(ww.length){
+      var h2=document.createElement('p'); h2.className='sec-sub';
+      h2.innerHTML='<b>Written questions you marked missed ('+ww.length+')</b>';
+      box.appendChild(h2);
+      ww.forEach(function(i){ box.appendChild(makeWrittenCard(i)); });
+    }
+  }
+
+  fillWrong();
+
+  /* ---------- Flashcards ---------- */
+  var fg=$('#fcs');
+  F.forEach(function(f){
+    var d=document.createElement('div'); d.className='fc';
+    d.innerHTML='<div class="fc-in"><div class="fc-f">'+f[0]+'</div><div class="fc-b">'+f[1]+'</div></div>';
+    d.onclick=function(){d.classList.toggle('flip');};
+    fg.appendChild(d);
+  });
+
+  /* ---------- Mind map zoom ---------- */
+  (function(){
+    var card=$('#mmcard'), wrap=$('#mmwrap'), svg=$('#mmsvg');
+    if(!card||!wrap||!svg)return;
+    var sc=1;
+    function apply(){ svg.style.width=(sc*100)+'%'; }
+    function set(n){ sc=Math.min(3,Math.max(0.7,n)); apply(); }
+    $('#mmin').onclick=function(){ set(sc+0.25); };
+    $('#mmout').onclick=function(){ set(sc-0.25); };
+    $('#mmreset').onclick=function(){ set(1); wrap.scrollLeft=0; wrap.scrollTop=0; };
+    $('#mmfull').onclick=function(){
+      card.classList.toggle('full');
+      var on=card.classList.contains('full');
+      $('#mmfull').textContent=on?'Close':'Full screen';
+      if(on){ try{set(1.1);}catch(e){} } else { set(1); }
+    };
+    wrap.addEventListener('wheel',function(e){
+      if(!(e.ctrlKey||e.metaKey)&&!card.classList.contains('full'))return;
+      e.preventDefault();
+      set(sc+(e.deltaY<0?0.15:-0.15));
+    },{passive:false});
+    var pinch=0;
+    wrap.addEventListener('touchstart',function(e){
+      if(e.touches.length===2){
+        pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+      }
+    },{passive:true});
+    wrap.addEventListener('touchmove',function(e){
+      if(e.touches.length===2&&pinch){
+        var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+        set(sc*(d/pinch)); pinch=d;
+      }
+    },{passive:true});
+    apply();
+  })();
+})();
+</script>
+
+<script src="../intro.js?v=20261227e25"></script>
+<script src="../askai.js?v=20261227e25" defer></script>
+<script src="../questions.js?v=20261227e25" defer></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حل اسالة الكتاب والمرشدي والسنين السابقة MCQ · Easy Medicine</title>
+<meta name="description" content="CVS microbiology MCQ bank: streptococci and rheumatic fever, sepsis, Brucella and zoonoses, viral myocarditis, EBV, CMV and fungal carditis. 108 questions with the answer marked, score, a wrong-questions tab, search, dark mode and print.">
+<style>
+:root{
+  --bg:#f4f7fb; --bg2:#eef2f8; --card:#ffffff; --text:#1e293b; --muted:#64748b; --line:#e2e8f0; --line2:#cfd8e6;
+  --teal:#0d9488; --purple:#7c3aed; --red:#dc2626; --amber:#d97706; --blue:#2563eb; --green:#16a34a;
+  --teal-bg:#ccfbf1; --purple-bg:#ede9fe; --red-bg:#fee2e2; --amber-bg:#fef3c7; --blue-bg:#dbeafe;
+  --dot:#b9c4d4;
+  --shadow:0 4px 18px rgba(30,41,59,.07);
+}
+:root[data-theme="dark"]{
+  --bg:#0b1220; --bg2:#111a2e; --card:#16213a; --text:#e5ecf6; --muted:#94a3b8; --line:#263552; --line2:#33425e;
+  --teal:#2dd4bf; --purple:#a78bfa; --red:#f87171; --amber:#fbbf24; --blue:#60a5fa; --green:#34d399;
+  --teal-bg:#0f3b3a; --purple-bg:#2a2150; --red-bg:#3f1d1d; --amber-bg:#3d2f10; --blue-bg:#14284d;
+  --dot:#3b4a63;
+  --shadow:0 4px 18px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Tahoma,Arial,sans-serif;line-height:1.8;font-size:16.5px;-webkit-text-size-adjust:100%}
+a{color:inherit}
+/* top bar */
+#topbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+#progress{height:4px;background:linear-gradient(90deg,var(--teal),var(--purple),var(--red),var(--amber));width:0%}
+.bar-row{display:flex;align-items:center;gap:8px;padding:7px 10px}
+#nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
+#nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:7px 14px;border-radius:999px;background:var(--cbg,var(--bg2));color:var(--c,var(--text));cursor:pointer;border:1px solid transparent;font-weight:600;letter-spacing:.1px;transition:transform .12s,box-shadow .12s,filter .12s}
+#nav a:hover{filter:brightness(.97);transform:translateY(-1px)}
+#nav a.active{background:var(--c,var(--teal));color:#fff;border-color:var(--c,var(--teal));font-weight:700;box-shadow:0 3px 10px rgba(15,23,42,.18)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 12px;border-radius:10px;cursor:pointer;font-size:14px}
+.btn:hover{filter:brightness(.97)}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+#search{padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:140px;font-size:14px}
+/* hero */
+.hero{background:linear-gradient(135deg,#0d9488 0%,#7c3aed 55%,#dc2626 100%);color:#fff;padding:54px 20px 50px;text-align:center}
+.hero h1{margin:0 0 14px;font-size:clamp(26px,5.5vw,44px);letter-spacing:-.4px;font-weight:700}
+.hero p{margin:0 auto;max-width:660px;opacity:.95;font-size:clamp(15px,2.3vw,18px);line-height:1.75}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:5px 13px;border-radius:999px;font-size:13px;color:#fff}
+.byline{margin-top:26px;font-size:15px}
+.byline span{background:linear-gradient(90deg,#fde047,#fbbf24);color:#1e1b4b;padding:7px 18px;border-radius:999px;font-weight:800;letter-spacing:.2px;display:inline-block;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.hero .btn{margin-top:24px;background:#fff;color:#0f172a;border-color:#fff;font-weight:600;padding:10px 22px}
+/* layout */
+main{max-width:760px;margin:0 auto;padding:20px 18px 100px}
+section{margin:40px 0}
+h2.sec{font-size:clamp(22px,3.6vw,28px);margin:0 0 6px;font-weight:700;letter-spacing:-.2px;line-height:1.4}
+.sec-sub{color:var(--muted);margin:0 0 22px;font-size:15px}
+html.js main > section{display:none}
+html.js main > section.on{display:block}
+@media (prefers-reduced-motion: reduce){section{animation:none!important}}
+/* cards with the original colour cycle */
+.card{--c:var(--teal);--cbg:var(--teal-bg);
+  background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;
+  padding:24px 24px;margin:16px 0;box-shadow:var(--shadow)}
+.card.purple{--c:var(--purple);--cbg:var(--purple-bg)}
+.card.red{--c:var(--red);--cbg:var(--red-bg)}
+.card.amber{--c:var(--amber);--cbg:var(--amber-bg)}
+.card.blue{--c:var(--blue);--cbg:var(--blue-bg)}
+.card h3{margin:0 0 12px;font-size:19px;line-height:1.5;font-weight:700;color:var(--c)}
+.card h4{margin:20px 0 8px;font-size:16px;font-weight:700;color:var(--c)}
+.qbadge{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.6px;color:var(--c);background:var(--cbg);border-radius:999px;padding:3px 11px;margin-bottom:12px}
+.key{margin:0 0 14px;font-size:16.5px;line-height:1.75}
+.card ul{list-style:none;padding:0;margin:0}
+.card ul li{position:relative;padding-left:20px;margin:10px 0;line-height:1.75}
+.card ul li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--dot)}
+.card ul ul{margin:8px 0 8px 2px}
+.card ul ul li{margin:7px 0;color:var(--muted)}
+ol{padding-left:22px;margin:8px 0}
+ol li{margin:9px 0;line-height:1.75}
+.card p{margin:10px 0}
+/* callouts keep their own accents */
+.ar{background:var(--teal-bg);border-right:4px solid var(--teal);border-radius:12px;padding:12px 16px;margin:16px 0 0;direction:rtl;text-align:right;font-size:15.5px;line-height:1.95;color:var(--text)}
+.ar b{color:var(--teal);font-weight:700}
+.note,.hy,.clin,.extra{border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px;line-height:1.75;color:var(--text)}
+.note{background:var(--amber-bg);border-left:4px solid var(--amber)}
+.hy{background:var(--purple-bg);border-left:4px solid var(--purple)}
+.clin{background:var(--red-bg);border-left:4px solid var(--red)}
+.extra{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.note::before{content:"Remember: ";font-weight:700;color:var(--amber)}
+.hy::before{content:"High-Yield: ";font-weight:700;color:var(--purple)}
+.clin::before{content:"Clinical note (extra): ";font-weight:700;color:var(--red)}
+.extra::before{content:"Extra Information: ";font-weight:700;color:var(--blue)}
+details{background:var(--bg2);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--muted)}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0;line-height:1.65}
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+th{background:var(--teal);color:#fff;text-align:left;padding:10px 12px;font-weight:700}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+/* figures */
+svg{max-width:100%;height:auto}
+svg text{fill:var(--text);font-family:inherit}
+.figure{background:var(--bg2);border-radius:14px;padding:14px;margin:16px 0;text-align:center;overflow-x:auto}
+.figure svg{width:100%;max-width:600px;margin:0 auto;display:block}
+.figure figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6}
+/* mcq */
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:var(--shadow)}
+.q .qt{font-weight:600;margin-bottom:10px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--bg2);border:2px solid transparent;color:var(--text);padding:11px 13px;border-radius:11px;margin:7px 0;cursor:pointer;font-size:15px;font-family:inherit;line-height:1.6}
+.opt:hover{border-color:var(--teal)}
+.opt.correct{background:var(--teal-bg);border-color:var(--green)}
+.opt.wrong{background:var(--red-bg);border-color:var(--red)}
+.exp{display:none;margin-top:10px;padding:11px 13px;border-radius:11px;background:var(--amber-bg);font-size:14.5px;line-height:1.7}
+.q.done .exp{display:block}
+#mcqbar{position:sticky;top:56px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+#mcqbar .mini{font-size:13px;color:var(--muted)}
+#mbar{height:6px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:8px;width:100%}
+#mbarfill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .3s}
+#result{display:none;text-align:center;font-size:17px;padding:18px;border-radius:14px;background:var(--purple-bg);margin:14px 0;line-height:1.7}
+/* flashcards */
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fc{perspective:900px;height:158px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;font-weight:600;font-size:14.5px;line-height:1.5}
+.fc-f{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff}
+.fc-b{background:var(--amber-bg);color:var(--text);transform:rotateY(180deg);font-weight:500;font-size:14px}
+/* mind map */
+.zoomwrap{overflow:auto;background:var(--bg2);border-radius:14px;padding:8px;max-height:70vh;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.zoomwrap svg{display:block;margin:0 auto;transition:width .15s}
+.zoombar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.zoombar .hint{font-size:12.5px;color:var(--muted)}
+#mmcard.full{position:fixed;inset:0;z-index:80;margin:0;border-radius:0;overflow:auto;padding:14px;background:var(--card)}
+#mmcard.full .zoomwrap{max-height:calc(100vh - 130px)}
+/* misc */
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 18px 50px;line-height:1.8}
+footer b{color:var(--text)}
+#floatnav{position:fixed;bottom:16px;right:16px;display:flex;gap:8px;z-index:60}
+#floatnav .btn{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 2px 10px rgba(0,0,0,.15);padding:9px 15px;font-weight:600}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.kv div{background:var(--bg2);border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.6}
+.kv b{display:block;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.3px}
+@media (min-width:760px){#nav{flex-wrap:wrap;overflow:visible}}
+@media (max-width:600px){body{font-size:16px}main{padding:16px 14px 90px}.card{padding:18px 16px;border-radius:14px}#search{width:92px}}
+@media print{.js main > section{display:block!important}#topbar,#floatnav{display:none!important}.card,.q{break-inside:avoid}}
+.byline a,footer a{color:inherit;text-decoration:none}
+</style>
+
+<style>
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.3px;color:var(--amber);background:var(--amber-bg);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+.qtop{display:flex;align-items:center;margin-bottom:6px}
+.qtop .qbadge{margin-bottom:0}
+#mcqbar{position:sticky;top:58px;z-index:6}
+#resultbox{display:none;background:var(--purple-bg);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:15px;line-height:1.8}
+.srcline{background:var(--bg2);border-left:4px solid var(--teal);border-radius:12px;padding:11px 14px;margin:0 0 20px;font-size:14px;line-height:1.8;color:var(--muted)}
+.srcline b{color:var(--text)}
+.srcline .tag{margin-left:2px}
+html.searching .q.hidden{display:none!important}
+</style>
+
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="em-lecture.css?v=20261227e25"><meta name="em-synced" content="08b4311501a9cba3"></head>
+<body>
+
+<div id="topbar">
+  <div id="progress"></div>
+  <div class="bar-row">
+    <nav id="nav"></nav>
+    <input id="search" type="search" placeholder="Search…" aria-label="Search">
+    <button class="btn" id="theme" title="Light / Dark">🌓</button>
+    <button class="btn" id="print" title="Print / PDF">🖨️</button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <h1>CVS Microbiology — MCQs</h1>
+  <p>Book questions, course questions and past years, all in one place. 108 questions, each with the answer marked.</p>
+  <div class="chips">
+    <span class="chip">108 MCQs</span><span class="chip">5 topics</span><span class="chip">Answers marked</span><span class="chip">Score</span><span class="chip">Wrong questions tab</span><span class="chip">Search</span><span class="chip">Dark mode</span><span class="chip">Print</span>
+  </div>
+  <div class="byline">Prepared by <a href="" target="_blank" rel="noopener"><span>Mostafa Elshazly</span></a></div>
+  </header>
+
+<main id="main">
+
+<div id="mcqbar">
+  <div>
+    <div><b><span id="done">0</span> / <span id="total">0</span></b> answered · Score <b id="sc">0</b> · Missed <b id="wrongn">0</b></div>
+    <div id="mbar"><div id="mbarfill"></div></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn primary" id="btnresult">Show my result</button>
+    <button class="btn" id="retry">Retry wrong only</button>
+    <button class="btn" id="reset">Reset all</button>
+  </div>
+</div>
+<div id="resultbox"></div>
+
+
+<section id="s1" data-title="1 · Streptococci &amp; rheumatic fever">
+  <h2 class="sec">Streptococci, Rheumatic Fever and Infective Endocarditis</h2>
+  <p class="sec-sub">37 questions</p>
+  <p class="srcline">Answers are exactly as marked in the source, nothing added, and the source gives no explanations. A <span class="tag">متكرر</span> chip means the source marks that question as one that keeps coming back. Tap an option to mark it; anything you miss collects in the <b>Wrong questions</b> tab.</p>
+  <div class="qlist" data-sec="0"></div>
+</section>
+<section id="s2" data-title="2 · Sepsis">
+  <h2 class="sec">Sepsis, Septicemia and Bacteremia</h2>
+  <p class="sec-sub">9 questions</p>
+  <div class="qlist" data-sec="1"></div>
+</section>
+<section id="s3" data-title="3 · Brucella &amp; zoonoses">
+  <h2 class="sec">Brucella, Plague, Tularemia, Cat-Scratch and Lyme Disease</h2>
+  <p class="sec-sub">28 questions</p>
+  <div class="qlist" data-sec="2"></div>
+</section>
+<section id="s4" data-title="4 · Viruses">
+  <h2 class="sec">Viral Myocarditis, EBV, CMV and General Virology</h2>
+  <p class="sec-sub">27 questions</p>
+  <div class="qlist" data-sec="3"></div>
+</section>
+<section id="s5" data-title="5 · Fungi">
+  <h2 class="sec">Fungal Myocarditis (Candida albicans)</h2>
+  <p class="sec-sub">7 questions</p>
+  <div class="qlist" data-sec="4"></div>
+</section>
+<section id="wrong" data-title="Wrong questions">
+  <h2 class="sec">Wrong questions</h2>
+  <p class="sec-sub">Everything you missed, in one place. Answer it right here and it leaves the list.</p>
+  <div id="wronglist"></div>
+</section>
+</main>
+
+<footer>Prepared by <a href="" target="_blank" rel="noopener"><b>Mostafa Elshazly</b></a> · CVS microbiology MCQ bank · answers as marked in the source</footer>
+
+<div id="floatnav"><button class="btn" id="prev">Prev</button><button class="btn" id="next">Next</button></div>
+
+<script>
+var DATA=[{"n":1,"s":0,"q":"Rheumatic fever usually follows an infection with:","o":["Streptococcus group A","Staphylococcus aureus","Streptococcus viridans","Haemophilus influenzae"],"l":["A","B","C","D"],"a":0,"r":true},{"n":2,"s":0,"q":"One of the tests that is done for diagnosis of rheumatic fever:","o":["Alpha-1 antitrypsin","Rheumatoid factor","Anti-streptolysin O (ASO)","Creatine kinase"],"l":["A","B","C","D"],"a":2,"r":true},{"n":3,"s":0,"q":"Which of the following laboratory tests is useful in confirming a recent Group A Streptococcus infection in a patient suspected of having rheumatic fever?","o":["Alpha-1 antitrypsin","Rheumatoid factor","Anti-streptolysin O","Creatine kinase"],"l":["A","B","C","D"],"a":2,"r":false},{"n":4,"s":0,"q":"To diagnose a patient with rheumatic fever, the patient should have at least:","o":["One major, two minor","Two major, one minor","One major, one minor","Two major, two minor"],"l":["A","B","C","D"],"a":0,"r":false},{"n":5,"s":0,"q":"Which of the following is considered a characteristic of streptococci?","o":["Gram-positive spherical cocci arranged in chains or pairs","Grow on enriched media such as blood agar","Facultative anaerobes","All of the above"],"l":["A","B","C","D"],"a":3,"r":true},{"n":6,"s":0,"q":"Of the organisms listed below, which is the most frequent bacterial cause of pharyngitis?","o":["Staphylococcus aureus","Streptococcus pneumoniae","Streptococcus pyogenes","Neisseria meningitidis"],"l":["A","B","C","D"],"a":2,"r":false},{"n":7,"s":0,"q":"Scarlet fever is caused by:","o":["Staphylococcus aureus","Streptococcus viridans","Streptococcus pyogenes","Staphylococcus epidermidis"],"l":["A","B","C","D"],"a":2,"r":false},{"n":8,"s":0,"q":"Which of the following tests is the most specific for diagnosis of rheumatic fever?","o":["Throat swab","Blood culture","PCR","Antitoxin detection"],"l":["A","B","C","D"],"a":3,"r":true},{"n":9,"s":0,"q":"On Gram staining, which one of the following bacteria forms chains of cocci?","o":["Streptococci","Staphylococci","Bacillus","Diplococci"],"l":["A","B","C","D"],"a":0,"r":false},{"n":10,"s":0,"q":"Acute glomerulonephritis is a non-suppurative complication that follows infection by which one of the following organisms?","o":["Enterococcus faecalis","Streptococcus pyogenes","Streptococcus pneumoniae","Streptococcus agalactiae"],"l":["A","B","C","D"],"a":1,"r":false},{"n":11,"s":0,"q":"Which one of the following is NOT an important characteristic of Streptococcus pyogenes?","o":["Protein A","M protein","Beta-hemolysin","Polysaccharide group-specific substance"],"l":["A","B","C","D"],"a":0,"r":false},{"n":12,"s":0,"q":"Which of the following is a cell wall-associated protein of Streptococcus pyogenes?","o":["Staphylokinase","Catalase","Protein A","M protein","Coagulase"],"l":["A","B","C","D","E"],"a":3,"r":false},{"n":13,"s":0,"q":"Hemolytic streptococci are divided into 18 serologic groups (Lancefield groups A–U), based on antigenic differences in the cell wall:","o":["M protein","Hyaluronidase","C antigen (group carbohydrate)","Streptolysin O","Streptolysin S"],"l":["A","B","C","D","E"],"a":2,"r":false},{"n":14,"s":0,"q":"True or False: Toxic shock syndrome can be caused by Streptococcus pyogenes.","o":["True","False"],"l":["T","F"],"a":0,"r":false},{"n":15,"s":0,"q":"The antistreptolysin O (ASO) titer is raised in infections caused by:","o":["Streptococcus sanguis","Streptococcus pneumoniae","Streptococcus pyogenes","Streptococcus bovis"],"l":["A","B","C","D"],"a":2,"r":false},{"n":16,"s":0,"q":"What is the pathogenesis of rheumatic fever?","o":["Autoimmunity (Cross-reactivity / molecular mimicry)","Type I hypersensitivity","Exotoxin production","Type IV hypersensitivity"],"l":["A","B","C","D"],"a":0,"r":true},{"n":17,"s":0,"q":"ASO titer above 200 Todd units is diagnostic for (or evidence supporting diagnosis of):","o":["Subacute bacterial endocarditis","Acute bacterial endocarditis","Rheumatic fever","Pericarditis"],"l":["A","B","C","D"],"a":2,"r":true},{"n":18,"s":0,"q":"The measurement of antibodies against streptolysin O (ASO test) is useful for confirming which streptococcal infection that develops 3 to 4 weeks after initial exposure?","o":["Dental caries and brain abscesses","Subacute bacterial endocarditis (SBE)","Toxic shock syndrome (TSS) and scarlet fever","Rheumatic fever"],"l":["A","B","C","D"],"a":3,"r":true},{"n":19,"s":0,"q":"Which of the following factors in the patient's history and physical examination is LEAST relevant to the diagnosis of rheumatic fever?","o":["Sore throat from 3 weeks previous","Living in crowded conditions","The mother's history of type-2 diabetes","A possible genetic factor from the father"],"l":["A","B","C","D"],"a":2,"r":false},{"n":20,"s":0,"q":"Regarding rheumatic fever, the following is true:","o":["It is a Type I hypersensitivity reaction to streptococcal antigen","More commonly associated with Group A streptococcal skin infection","Diagnosed by isolation of the organism from blood","Occurs 2–3 weeks following Streptococcus pyogenes respiratory tract infection"],"l":["A","B","C","D"],"a":3,"r":false},{"n":21,"s":0,"q":"A 15-year-old child with previous history of rheumatic heart disease, after dental extraction (or tongue operation), suffered from fever and illness. Blood cultures grew Gram-positive cocci with alpha-hemolysis on blood agar. Which is the most likely pathogen?","o":["Streptococcus pneumoniae","Streptococcus pyogenes","Streptococcus agalactiae","Streptococcus viridans"],"l":["A","B","C","D"],"a":3,"r":true},{"n":22,"s":0,"q":"A middle-aged woman presents with low-grade fever and general malaise. Echocardiogram indicates vegetation on the mitral valve. She gave history of a dentist appointment a few weeks ago and several bouts of sore throat as a child. Which of the following is the most likely cause?","o":["Streptococcus agalactiae","Enterococcus faecalis","Streptococcus viridans","Streptococcus pneumoniae"],"l":["A","B","C","D"],"a":2,"r":true},{"n":23,"s":0,"q":"The source of Viridans streptococci causing subacute bacterial endocarditis is:","o":["Skin","Colon","Oropharynx","Urethra"],"l":["A","B","C","D"],"a":2,"r":true},{"n":24,"s":0,"q":"A 55-year-old man is suspected to have bacterial endocarditis following GIT surgery. Blood cultures grew Gram-positive cocci, positive with Group D streptococcal antisera and catalase- negative, sensitive to penicillin and vancomycin. Which is the most likely pathogen?","o":["Enterococcus faecium","Streptococcus pyogenes","Streptococcus viridans","Streptococcus mutans"],"l":["A","B","C","D"],"a":0,"r":true},{"n":25,"s":0,"q":"A 57-year-old man with an implanted cardiac valvular prosthesis presents with intermittent fever for several weeks. Blood cultures grew catalase-positive, coagulase-negative, Gram-positive cocci failing to ferment mannitol and inhibited by novobiocin. What is the most likely infectious agent?","o":["Staphylococcus aureus","Staphylococcus epidermidis","Staphylococcus saprophyticus","Streptococcus pneumoniae","Streptococcus agalactiae"],"l":["A","B","C","D","E"],"a":1,"r":true},{"n":26,"s":0,"q":"Which of the following tests is the most specific for diagnosis of bacterial endocarditis?","o":["Throat swab","Blood culture","PCR","Antitoxin detection"],"l":["A","B","C","D"],"a":1,"r":true},{"n":27,"s":0,"q":"True or False: Subacute bacterial endocarditis is mainly caused by viridans streptococci, while acute bacterial endocarditis is more likely due to Staphylococcus aureus.","o":["True","False"],"l":["T","F"],"a":0,"r":false},{"n":28,"s":0,"q":"The drug of choice in treatment of prosthetic valve subacute bacterial endocarditis is:","o":["Vancomycin and gentamicin","Chloramphenicol","Ampicillin and clavulanic acid","Trimethoprim-sulfamethoxazole","Tetracycline"],"l":["A","B","C","D","E"],"a":0,"r":false},{"n":29,"s":0,"q":"The drug of choice for treatment of endocarditis due to Staphylococcus epidermidis is:","o":["Penicillin","Vancomycin","Tetracycline","Chloramphenicol","Sulfonamide"],"l":["A","B","C","D","E"],"a":1,"r":false},{"n":30,"s":0,"q":"Which of the following is NOT a common clinical feature of rheumatic fever?","o":["Polyarthritis","Polyuria","Erythema marginatum","Carditis"],"l":["A","B","C","D"],"a":1,"r":true},{"n":31,"s":0,"q":"Major criteria in the modified Jones' criteria include all of the following EXCEPT:","o":["Carditis","Polyarthritis","Raised C-reactive protein (CRP)","Subcutaneous nodules"],"l":["A","B","C","D"],"a":2,"r":false},{"n":32,"s":0,"q":"Which of the following is the first-line antibiotic treatment for acute rheumatic fever to eradicate Streptococcus pyogenes?","o":["Penicillin G (or Benzathine penicillin)","Azithromycin","Doxycycline","Ciprofloxacin"],"l":["A","B","C","D"],"a":0,"r":false},{"n":33,"s":0,"q":"A 9-year-old male child manifested with carditis and arthralgia in many joints; ESR, CRP, and ASOT were high, with a history of acute follicular tonsillitis 3 weeks before. Which of the following is the mechanism of this syndrome?","o":["Autoimmunity","Tumour formation","Metabolic disorders","Exotoxin necrosis"],"l":["A","B","C","D"],"a":0,"r":true},{"n":34,"s":0,"q":"The causative organism of subacute bacterial endocarditis is:","o":["Streptococcus viridans","Streptococcus hemolyticus","Staphylococcus aureus","Pneumococci"],"l":["A","B","C","D"],"a":0,"r":true},{"n":35,"s":0,"q":"An 11-year-old child with a previous history of rheumatic heart disease on long-acting penicillin for 2 years developed fever and illness 3 weeks after a tongue wound. Which test is most reliable for diagnosis?","o":["Blood film","Blood culture","Throat film","Throat culture"],"l":["A","B","C","D"],"a":1,"r":false},{"n":36,"s":0,"q":"A 10-year-old child with previous history of rheumatic heart disease suffered from fever and illness after oral surgery; blood culture showed Gram-positive cocci with alpha-hemolysis on blood agar. Which is the most reliable preventive measure in similar cases?","o":["Streptococcus viridans vaccine one week before surgery","Amoxicillin (or Amoxicillin/clavulanic acid) administration 1 hour before surgery","Surgery is totally contraindicated in similar cases","No action needed before surgery, just follow-up"],"l":["A","B","C","D"],"a":1,"r":false},{"n":37,"s":0,"q":"A 19-year-old man has fever, chills, night sweats, arthralgias, weakness, and shortness of breath, with splinter hemorrhages under fingernails and tender hemorrhagic nodules on palms and soles. Which diagnosis is suspected?","o":["Rheumatic endocarditis","Restrictive cardiomyopathy","Infective endocarditis","Viral myocarditis"],"l":["A","B","C","D"],"a":2,"r":false},{"n":38,"s":1,"q":"Septicemia is:","o":["Bacteria and viruses in blood","Toxin in blood","Pus and bacteria in blood","Bacteria and toxins in blood"],"l":["A","B","C","D"],"a":3,"r":false},{"n":39,"s":1,"q":"Septicemia is a severe life-threatening condition in which:","o":["Bacteria are present in the blood","Bacteria are multiplying and produce toxins in the blood","Circulating endotoxins are present in the blood","All of the above","None of the above"],"l":["A","B","C","D","E"],"a":1,"r":true},{"n":40,"s":1,"q":"Sepsis and septicemia are usually caused by severe infection with:","o":["Bacteria","Viruses","Protozoa","Helminths"],"l":["A","B","C","D"],"a":0,"r":false},{"n":41,"s":1,"q":"Endotoxin (LPS) is an important constituent of:","o":["Gram-positive bacteria","Gram-negative bacteria","Some protozoa","Fungi"],"l":["A","B","C","D"],"a":1,"r":false},{"n":42,"s":1,"q":"Which cytokines play a central role in the development of systemic inflammation and pathology in sepsis?","o":["IL-2 and IL-15","IL-10 and TGF-α","TNF and IL-1","IL-12 and IL-13"],"l":["A","B","C","D"],"a":2,"r":false},{"n":43,"s":1,"q":"All of the following are true about bacteremia EXCEPT:","o":["Defined as presence of viable bacteria in blood","Pneumonia and skin abscesses can cause it","Septicemia is a clinical term for severe life-threatening bacteremia","The best diagnostic test is blood film"],"l":["A","B","C","D"],"a":3,"r":false},{"n":44,"s":1,"q":"The main causative organism for neonatal septicemia is:","o":["E. coli","Klebsiella","Group B beta-hemolytic streptococci","All of the above","None of the above"],"l":["A","B","C","D","E"],"a":2,"r":false},{"n":45,"s":1,"q":"An outbreak of sepsis caused by Staphylococcus aureus has occurred in the newborn nursery. According to normal flora, what is the MOST likely source of the organism?","o":["Colon","Nose","Throat","Vagina","Intestine"],"l":["A","B","C","D","E"],"a":1,"r":false},{"n":46,"s":1,"q":"Which of the following can describe bacteremia?","o":["Defined as presence of exotoxins in blood","Pneumonia and skin abscesses cannot cause it","Blood culture can be used for diagnosis","The best diagnostic test is blood film"],"l":["A","B","C","D"],"a":2,"r":false},{"n":47,"s":2,"q":"Brucella organisms are:","o":["Gram-positive rods","Gram-negative nonmotile coccobacilli","Acid-fast bacilli","Gram-positive coccobacilli"],"l":["A","B","C","D"],"a":1,"r":true},{"n":48,"s":2,"q":"Brucella is:","o":["A gram-negative, nonmotile, coccobacillus bacteria","A gram-positive, nonmotile, coccobacillus bacteria","A gram-positive, motile, coccobacillus bacteria","A gram-negative, nonmotile, coccobacillus fungus","A gram-negative, motile, coccobacillus bacteria"],"l":["A","B","C","D","E"],"a":0,"r":false},{"n":49,"s":2,"q":"Brucella abortus mainly infects:","o":["Pigs","Cattle","Turkeys","Goats"],"l":["A","B","C","D"],"a":1,"r":true},{"n":50,"s":2,"q":"The most pathogenic Brucella species for humans is:","o":["Brucella melitensis","Brucella abortus","Brucella suis","Brucella canis"],"l":["A","B","C","D"],"a":0,"r":false},{"n":51,"s":2,"q":"Human transmission of Brucella occurs by:","o":["Ingestion of contaminated meat","Direct contact with animal tissues","Ingestion of infected milk","All of these"],"l":["A","B","C","D"],"a":3,"r":false},{"n":52,"s":2,"q":"Human transmission of Brucella occurs by:","o":["Blood transfusion","Direct contact with animal tissues","Ingestion of infected fish","Inhalation of bacterial spores"],"l":["A","B","C","D"],"a":1,"r":false},{"n":53,"s":2,"q":"The route of infection in human undulant fever (brucellosis) may be:","o":["Ingestion of infected milk","Contact with infected animals","Insect bite","A and B"],"l":["A","B","C","D"],"a":3,"r":true},{"n":54,"s":2,"q":"The term used to describe the cyclic rise and fall of body temperature associated with brucellosis is:","o":["Tidal fever","Unpleasant fever","Undulant fever","Flu-like fever"],"l":["A","B","C","D"],"a":2,"r":true},{"n":55,"s":2,"q":"Brucellosis is an example of what kind of disease, where it can be transmitted from animal to human?","o":["Nosocomial","Water-borne","Blood-borne","Zoonosis"],"l":["A","B","C","D"],"a":3,"r":true},{"n":56,"s":2,"q":"All of the following are true about treatment of brucellosis EXCEPT:","o":["Must be prolonged due to chronicity and intracellular survival","Treatment must be combined with tetracycline, aminoglycosides, and rifampin","Penicillin is the treatment of choice","No vaccine is available for humans"],"l":["A","B","C","D"],"a":2,"r":false},{"n":57,"s":2,"q":"The most reliable test for diagnosis of acute brucellosis is:","o":["Complement fixation test","Brucella skin test","Isolation of the organism from blood","Isolation of the organism from stool"],"l":["A","B","C","D"],"a":2,"r":false},{"n":58,"s":2,"q":"Microscopic morphology of Yersinia pestis reveals:","o":["Gram-negative bacilli with tendency towards bipolar staining","Gram-positive bacilli with tendency towards bipolar staining","Gram-negative bacilli with tendency towards spore formation","Acid-fast bacilli"],"l":["A","B","C","D"],"a":0,"r":false},{"n":59,"s":2,"q":"The bacterium Yersinia pestis causes:","o":["Bubonic plague","Rubella","Roseola","Measles"],"l":["A","B","C","D"],"a":0,"r":false},{"n":60,"s":2,"q":"Which of the following is the most common form of plague which causes swelling of the lymph nodes?","o":["Septicemic plague","Bubonic plague","Pneumonic plague","All of the above"],"l":["A","B","C","D"],"a":1,"r":false},{"n":61,"s":2,"q":"The animal reservoir for plague is:","o":["Dogs","Cattle","Rodents","Sheep"],"l":["A","B","C","D"],"a":2,"r":true},{"n":62,"s":2,"q":"Which of the following statements is NOT correct about the cultural characteristics of Yersinia pestis?","o":["It grows rapidly on blood culture compared to other culture media","Suitable growth temperature is room temperature (~28°C) on MacConkey agar","The colonies appear as lactose fermenters (positive) on MacConkey agar","These bacteria are nonmotile"],"l":["A","B","C","D"],"a":2,"r":false},{"n":63,"s":2,"q":"Select the preventive measures that are commonly used to control plague:","o":["Patients diagnosed should be isolated","Specimens should be handled in a biological safety cabinet","Control of fleas and rodents by finding and destroying their habitat","Prophylactic antibiotic therapy for exposed contacts","All of the above"],"l":["A","B","C","D","E"],"a":4,"r":true},{"n":64,"s":2,"q":"Which one of the following statements is a valid preventive measure to control plague?","o":["Diagnosed patients do not need isolation","The specimens should be handled in the biological safety cabinet","Control of birds as a vector by destroying their habitat","Prophylactic antibiotic therapy should be given to the entire population during an outbreak"],"l":["A","B","C","D"],"a":1,"r":false},{"n":65,"s":2,"q":"All of the statements given below about Yersinia enterocolitica are correct EXCEPT:","o":["The pathogens do not possess motility (at 37°C)","Consist of bipolar staining property","The most common serotype causing human gastroenteritis is O:1","Transmitted through contaminated food and contact with infected animals"],"l":["A","B","C","D"],"a":2,"r":false},{"n":66,"s":2,"q":"Which of the following is NOT a description of Francisella tularensis?","o":["The most important reservoirs are rabbits, deer, and rodents","It causes tularemia","It is diagnosed serologically","Resistant to streptomycin and gentamicin"],"l":["A","B","C","D"],"a":3,"r":true},{"n":67,"s":2,"q":"Cat-scratch disease is caused by:","o":["Salmonella","Bartonella henselae","Yersinia pestis","Bordetella pertussis"],"l":["A","B","C","D"],"a":1,"r":false},{"n":68,"s":2,"q":"The causative organism of Lyme disease is:","o":["Borrelia recurrentis","Borrelia hermsii","Borrelia duttonii","Borrelia burgdorferi"],"l":["A","B","C","D"],"a":3,"r":false},{"n":69,"s":2,"q":"Myocarditis can occur during the progressive course of Lyme disease. Which of the following is the mode of transmission?","o":["Feco-oral","Insect bite (Tick bite)","Inhalation","Ingestion"],"l":["A","B","C","D"],"a":1,"r":true},{"n":70,"s":2,"q":"Which of the following is NOT considered an agent of bioterrorism?","o":["Yersinia pestis","Francisella tularensis","Streptococcus pyogenes","Bacillus anthracis"],"l":["A","B","C","D"],"a":2,"r":false},{"n":71,"s":2,"q":"All the following organisms cause zoonotic disease EXCEPT:","o":["Francisella","Brucella","Yersinia pestis","Bordetella pertussis"],"l":["A","B","C","D"],"a":3,"r":false},{"n":72,"s":2,"q":"Which of the following statements is correct regarding brucellosis?","o":["Brucellae are transmitted primarily by tick bite","The principal reservoirs of brucellae are small rodents","Brucellae are found in reticuloendothelial cells and often cause granulomatous lesions","Brucellae are obligate intracellular parasites usually identified in human cell culture"],"l":["A","B","C","D"],"a":2,"r":false},{"n":73,"s":2,"q":"Brucella melitensis mainly infects:","o":["Sheep","Goats","Cows","A and B (Sheep and Goats)"],"l":["A","B","C","D"],"a":3,"r":false},{"n":74,"s":2,"q":"Brucella suis mainly infects:","o":["Geese","Bats","Pigs","Cows"],"l":["A","B","C","D"],"a":2,"r":false},{"n":75,"s":3,"q":"Which of the following enteroviruses is the most common viral cause of myocarditis?","o":["CMV","EBV","Coxsackievirus (Group B)","HIV"],"l":["A","B","C","D"],"a":2,"r":true},{"n":76,"s":3,"q":"The causative organism of hand, foot, and mouth disease (HFMD) which may cause myocarditis is:","o":["Aphthovirus","Echovirus","Poliovirus","Coxsackievirus (A16 / Enterovirus 71)"],"l":["A","B","C","D"],"a":3,"r":false},{"n":77,"s":3,"q":"Which of the following is a feco-orally transmitted enterovirus that can cause myocarditis?","o":["Borrelia burgdorferi","Coxsackievirus","Poliovirus","Aphthovirus"],"l":["A","B","C","D"],"a":1,"r":true},{"n":78,"s":3,"q":"After primary infection with Epstein-Barr virus (EBV), it becomes latent in:","o":["Sensory ganglia","B-lymphocytes","RBCs","Cytotoxic T lymphocytes"],"l":["A","B","C","D"],"a":1,"r":true},{"n":79,"s":3,"q":"Infectious mononucleosis is caused by:","o":["Epstein-Barr virus (EBV)","Parvovirus B19","Hepatitis B virus (HBV)","Cytomegalovirus (CMV)"],"l":["A","B","C","D"],"a":0,"r":true},{"n":80,"s":3,"q":"Infection with which of the following organisms is more often noted for the production of lymphocytosis and mononucleosis?","o":["Epstein-Barr virus (EBV)","Bordetella pertussis","Human immunodeficiency virus","Listeria monocytogenes"],"l":["A","B","C","D"],"a":0,"r":false},{"n":81,"s":3,"q":"Which of the following produces an IgM antibody to the Paul-Bunnell antigen (heterophile antibody)?","o":["Epstein-Barr virus (EBV)","Varicella-zoster virus (VZV)","Cytomegalovirus (CMV)","Herpes simplex type 1 (HSV-1)","Herpes simplex type 2 (HSV-2)"],"l":["A","B","C","D","E"],"a":0,"r":false},{"n":82,"s":3,"q":"An 18-year-old male college student complains of sore throat, fatigue, enlarged spleen, tender liver, and swollen cervical lymph nodes. Blood is positive for heterophile antibody. What would you expect to see in a blood smear?","o":["Atypical T cells","Gram-positive rods","Gram-negative rods","Spirochetes"],"l":["A","B","C","D"],"a":0,"r":true},{"n":83,"s":3,"q":"A 16-year-old boy presents with 1-week sore throat, fever 39.5°C, cervical lymphadenopathy, mild hepatosplenomegaly, 12% atypical lymphocytes, and positive heterophile antibodies. What is the cause?","o":["Adenovirus","Cytomegalovirus","Enterovirus","Epstein-Barr virus (EBV)"],"l":["A","B","C","D"],"a":3,"r":false},{"n":84,"s":3,"q":"The histological presentation typical of infectious mononucleosis caused by Epstein-Barr virus is due to:","o":["Stimulation of B-cell proliferation by EBV early proteins","Proliferation of cytotoxic T cells responding to EBV antigens on infected B cells","A primary humoral immune response to EBV infection","Macrophages responding to death of EBV-infected cells","Activation of an oncogene from chromosome translocation"],"l":["A","B","C","D","E"],"a":1,"r":true},{"n":85,"s":3,"q":"Cancer (Burkitt lymphoma, nasopharyngeal carcinoma, Hodgkin disease) is only associated with which of the following?","o":["Herpes simplex type 1 (HSV-1)","Herpes simplex type 2 (HSV-2)","Varicella-zoster virus (VZV)","Epstein-Barr virus (EBV)","Cytomegalovirus (CMV)"],"l":["A","B","C","D","E"],"a":3,"r":true},{"n":86,"s":3,"q":"All the following are true about Epstein-Barr virus infections EXCEPT:","o":["It establishes latent infection in B lymphocytes","Most common cause of Burkitt's lymphoma","Paul-Bunnell test is used for diagnosis","Acyclovir is used for treatment"],"l":["A","B","C","D"],"a":3,"r":false},{"n":87,"s":3,"q":"The initial infection with human cytomegalovirus (CMV) most commonly occurs:","o":["During early childhood, by exchange of body fluids","In utero, by transplacental transmission from a latently infected pregnant woman","By transfer of saliva between young adults","By sexual intercourse","As a result of blood transfusion or organ transplantation"],"l":["A","B","C","D","E"],"a":0,"r":true},{"n":88,"s":3,"q":"The serious infection with human cytomegalovirus (CMV) most commonly occurs:","o":["During early childhood, by exchange of body fluids","In utero, by transplacental transmission from a latently infected pregnant woman","By transfer of saliva between young adults","By sexual intercourse","As a result of blood transfusion or organ transplantation"],"l":["A","B","C","D","E"],"a":1,"r":true},{"n":89,"s":3,"q":"Infection with human cytomegalovirus most commonly occurs by all of the following EXCEPT:","o":["During early childhood, by zoonotic transmission","In utero, by transplacental transmission","By transfer of saliva","By sexual intercourse","As a result of blood transfusion or organ transplantation"],"l":["A","B","C","D","E"],"a":0,"r":false},{"n":90,"s":3,"q":"Cytomegalovirus (CMV) is characterized by all the following EXCEPT:","o":["Icosahedral and double-stranded DNA","Ability to establish latent infection with periodic reactivation","Transmitted by most routes (transplacental, birth canal, breast milk, saliva, sexual, blood, transplants)","Susceptible to many antiviral drugs like acyclovir"],"l":["A","B","C","D"],"a":3,"r":false},{"n":91,"s":3,"q":"All of the following are true about indirect or serological diagnosis of CMV infection EXCEPT:","o":["Detects antiviral antibodies","Detection of IgM indicates recent infection","Rising titer of IgG in the second sample indicates recent infection","Serological test is done by PCR"],"l":["A","B","C","D"],"a":3,"r":false},{"n":92,"s":3,"q":"Cytomegalovirus infections can be diagnosed by all the following EXCEPT:","o":["Detection of intranuclear inclusion bodies in tissues","Detection of CMV DNA in tissues or body fluid by PCR","Detection of IgM or rising titer of IgG","Isolation on blood agar"],"l":["A","B","C","D"],"a":3,"r":false},{"n":93,"s":3,"q":"Which of the following viruses is transmitted by blood?","o":["Cytomegalovirus (CMV)","Poliomyelitis virus","Hepatitis A virus (HAV)","Varicella-zoster virus"],"l":["A","B","C","D"],"a":0,"r":false},{"n":94,"s":3,"q":"Which virus has a known teratogenic property?","o":["Epstein-Barr virus","Cytomegalovirus (CMV)","Influenza virus","All of these"],"l":["A","B","C","D"],"a":1,"r":true},{"n":95,"s":3,"q":"A female infant born to a 16-year-old mother has hepatosplenomegaly, jaundice, low birth weight, chorioretinitis, and microcephaly. The mother had fever, sore throat, and fatigue for 10 days during the 3rd month of pregnancy. Most likely causative pathogen:","o":["Cytomegalovirus (CMV)","Listeria monocytogenes","Parvovirus B19","Rubella virus","Treponema pallidum"],"l":["A","B","C","D","E"],"a":0,"r":true},{"n":96,"s":3,"q":"Which statement is correct for diagnosis of viral infection (such as viral myocarditis)?","o":["Detection of virus capsid by PCR","Detection of virus inclusion bodies / cytopathic effect by light microscope and virus genome by PCR","IgG detection indicates recent infection","Elevated specific virus IgM indicates past infection"],"l":["A","B","C","D"],"a":1,"r":true},{"n":97,"s":3,"q":"EBV, like other viruses, matures by budding through the outer membrane of the host cell. Each statement is correct EXCEPT:","o":["Some of these viruses cause multinucleated giant cell formation","Some new viral antigens appear on the surface of the host cell","Some of these viruses contain host cell lipids","Some of these viruses do not have an envelope"],"l":["A","B","C","D"],"a":3,"r":false},{"n":98,"s":3,"q":"Latency is an outcome particularly characteristic of which one of the following virus groups?","o":["Polioviruses","Herpesviruses (e.g., EBV, CMV)","Rhinoviruses","Influenza viruses"],"l":["A","B","C","D"],"a":1,"r":true},{"n":99,"s":3,"q":"Viruses are cultured by:","o":["Tissue culture","Embryonated eggs","Laboratory animals","All of the above"],"l":["A","B","C","D"],"a":3,"r":false},{"n":100,"s":3,"q":"Viruses that infect B and T lymphocytes are the following EXCEPT:","o":["Epstein-Barr virus (EBV)","Human immunodeficiency virus (HIV)","Human herpesvirus 6 & Human T-lymphotropic virus","Rabies virus"],"l":["A","B","C","D"],"a":3,"r":false},{"n":101,"s":3,"q":"EBV and CMV are both herpesviruses. Which of the following best describes both viruses?","o":["Both can produce severe congenital anomalies","Both can produce multiple tumours","EBV mainly produces congenital anomalies while CMV mainly produces multiple tumours","EBV mainly produces multiple tumours while CMV mainly produces congenital anomalies"],"l":["A","B","C","D"],"a":3,"r":false},{"n":102,"s":4,"q":"Candida albicans:","o":["Grows on nutrient agar","Are budding yeast","Are filamentous fungi","A and B"],"l":["A","B","C","D"],"a":3,"r":false},{"n":103,"s":4,"q":"Prevention of Candida infection is achieved by all of the following EXCEPT:","o":["Good hygiene","Proper vaccine","Using personal protective equipment for healthcare workers","Health education"],"l":["A","B","C","D"],"a":1,"r":false},{"n":104,"s":4,"q":"Which one of the following is a component of the cell membrane of most fungi?","o":["Chitin","Ergosterol","Peptidoglycan","Keratin"],"l":["A","B","C","D"],"a":1,"r":false},{"n":105,"s":4,"q":"Sabouraud's agar can be used to:","o":["Grow fungi and inhibit bacterial growth","Grow bacteria and inhibit fungi","Culture bacteria","Grow both bacteria and fungi"],"l":["A","B","C","D"],"a":0,"r":false},{"n":106,"s":4,"q":"Candida albicans is the etiological agent of (especially in immunocompromised patients):","o":["Myocarditis","Invasive granuloma","Tinea corporis","Bronchial asthma"],"l":["A","B","C","D"],"a":0,"r":true},{"n":107,"s":4,"q":"All of the following are classified as dermatophytes EXCEPT:","o":["Trichophyton","Microsporum","Epidermophyton","Candida"],"l":["A","B","C","D"],"a":3,"r":false},{"n":108,"s":4,"q":"To isolate Candida from candidal dermatitis, pathological specimens should be cultured on:","o":["Blood agar","Nutrient agar","Sabouraud's agar","LJ media"],"l":["A","B","C","D"],"a":2,"r":false}];
+
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('em-mic-theme'); if(t)root.setAttribute('data-theme',t);}catch(e){}
+  $('#theme').onclick=function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('em-mic-theme',n)}catch(e){}};
+  $('#print').onclick=function(){window.print()};
+
+  var Q=DATA, status={}, pick={}, cur=0;
+  var secs=$$('main > section');
+
+  function makeCard(i){
+    var q=Q[i];
+    var d=document.createElement('div');
+    d.className='q'; d.setAttribute('data-i',i);
+    var h='<div class="qtop"><span class="qbadge">Q'+q.n+'</span>'+(q.r?'<span class="tag">متكرر</span>':'')+'</div>';
+    h+='<div class="qt">'+q.q+'</div>';
+    q.o.forEach(function(o,k){ h+='<button class="opt" data-o="'+k+'"><b>'+q.l[k]+'.</b> '+o+'</button>'; });
+    h+='<div class="exp"></div>';
+    d.innerHTML=h;
+    d.addEventListener('click',function(e){
+      var b=e.target.closest('.opt'); if(!b)return;
+      var k=+b.getAttribute('data-o');
+      if(status[i]==='right')return;
+      pick[i]=k;
+      status[i]=(k===q.a)?'right':'wrong';
+      sync();
+    });
+    return d;
+  }
+
+  /* topic lists */
+  Q.forEach(function(q,i){
+    var box=$('.qlist[data-sec="'+q.s+'"]'); if(box)box.appendChild(makeCard(i));
+  });
+
+  function sync(){
+    $$('.q').forEach(function(d){
+      var i=+d.getAttribute('data-i'), st=status[i], q=Q[i];
+      $$('.opt',d).forEach(function(x,j){
+        x.classList.remove('correct','wrong');
+        if(st==='right'&&j===q.a)x.classList.add('correct');
+        if(st==='wrong'){ if(j===q.a)x.classList.add('correct'); else if(j===pick[i])x.classList.add('wrong'); }
+      });
+      var e=d.querySelector('.exp');
+      if(st){ e.style.display='block'; e.textContent=(st==='right'?'Correct: ':'Correct answer: ')+q.l[q.a]+'. '+q.o[q.a]; }
+      else { e.style.display='none'; e.textContent=''; }
+      d.classList.toggle('done',!!st);
+    });
+    updateBar();
+  }
+
+  function wrongs(){
+    var out=[]; for(var i=0;i<Q.length;i++) if(status[i]==='wrong') out.push(i);
+    return out;
+  }
+  function fillWrong(){
+    var box=$('#wronglist'); if(!box)return;
+    box.innerHTML='';
+    var w=wrongs();
+    if(!w.length){
+      box.innerHTML='<div class="card purple"><p>Nothing here yet. Any question you miss lands in this tab, and stays until you answer it right.</p></div>';
+      return;
+    }
+    w.forEach(function(i){ box.appendChild(makeCard(i)); });
+  }
+
+  /* nav + sections */
+  var nav=$('#nav');
+  secs.forEach(function(s,i){
+    var a=document.createElement('a');
+    var PAL=[['--blue', '--blue-bg'], ['--teal', '--teal-bg'], ['--green', '--teal-bg'], ['--amber', '--amber-bg'], ['--purple', '--purple-bg'], ['--red', '--red-bg']];
+    a.setAttribute('role','button'); a.setAttribute('tabindex','0');
+    a.textContent=s.getAttribute('data-title')||s.id;
+    var pal=PAL[i%PAL.length];
+    a.style.setProperty('--c','var('+pal[0]+')');
+    a.style.setProperty('--cbg','var('+pal[1]+')');
+    a.addEventListener('click',function(){show(i);});
+    a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i);}});
+    nav.appendChild(a);
+  });
+  function show(i,keep){
+    cur=i;
+    var sb=$('#search'); if(sb&&sb.value){sb.value='';clearSearch();}
+    secs.forEach(function(s,k){s.classList.toggle('on',k===i);});
+    var hero=$('#top'); if(hero)hero.classList.toggle('hidden',i!==0);
+    $$('#nav a').forEach(function(a,k){
+      a.classList.toggle('active',k===i);
+      if(k===i){try{nav.scrollLeft=a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2}catch(e){}}
+    });
+    $('#prev').style.opacity=(i===0?'0.4':'1');
+    $('#next').style.opacity=(i===secs.length-1?'0.4':'1');
+    $('#mcqbar').classList.remove('hidden');
+    if(i===secs.length-1)fillWrong();
+    if(!keep){try{window.scrollTo(0,0)}catch(e){}}
+    $('#progress').style.width=(i<=0?0:((i)/(secs.length-1))*100)+'%';
+  }
+  $('#prev').onclick=function(){show(Math.max(0,cur-1))};
+  $('#next').onclick=function(){show(Math.min(secs.length-1,cur+1))};
+
+  /* search */
+  function clearSearch(){
+    root.classList.remove('searching');
+    $$('.q').forEach(function(c){c.classList.remove('hidden');});
+    secs.forEach(function(s){s.classList.remove('hidden');});
+  }
+  $('#search').addEventListener('input',function(){
+    var v=this.value.trim().toLowerCase();
+    if(!v){clearSearch();show(cur,true);return;}
+    root.classList.add('searching');
+    secs.forEach(function(s,k){
+      var any=false;
+      $$('.q',s).forEach(function(c){
+        var hit=c.textContent.toLowerCase().indexOf(v)>-1;
+        c.classList.toggle('hidden',!hit); if(hit)any=true;
+      });
+      s.classList.toggle('hidden',!any);
+      s.classList.add('on');
+    });
+    $('#top').classList.add('hidden');
+    $('#mcqbar').classList.add('hidden');
+  });
+
+  /* score bar */
+  function updateBar(){
+    var n=Object.keys(status).length, sc=0;
+    for(var k in status) if(status[k]==='right') sc++;
+    $('#done').textContent=n;
+    $('#sc').textContent=sc;
+    $('#total').textContent=Q.length;
+    $('#mbarfill').style.width=(n?(n/Q.length*100):0)+'%';
+    var wn=wrongs().length;
+    $('#wrongn').textContent=wn;
+    var wa=$$('#nav a')[secs.length-1];
+    if(wa)wa.textContent='Wrong questions'+(wn?' ('+wn+')':'');
+  }
+  $('#btnresult').onclick=function(){
+    var n=Object.keys(status).length, sc=0;
+    for(var k in status) if(status[k]==='right') sc++;
+    var w=wrongs().map(function(i){return 'Q'+Q[i].n});
+    var box=$('#resultbox');
+    box.innerHTML='<b>You answered '+n+' of '+Q.length+'.</b> Score '+sc+'.'+(n?(w.length?'<br>Missed: '+w.join(', ')+'. They are all in the <b>Wrong questions</b> tab.':'<br>Nothing missed so far.'):'');
+    box.style.display='block';
+  };
+  $('#retry').onclick=function(){
+    for(var i=0;i<Q.length;i++) if(status[i]==='wrong'){ delete status[i]; delete pick[i]; }
+    $('#resultbox').style.display='none';
+    sync();
+  };
+  $('#reset').onclick=function(){
+    status={}; pick={}; $('#resultbox').style.display='none'; sync();
+  };
+
+  document.documentElement.classList.add('js');
+  show(0);
+  sync();
+})();
+
+</script>
+
+<script src="../intro.js?v=20261227e25"></script>
+<script src="../askai.js?v=20261227e25" defer></script>
+<script src="../questions.js?v=20261227e25" defer></script>
+</body>
+</html>
