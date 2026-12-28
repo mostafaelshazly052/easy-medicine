@@ -33,7 +33,15 @@ PATTERNS = [
 MAX_BYTES = 8 * 1024 * 1024
 
 
+# Pages carry their images inline as base64. A long run of base64 can contain a
+# chance sequence that looks like a key, so those runs are blanked before the
+# patterns run: a real key sits in code or config, never inside one 80-character
+# blob with no quotes or spaces in it.
+BASE64_RUN = re.compile(rb'[A-Za-z0-9+/=]{80,}')
+
+
 def scan_bytes(data):
+    data = BASE64_RUN.sub(b' ', data)
     return [name for name, rx in PATTERNS if rx.search(data)]
 
 

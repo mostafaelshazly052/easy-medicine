@@ -568,6 +568,9 @@ def main():
         for name in pages:
             if only and only != name:
                 continue
+            if not os.path.isfile(os.path.join(LECTURES, name)):
+                # refused for a credential, or held back with a file it loads
+                continue
             for ref in references(read(os.path.join(LECTURES, name))):
                 src = os.path.join(tmp, ref)
                 if not os.path.isfile(src):
