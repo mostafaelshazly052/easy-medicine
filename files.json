@@ -737,6 +737,29 @@
               ]
             }
           ]
+        },
+        {
+          "id": "pathology",
+          "title": "Pathology",
+          "icon": "drop",
+          "accent": "#7a3d5e",
+          "items": [
+            {
+              "file": "lectures/CVS_Pathology_Interactive.html",
+              "title": "باثو CVS كاملة — شرح تفاعلي وأسئلة",
+              "desc": "All CVS pathology in one file: rheumatic fever, rheumatic heart disease, myocarditis, pericarditis, endocarditis, ischemic heart disease, hypertension, valvular disease, heart failure, heart tumors, congenital heart disease and atherosclerosis. The original figures from the file are inside, with 112 MCQs and 48 written questions with model answers.",
+              "icon": "drop",
+              "dept": "Pathology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "Explanation",
+                "MCQ",
+                "Written",
+                "Flashcards"
+              ]
+            }
+          ]
         }
       ],
       "sub": "Physiology, Biochemistry and Microbiology"
