@@ -315,6 +315,11 @@ html body .sec,html body .sec.active,html body .js .sec.active{animation:none!im
   box-shadow:0 6px 18px rgba(94,234,212,.16)!important;
   font-family:'Space Grotesk',sans-serif!important;font-weight:700!important;
 }
+/* the floating prev/next handles sit 4px from each edge on phones: keep the
+   credit bar between them so the two never sit on top of each other */
+@media (max-width:700px){
+  .byline{margin-left:44px!important;margin-right:44px!important}
+}
 /* small coloured labels inside note boxes */
 .nb .lb,.nb.simple .lb,.nb.imp .lb,.nb.mcq .lb,.nb.egy .lb,.nb.mech .lb,.nb.extra .lb,.lb{
   background:color-mix(in srgb,var(--teal) 16%,transparent)!important;
