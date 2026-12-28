@@ -55,6 +55,11 @@ ALLOWED_HANDLERS = {
         ('click', "var o=document.getElementById('ch1');if(o&&o.scrollIntoView)o.scrollIntoView();",
          'onclick="var o=document.getElementById(\'ch1\');if(o&&o.scrollIntoView)o.scrollIntoView();"'),
     ),
+    # Same button, same code, on the Pathology page.
+    'lectures/CVS_Pathology_Interactive.html': (
+        ('click', "var o=document.getElementById('ch1');if(o&&o.scrollIntoView)o.scrollIntoView();",
+         'onclick="var o=document.getElementById(\'ch1\');if(o&&o.scrollIntoView)o.scrollIntoView();"'),
+    ),
 }
 SKIP_EXT = ('.png', '.jpg', '.jpeg', '.ico', '.woff2', '.woff', '.svg', '.gif', '.webp')
 
