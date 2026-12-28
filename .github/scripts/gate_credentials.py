@@ -11,6 +11,7 @@ and a file that matches is not copied at all.
 Prints one line per finding, "file<TAB>pattern", and never the value itself.
 Exit 1 when anything is found.
 """
+import base64
 import os
 import re
 import sys
@@ -33,16 +34,34 @@ PATTERNS = [
 MAX_BYTES = 8 * 1024 * 1024
 
 
-# Pages carry their images inline as base64. A long run of base64 can contain a
-# chance sequence that looks like a key, so those runs are blanked before the
-# patterns run: a real key sits in code or config, never inside one 80-character
-# blob with no quotes or spaces in it.
-BASE64_RUN = re.compile(rb'[A-Za-z0-9+/=]{80,}')
+# Pages carry their images inline as base64, and a long run of it can hold a
+# chance sequence that looks like a key. So the plain scan runs with those runs
+# blanked - and every run is decoded and scanned too, because a key hidden in
+# base64 is still a key once the page reassembles it.
+BASE64_RUN = re.compile(rb'[A-Za-z0-9+/=]{40,}')
+
+
+def decoded(chunk):
+    try:
+        return base64.b64decode(chunk + b'=' * (-len(chunk) % 4))
+    except Exception:
+        return b''
 
 
 def scan_bytes(data):
-    data = BASE64_RUN.sub(b' ', data)
-    return [name for name, rx in PATTERNS if rx.search(data)]
+    hits = set()
+    plain = BASE64_RUN.sub(b' ', data)
+    for name, rx in PATTERNS:
+        if rx.search(plain):
+            hits.add(name)
+    for m in BASE64_RUN.finditer(data):
+        blob = decoded(m.group(0))
+        if not blob:
+            continue
+        for name, rx in PATTERNS:
+            if rx.search(blob):
+                hits.add(name + ' (base64)')
+    return sorted(hits)
 
 
 def scan_file(path):

@@ -460,6 +460,26 @@ def gate(cmd, label):
     return p.returncode == 0
 
 
+def refuse_output(path, rel, refused):
+    """Scan what was actually written, not only what was read.
+
+    A sidecar can carry base64 that reassembles into a page, or metadata can
+    carry a string that only lands in the page after the port, so the file the
+    site would serve is checked again once it exists.
+    """
+    hits = credential_hits(path)
+    if not hits:
+        return False
+    try:
+        os.remove(path)
+    except OSError:
+        pass
+    for name in hits:
+        refused.append((rel, name + ' (after port)'))
+    print(' REFUSED %s (%s, after port)' % (rel, ', '.join(hits)))
+    return True
+
+
 def main():
     version = load_json(os.path.join(ROOT, 'version.json'), {}).get('v', '')
     if not version:
@@ -555,6 +575,8 @@ def main():
             if not os.path.exists(target):
                 new_pages.append(name)
             write(target, text)
+            if refuse_output(target, name, refused):
+                continue
             for rel, contents in assets.items():
                 media = os.path.join(LECTURES, rel)
                 if not os.path.exists(media):
@@ -589,6 +611,8 @@ def main():
                     os.makedirs(os.path.dirname(dst) or LECTURES, exist_ok=True)
                     with open(dst, 'wb') as f:
                         f.write(data)
+                    if refuse_output(dst, ref, refused):
+                        continue
                     known[ref] = digest
                     changed.append('lectures/' + ref)
                     continue
@@ -598,6 +622,8 @@ def main():
                     continue
                 raw, images = extract_images(raw, media_dir(name), ref)
                 write(os.path.join(LECTURES, ref), raw)
+                if refuse_output(os.path.join(LECTURES, ref), ref, refused):
+                    continue
                 for rel, contents in images.items():
                     media = os.path.join(LECTURES, rel)
                     if not os.path.exists(media):
