@@ -617,6 +617,10 @@ def main():
                     changed.append('lectures/' + ref)
                     continue
                 raw = read(src)
+                # a sidecar can carry the old site's name in a storage key too:
+                # progress.js keeps saved clicks under 'medicosis:progress:...'
+                raw = raw.replace('medicosis:', 'easymedicine:')
+                raw = raw.replace('medicosis-version', 'easymedicine-version')
                 digest = sha(raw)
                 if not force and known.get(ref) == digest and os.path.exists(os.path.join(LECTURES, ref)):
                     continue
