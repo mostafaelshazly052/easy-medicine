@@ -795,6 +795,20 @@
                 "MCQ",
                 "Flashcards"
               ]
+            },
+            {
+              "file": "lectures/CVS_Pharmacology_Interactive.html",
+              "title": "CVS — Cardiovascular Pharmacology",
+              "desc": "6 lectures, 64 MCQs, 80 flashcards and 58 tables across cardiovascular pharmacology",
+              "icon": "flask",
+              "dept": "Pharmacology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "Explanation",
+                "MCQ",
+                "Flashcards"
+              ]
             }
           ]
         }
