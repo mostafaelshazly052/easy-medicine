@@ -22,7 +22,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gate_credentials import scan_file as credential_hits
+from gate_credentials import scan_file as credential_hits, scan_file_parts as credential_parts
 
 SOURCE = os.environ.get('SOURCE_REPO', 'https://github.com/y239884-sudo/med-files.git')
 SITE = 'https://mostafaelshazly052.github.io/easy-medicine'
@@ -460,6 +460,29 @@ def gate(cmd, label):
     return p.returncode == 0
 
 
+OLD_SITE_FINDINGS = '/tmp/old-site-findings.txt'
+GATE_FINDINGS = '/tmp/gate-findings.txt'
+
+
+def hold_back(path):
+    """Take a file out of this run without taking it off the site.
+
+    Deleting the working copy of a page that is already published would stage a
+    deletion, and the next commit would drop the page from the site. Restoring
+    the committed version leaves the page exactly as it was.
+    """
+    rel = os.path.relpath(path, ROOT)
+    try:
+        os.remove(path)
+    except OSError:
+        pass
+    p = subprocess.run(['git', 'checkout', '--', rel], cwd=ROOT, capture_output=True, text=True)
+    if p.returncode == 0:
+        print('  kept the published version of %s' % rel)
+        return True
+    return False
+
+
 def refuse_output(path, rel, refused):
     """Scan what was actually written, not only what was read.
 
@@ -467,17 +490,59 @@ def refuse_output(path, rel, refused):
     carry a string that only lands in the page after the port, so the file the
     site would serve is checked again once it exists.
     """
-    hits = credential_hits(path)
-    if not hits:
+    plain, inside = credential_parts(path)
+    if not plain and not inside:
         return False
+    hold_back(path)
+    for name in plain:
+        refused.append((rel, name + ' (after port)', 'plain'))
+    for name in inside:
+        refused.append((rel, name + ' (base64, after port)', 'base64'))
+    print(' REFUSED %s (%s, after port)' % (rel, ', '.join(plain + inside)))
+    return True
+
+
+def report_findings(refused, held):
+    """One read for the health check: the file, what was found, what happened.
+
+    A credential in the clear stops the run, so someone looks at it. Anything
+    that is only a coincidence inside an inline image holds that one file back
+    and lets the rest of the run publish: during exam week a false positive must
+    not cost every other new lecture.
+    """
+    rows = []
+    for rel, what, kind in refused:
+        rows.append((rel, what, 'stopped the run' if kind == 'plain' else 'held back'))
+    for rel, what in held:
+        rows.append((rel, what, 'held back'))
+    if not rows:
+        return
+    print('=== GATE FINDINGS ===')
+    for rel, what, action in rows:
+        print('  %s\t%s\t%s' % (rel, what, action))
     try:
-        os.remove(path)
+        with open(GATE_FINDINGS, 'w', encoding='utf-8') as f:
+            for rel, what, action in rows:
+                f.write('%s\t%s\t%s\n' % (rel, what, action))
     except OSError:
         pass
-    for name in hits:
-        refused.append((rel, name + ' (after port)'))
-    print(' REFUSED %s (%s, after port)' % (rel, ', '.join(hits)))
-    return True
+    # the workflow's issue step still reads this file
+    try:
+        with open('/tmp/credential-findings.txt', 'w', encoding='utf-8') as f:
+            for rel, what, action in rows:
+                f.write('%s	%s\n' % (rel, what))
+    except OSError:
+        pass
+    summary = os.environ.get('GITHUB_STEP_SUMMARY')
+    if summary:
+        try:
+            with open(summary, 'a', encoding='utf-8') as f:
+                f.write('\n### Files the sync would not publish\n\n')
+                f.write('| file | found | what happened |\n| --- | --- | --- |\n')
+                for rel, what, action in rows:
+                    f.write('| `%s` | %s | %s |\n' % (rel, what, action))
+        except OSError:
+            pass
 
 
 def main():
@@ -517,15 +582,20 @@ def main():
         # would take from the old site, and only the file name and the pattern are
         # ever written down - never the value itself.
         refused = []
+        held = []
         bad = set()
 
         def check(path, rel):
-            hits = credential_hits(path)
-            if hits:
-                bad.add(rel)
-                for name in hits:
-                    refused.append((rel, name))
-            return bool(hits)
+            plain, inside = credential_parts(path)
+            if not plain and not inside:
+                return False
+            bad.add(rel)
+            for name in plain:
+                refused.append((rel, name, 'plain'))
+            for name in inside:
+                refused.append((rel, name + ' (base64)', 'base64'))
+            print(' REFUSED %s (%s)' % (rel, ', '.join(plain + inside)))
+            return True
 
         for name in pages:
             check(os.path.join(tmp, name), name)
@@ -540,12 +610,6 @@ def main():
                     check(src, ref)
 
         if refused:
-            with open('/tmp/credential-findings.txt', 'w', encoding='utf-8') as f:
-                for rel, pattern in refused:
-                    f.write('%s\t%s\n' % (rel, pattern))
-            print('=== CREDENTIALS ===')
-            for rel, pattern in refused:
-                print(' REFUSED %s (%s)' % (rel, pattern))
             print(' %d file(s) not copied; the value is never logged' % len(refused))
 
         for name in pages:
@@ -555,7 +619,7 @@ def main():
             if name in bad:
                 continue
             if any(ref in bad for ref in references(raw)):
-                refused.append((name, 'held back: a file it loads was refused'))
+                refused.append((name, 'a file it loads was refused', 'held'))
                 print(' HELD BACK %s (a file it loads was refused)' % name)
                 continue
             digest = sha(raw)
@@ -652,14 +716,38 @@ def main():
     ok &= gate([os.path.join(SCRIPTS, 'sweep_intro_tag.py'), ROOT], 'intro tag sweep')
     ok &= gate([os.path.join(SCRIPTS, 'sweep_questions_tag.py'), ROOT], 'questions tag sweep')
     ok &= gate([os.path.join(SCRIPTS, 'sweep_credits.py'), ROOT], 'credits sweep')
-    ok &= gate([os.path.join(SCRIPTS, 'sweep_old_site.py'), ROOT], 'old-site sweep')
+
+    # A file that still carries the old site's name is held back on its own: the
+    # published version stays live and everything else in the run goes out. A
+    # sweep that fails without naming a file still stops the whole run.
+    if not gate([os.path.join(SCRIPTS, 'sweep_old_site.py'), ROOT,
+                 '--findings', OLD_SITE_FINDINGS], 'old-site sweep'):
+        named = []
+        try:
+            with open(OLD_SITE_FINDINGS, encoding='utf-8') as f:
+                named = [line.strip() for line in f if line.strip()]
+        except OSError:
+            named = []
+        if not named:
+            ok = False
+        for rel in named:
+            print(' HELD BACK %s (still carries the old site\'s name)' % rel)
+            hold_back(os.path.join(ROOT, rel))
+            held.append((rel, "still carries the old site's name"))
+
     if not ok:
         print('SWEEPS FAILED - not pushing')
+        report_findings(refused, held)
         return 1
 
     unplaced = [a for a in added if a[1] is None]
     if unplaced:
         print('NEW FILE NEEDS A HOME IN files.json: %s' % ', '.join(a[0] for a in unplaced))
+
+    report_findings(refused, held)
+    if any(kind == 'plain' for _, _, kind in refused):
+        print('A credential in the clear was found - not pushing')
+        return 1
     return 0
 
 

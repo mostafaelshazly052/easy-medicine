@@ -41,7 +41,13 @@ SKIP_EXT = ('.png', '.jpg', '.jpeg', '.ico', '.woff2', '.woff', '.svg')
 
 
 def main():
-    root = sys.argv[1] if len(sys.argv) > 1 else '.'
+    args = list(sys.argv[1:])
+    findings = ''
+    if '--findings' in args:
+        i = args.index('--findings')
+        findings = args[i + 1] if i + 1 < len(args) else ''
+        del args[i:i + 2]
+    root = args[0] if args else '.'
     files = [p for p in glob.glob(os.path.join(root, '**', '*'), recursive=True)
              if os.path.isfile(p) and '.git' not in p and not p.endswith(SKIP_EXT)]
 
@@ -73,6 +79,16 @@ def main():
             print('  %s  %s' % (f, term))
     else:
         print('  none')
+
+    if findings:
+        # The names, never the content: the caller holds these files back on
+        # their own and lets the rest of the run publish.
+        try:
+            with open(findings, 'w', encoding='utf-8') as f:
+                for rel in sorted(set(f for f, _, _ in hard_hits)):
+                    f.write(rel + '\n')
+        except OSError:
+            pass
 
     return 1 if hard_hits else 0
 

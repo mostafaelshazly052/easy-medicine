@@ -64,14 +64,38 @@ def scan_bytes(data):
     return sorted(hits)
 
 
-def scan_file(path):
-    """Pattern names found in the file. The value is never returned."""
+def scan_file_parts(path):
+    """(plain, base64) pattern names found in a file. The value is never returned.
+
+    The two are kept apart because they mean different things. A pattern in the
+    clear is a key someone left in a file. A pattern that only appears once a
+    base64 run is decoded is usually a coincidence inside an inline image, so it
+    holds that one file back instead of stopping the whole run.
+    """
     try:
         with open(path, 'rb') as f:
             data = f.read(MAX_BYTES)
     except OSError:
-        return []
-    return scan_bytes(data)
+        return [], []
+    plain, inside = [], []
+    bare = BASE64_RUN.sub(b' ', data)
+    for name, rx in PATTERNS:
+        if rx.search(bare):
+            plain.append(name)
+    for m in BASE64_RUN.finditer(data):
+        blob = decoded(m.group(0))
+        if not blob:
+            continue
+        for name, rx in PATTERNS:
+            if rx.search(blob) and name not in inside:
+                inside.append(name)
+    return plain, inside
+
+
+def scan_file(path):
+    """Pattern names found in the file. The value is never returned."""
+    plain, inside = scan_file_parts(path)
+    return sorted(set(plain) | set(name + ' (base64)' for name in inside))
 
 
 def main():
