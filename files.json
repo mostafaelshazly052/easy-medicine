@@ -775,6 +775,28 @@
               ]
             }
           ]
+        },
+        {
+          "id": "pharmacology",
+          "title": "Pharmacology",
+          "icon": "pill",
+          "accent": "#3f4a8a",
+          "items": [
+            {
+              "file": "lectures/CVS_Crash_Course_Interactive.html",
+              "title": "CVS — Cardiovascular Pharmacology",
+              "desc": "6 lectures, 64 MCQs, 80 flashcards and 58 tables across cardiovascular pharmacology",
+              "icon": "flask",
+              "dept": "Pharmacology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "Explanation",
+                "MCQ",
+                "Flashcards"
+              ]
+            }
+          ]
         }
       ],
       "sub": "Physiology, Biochemistry and Microbiology"
