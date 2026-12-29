@@ -142,7 +142,7 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="em-lecture.css?v=20261227e24"><meta name="em-synced" content="979f5a90bce723c0"></head>
+<link rel="stylesheet" href="em-lecture.css?v=20261228e28"><meta name="em-synced" content="d724ebed9bf3960b"></head>
 <body>
 <header class="hero">
   <h1>كل ما تحتاجه في ميكرو CVS في 4 ورقات</h1>
@@ -1073,51 +1073,7 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
   })();
 </script>
 
-<script>
-/* local progress save: remembers the tab, answered MCQs, revealed answers, checkboxes and theme */
-(function () {
-  try {
-    var KEY = 'easymedicine:progress:' + location.pathname.split('/').pop();
-    var store = JSON.parse(localStorage.getItem(KEY) || '{}');
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
-    function pathOf(el) {
-      var parts = [];
-      while (el && el !== document.body && parts.length < 8) {
-        var i = 1, s = el;
-        while ((s = s.previousElementSibling)) { if (s.tagName === el.tagName) i++; }
-        parts.unshift(el.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
-        el = el.parentElement;
-      }
-      return parts.join('>');
-    }
-    function byPath(p) { try { return document.querySelector(p); } catch (e) { return null; } }
-    var clicked = store.clicked || [];
-    clicked.forEach(function (p) { var el = byPath(p); if (el && !el.disabled) { try { el.click(); } catch (e) {} } });
-    document.addEventListener('click', function (e) {
-      var t = e.target.closest('.opt,.reveal,.tab,.key,button,input[type=checkbox]');
-      if (!t || t.id === 'yn-reset-progress') return;
-      var p = pathOf(t);
-      if (clicked.indexOf(p) < 0) { clicked.push(p); store.clicked = clicked; save(); }
-    }, true);
-    var cbState = store.checks || {};
-    Object.keys(cbState).forEach(function (p) { var el = byPath(p); if (el && el.type === 'checkbox') el.checked = cbState[p]; });
-    document.addEventListener('change', function (e) {
-      var t = e.target; if (t.type !== 'checkbox') return;
-      cbState[pathOf(t)] = t.checked; store.checks = cbState; save();
-    }, true);
-    var bar = document.querySelector('.bar') || document.querySelector('#topbar .bar-row') || document.body;
-    var btn = document.createElement('button');
-    btn.id = 'yn-reset-progress'; btn.type = 'button'; btn.textContent = 'Reset progress';
-    btn.style.cssText = 'font:inherit;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.8';
-    btn.addEventListener('click', function () {
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      location.reload();
-    });
-    bar.appendChild(btn);
-  } catch (e) {}
-})();
-
-</script>
+<script src="progress.js?v=1"></script>
 
 <script>
 /* wrong-answers tab: lists the MCQs you answered wrong, drills them alone, and remembers what you fixed */
@@ -1135,16 +1091,7 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
     if (!cards.length) return;
     cards.forEach(function (c, i) { c.setAttribute('data-wid', i); });
 
-    function pathOf(el) {
-      var parts = [];
-      while (el && el !== document.body && parts.length < 8) {
-        var i = 1, s = el;
-        while ((s = s.previousElementSibling)) { if (s.tagName === el.tagName) i++; }
-        parts.unshift(el.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
-        el = el.parentElement;
-      }
-      return parts.join('>');
-    }
+    var pathOf = window.__mprogPathOf;
     function txt(el) { return el ? (el.innerText || el.textContent || '').trim() : ''; }
     function correctOpt(c) { return c.querySelector('.opt[data-c="1"]'); }
     function chosenOpt(c) { return c.querySelector('.opt.wrong'); }
@@ -1176,7 +1123,7 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
     function count() { return reviewing ? reviewIds.length : wrongList().length; }
     function renderTab() {
       var n = count();
-      tab.innerHTML = 'الأسئلة الغلط <span style="display:inline-block;min-width:22px;padding:1px 7px;margin-inline-start:6px;border-radius:999px;background:' + (n ? '#a63a2f' : '#eef0e4') + ';color:' + (n ? '#fffdf8' : '#6b5c46') + ';font-size:12.5px;font-weight:700">' + n + '</span>';
+      tab.innerHTML = 'Wrong questions <span style="display:inline-block;min-width:22px;padding:1px 7px;margin-inline-start:6px;border-radius:999px;background:' + (n ? '#a63a2f' : '#eef0e4') + ';color:' + (n ? '#fffdf8' : '#6b5c46') + ';font-size:12.5px;font-weight:700">' + n + '</span>';
     }
     function item(c) {
       var w = chosenOpt(c), r = correctOpt(c);
@@ -1317,8 +1264,8 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
 })();
 
 </script>
-<script src="../intro.js?v=20261228e28"></script>></script>></script>></script>
-<script src="../askai.js?v=20261227e24"></script>
+<script src="../intro.js?v=20261228e28"></script>
+<script src="../askai.js?v=20261228e28"></script>
 
 <script src="../questions.js?v=20261228e28" defer></script>
 </body>

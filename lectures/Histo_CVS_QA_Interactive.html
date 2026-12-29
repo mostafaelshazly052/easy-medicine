@@ -109,7 +109,7 @@ main, .wrap{counter-reset:q}
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="em-lecture.css?v=20261227e24"><meta name="em-synced" content="3c2adbbe33caeaa4"></head>
+<link rel="stylesheet" href="em-lecture.css?v=20261228e28"><meta name="em-synced" content="697681cf3c3caeee"></head>
 <body>
 <header class="top">
   <h1>Histo CVS — Q&amp;A</h1>
@@ -280,54 +280,10 @@ main, .wrap{counter-reset:q}
   });
 })();
 </script>
-<script>
-/* local progress save: remembers the tab, answered MCQs, revealed answers, checkboxes and theme */
-(function () {
-  try {
-    var KEY = 'easymedicine:progress:' + location.pathname.split('/').pop();
-    var store = JSON.parse(localStorage.getItem(KEY) || '{}');
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
-    function pathOf(el) {
-      var parts = [];
-      while (el && el !== document.body && parts.length < 8) {
-        var i = 1, s = el;
-        while ((s = s.previousElementSibling)) { if (s.tagName === el.tagName) i++; }
-        parts.unshift(el.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
-        el = el.parentElement;
-      }
-      return parts.join('>');
-    }
-    function byPath(p) { try { return document.querySelector(p); } catch (e) { return null; } }
-    var clicked = store.clicked || [];
-    clicked.forEach(function (p) { var el = byPath(p); if (el && !el.disabled) { try { el.click(); } catch (e) {} } });
-    document.addEventListener('click', function (e) {
-      var t = e.target.closest('.opt,.reveal,.tab,.key,button,input[type=checkbox]');
-      if (!t || t.id === 'yn-reset-progress') return;
-      var p = pathOf(t);
-      if (clicked.indexOf(p) < 0) { clicked.push(p); store.clicked = clicked; save(); }
-    }, true);
-    var cbState = store.checks || {};
-    Object.keys(cbState).forEach(function (p) { var el = byPath(p); if (el && el.type === 'checkbox') el.checked = cbState[p]; });
-    document.addEventListener('change', function (e) {
-      var t = e.target; if (t.type !== 'checkbox') return;
-      cbState[pathOf(t)] = t.checked; store.checks = cbState; save();
-    }, true);
-    var bar = document.querySelector('.bar') || document.querySelector('#topbar .bar-row') || document.body;
-    var btn = document.createElement('button');
-    btn.id = 'yn-reset-progress'; btn.type = 'button'; btn.textContent = 'Reset progress';
-    btn.style.cssText = 'font:inherit;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.8';
-    btn.addEventListener('click', function () {
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      location.reload();
-    });
-    bar.appendChild(btn);
-  } catch (e) {}
-})();
+<script src="progress.js?v=1"></script>
 
-</script>
-
-<script src="../intro.js?v=20261228e28"></script>></script>></script>></script>
-<script src="../askai.js?v=20261227e24"></script>
+<script src="../intro.js?v=20261228e28"></script>
+<script src="../askai.js?v=20261228e28"></script>
 <script src="../questions.js?v=20261228e28" defer></script>
 </body>
 </html>

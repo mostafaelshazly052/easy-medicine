@@ -604,6 +604,21 @@
                 "MCQ",
                 "Wrong answers"
               ]
+            },
+            {
+              "file": "lectures/CVS_Anatomy_Interactive.html",
+              "title": "اهم ملف اناتومي — CVS Anatomy written",
+              "desc": "218 سؤال anatomy written بإجاباتهم + MCQs وفلاش كاردز",
+              "icon": "bone",
+              "dept": "Anatomy",
+              "type": "html",
+              "color": "#7b1e2b",
+              "inside": [
+                "Written",
+                "MCQ",
+                "Flashcards",
+                "Wrong answers"
+              ]
             }
           ]
         },
