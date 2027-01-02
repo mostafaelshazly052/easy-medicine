@@ -773,6 +773,19 @@
                 "Written",
                 "Flashcards"
               ]
+            },
+            {
+              "file": "lectures/CVS_Pathology_MCQ_Interactive.html",
+              "title": "Cardio Pathology — Interactive MCQs",
+              "desc": "130 interactive MCQs on cardiovascular pathology: tap an answer and it turns green, or red with the right one highlighted, plus a one-line reason. Running score, and a final result that lists every question you missed and lets you redo only those.",
+              "icon": "heart",
+              "dept": "Pathology",
+              "type": "html",
+              "color": "#2e6f66",
+              "inside": [
+                "MCQ",
+                "Explanation"
+              ]
             }
           ]
         },
