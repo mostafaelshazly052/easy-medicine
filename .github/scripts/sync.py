@@ -685,6 +685,11 @@ def main():
                 # progress.js keeps saved clicks under 'medicosis:progress:...'
                 raw = raw.replace('medicosis:', 'easymedicine:')
                 raw = raw.replace('medicosis-version', 'easymedicine-version')
+                # exam_result.js keeps its saved result and its auto-open flag
+                # under the old project's name too
+                raw = raw.replace('medfiles_result:', 'easymedicine_result:')
+                raw = raw.replace('medfiles_auto:', 'easymedicine_auto:')
+                raw = raw.replace('med-files', 'easy-medicine')
                 digest = sha(raw)
                 if not force and known.get(ref) == digest and os.path.exists(os.path.join(LECTURES, ref)):
                     continue
@@ -734,6 +739,23 @@ def main():
             print(' HELD BACK %s (still carries the old site\'s name)' % rel)
             hold_back(os.path.join(ROOT, rel))
             held.append((rel, "still carries the old site's name"))
+        # A page that loads a held-back file must not go out either: the content
+        # gate refuses a script the repo does not have, and one missing sidecar
+        # must not cost every other page in the run.
+        if named:
+            gone = set(os.path.basename(r) for r in named)
+            for name in pages:
+                target = os.path.join(LECTURES, name)
+                if not os.path.isfile(target):
+                    continue
+                try:
+                    refs = references(read(target))
+                except Exception:
+                    continue
+                if any(r in gone for r in refs):
+                    print(' HELD BACK %s (loads a file that was held back)' % name)
+                    hold_back(target)
+                    held.append((name, 'loads a file that was held back'))
 
     if not ok:
         print('SWEEPS FAILED - not pushing')
